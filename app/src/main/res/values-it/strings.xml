@@ -273,10 +273,7 @@
     <string name="msgRecitationCleanup" formatted="false">Tutte le recitazioni memorizzate da %s verranno eliminate. Per eliminare individualmente le recitazioni per sura, vai nelle impostazioni.</string>
     <string name="nFiles" formatted="false">%d files</string>
     <string name="msgScriptCleanup" formatted="false">Lo script %s e tutti i suoi font verranno eliminati. Per continuare a usarli dopo averli eliminati, dovrai scaricarli di nuovo.</string>
-    <string name="strLabelScienceReferences" formatted="false">%d fonti</string>
-    <string name="about_quran_science_msg">I contenuti di questa pagina sono stati presi dal libro \"The Quran and Modern Science: Compatible or Incompatibe\" scritto da Dr. Zakir Naik\n\nLe immagini presenti sono mostrate solo a scopo illustrativo.</string>
     <string name="about_this_page">Informazioni riguardo questa pagina</string>
-    <string name="quran_and_science">Il corano e la scienza</string>
     <string name="topics">Argomenti</string>
     <string name="donate">Donaci</string>
     <string name="msgArabicTextToggle">Disattivare questa funzione nasconderà il testo arabo in ogni parte dell\'app.</string>

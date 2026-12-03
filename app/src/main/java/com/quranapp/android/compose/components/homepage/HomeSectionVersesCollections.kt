@@ -31,7 +31,6 @@ import androidx.compose.ui.unit.dp
 import com.quranapp.android.R
 import com.quranapp.android.activities.reference.ActivityExclusiveVerses
 import com.quranapp.android.activities.reference.ActivityProphets
-import com.quranapp.android.activities.reference.ActivityQuranScience
 import com.quranapp.android.activities.reference.ActivityQuranicTopics
 import com.quranapp.android.compose.screens.quranictopics.QuranicTopicsStart
 import com.quranapp.android.compose.screens.reference.ExclusiveVersesScreenKind
@@ -76,14 +75,6 @@ fun HomeSectionVersesCollections() {
             ) {
                 context.startActivity(
                     Intent(context, ActivityProphets::class.java)
-                )
-            },
-            VersesCollectionCard(
-                R.string.quran_and_science,
-                R.drawable.ic_science_embryology,
-            ) {
-                context.startActivity(
-                    Intent(context, ActivityQuranScience::class.java)
                 )
             },
             VersesCollectionCard(

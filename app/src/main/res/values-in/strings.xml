@@ -320,7 +320,6 @@
     <string name="theme_colors">Warna Tema</string>
     <string name="theme_mode">Mode Tema</string>
     <string name="dynamic_color_description">Ubah warna tema berdasarkan warna sistem</string>
-    <string name="quran_and_science">Quran dan Sains</string>
     <string name="topics">Topik</string>
     <string name="stopAutoScroll">Hentikan gulir otomatis</string>
     <string name="once">Sekali</string>
@@ -354,7 +353,6 @@
     <string name="modeVerseByVerse">Mode ayat per ayat</string>
     <string name="donate">Donasi kepada kami</string>
     <string name="about_this_page">Tentang halaman ini</string>
-    <string name="about_quran_science_msg">Konten pada halaman ini diambil dari buku karya Dr. Zakir Naik berjudul \"The Quran and Modern Science: Compatible or Incompatible\"\n\nGambar yang ditampilkan hanya untuk tujuan ilustrasi.</string>
     <string name="msgRepeat">Atur berapa kali setiap ayat harus diputar sebelum beralih ke ayat berikutnya. Tersedia hanya jika \"Putar hanya Al-Qur\'an\" diaktifkan di Opsi Audio.</string>
     <string name="textSizeVerseByVerseOnly">Pengaturan ini tidak diterapkan pada mode mushaf.</string>
     <string name="chronological">Urutan Kronologis</string>
@@ -402,7 +400,6 @@
     <string name="noResults">Tidak ada hasil</string>
     <string name="labelTransliteration">Transliterasi</string>
     <string name="strMsgSearchHistoryDeleteAll">Semua riwayat pencarian akan dihapus.</string>
-    <string name="strLabelScienceReferences" formatted="false">%d referensi</string>
     <string name="missingTimingData" formatted="false">Data waktu untuk %s tidak tersedia — tidak dapat diputar.</string>
     <string name="expandedPlayerModeSpotlight">Sorotan</string>
     <string name="wordByWord">Kata per Kata</string>

@@ -294,7 +294,6 @@
     <string name="strTextPleaseWait">مهرباني ڪري انتظار ڪريو…</string>
     <string name="strMsgUpdateAvailable">اپڊيٽ موجود آهي! تازيون خاصيتون حاصل ڪرڻ لاءِ مهرباني ڪري ايپ کي اپڊيٽ ڪريو.</string>
     <string name="msgDownloadKFQPCResources">هن اسڪرپٽ کي استعمال ڪرڻ کان اڳ هيٺ ڏنل وسيلن کي ڊائون لوڊ ڪرڻ جي ضرورت آهي:</string>
-    <string name="about_quran_science_msg">هن صفحي تي موجود مواد ڊاڪٽر ذاڪر نائڪ جي ڪتاب \"قرآن ۽ جديد سائنس: مطابقت يا غير مطابقت\" مان ورتو ويو آهي.\\n\\nڏيکاريل تصويرون صرف مثال طور آهن.</string>
     <string name="about_this_page">هن صفحي جي باري ۾</string>
     <string name="alphabetically">الفابيٽ مطابق</string>
     <string name="any">ڪو به</string>
@@ -350,7 +349,6 @@
     <string name="previousHizb">پوئون حزب</string>
     <string name="previousJuz">پوئون جُز</string>
     <string name="previousWord">پوئون لفظ</string>
-    <string name="quran_and_science">قرآن ۽ سائنس</string>
     <string name="topics">موضوع</string>
     <string name="readingTafsirMultiVerses">ڪيترن ئي آيتن لاءِ تفسير پڙهي رهيا آهيون:</string>
     <string name="recitationBulkDownloadNotifProgress">%1$d / %2$d سورتون ڊائون لوڊ ٿيون</string>
@@ -385,7 +383,6 @@
     <string name="strLabelDownloaded">ڊائون لوڊ ٿيل</string>
     <string name="strLabelPrevious">پوئتي</string>
     <string name="strLabelRukuNo">رڪوع %d</string>
-    <string name="strLabelScienceReferences">%d حوالا</string>
     <string name="strMsgDeleteTafsir">ڇا توھان واقعي \"%s\" ڊليٽ ڪرڻ چاھيو ٿا؟ هي توهان جي ڊوائيس مان ڊائون لوڊ ٿيل تفسير ڊيٽا کي ختم ڪري ڇڏيندو.</string>
     <string name="strMsgNoVerseTiming">بغير آيت جي هم وقت سازي جي مڪمل سورت جو آڊيو هلائي رهيا آهيون</string>
     <string name="strMsgReciterDownloadHint">آف لائن ٻڌڻ ۽ بهتر پلي بڪ لاءِ تلاوت آڊيو ڊائون لوڊ ڪريو.</string>

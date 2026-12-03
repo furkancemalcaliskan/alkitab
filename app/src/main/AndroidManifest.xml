@@ -103,8 +103,6 @@
         </activity>
         <activity android:name=".activities.reference.ActivityProphets" />
         <activity android:name=".activities.reference.ActivityExclusiveVerses" />
-        <activity android:name=".activities.reference.ActivityQuranScience" />
-        <activity android:name=".activities.reference.ActivityQuranScienceContent" />
         <activity android:name=".activities.reference.ActivityQuranicTopics">
 
         </activity>

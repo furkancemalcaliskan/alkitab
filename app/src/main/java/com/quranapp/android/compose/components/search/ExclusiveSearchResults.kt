@@ -24,11 +24,9 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.quranapp.android.R
-import com.quranapp.android.activities.reference.ActivityQuranScienceContent
 import com.quranapp.android.activities.reference.ActivityQuranicTopics
 import com.quranapp.android.components.quran.ExclusiveVersesDataset
 import com.quranapp.android.compose.screens.quranictopics.QuranicTopicsStart
-import com.quranapp.android.compose.utils.formattedStringResource
 import com.quranapp.android.db.entities.topics.RelationshipType
 import com.quranapp.android.search.CollectionSearchResult
 import com.quranapp.android.utils.reader.ExclusiveVerseNavigator
@@ -63,7 +61,6 @@ fun ExclusiveSearchResults(
                 when (it) {
                     is CollectionSearchResult.TopicsDbItem -> "topics-db:${it.hit.topicId}"
                     is CollectionSearchResult.ExclusiveVerseItem -> "${it.dataset.name}:${it.verse.id}"
-                    is CollectionSearchResult.ScienceTopicItem -> "science:${it.item.path}"
                 }
             },
         ) { result ->
@@ -111,14 +108,6 @@ private fun ExclusiveSearchResultCard(
                 is CollectionSearchResult.ExclusiveVerseItem -> {
                     ExclusiveVerseNavigator.open(context, result.dataset, result.verse)
                 }
-
-                is CollectionSearchResult.ScienceTopicItem -> {
-                    context.startActivity(
-                        Intent(context, ActivityQuranScienceContent::class.java).apply {
-                            putExtra("item", result.item)
-                        }
-                    )
-                }
             }
         },
     ) {
@@ -149,17 +138,6 @@ private fun ExclusiveSearchResultCard(
                     )
                 }
 
-                is CollectionSearchResult.ScienceTopicItem -> {
-                    Text(
-                        text = formattedStringResource(
-                            R.string.strLabelScienceReferences,
-                            result.item.referencesCount
-                        ),
-                        style = typography.bodyMedium,
-                        color = colorScheme.onSurfaceVariant,
-                    )
-                }
-
                 else -> {
                     // noop
                 }
@@ -178,7 +156,6 @@ private fun datasetTitleRes(result: CollectionSearchResult): Int {
             }
         }
 
-        is CollectionSearchResult.ScienceTopicItem -> R.string.quran_and_science
     }
 }
 
@@ -186,6 +163,5 @@ private fun resultTitle(result: CollectionSearchResult): String {
     return when (result) {
         is CollectionSearchResult.TopicsDbItem -> result.hit.title
         is CollectionSearchResult.ExclusiveVerseItem -> result.verse.title
-        is CollectionSearchResult.ScienceTopicItem -> result.item.getTitle()
     }
 }

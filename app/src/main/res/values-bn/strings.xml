@@ -371,11 +371,8 @@
     <string name="stopAutoScroll">স্ক্রিন অটো উপর থেকে নিচে নামা বন্ধ করুন</string>
     <string name="readingTafsirMultiVerses">একসাথে কয়েকটি আয়াতের তাফসির পড়ুন:</string>
     <string name="donate">এই প্রজেক্টে অর্থ সহায়তা দিন</string>
-    <string name="quran_and_science">কুরআন ও বিজ্ঞান</string>
     <string name="topics">বিষয়সমূহ</string>
     <string name="about_this_page">এই পৃষ্ঠা সম্পর্কে</string>
-    <string name="about_quran_science_msg">এই পৃষ্ঠার বিষয়বস্তু ড. জাকির নায়েকের \"দ্য কুরআন অ্যান্ড মডার্ন সায়েন্স: কম্প্যাটিবল অর ইনকম্প্যাটিবল\" বই থেকে নেওয়া হয়েছে।\n\nপ্রদর্শিত ছবিগুলো শুধুমাত্র চিত্রণমূলক উদ্দেশ্যে ব্যবহৃত।</string>
-    <string name="strLabelScienceReferences">%dটি তথ্যসূত্র</string>
     <string name="once">মাত্র একবার</string>
     <string name="twice">দুইবার</string>
     <string name="nTimes">%d বার</string>
