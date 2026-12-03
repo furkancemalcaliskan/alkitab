@@ -70,7 +70,6 @@
     <string name="strTitleShareVerse">Partager le verset</string>
     <string name="strTitleFeaturedQuran">Lecture en vedette</string>
     <string name="strTitleProphets">Prophètes</string>
-    <string name="strTitleFeaturedDuas">Invocations dans le Coran</string>
     <string name="strTitleFeaturedProphets">Prophètes dans le Coran</string>
     <string name="strTitleFailed">Échoué</string>
     <string name="strTitleSuccess">Succès</string>
@@ -252,16 +251,13 @@
     <string name="audioBothArabicTranslation">Lire l\'arabe et la traduction</string>
     <string name="crashLogs">Journaux de plantage</string>
     <string name="logRemoved">Journal supprimé</string>
-    <string name="strMsgDuaFor" formatted="false">Invocation pour %s</string>
     <string name="labelPreviousTafsir">Tafsir précédent</string>
     <string name="labelNextTafsir">Tafsir suivant</string>
     <string name="strMsgShareApp" formatted="false">QuranApp est une application gratuite et open-source pour lire et explorer le Coran avec une interface pure et agréable et des fonctionnalités comme les traductions, le tafsir, les rappels et bien d\'autres.
 \n
 \nTélécharge dès maintenant :
 \n%s</string>
-    <string name="titleSolutionVerses">Solutions du Coran</string>
     <string name="titleEtiquetteVerses">Étiquette dans le Coran</string>
-    <string name="strMsgPropheticDuaInQuran" formatted="false">Invocation de %s dans le Coran</string>
     <string name="strMsgDuaOf" formatted="false">Invocation de %s</string>
     <string name="titleArabicTextToggle">Afficher le texte du verset arabe</string>
     <string name="msgClearReadHistory">Effacer l\'historique de lecture</string>
@@ -534,11 +530,6 @@
         <item quantity="one">%d objet</item>
         <item quantity="many">%d objets</item>
         <item quantity="other">%d objets</item>
-    </plurals>
-    <plurals name="place_count">
-        <item quantity="one">%d endroit</item>
-        <item quantity="many">%d endroits</item>
-        <item quantity="other">%d endroits</item>
     </plurals>
 
     <string name="advanced_settings">Paramètres avancés</string>

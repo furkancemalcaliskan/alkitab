@@ -132,7 +132,6 @@
     <string name="audioOnlyTranslation">ફક્ત અનુવાદ ચલાવો</string>
     <string name="strTitleBookmarkDeleteCount" formatted="false">%d બુકમાર્ક્સ દૂર કરીએ\?</string>
     <string name="strMsgChapInfoFailedLoad">સુરાહ માહિતી લોડ કરવામાં નિષ્ફળ. પછીથી ફરી પ્રયત્ન કરો.</string>
-    <string name="strTitleFeaturedDuas">કુરાનમાં દુઆઓ</string>
     <string name="strTitlePrivacyPolicy">ગોપનીયતા નીતિ</string>
     <string name="strTitleChapInfoJuzNo">પારા નં.</string>
     <string name="strTitleFailed">નિષ્ફળ</string>
@@ -256,9 +255,6 @@
     <string name="labelNextTafsir">આગામી તફસીર</string>
     <string name="labelPreviousTafsir">અગાઉની તફસીર</string>
     <string name="strMsgDuaOf" formatted="false">%s ની દુઆ</string>
-    <string name="strMsgPropheticDuaInQuran" formatted="false">કુરાનમાં %s ની દુઆ</string>
-    <string name="strMsgDuaFor" formatted="false">%s માટે દુઆ</string>
-    <string name="titleSolutionVerses">કુરાનમાંથી ઉકેલો</string>
     <string name="titleEtiquetteVerses">કુરાનમાં શિષ્ટાચાર</string>
     <string name="strMsgShareApp" formatted="false">કુરાન એપ અનુવાદો સાથે નોબલ કુરાન વાંચવા અને અન્વેષણ કરવા માટે એક મફત અને ઓપન સોર્સ એપ્લિકેશન છે. આ એપમાં તફસીર, પઠન, રીમાઇન્ડર અને બીજી ઘણી સુવિધાઓ સાથે સરસ અને સ્વચ્છ ઈન્ટરફેસ છે.
 \n
@@ -529,10 +525,6 @@
     <plurals name="item_count">
         <item quantity="one">%d આઇટમ</item>
         <item quantity="other">%d આઇટમ</item>
-    </plurals>
-    <plurals name="place_count">
-        <item quantity="one">%d સ્થાન</item>
-        <item quantity="other">%d સ્થાનો</item>
     </plurals>
 
     <string name="advanced_settings">અદ્યતન સેટિંગ્સ</string>

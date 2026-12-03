@@ -145,7 +145,6 @@
     <string name="strTitleFailed">Fallido</string>
     <string name="strTitleTranslations">Traducciones</string>
     <string name="strTitleTafsir">Tafsir</string>
-    <string name="strTitleFeaturedDuas">Suplicas en el Corán</string>
     <string name="strTitleHelpSupport">Ayuda y Soporte</string>
     <string name="strTitleAboutUs">Sobre nosotros</string>
     <string name="strTitleShareApp">Compartir aplicación</string>
@@ -252,8 +251,6 @@
     <string name="msgChapterRemovedFromFavourites">Surah eliminado de favoritos.</string>
     <string name="labelArabic">Árabe</string>
     <string name="msgChapterAddedToFavourites">Surah añadido a favoritos.</string>
-    <string name="strMsgDuaFor" formatted="false">Súplica por %s</string>
-    <string name="titleSolutionVerses">Soluciones del Corán</string>
     <string name="labelPreviousTafsir">interpretación (tafsir) anterior</string>
     <string name="labelNextTafsir">Interpretación (tafsir) siguiente</string>
     <string name="strMsgShareApp" formatted="false">QuranApp es una aplicación gratuita y de código abierto para leer y explorar el Noble Corán con traducciones. Esta aplicación tiene una interfaz agradable y limpio con características como tafsir, recitación, recordatorio y muchos más.
@@ -262,7 +259,6 @@
 \n%s</string>
     <string name="titleEtiquetteVerses">Etiqueta en el Corán</string>
     <string name="strMsgDuaOf" formatted="false">Súplica de %s</string>
-    <string name="strMsgPropheticDuaInQuran" formatted="false">Dua de %s en el Corán</string>
     <string name="titleResourceDownloadSource">Fuente de descarga del recurso</string>
     <string name="msgResourceDownloadSource">Utilice esta opción para descargar los datos del Corán de otra fuente si alguna no funciona</string>
     <string name="titleArabicTextToggle">Mostrar el texto en árabe</string>
@@ -534,11 +530,6 @@
         <item quantity="one">%d artículo</item>
         <item quantity="many">%d artículos</item>
         <item quantity="other">%d artículos</item>
-    </plurals>
-    <plurals name="place_count">
-        <item quantity="one">%d lugar</item>
-        <item quantity="many">%d lugares</item>
-        <item quantity="other">%d lugares</item>
     </plurals>
 
     <string name="advanced_settings">Ajustes avanzados</string>

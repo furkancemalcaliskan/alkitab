@@ -106,7 +106,6 @@
     <string name="strMsgSearchWordPartExample">Например: \"вер\" в слове \"верующие\"</string>
     <string name="strDescVerseNoWithChapter" formatted="false">Сура %1$s, аят номер %2$d.</string>
     <string name="strMsgNoInternet">Пожалуйста, проверьте подключение.</string>
-    <string name="strMsgPropheticDuaInQuran" formatted="false">Дуа для %s в Коране</string>
     <string name="strMsgNoInternetLong">Нет подключения. Убедитесь, что у вас включён Wi-Fi или мобильные данные и попробуйте снова.</string>
     <string name="strMsgSomethingWrong">Что-то пошло не так!</string>
     <string name="verseSyncOff">Синхронизация аятов : ВЫКЛ</string>
@@ -127,9 +126,7 @@
     <string name="strLabelShare">Поделиться</string>
     <string name="strLabelReport">Пожаловаться</string>
     <string name="continue_reading_2">Продолжить читать »</string>
-    <string name="strTitleFeaturedDuas">Дуа в Коране</string>
     <string name="strTitleProphets">Пророки</string>
-    <string name="titleSolutionVerses">Решения в Коране</string>
     <string name="titleEtiquetteVerses">Этикет в Коране</string>
     <string name="strTitleShareVerse">Поделиться аятом</string>
     <string name="strTitleFeaturedQuran">Рекомендуется к прочтению</string>
@@ -221,7 +218,6 @@
     <string name="strMsgUpdateAvailable2Continue">ТРЕБУЕТСЯ ОБНОВЛЕНИЕ!
 \nПожалуста, обновите приложение, чтобы продолжить.</string>
     <string name="strLabelAllChapters">Все главы</string>
-    <string name="strMsgDuaFor" formatted="false">Дуа за %s</string>
     <string name="strMsgReferenceInQuran" formatted="false">%s в Коране</string>
     <string name="strMsgReferenceDuas">Собрано несколько дуа из Корана.</string>
     <string name="titleDownloadScriptResources">Загрузить ресурсы для этого шрифта?</string>
@@ -547,12 +543,6 @@
         <item quantity="few">%d предмета</item>
         <item quantity="many">%d предметов</item>
         <item quantity="other">%d предмета</item>
-    </plurals>
-    <plurals name="place_count">
-        <item quantity="one">%d место</item>
-        <item quantity="few">%d места</item>
-        <item quantity="many">%d мест</item>
-        <item quantity="other">%d места</item>
     </plurals>
 
     <string name="advanced_settings">Дополнительные настройки</string>

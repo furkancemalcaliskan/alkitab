@@ -186,7 +186,6 @@
     <string name="strMsgReferenceFoundPlaces" formatted="false">Encontrou versos relacionados com %1$s num total de %2$d locais.</string>
     <string name="strTitleInfo">Informação!</string>
     <string name="strMsgDuaOf" formatted="false">Dua de %s</string>
-    <string name="strMsgPropheticDuaInQuran" formatted="false">Dua de %s no Alcorão</string>
     <string name="strMsgReferenceDuas">Recolhi algumas duas do Alcorão.</string>
     <string name="titleDownloadScriptResources">Descarregar recursos para este script?</string>
     <string name="msgDownloadFontsSize" formatted="false">Tamanho do download: ~%1$dMB\nApós o download, o app usará ~%2$dMB.</string>
@@ -200,7 +199,6 @@
     <string name="onboardDescLanguage">Personalize a aplicação no seu idioma. Pode sempre alterar esta opção mais tarde.</string>
     <string name="onboardDescTranslations">Pode sempre alterar esta opção mais tarde. Pode descarregar mais traduções a partir das definições.</string>
     <string name="msgResourceDownloadSource">Utilize esta opção para descarregar dados do Alcorão a partir de uma fonte diferente, se esta não estiver a funcionar</string>
-    <string name="strMsgDuaFor" formatted="false">Dua para %s</string>
     <string name="titleArabicTextToggle">Mostrar texto do verso árabe</string>
     <string name="msgArabicTextToggle">Se desativar esta funcionalidade, o texto dos versos em árabe ficará oculto em toda a aplicação.</string>
     <string name="titleKeepScreenOnWhileReading">Manter o ecrã ligado durante a leitura</string>
@@ -244,8 +242,6 @@
     <string name="storageCleanupMessage">Liberte espaço eliminando os recursos descarregados não utilizados. Isto não eliminará quaisquer marcadores ou definições.
 \n
 \nOs seguintes recursos podem ser libertados:</string>
-    <string name="strTitleFeaturedDuas">Duas em Alcorão</string>
-    <string name="titleSolutionVerses">Soluções do Alcorão</string>
     <string name="strChapInfoSeeMore">Ver mais informações ›</string>
     <string name="verseSyncOff">Sincronização de versos : OFF</string>
     <string name="onboardDescTheme">Pode sempre alterar esta opção mais tarde.</string>
@@ -534,11 +530,6 @@
         <item quantity="one">%d item</item>
         <item quantity="many">%d itens</item>
         <item quantity="other">%d itens</item>
-    </plurals>
-    <plurals name="place_count">
-        <item quantity="one">%d local</item>
-        <item quantity="many">%d locais</item>
-        <item quantity="other">%d locais</item>
     </plurals>
 
     <string name="advanced_settings">Configurações avançadas</string>

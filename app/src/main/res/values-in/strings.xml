@@ -77,7 +77,6 @@
     <string name="strTitleFeaturedQuran">Bacaan Unggulan</string>
     <string name="strTitleTranslDelete">Hapus terjemahan\?</string>
     <string name="strTitleVOTD">Ayat Hari Ini</string>
-    <string name="strTitleFeaturedDuas">Doa dalam Al Quran</string>
     <string name="strTitlePrivacyPolicy">Kebijakan Privasi</string>
     <string name="strTitleFailed">Gagal</string>
     <string name="strTitleSuccess">Berhasil</string>
@@ -247,14 +246,11 @@
     <string name="labelArabic">Bahasa Arab</string>
     <string name="labelTranslation">Terjemahan</string>
     <string name="msgChapterAddedToFavourites">Surah telah ditambah ke favorit.</string>
-    <string name="strMsgDuaFor" formatted="false">Doa untuk %s</string>
     <string name="labelNextTafsir">Tafsir selanjutnya</string>
     <string name="labelPreviousTafsir">Tafsir sebelumnya</string>
-    <string name="titleSolutionVerses">Solusi dari Al Quran</string>
     <string name="strMsgShareApp" formatted="false">QuranApp adalah aplikasi sumber terbuka dan gratis untuk membaca dan menjelajahi Al Quran dengan terjemahan. Aplikasi ini memiliki antarmuka yang bagus dan bersih dengan fitur-fitur seperti tafsir, murattal, pengingat, dan banyak lagi. \n \nUNDUH SEKARANG: \n%s</string>
     <string name="titleEtiquetteVerses">Adab dalam Al Quran</string>
     <string name="strMsgDuaOf" formatted="false">Dua dari %s</string>
-    <string name="strMsgPropheticDuaInQuran" formatted="false">Dua dari %s di Al Quran</string>
     <string name="msgClearSearchHistory">Hapus riwayat pencarian</string>
     <string name="titleResourceDownloadSource">Sumber unduhan materi</string>
     <string name="msgResourceDownloadSource">Gunakan opsi ini untuk mengunduh data Al Quran dari sumber lain jika sumber yang satu tidak berfungsi</string>
@@ -516,9 +512,6 @@
 
     <plurals name="item_count">
         <item quantity="other">%d item</item>
-    </plurals>
-    <plurals name="place_count">
-        <item quantity="other">%d tempat</item>
     </plurals>
 
     <string name="advanced_settings">Pengaturan lanjutan</string>

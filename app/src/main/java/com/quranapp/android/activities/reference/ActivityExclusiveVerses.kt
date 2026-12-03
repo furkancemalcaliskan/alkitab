@@ -17,7 +17,7 @@ class ActivityExclusiveVerses : BaseActivity() {
     override fun onActivityInflated(activityView: View, savedInstanceState: Bundle?) {
         val kind = intent.getStringExtra(Keys.KEY_EXCLUSIVE_VERSES_KIND).let { name ->
             ExclusiveVersesScreenKind.entries.find { it.name == name }
-                ?: ExclusiveVersesScreenKind.Dua
+                ?: ExclusiveVersesScreenKind.Etiquette
         }
 
         setContent {

@@ -98,8 +98,6 @@
     <string name="strTitleFeaturedQuran">精选阅读</string>
     <string name="strTitleVOTD">每日经文</string>
     <string name="strTitleProphets">先知</string>
-    <string name="strTitleFeaturedDuas">古兰经中的祈祷</string>
-    <string name="titleSolutionVerses">古兰经中的解答</string>
     <string name="titleEtiquetteVerses">古兰经中的礼仪</string>
     <string name="strTitleFeaturedProphets">古兰经中的先知</string>
     <string name="strTitleMajorSins">古兰经中的大罪</string>
@@ -202,11 +200,9 @@
     <string name="strMsgUpdateAvailable4Dialog">可更新！\n请更新应用。</string>
     <string name="strMsgUpdateAvailable2Continue">需要更新！\n请更新应用以继续。</string>
     <string name="strLabelAllChapters">所有章节</string>
-    <string name="strMsgDuaFor" formatted="false">为 %s 祈祷</string>
     <string name="strMsgDuaOf" formatted="false">%s 的祈祷</string>
     <string name="strMsgReferenceInQuran" formatted="false">古兰经中的 %s</string>
     <string name="strMsgReferenceFoundPlaces" formatted="false">找到共 %2$d 处与 %1$s 有关的节句。</string>
-    <string name="strMsgPropheticDuaInQuran" formatted="false">古兰经中 %s 的祈祷</string>
     <string name="strMsgReferenceDuas">古兰经中的祈祷的摘要。</string>
     <string name="titleDownloadScriptResources">下载该版本的资源？</string>
     <string name="msgDownloadKFQPCResources">在使用此版本前需下载以下资源：</string>
@@ -514,9 +510,6 @@
 
     <plurals name="item_count">
         <item quantity="other">共 %d 项</item>
-    </plurals>
-    <plurals name="place_count">
-        <item quantity="other">共 %d 处</item>
     </plurals>
 
     <string name="advanced_settings">高级设置</string>

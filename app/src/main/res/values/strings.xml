@@ -165,8 +165,6 @@
     <string name="strTitleVOTD">Verse of The Day</string>
     <string name="labelRecommended">Recommended</string>
     <string name="strTitleProphets">Prophets</string>
-    <string name="strTitleFeaturedDuas">Duas in Quran</string>
-    <string name="titleSolutionVerses">Solutions from Quran</string>
     <string name="titleEtiquetteVerses">Etiquette in Quran</string>
     <string name="strTitleFeaturedProphets">Prophets in Quran</string>
     <string name="strTitleMajorSins">Major Sins in Quran</string>
@@ -289,11 +287,9 @@
     <string name="strMsgUpdateAvailable4Dialog">UPDATE AVAILABLE!\nPlease update the app.</string>
     <string name="strMsgUpdateAvailable2Continue">UPDATE REQUIRED!\nPlease update the app to continue.</string>
     <string name="strLabelAllChapters">All Chapters</string>
-    <string name="strMsgDuaFor" formatted="false">Dua for %s</string>
     <string name="strMsgDuaOf" formatted="false">Dua of %s</string>
     <string name="strMsgReferenceInQuran" formatted="false">%s in Quran</string>
     <string name="strMsgReferenceFoundPlaces" formatted="false">Found verses related to %1$s at total %2$d places.</string>
-    <string name="strMsgPropheticDuaInQuran" formatted="false">Dua of %s in Quran</string>
     <string name="strMsgReferenceDuas">Gathered some duas from the Quran.</string>
     <string name="titleDownloadScriptResources">Download resources for this script\?</string>
     <string name="msgDownloadKFQPCResources">Following resources need downloading before you can use this script:</string>
@@ -571,9 +567,5 @@
     <plurals name="item_count">
         <item quantity="one">%d item</item>
         <item quantity="other">%d items</item>
-    </plurals>
-    <plurals name="place_count">
-        <item quantity="one">%d place</item>
-        <item quantity="other">%d places</item>
     </plurals>
 </resources>

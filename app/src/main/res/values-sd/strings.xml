@@ -90,7 +90,6 @@
     <string name="strTitleFeaturedQuran">پڙهڻ لاءِ خاص</string>
     <string name="strTitleVOTD">اڄ جي آيت</string>
     <string name="strTitleProphets">انبياءَ</string>
-    <string name="titleSolutionVerses">قرآن منجهان حَل</string>
     <string name="titleEtiquetteVerses">قرآني آداب</string>
     <string name="strTitlePrivacyPolicy">ڳجهه پاليسي</string>
     <string name="strTitleFailed">ناڪام</string>
@@ -181,7 +180,6 @@
     <string name="strLabelAllChapters">سڀ سورتون</string>
     <string name="strMsgReferenceInQuran" formatted="false">قرآن ۾ %s</string>
     <string name="strMsgReferenceFoundPlaces" formatted="false">ڪُل %2$d هنڌن تي %1$s سان لاڳاپيل آيتون مليون.</string>
-    <string name="strMsgPropheticDuaInQuran" formatted="false">قرآن ۾ %s جي دعا</string>
     <string name="strMsgReferenceDuas">قرآن مان ڪجھ دعائون گڏ ڪيون ويون.</string>
     <string name="msgDownloadFontsSize" formatted="false">ڊائون لوڊ سائيز: ~%1$dMB\nڊائون لوڊ کان پوءِ، ايپ تقريباً ~%2$dMB استعمال ڪندي.</string>
     <string name="msgDownloadingFonts">فونٽ ڊائون لوڊ ڪرڻ</string>
@@ -277,7 +275,6 @@
     <string name="titleDownloadScriptResources">هن اسڪرپٽ لاءِ وسيلا ڊائون لوڊ ڪريو؟</string>
     <string name="strTitleReadVerseRange" formatted="false">آيتون پڙهو %1$d - %2$d</string>
     <string name="strTitleReadTafsirOfVerse" formatted="false">آيت %d جي تفسير پڙهو</string>
-    <string name="strMsgDuaFor" formatted="false">%s لاءِ دعا</string>
     <string name="strMsgDuaOf" formatted="false">%s جي دعا</string>
     <string name="strTitleReaderTextSizeArabic">عربي متن جي سائيز</string>
     <string name="strTitleFeaturedProphets">قرآن ۾ انبياءَ</string>
@@ -286,7 +283,6 @@
     <string name="verses">آيتون</string>
     <string name="strTitleChapInfoRukus">رڪوع</string>
     <string name="audioOnlyTranslation">صرف ترجمو هلايو</string>
-    <string name="strTitleFeaturedDuas">قرآن ۾ دعائون</string>
     <string name="strMsgSearchMultResultsFound" formatted="false">%1$s ۾ ڪُل نتيجا مليا: %2$d</string>
     <string name="msgResourceDownloadSource">جيڪڏهن ڪو ٻيو ذريعو ڪم نه ڪري رهيو آهي ته قرآن جي ڊيٽا کي ٻئي ذريعن کان ڊائون لوڊ ڪرڻ لاءِ هي آپشن استعمال ڪريو</string>
     <string name="strLabelMoreTranslations" formatted="false">+%d وڌيڪ ترجما</string>
@@ -519,10 +515,6 @@
     <plurals name="item_count">
         <item quantity="one">%d آئٽم</item>
         <item quantity="other">%d آئٽمَ</item>
-    </plurals>
-    <plurals name="place_count">
-        <item quantity="one">%d جڳهه</item>
-        <item quantity="other">%d جڳھون</item>
     </plurals>
 
     <string name="advanced_settings">اعلي سيٽنگون</string>

@@ -86,7 +86,6 @@
     <string name="strTitleFeaturedQuran">Öne çıkanlar</string>
     <string name="strTitleVOTD">Günün ayeti</string>
     <string name="strTitleProphets">Peygamberler</string>
-    <string name="strTitleFeaturedDuas">Kur\'an\'daki dualar</string>
     <string name="strTitleFeaturedProphets">Kur\'an\'daki peygamberler</string>
     <string name="strTitleFailed">Başarısız</string>
     <string name="strTitleChapInfoJuzNo">Cüz Nu.</string>
@@ -252,14 +251,11 @@
     <string name="logRemoved">Günlük Kaldırıldı</string>
     <string name="labelArabic">Arapça</string>
     <string name="labelTranslation">Meal</string>
-    <string name="strMsgDuaFor" formatted="false">%s için dua ediniz</string>
     <string name="strMsgShareApp" formatted="false">QuranApp, Kur\'an-ı Kerim\'i meali ile okumak ve keşfetmek için ücretsiz ve açık kaynaklı bir uygulamadır. Bu uygulama, tefsir, tilavet, hatırlatma ve daha birçok özelliğiyle zarif ve sade bir arayüze sahiptir. \n \nŞİMDİ İNDİR: \n%s</string>
     <string name="labelNextTafsir">Sonraki tefsir</string>
     <string name="labelPreviousTafsir">Önceki tefsir</string>
-    <string name="titleSolutionVerses">Kur\'an\'dan çözümler</string>
     <string name="titleEtiquetteVerses">Kur\'an\'daki görgü kuralları</string>
     <string name="strMsgDuaOf" formatted="false">%s duası</string>
-    <string name="strMsgPropheticDuaInQuran" formatted="false">Kuran\'daki %s duası</string>
     <string name="titleArabicTextToggle">Arapça Ayet Metnini Göster</string>
     <string name="msgArabicTextToggle">Bu özelliğin devre dışı bırakılması, Arapça ayet metnini uygulamanın her yerinde gizleyecektir.</string>
     <string name="titleKeepScreenOnWhileReading">Okurken ekranı açık tut</string>
@@ -526,10 +522,6 @@
     <plurals name="item_count">
         <item quantity="one">%d öğe</item>
         <item quantity="other">%d öğe</item>
-    </plurals>
-    <plurals name="place_count">
-        <item quantity="one">%d yer</item>
-        <item quantity="other">%d yer</item>
     </plurals>
 
     <string name="advanced_settings">Gelişmiş ayarlar</string>

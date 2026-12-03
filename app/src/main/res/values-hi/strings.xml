@@ -83,7 +83,6 @@
     <string name="strTitleFeaturedQuran">फीचर्ड रीडिंग</string>
     <string name="strTitleVOTD">आज की आयत</string>
     <string name="strTitleProphets">अम्बिया</string>
-    <string name="strTitleFeaturedDuas">क़ुरआनी दुआएं</string>
     <string name="strTitleFeaturedProphets">क़ुरआनी अम्बिया</string>
     <string name="strTitlePrivacyPolicy">निजता नीति</string>
     <string name="strTitleFailed">असफल हुआ</string>
@@ -254,15 +253,12 @@
     <string name="msgChapterAddedToFavourites">सूरत को पसंदीदा में जोड़ा गया।</string>
     <string name="labelPreviousTafsir">पिछली तफ़सीर</string>
     <string name="labelNextTafsir">अगली तफ़सीर</string>
-    <string name="titleSolutionVerses">क़ुरआन से समाधान</string>
-    <string name="strMsgDuaFor" formatted="false">%s के लिए दुआ</string>
     <string name="titleEtiquetteVerses">क़ुरआन में शिष्टाचार</string>
     <string name="strMsgShareApp" formatted="false">QuranApp अनुवाद के साथ क़ुरआन करीम को पढ़ने और एक्सप्लोर करने के लिए एक नि: शुल्क और ओपन-सोर्स ऐप है। इस ऐप में तफ़सीर, तिलावात, रिमाइंडर और कई अन्य सुविधाओं के साथ एक अच्छा और साफ इंटरफ़ेस है।
 \n
 \nअभी डाउनलोड करो:
 \n%s</string>
     <string name="strMsgDuaOf" formatted="false">%s की दुआ</string>
-    <string name="strMsgPropheticDuaInQuran" formatted="false">कुरान में %s की दुआ</string>
     <string name="titleArabicTextToggle">कुरान की आयत सक्षम करें</string>
     <string name="msgClearReadHistory">पढ़ा हुआ हिस्ट्री हटाएं</string>
     <string name="titleResourceDownloadSource">संसाधन डाउनलोड स्रोत</string>
@@ -533,10 +529,6 @@
     <plurals name="item_count">
         <item quantity="one">%d आइटम</item>
         <item quantity="other">%d आइटम</item>
-    </plurals>
-    <plurals name="place_count">
-        <item quantity="one">%d जगह</item>
-        <item quantity="other">%d जगह</item>
     </plurals>
 
     <string name="advanced_settings">उन्नत सेटिंग्स</string>

@@ -81,7 +81,6 @@
     <string name="strTitleShareVerse">വാക്യം പങ്കിടുക</string>
     <string name="strTitleFeaturedQuran">ഫീച്ചർ ചെയ്ത റീഡിംഗ്</string>
     <string name="strTitleProphets">പ്രവാചകന്മാർ</string>
-    <string name="strTitleFeaturedDuas">ഖുർആനിലെ ദുആകൾ</string>
     <string name="strTitlePrivacyPolicy">സ്വകാര്യതാ നയം</string>
     <string name="strTitleFailed">തെറ്റി</string>
     <string name="strTitleSuccess">ശെരിയായി</string>
@@ -282,7 +281,6 @@
     <string name="titleRecitationGroupSize">ഖുർആൻ വചനങ്ങളുടെ ഗ്രൂപ്പ് വലുപ്പം</string>
     <string name="msgRecitationGroupSize">പരിഭാഷ തുടങ്ങുന്നതിന് മുമ്പ് എത്ര ഖുർആൻ വചനങ്ങൾ കേൾക്കണമെന്ന് തിരഞ്ഞെടുക്കുക. ഉദാഹരണത്തിന്: നിങ്ങൾ 3 തിരഞ്ഞെടുത്താൽ, അത് 3 ഖുർആൻ വചനങ്ങൾ കേൾപ്പിക്കുകയും അതിനുശേഷം അവയുടെ പരിഭാഷ കേൾപ്പിക്കുകയും ചെയ്യും.</string>
     <string name="labelRecommended">ശുപാർശ ചെയ്യുന്നത്</string>
-    <string name="titleSolutionVerses">ഖുർആനിൽ നിന്നുള്ള പരിഹാരങ്ങൾ</string>
     <string name="titleEtiquetteVerses">ഖുർആനിലെ മര്യാദകൾ</string>
     <string name="strTitleMajorSins">ഖുർആനിലെ വൻപാപങ്ങൾ</string>
     <string name="titleOtherSettings">മറ്റ് ക്രമീകരണങ്ങൾ</string>
@@ -305,9 +303,7 @@
     <string name="noNoteProvided">കുറിപ്പുകളൊന്നുമില്ല…</string>
     <string name="dailyReminderMsg">ദിവസേനയുള്ള അറിയിപ്പുകൾ നേടുക.</string>
     <string name="strMsgNoVerseTiming">ഓരോ വചനവും തരംതിരിക്കാതെ മുഴുവൻ അധ്യായവും കേൾപ്പിക്കുന്നു</string>
-    <string name="strMsgDuaFor">Dua for %s</string>
     <string name="strMsgDuaOf">Dua of %s</string>
-    <string name="strMsgPropheticDuaInQuran">Dua of %s in Quran</string>
     <string name="msgExtractingFonts">ഫോണ്ടുകൾ വേർതിരിക്കുന്നു</string>
     <string name="textPreparingAudio">ഓഡിയോ തയ്യാറാക്കുന്നു…</string>
     <string name="appLogs">ആപ്പ് ലോഗുകൾ</string>
@@ -524,10 +520,6 @@
     <plurals name="item_count">
         <item quantity="one">%d ഇനം</item>
         <item quantity="other">%d ഇനങ്ങൾ</item>
-    </plurals>
-    <plurals name="place_count">
-        <item quantity="one">%d സ്ഥലം</item>
-        <item quantity="other">%d സ്ഥലങ്ങൾ</item>
     </plurals>
 
     <string name="advanced_settings">വിപുലമായ ക്രമീകരണങ്ങൾ</string>

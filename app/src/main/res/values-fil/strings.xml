@@ -59,8 +59,6 @@
     <string name="strTitleShareVerse">I-share ang taludtod</string>
     <string name="strTitleVOTD">Taludtod ng Araw</string>
     <string name="strTitleProphets">Mga Prophet</string>
-    <string name="strTitleFeaturedDuas">Mga Dua sa Quran</string>
-    <string name="titleSolutionVerses">Mga Solusyon na galing sa Quran</string>
     <string name="titleEtiquetteVerses">Etiquette sa Quran</string>
     <string name="strTitleFeaturedProphets">Mga Prophet sa Quran</string>
     <string name="strTitlePrivacyPolicy">Patakaran sa Privacy</string>
@@ -332,11 +330,9 @@
     <string name="strMsgHistoryRemove">Alisin ang kasaysayang ito?</string>
     <string name="strMsgHistoryRemoved" formatted="false">Inalis ang “%s” sa kasaysayan</string>
     <string name="strMsgNoVerseTiming">Patutugtugin ang buong audio ng kabanata nang walang verse sync</string>
-    <string name="strMsgDuaFor" formatted="false">Dua para sa %s</string>
     <string name="strMsgDuaOf" formatted="false">Dua ng %s</string>
     <string name="strMsgReferenceInQuran" formatted="false">%s sa Quran</string>
     <string name="strMsgReferenceFoundPlaces" formatted="false">Nakahanap ng mga bersikulo na may kaugnayan sa %1$s sa kabuuang %2$d na lugar.</string>
-    <string name="strMsgPropheticDuaInQuran" formatted="false">Dua ni %s sa Quran</string>
     <string name="strMsgReferenceDuas">Nagtipon ng ilang mga dua mula sa Quran.</string>
     <string name="titleDownloadScriptResources">I-download ang mga resources para sa script na ito?</string>
     <string name="msgDownloadKFQPCResources">Ang mga sumusunod na resources ay kailangang i-download bago mo magamit ang script na ito:</string>
@@ -522,10 +518,6 @@
     <plurals name="item_count">
         <item quantity="one">%d item</item>
         <item quantity="other">%d items</item>
-    </plurals>
-    <plurals name="place_count">
-        <item quantity="one">%d lugar</item>
-        <item quantity="other">mga %d lugar</item>
     </plurals>
 
     <string name="advanced_settings">Mga advanced na setting</string>

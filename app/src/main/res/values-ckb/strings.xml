@@ -23,7 +23,6 @@
     <string name="strTitleBookmarkDeleteAll">لابردنی هەموو نیشانەکراوەکان؟</string>
     <string name="strTitleFeaturedProphets">پێغەمبەران لەناو قورئان</string>
     <string name="strChapInfoSeeMore">زانیاری زیاتر ›</string>
-    <string name="strTitleFeaturedDuas">نزاکانی ناو قورئان</string>
     <string name="strTitleSuccess">سەرکەوتوو بوو</string>
     <string name="strTitleChapInfoRukus">سوژدەبردن</string>
     <string name="strTitleChapInfoJuzNo">ژمارەی جوزﺋ</string>
@@ -252,14 +251,11 @@
     <string name="audioOnlyArabic">تەنیا قورئانی پیرۆز</string>
     <string name="audioBothArabicTranslation">لێدانی هەردووکیان پێکەوە</string>
     <string name="logRemoved">تۆمار لابرا</string>
-    <string name="strMsgDuaFor" formatted="false">نزا بۆ %s</string>
-    <string name="titleSolutionVerses">چارەسەرەکانی ناو قورئان</string>
     <string name="labelPreviousTafsir">تەفسیری پێشوو</string>
     <string name="labelNextTafsir">تەفسیری دواتر</string>
     <string name="titleEtiquetteVerses">ئامۆژگارییەکانی ناو قورئان</string>
     <string name="strMsgShareApp" formatted="false">QuranApp بەرنامەیەکی خۆڕایی و سەرچاوەکراوەی تایبەت بە خوێندنەوە گەڕانە بە ناو قورئانی پیرۆزدا و بە وەرگێڕانەوە، ئەم بەرنامەیە ڕووکارێکی جوان و سادەی هەیە لەگەڵ تایبەتمەندی وەک تەفسیر، خوێندنەوە، بیرخەرەوەی ڕۆژانەو زیاتریش. \n \nئێستا دایبگرە: \n%s</string>
     <string name="strMsgDuaOf" formatted="false">نزای %s</string>
-    <string name="strMsgPropheticDuaInQuran" formatted="false">نزای %s لە قورئاندا</string>
     <string name="titleResourceDownloadSource">سەرچاوەی داگرتنی سەرچاوە</string>
     <string name="msgResourceDownloadSource">ئەم بژاردەیە بەکاربهێنە بۆ داگرتنی داتای قورئان لە سەرچاوەی جیاوازەوە ئەگەر یەکێک کاری نەکرد</string>
     <string name="msgClearSearchHistory">پاککردنەوەی مێژووی گەڕان</string>
@@ -526,10 +522,6 @@
     <plurals name="item_count">
         <item quantity="one">%d بابەت</item>
         <item quantity="other">%d بابەت</item>
-    </plurals>
-    <plurals name="place_count">
-        <item quantity="one">%d شوێن</item>
-        <item quantity="other">%d شوێن</item>
     </plurals>
 
     <string name="advanced_settings">ڕێکخستنە پێشکەوتووەکان</string>

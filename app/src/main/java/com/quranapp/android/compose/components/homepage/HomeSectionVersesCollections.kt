@@ -46,28 +46,6 @@ fun HomeSectionVersesCollections() {
     val entries = remember {
         listOf(
             VersesCollectionCard(
-                R.string.strTitleFeaturedDuas,
-                R.drawable.dr_icon_rabbana
-            ) {
-                context.startActivity(
-                    ActivityExclusiveVerses.intent(
-                        context,
-                        ExclusiveVersesScreenKind.Dua
-                    )
-                )
-            },
-            VersesCollectionCard(
-                R.string.titleSolutionVerses,
-                R.drawable.dr_icon_read_quran
-            ) {
-                context.startActivity(
-                    ActivityExclusiveVerses.intent(
-                        context,
-                        ExclusiveVersesScreenKind.Solution
-                    )
-                )
-            },
-            VersesCollectionCard(
                 R.string.titleEtiquetteVerses,
                 R.drawable.icon_veiled_muslim,
                 tint = false

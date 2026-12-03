@@ -82,7 +82,6 @@
     <string name="strLabelIncludeFootnotes">পাদটীকা সংযুক্ত করুন</string>
     <string name="strTitlePrivacyPolicy">গোপনীয়তার নীতি</string>
     <string name="strTitleChapInfoJuzNo">পারার নম্বর</string>
-    <string name="strTitleFeaturedDuas">কুরআনের দুআগুলো</string>
     <string name="strMsgChapInfoFailedLoad">সূরার তথ্য লোড করা যায়নি। দয়া করে একটু পর আবার চেষ্টা করুন।</string>
     <string name="strLabelBookmark">বুকমার্ক করুন</string>
     <string name="strLabelSelectTranslations">অনুবাদগুলো নির্বাচন করুন</string>
@@ -214,7 +213,6 @@
     <string name="verseSyncOff">আয়াত সিঙ্ক: বন্ধ</string>
     <string name="msgChapterRemovedFromFavourites">সূরাটি পছন্দের তালিকা থেকে মুছে ফেলা হয়েছে।</string>
     <string name="labelPreviousTafsir">পূর্ববর্তী তাফসীরে যান</string>
-    <string name="titleSolutionVerses">কুরআন থেকে সমাধানগুলো</string>
     <string name="crashLogs">ক্র্যাশ লগ</string>
     <string name="suppressedLogs">সাপ্রেসড লগ</string>
     <string name="logRemoved">লগ মুছে ফেলা হয়েছে</string>
@@ -239,7 +237,6 @@
     <string name="onboardDescTranslations">আপনি চাইলে পরে এটি পরিবর্তন করতে পারবেন। আপনি সেটিংস থেকে আরও অনুবাদ ডাউনলোড করতে পারবেন।</string>
     <string name="strMsgShareApp" formatted="false">অনুবাদসহ মহিমান্বিত আল-কুরআন অধ্যয়ন ও তিলাওয়াতের জন্য \'QuranApp\' একটি সম্পূর্ণ ফ্রি ও ওপেন সোর্স অ্যাপ্লিকেশন। অত্যন্ত দৃষ্টিনন্দন ও পরিচ্ছন্ন ইন্টারফেসের এই অ্যাপটিতে তাফসীর, অডিও তিলাওয়াত এবং রিমাইন্ডারসহ বহুবিধ প্রয়োজনীয় ফিচার যুক্ত রয়েছে।\n\nএখনই ডাউনলোড করুন:\n%s</string>
     <string name="noFootnotesForThisVerse">এই আয়াতের জন্য আপনি কোনো পাদটীকা পাবেন না</string>
-    <string name="strMsgDuaFor" formatted="false">%s-এর জন্য দোয়া</string>
     <string name="msgDownloadKFQPCResources">এই ধরনের লেখা ব্যবহারের আগে নিচের কনটেন্টগুলো ডাউনলোড করা আবশ্যক:</string>
     <string name="copiedToClipboard">ক্লিপবোর্ডে কপি করা হয়েছে।</string>
     <string name="storageCleanupMessage">অব্যবহৃত ডাউনলোডকৃত কন্টেন্ট মুছে স্টোরেজ খালি করুন। এতে আপনার কোনো বুকমার্ক বা সেটিংস হারিয়ে যাবে না।\n\nযেসব কন্টেন্টের জায়গা খালি করা যাবে:</string>
@@ -251,7 +248,6 @@
     <string name="labelTranslation">অনুবাদ</string>
     <string name="recitationCanBeFreedUp" formatted="false">%2$d জন ক্বারীর %1$dটি সংরক্ষিত তেলাওয়াতের ফাইল মুছে জায়গা খালি করা যাবে।</string>
     <string name="strMsgDuaOf" formatted="false">%s-এর দোয়া</string>
-    <string name="strMsgPropheticDuaInQuran" formatted="false">কুরআনে %s-এর দোয়া</string>
     <string name="msgClearSearchHistory">অনুসন্ধানের ইতিহাস মুছে ফেলুন</string>
     <string name="titleResourceDownloadSource">অ্যাপের কনটেন্ট ডাউনলোডের উৎস</string>
     <string name="msgResourceDownloadSource">বর্তমান উৎস কাজ না করলে ভিন্ন উৎস থেকে কুরআনের কনটেন্ট ডাউনলোড করতে এই অপশনটি ব্যবহার করুন</string>
@@ -518,10 +514,6 @@
     <plurals name="item_count">
         <item quantity="one">%dটি আইটেম</item>
         <item quantity="other">%dটি আইটেম</item>
-    </plurals>
-    <plurals name="place_count">
-        <item quantity="one">%dটি স্থান</item>
-        <item quantity="other">%dটি স্থান</item>
     </plurals>
 
     <string name="advanced_settings">উন্নত সেটিংস</string>

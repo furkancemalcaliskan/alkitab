@@ -113,8 +113,6 @@
     <string name="strTitleVOTD">அன்றைய உரையாடல்</string>
     <string name="strTitleProphets">தீர்க்கதரிசிகள்</string>
     <string name="titleEtiquetteVerses">குர்ஆனில் ஆசாரம்</string>
-    <string name="strTitleFeaturedDuas">குர்ஆனில் துவாச்</string>
-    <string name="titleSolutionVerses">குர்ஆனில் இருந்து தீர்வுகள்</string>
     <string name="strTitleFeaturedProphets">குர்ஆனில் தீர்க்கதரிசிகள்</string>
     <string name="strTitlePrivacyPolicy">தனியுரிமைக் கொள்கை</string>
     <string name="strTitleFailed">தோல்வியுற்றது</string>
@@ -204,10 +202,8 @@
     <string name="strMsgUpdateAvailable2Continue">புதுப்பிப்பு தேவை!\n தொடர பயன்பாட்டைப் புதுப்பிக்கவும்.</string>
     <string name="strLabelAllChapters">அனைத்து அத்தியாயங்களும்</string>
     <string name="strMsgDuaOf" formatted="false">%s இல் இரண்டு</string>
-    <string name="strMsgDuaFor" formatted="false">%s க்கு DUA</string>
     <string name="strMsgReferenceInQuran" formatted="false">குர்ஆனில் %s</string>
     <string name="strMsgReferenceFoundPlaces" formatted="false">மொத்த %2$d இடங்களில் %1$s தொடர்பான வசனங்களைக் கண்டறிந்தது.</string>
-    <string name="strMsgPropheticDuaInQuran" formatted="false">குர்ஆனில் %s இல் இரண்டு</string>
     <string name="strMsgReferenceDuas">குர்ஆனில் இருந்து சில துவாக்களை சேகரித்தார்.</string>
     <string name="titleDownloadScriptResources">இந்த ச்கிரிப்டுக்கான ஆதாரங்களைப் பதிவிறக்கவா?</string>
     <string name="msgDownloadKFQPCResources">இந்த ச்கிரிப்டைப் பயன்படுத்துவதற்கு முன்பு பின்வரும் ஆதாரங்கள் பதிவிறக்க வேண்டும்:</string>
@@ -519,10 +515,6 @@
     <plurals name="item_count">
         <item quantity="one">%d உருப்படி</item>
         <item quantity="other">%d உருப்படிகள்</item>
-    </plurals>
-    <plurals name="place_count">
-        <item quantity="one">%d இடம்</item>
-        <item quantity="other">%d இடங்கள்</item>
     </plurals>
 
     <string name="advanced_settings">மேம்பட்ட அமைப்புகள்</string>

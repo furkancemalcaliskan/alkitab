@@ -81,8 +81,6 @@
     <string name="strTitleBookmarkDeleteCount" formatted="false">%d кыстарма өчүрүлсүнбү?</string>
     <string name="strTitleFeaturedQuran">Окууну сунуштайбыз</string>
     <string name="strTitleVOTD">Күндүн аяты</string>
-    <string name="strTitleFeaturedDuas">Дубалар топтому</string>
-    <string name="titleSolutionVerses">Курандан чечимдер</string>
     <string name="titleEtiquetteVerses">Курандагы адеп-ахлак</string>
     <string name="strTitlePrivacyPolicy">Купуялык саясаты</string>
     <string name="strTitleFailed">Ката кетти</string>
@@ -127,11 +125,9 @@
     <string name="strMsgUpdateAvailable">ЖАҢЫРТУУ ЖЕТКИЛИКТҮҮ! Акыркы функцияларды алуу үчүн тиркемени жаңыртыңыз.</string>
     <string name="strMsgUpdateAvailable2Continue">Жаңыртуу зарыл!\nУлантуу үчүн тиркемени жаңыртыңыз.</string>
     <string name="strLabelAllChapters">Бардык бөлүмдөр</string>
-    <string name="strMsgDuaFor" formatted="false">%s үчүн</string>
     <string name="strMsgDuaOf" formatted="false">%s дубасы</string>
     <string name="strMsgReferenceInQuran" formatted="false">Куранда %s</string>
     <string name="strMsgReferenceFoundPlaces" formatted="false">%1$s темасы менен байланышкан аяттар %2$d жерден табылды.</string>
-    <string name="strMsgPropheticDuaInQuran" formatted="false">Курандагы %s дубасы</string>
     <string name="strMsgReferenceDuas">Курандан дубалар чогултулду.</string>
     <string name="titleDownloadScriptResources">Шрифт ресурстарын жүктөйсүңбү?</string>
     <string name="msgDownloadFontsSize" formatted="false">Жүктөп алуу көлөмү: ~%1$dMB\nЖүктөлгөндөн кийин, колдонмо болжол менен ~%2$dMB колдонот.</string>
@@ -523,10 +519,6 @@
     <plurals name="item_count">
         <item quantity="one">%d котормо</item>
         <item quantity="other">%d котормо</item>
-    </plurals>
-    <plurals name="place_count">
-        <item quantity="one">%d жер</item>
-        <item quantity="other">%d жер</item>
     </plurals>
 
     <string name="advanced_settings">Кошумча жөндөөлөр</string>

@@ -173,10 +173,8 @@ private fun datasetTitleRes(result: CollectionSearchResult): Int {
         is CollectionSearchResult.TopicsDbItem -> R.string.topics
         is CollectionSearchResult.ExclusiveVerseItem -> {
             when (result.dataset) {
-                ExclusiveVersesDataset.Dua -> R.string.strTitleFeaturedDuas
                 ExclusiveVersesDataset.Etiquette -> R.string.titleEtiquetteVerses
                 ExclusiveVersesDataset.MajorSins -> R.string.strTitleMajorSins
-                ExclusiveVersesDataset.Solution -> R.string.titleSolutionVerses
             }
         }
 

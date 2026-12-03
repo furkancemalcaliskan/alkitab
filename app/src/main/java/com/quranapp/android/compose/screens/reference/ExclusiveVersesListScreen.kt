@@ -36,7 +36,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.colorResource
-import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
@@ -55,10 +54,8 @@ enum class ExclusiveVersesScreenKind(
     val titleRes: Int,
     val dataset: ExclusiveVersesDataset,
 ) {
-    Dua(R.string.strTitleFeaturedDuas, dataset = ExclusiveVersesDataset.Dua),
     Etiquette(R.string.titleEtiquetteVerses, dataset = ExclusiveVersesDataset.Etiquette),
     MajorSins(R.string.strTitleMajorSins, dataset = ExclusiveVersesDataset.MajorSins),
-    Solution(R.string.titleSolutionVerses, dataset = ExclusiveVersesDataset.Solution),
 }
 
 @Composable
@@ -198,68 +195,8 @@ private fun ExclusiveVerseListItem(
     verse: ExclusiveVerse,
 ) {
     when (kind) {
-        ExclusiveVersesScreenKind.Dua -> DuaListItem(verse)
         ExclusiveVersesScreenKind.Etiquette -> EtiquetteListItem(verse)
         ExclusiveVersesScreenKind.MajorSins -> MajorSinsListItem(verse)
-        ExclusiveVersesScreenKind.Solution -> SolutionListItem(verse)
-    }
-}
-
-@OptIn(ExperimentalMaterial3Api::class)
-@Composable
-private fun DuaListItem(verse: ExclusiveVerse) {
-    val context = LocalContext.current
-    val excluded = verse.id in arrayOf(1, 2)
-    val duaName = if (!excluded) {
-        stringResource(R.string.strMsgDuaFor, verse.title)
-    } else {
-        verse.title
-    }
-    val count = verse.verses.size
-    val placesLine = if (verse.id == 1) {
-        null
-    } else {
-        pluralStringResource(R.plurals.place_count, count, count)
-    }
-    val inChaptersLine = if (verse.id == 1) null else verse.inChapters.takeIf { it.isNotBlank() }
-
-    Card(
-        onClick = {
-            ExclusiveVerseNavigator.open(context, ExclusiveVersesDataset.Dua, verse)
-        },
-        modifier = Modifier.fillMaxSize(),
-        shape = RoundedCornerShape(12.dp),
-        colors = CardDefaults.cardColors(containerColor = colorScheme.surfaceContainer),
-        border = BorderStroke(1.dp, colorScheme.outlineVariant.alpha(0.5f)),
-    ) {
-        Column(
-            modifier = Modifier
-                .fillMaxWidth()
-                .fillMaxHeight()
-                .padding(16.dp),
-            verticalArrangement = Arrangement.spacedBy(8.dp),
-        ) {
-            Text(
-                text = duaName,
-                style = MaterialTheme.typography.labelLarge.merge(tightTextStyle),
-                fontWeight = FontWeight.SemiBold,
-                textAlign = TextAlign.Start,
-            )
-            placesLine?.let {
-                Text(
-                    text = it,
-                    style = MaterialTheme.typography.bodyMedium.merge(tightTextStyle),
-                    color = colorScheme.onSurface.copy(alpha = 0.85f),
-                )
-            }
-            inChaptersLine?.let {
-                Text(
-                    text = it,
-                    style = MaterialTheme.typography.bodySmall.merge(tightTextStyle),
-                    color = colorResource(R.color.colorText2),
-                )
-            }
-        }
     }
 }
 
@@ -333,50 +270,6 @@ private fun MajorSinsListItem(verse: ExclusiveVerse) {
                     color = colorScheme.onSurface.copy(alpha = 0.8f),
                 )
             }
-            if (verse.inChapters.isNotBlank()) {
-                Text(
-                    text = verse.inChapters,
-                    style = MaterialTheme.typography.bodySmall.merge(tightTextStyle),
-                    color = colorResource(R.color.colorText2),
-                )
-            }
-        }
-    }
-}
-
-@OptIn(ExperimentalMaterial3Api::class)
-@Composable
-private fun SolutionListItem(verse: ExclusiveVerse) {
-    val context = LocalContext.current
-    val count = verse.verses.size
-    val placesLine = pluralStringResource(R.plurals.place_count, count, count)
-
-    Card(
-        onClick = {
-            ExclusiveVerseNavigator.open(context, ExclusiveVersesDataset.Solution, verse)
-        },
-        modifier = Modifier.fillMaxSize(),
-        shape = RoundedCornerShape(12.dp),
-        colors = CardDefaults.cardColors(containerColor = colorScheme.surfaceContainer),
-        border = BorderStroke(1.dp, colorScheme.outlineVariant.alpha(0.5f)),
-    ) {
-        Column(
-            modifier = Modifier
-                .fillMaxWidth()
-                .fillMaxHeight()
-                .padding(16.dp),
-            verticalArrangement = Arrangement.spacedBy(8.dp),
-        ) {
-            Text(
-                text = verse.title,
-                style = MaterialTheme.typography.labelLarge.merge(tightTextStyle),
-                fontWeight = FontWeight.SemiBold,
-            )
-            Text(
-                text = placesLine,
-                style = MaterialTheme.typography.bodyMedium.merge(tightTextStyle),
-                color = colorScheme.onSurface.copy(alpha = 0.85f),
-            )
             if (verse.inChapters.isNotBlank()) {
                 Text(
                     text = verse.inChapters,

@@ -79,7 +79,6 @@
     <string name="strTitleFeaturedProphets">Propheten im Koran</string>
     <string name="strTitlePrivacyPolicy">Datenschutzbestimmungen</string>
     <string name="strTitleFailed">Fehlgeschlagen</string>
-    <string name="strTitleFeaturedDuas">Bittgebete im Koran</string>
     <string name="strTitleChapInfoChapterNo">Kapitelnummer</string>
     <string name="verses">Verse</string>
     <string name="strTitleChapInfoPages">Seiten</string>
@@ -248,7 +247,6 @@
     <string name="labelTranslation">Übersetzung</string>
     <string name="labelPreviousTafsir">Vorheriger Tafsir</string>
     <string name="labelNextTafsir">Nächster Tafsir</string>
-    <string name="titleSolutionVerses">Lösungen aus dem Koran</string>
     <string name="titleEtiquetteVerses">Etikette im Koran</string>
     <string name="audioOption">Audio-Option</string>
     <string name="suppressedLogs">Unterdrückte Protokolle</string>
@@ -259,10 +257,8 @@
     <string name="msgChapterRemovedFromFavourites">Sura aus den Favoriten entfernt.</string>
     <string name="textNoLogsFound">Keine Protokolle gefunden</string>
     <string name="msgNoFavouriteChapters">Füge ein Kapitel zu den Favoriten hinzu, um es hier zu sehen.</string>
-    <string name="strMsgDuaFor" formatted="false">Bittgebet für %s</string>
     <string name="titleReaderTextSizeTafsir">Tafsir Text Größe</string>
     <string name="strMsgDuaOf" formatted="false">Bittgebet von %s</string>
-    <string name="strMsgPropheticDuaInQuran" formatted="false">Bittgebet von %s im Koran</string>
     <string name="msgClearReadHistory">Leseverlauf löschen</string>
     <string name="titleResourceDownloadSource">Ressourcen-Download-Quelle</string>
     <string name="msgResourceDownloadSource">Verwende diese Option, um Koran-Daten aus einer anderen Quelle herunterzuladen, wenn eine nicht funktioniert</string>
@@ -529,10 +525,6 @@
     <plurals name="item_count">
         <item quantity="one">%d Objekt</item>
         <item quantity="other">%d Objekte</item>
-    </plurals>
-    <plurals name="place_count">
-        <item quantity="one">%d Ort</item>
-        <item quantity="other">%d Orte</item>
     </plurals>
 
     <string name="advanced_settings">Erweiterte Einstellungen</string>

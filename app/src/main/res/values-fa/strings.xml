@@ -78,7 +78,6 @@
     <string name="strTitleFeaturedQuran">خواندن ویژه</string>
     <string name="strTitleVOTD">آیه روز</string>
     <string name="strTitleProphets">پیامبران</string>
-    <string name="strTitleFeaturedDuas">دعاها در قرآن</string>
     <string name="strTitleFeaturedProphets">پیامبران در قرآن</string>
     <string name="strTitlePrivacyPolicy">سیاست حفظ حریم خصوصی</string>
     <string name="strTitleSuccess">موفق</string>
@@ -254,7 +253,6 @@
     <string name="labelArabic">عربی</string>
     <string name="labelNextTafsir">تفسیر بعدی</string>
     <string name="labelPreviousTafsir">تفسیر قبلی</string>
-    <string name="strMsgDuaFor" formatted="false">دعا برای %s</string>
     <string name="titleEtiquetteVerses">اخلاق در قرآن</string>
     <string name="strMsgShareApp" formatted="false">برنامهٔ قرآن برنامه‌ای آزاد و متن‌باز برای خواندن و کاوش در قرآن کریم با ترجمه است. این برنامه رابط کاربری تمیز و خوبی با قابلیت‌هایی مثل تفسیر، قرائت، یادآور و … دارد.\n\nالآن بارگیری کنید:\n%s</string>
     <string name="msgClearReadHistory">پاک کردن تاریخچهٔ خواندن</string>
@@ -262,9 +260,7 @@
     <string name="titleResourceDownloadSource">منبع بارگیری محتوا</string>
     <string name="msgResourceDownloadSource">اگر یکی کار نکرد از این گزینه برای بارگیری داده‌های قرآن از منبعی متفاوت استفاده کنید</string>
     <string name="titleArabicTextToggle">نمایش متن عربی آیه</string>
-    <string name="titleSolutionVerses">راه‌حل‌هایی از قرآن</string>
     <string name="strMsgDuaOf" formatted="false">دعای %s</string>
-    <string name="strMsgPropheticDuaInQuran" formatted="false">دعای %s در قرآن</string>
     <string name="msgArabicTextToggle">غیرفعال کردن این قابلیت متن‌های عربی آیات را از کل برنامه پنهان خواهد کرد.</string>
     <string name="titleKeepScreenOnWhileReading">روشن نگه داشتن صفحه هنگام مطالعه</string>
     <string name="msgKeepScreenOnWhileReading">تا زمانی که خواننده باز است، صفحه خاموش نمی‌شود. برای صرفه‌جویی در باتری آن را خاموش کنید.</string>
@@ -526,10 +522,6 @@
     <plurals name="item_count">
         <item quantity="one">%d مورد</item>
         <item quantity="other">%d موارد</item>
-    </plurals>
-    <plurals name="place_count">
-        <item quantity="one">%d محل</item>
-        <item quantity="other">%d مکان</item>
     </plurals>
 
     <string name="advanced_settings">تنظیمات پیشرفته</string>

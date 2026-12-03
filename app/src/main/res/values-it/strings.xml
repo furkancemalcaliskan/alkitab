@@ -96,7 +96,6 @@
     <string name="strTitleBookmarkDeleteThis">Rimuovere questo segnalibro\?</string>
     <string name="strTitleTranslDelete">Elimina traduzione\?</string>
     <string name="strTitleProphets">Profeti</string>
-    <string name="strTitleFeaturedDuas">Dua nel Corano</string>
     <string name="strTitlePrivacyPolicy">politica sulla riservatezza</string>
     <string name="strTitleSuccess">Successo</string>
     <string name="strChapInfoSeeMore">Vedi maggiori informazioni ›</string>
@@ -200,10 +199,8 @@
     <string name="downloadRecitations">Scarica Recitazioni</string>
     <string name="audioOption">Opzioni audio</string>
     <string name="playbackSpeed">Velocità di riproduzione</string>
-    <string name="titleSolutionVerses">Soluzioni dal Corano</string>
     <string name="strTitleMajorSins">Peccati Maggiori nel Corano</string>
     <string name="titleOtherSettings">Altre impostazioni</string>
-    <string name="strMsgDuaFor" formatted="false">Dua per %s</string>
     <string name="msgDownloadingFonts">Scaricamento dei font</string>
     <string name="msgExtractingFonts">Estraendo i font</string>
     <string name="textDownloading">Scaricamento…</string>
@@ -222,7 +219,6 @@
     <string name="audioBothArabicTranslation">Riproduci sia Arabo che Traduzioni</string>
     <string name="titleEtiquetteVerses">Buon comportamento nel Corano</string>
     <string name="strMsgDuaOf" formatted="false">Dua di %s</string>
-    <string name="strMsgPropheticDuaInQuran" formatted="false">Dua di %s nel Corano</string>
     <string name="titleDownloadScriptResources">Scaricare le risorse per questo script?</string>
     <string name="msgDownloadKFQPCResources">Le risorse seguenti hanno bisogno di essere scaricate prima di poter usare questo script:</string>
     <string name="msgDownloadFontsSize" formatted="false">Dimensione download: ~%1$dMB\nDopo il download, l\'app userà ~%2$dMB.</string>
@@ -525,11 +521,6 @@
         <item quantity="one">%d elemento</item>
         <item quantity="many">%d elementi</item>
         <item quantity="other">%d elementi</item>
-    </plurals>
-    <plurals name="place_count">
-        <item quantity="one">%d luogo</item>
-        <item quantity="many">%d luoghi</item>
-        <item quantity="other">%d luoghi</item>
     </plurals>
 
     <string name="advanced_settings">Impostazioni avanzate</string>
