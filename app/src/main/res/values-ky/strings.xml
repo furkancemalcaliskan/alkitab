@@ -534,4 +534,20 @@
     <string name="arabic_and_translation">Арабча жана котормо</string>
     <string name="shareImageFitRejected">Бул аят тандалган үлгүгө өтө узун. Азыраак мазмун көрсөтүңүз же башка үлгү тандаңыз.</string>
     <string name="about_source_code">Баштапкы код</string>
+    <string name="developer_mode">Иштеп чыгуучу режими</string>
+    <string name="developer_mode_description">Өзүңүздүн котормолоруңузду жана тафсирлериңизди импорттоого мүмкүндүк берет.</string>
+    <string name="content_import_format_guide">Формат боюнча колдонмо</string>
+    <string name="content_import_error_format">Бул файл талап кылынган форматка туура келбейт.</string>
+    <string name="content_import_error_details">Китептин маалыматтарын формат колдонмосуна ылайык текшериңиз.</string>
+    <string name="content_import_error_reserved">Бул аталыш колдонмого камтылган китепте колдонулат.</string>
+    <string name="content_import_error_unreadable">Бул файлды окуу мүмкүн болгон жок.</string>
+    <string name="content_import_error_too_large">Файл импорттоо үчүн өтө чоң.</string>
+    <string name="content_import_book_title">Китептин аталышы</string>
+    <string name="content_import_author">Автор</string>
+    <string name="content_import_short_name">Кыска аталыш</string>
+    <string name="content_import_language">Тил</string>
+    <string name="content_import_translation_added">Котормо кошулду</string>
+    <string name="content_import_tafsir_added">Тафсир кошулду</string>
+    <string name="content_import_replace_translation">Бул котормо мурунтан эле бар жана алмаштырылат.</string>
+    <string name="content_import_replace_tafsir">Бул тафсир мурунтан эле бар жана алмаштырылат.</string>
 </resources>

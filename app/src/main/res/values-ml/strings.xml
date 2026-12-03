@@ -535,4 +535,20 @@
     <string name="arabic_and_translation">അറബിയും വിവർത്തനവും</string>
     <string name="shareImageFitRejected">ഈ വാക്യം തിരഞ്ഞെടുത്ത ടെംപ്ലേറ്റിന് വളരെ ദൈർഘ്യമുള്ളതാണ്. കുറച്ച് ഉള്ളടക്കം കാണിക്കുക, അല്ലെങ്കിൽ മറ്റൊരു ടെംപ്ലേറ്റ് തിരഞ്ഞെടുക്കുക.</string>
     <string name="about_source_code">സോഴ്‌സ് കോഡ്</string>
+    <string name="developer_mode">ഡെവലപ്പർ മോഡ്</string>
+    <string name="developer_mode_description">സ്വന്തം പരിഭാഷകളും തഫ്‌സീറുകളും ഇറക്കുമതി ചെയ്യാൻ അനുവദിക്കുന്നു.</string>
+    <string name="content_import_format_guide">ഫോർമാറ്റ് മാർഗ്ഗനിർദ്ദേശം</string>
+    <string name="content_import_error_format">ഈ ഫയൽ ആവശ്യമായ ഫോർമാറ്റിലല്ല.</string>
+    <string name="content_import_error_details">ഫോർമാറ്റ് മാർഗ്ഗനിർദ്ദേശം അനുസരിച്ച് പുസ്തകവിവരങ്ങൾ പരിശോധിക്കുക.</string>
+    <string name="content_import_error_reserved">ഈ പേര് ആപ്പിൽ ഉൾപ്പെടുത്തിയ ഒരു പുസ്തകത്തിന് ഇതിനകം ഉപയോഗിക്കുന്നുണ്ട്.</string>
+    <string name="content_import_error_unreadable">ഈ ഫയൽ വായിക്കാനായില്ല.</string>
+    <string name="content_import_error_too_large">ഇറക്കുമതി ചെയ്യാൻ കഴിയുന്നതിലും വലുതാണ് ഫയൽ.</string>
+    <string name="content_import_book_title">പുസ്തകത്തിന്റെ പേര്</string>
+    <string name="content_import_author">രചയിതാവ്</string>
+    <string name="content_import_short_name">ചുരുക്കപ്പേര്</string>
+    <string name="content_import_language">ഭാഷ</string>
+    <string name="content_import_translation_added">പരിഭാഷ ചേർത്തു</string>
+    <string name="content_import_tafsir_added">തഫ്‌സീർ ചേർത്തു</string>
+    <string name="content_import_replace_translation">ഈ പരിഭാഷ ഇതിനകം ലഭ്യമാണ്. അത് മാറ്റിസ്ഥാപിക്കും.</string>
+    <string name="content_import_replace_tafsir">ഈ തഫ്‌സീർ ഇതിനകം ലഭ്യമാണ്. അത് മാറ്റിസ്ഥാപിക്കും.</string>
 </resources>

@@ -545,4 +545,20 @@
     <string name="arabic_and_translation">Árabe y traducción</string>
     <string name="shareImageFitRejected">Este verso es demasiado largo para la plantilla elegida. Muestra menos contenido o elige otra plantilla.</string>
     <string name="about_source_code">Código fuente</string>
+    <string name="developer_mode">Modo de desarrollador</string>
+    <string name="developer_mode_description">Permite importar traducciones y tafsires personalizados.</string>
+    <string name="content_import_format_guide">Guía de formato</string>
+    <string name="content_import_error_format">Este archivo no se ajusta al formato requerido.</string>
+    <string name="content_import_error_details">Comprueba los datos del libro con la guía de formato.</string>
+    <string name="content_import_error_reserved">Ya hay un libro integrado con este título.</string>
+    <string name="content_import_error_unreadable">No se pudo leer este archivo.</string>
+    <string name="content_import_error_too_large">El archivo es demasiado grande para importarlo.</string>
+    <string name="content_import_book_title">Título del libro</string>
+    <string name="content_import_author">Autor</string>
+    <string name="content_import_short_name">Nombre corto</string>
+    <string name="content_import_language">Idioma</string>
+    <string name="content_import_translation_added">Traducción añadida</string>
+    <string name="content_import_tafsir_added">Tafsir añadido</string>
+    <string name="content_import_replace_translation">Esta traducción ya existe y se reemplazará.</string>
+    <string name="content_import_replace_tafsir">Este tafsir ya existe y se reemplazará.</string>
 </resources>

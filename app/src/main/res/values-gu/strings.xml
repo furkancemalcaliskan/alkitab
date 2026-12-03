@@ -540,4 +540,20 @@
     <string name="arabic_and_translation">અરબી અને અનુવાદ</string>
     <string name="shareImageFitRejected">આ આયત પસંદ કરેલા ટેમ્પલેટ માટે ઘણી લાંબી છે. થોડી ઓછી સામગ્રી બતાવો, અથવા બીજું ટેમ્પલેટ પસંદ કરો.</string>
     <string name="about_source_code">સ્રોત કોડ</string>
+    <string name="developer_mode">વિકાસકર્તા મોડ</string>
+    <string name="developer_mode_description">પોતાની અનુવાદ અને તફસીરની ફાઇલો આયાત કરવાની સુવિધા આપે છે.</string>
+    <string name="content_import_format_guide">ફોર્મેટ માર્ગદર્શિકા</string>
+    <string name="content_import_error_format">આ ફાઇલ જરૂરી ફોર્મેટ સાથે મેળ ખાતી નથી.</string>
+    <string name="content_import_error_details">ફોર્મેટ માર્ગદર્શિકા મુજબ પુસ્તકની વિગતો તપાસો.</string>
+    <string name="content_import_error_reserved">આ નામ પહેલેથી જ ઍપમાં સામેલ પુસ્તક માટે વપરાય છે.</string>
+    <string name="content_import_error_unreadable">આ ફાઇલ વાંચી શકાઈ નથી.</string>
+    <string name="content_import_error_too_large">ફાઇલ આયાત કરવા માટે ખૂબ મોટી છે.</string>
+    <string name="content_import_book_title">પુસ્તકનું શીર્ષક</string>
+    <string name="content_import_author">લેખક</string>
+    <string name="content_import_short_name">ટૂંકું નામ</string>
+    <string name="content_import_language">ભાષા</string>
+    <string name="content_import_translation_added">અનુવાદ ઉમેરાયો</string>
+    <string name="content_import_tafsir_added">તફસીર ઉમેરાઈ</string>
+    <string name="content_import_replace_translation">આ અનુવાદ પહેલેથી જ છે અને તેને બદલવામાં આવશે.</string>
+    <string name="content_import_replace_tafsir">આ તફસીર પહેલેથી જ છે અને તેને બદલવામાં આવશે.</string>
 </resources>

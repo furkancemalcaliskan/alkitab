@@ -537,4 +537,20 @@
     <string name="arabic_and_translation">عەرەبی و وەرگێڕان</string>
     <string name="shareImageFitRejected">ئەم ئایەتە زۆر درێژە بۆ قاڵبی هەڵبژێردراو. ناوەڕۆکی کەمتر پیشان بدە، یان قاڵبێکی تر هەڵبژێرە.</string>
     <string name="about_source_code">کۆدی سەرچاوە</string>
+    <string name="developer_mode">دۆخی گەشەپێدەر</string>
+    <string name="developer_mode_description">هاوردەکردنی وەرگێڕان و تەفسیری تایبەت چالاک دەکات.</string>
+    <string name="content_import_format_guide">ڕێنمایی فۆرمات</string>
+    <string name="content_import_error_format">ئەم فایلە لەگەڵ فۆرماتی پێویست ناگونجێت.</string>
+    <string name="content_import_error_details">زانیارییەکانی کتێب بە پێی ڕێنمایی فۆرمات بپشکنە.</string>
+    <string name="content_import_error_reserved">ئەم ناوە پێشتر بۆ کتێبێکی ناوخۆیی بەکارهاتووە.</string>
+    <string name="content_import_error_unreadable">ئەم فایلە نەخوێندرایەوە.</string>
+    <string name="content_import_error_too_large">فایلەکە بۆ هاوردەکردن زۆر گەورەیە.</string>
+    <string name="content_import_book_title">ناوی کتێب</string>
+    <string name="content_import_author">نووسەر</string>
+    <string name="content_import_short_name">ناوی کورت</string>
+    <string name="content_import_language">زمان</string>
+    <string name="content_import_translation_added">وەرگێڕان زیاد کرا</string>
+    <string name="content_import_tafsir_added">تەفسیر زیاد کرا</string>
+    <string name="content_import_replace_translation">ئەم وەرگێڕانە پێشتر هەیە و جێگۆڕکێی پێ دەکرێت.</string>
+    <string name="content_import_replace_tafsir">ئەم تەفسیرە پێشتر هەیە و جێگۆڕکێی پێ دەکرێت.</string>
 </resources>

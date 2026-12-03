@@ -560,4 +560,20 @@
     <string name="arabic_and_translation">العربية والترجمة</string>
     <string name="shareImageFitRejected">هذه الآية أطول من القالب المختار. اعرض محتوى أقل، أو اختر قالبًا آخر.</string>
     <string name="about_source_code">الشيفرة المصدرية</string>
+    <string name="developer_mode">وضع المطوّر</string>
+    <string name="developer_mode_description">يتيح استيراد الترجمات والتفاسير المخصصة.</string>
+    <string name="content_import_format_guide">دليل التنسيق</string>
+    <string name="content_import_error_format">هذا الملف لا يطابق التنسيق المطلوب.</string>
+    <string name="content_import_error_details">تحقّق من بيانات الكتاب بالرجوع إلى دليل التنسيق.</string>
+    <string name="content_import_error_reserved">هذا الاسم مستخدم بالفعل لكتاب مضمّن.</string>
+    <string name="content_import_error_unreadable">تعذّرت قراءة هذا الملف.</string>
+    <string name="content_import_error_too_large">الملف أكبر من الحجم المسموح به للاستيراد.</string>
+    <string name="content_import_book_title">عنوان الكتاب</string>
+    <string name="content_import_author">المؤلف</string>
+    <string name="content_import_short_name">الاسم المختصر</string>
+    <string name="content_import_language">اللغة</string>
+    <string name="content_import_translation_added">تمت إضافة الترجمة</string>
+    <string name="content_import_tafsir_added">تمت إضافة التفسير</string>
+    <string name="content_import_replace_translation">هذه الترجمة موجودة بالفعل وسيتم استبدالها.</string>
+    <string name="content_import_replace_tafsir">هذا التفسير موجود بالفعل وسيتم استبداله.</string>
 </resources>

@@ -529,4 +529,20 @@
     <string name="arabic_and_translation">عربي ۽ ترجمو</string>
     <string name="shareImageFitRejected">هي آيت چونڊيل ٽيمپليٽ لاءِ تمام ڊگهي آهي. ٿورو گهٽ مواد ڏيکاريو، يا ٻيو ٽيمپليٽ چونڊيو.</string>
     <string name="about_source_code">ماخذ ڪوڊ</string>
+    <string name="developer_mode">ڊولپر موڊ</string>
+    <string name="developer_mode_description">پنهنجا ترجما ۽ تفسير درآمد ڪرڻ جي سهولت ڏئي ٿو.</string>
+    <string name="content_import_format_guide">فارميٽ جي رهنمائي</string>
+    <string name="content_import_error_format">هيءَ فائل گهربل فارميٽ سان نٿي ملي.</string>
+    <string name="content_import_error_details">فارميٽ جي رهنمائي مطابق ڪتاب جا تفصيل ڏسو.</string>
+    <string name="content_import_error_reserved">هي نالو اڳ ۾ ئي ايپ ۾ شامل هڪ ڪتاب لاءِ استعمال ٿيل آهي.</string>
+    <string name="content_import_error_unreadable">هيءَ فائل پڙهي نه سگهياسين.</string>
+    <string name="content_import_error_too_large">فائل درآمد ڪرڻ لاءِ تمام وڏي آهي.</string>
+    <string name="content_import_book_title">ڪتاب جو عنوان</string>
+    <string name="content_import_author">ليکڪ</string>
+    <string name="content_import_short_name">مختصر نالو</string>
+    <string name="content_import_language">ٻولي</string>
+    <string name="content_import_translation_added">ترجمو شامل ڪيو ويو</string>
+    <string name="content_import_tafsir_added">تفسير شامل ڪيو ويو</string>
+    <string name="content_import_replace_translation">هي ترجمو اڳ ۾ موجود آهي ۽ مٽايو ويندو.</string>
+    <string name="content_import_replace_tafsir">هي تفسير اڳ ۾ موجود آهي ۽ مٽايو ويندو.</string>
 </resources>

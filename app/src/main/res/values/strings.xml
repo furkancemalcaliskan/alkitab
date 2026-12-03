@@ -569,4 +569,20 @@
         <item quantity="one">%d place</item>
         <item quantity="other">%d places</item>
     </plurals>
+    <string name="developer_mode">Developer mode</string>
+    <string name="developer_mode_description">Enables importing custom translations and tafsirs.</string>
+    <string name="content_import_format_guide">Format guide</string>
+    <string name="content_import_error_format">This file does not match the required format.</string>
+    <string name="content_import_error_details">Check the book details against the format guide.</string>
+    <string name="content_import_error_reserved">This book name is already used by a built-in book.</string>
+    <string name="content_import_error_unreadable">Could not read this file.</string>
+    <string name="content_import_error_too_large">The file is too large to import.</string>
+    <string name="content_import_book_title">Book title</string>
+    <string name="content_import_author">Author</string>
+    <string name="content_import_short_name">Short name</string>
+    <string name="content_import_language">Language</string>
+    <string name="content_import_translation_added">Translation added</string>
+    <string name="content_import_tafsir_added">Tafsir added</string>
+    <string name="content_import_replace_translation">This translation already exists and will be replaced.</string>
+    <string name="content_import_replace_tafsir">This tafsir already exists and will be replaced.</string>
 </resources>

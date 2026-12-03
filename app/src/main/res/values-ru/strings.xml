@@ -558,4 +558,20 @@
     <string name="arabic_and_translation">Арабский и перевод</string>
     <string name="shareImageFitRejected">Этот аят слишком длинный для выбранного шаблона. Покажите меньше текста или выберите другой шаблон.</string>
     <string name="about_source_code">Исходный код</string>
+    <string name="developer_mode">Режим разработчика</string>
+    <string name="developer_mode_description">Позволяет импортировать собственные переводы и тафсиры.</string>
+    <string name="content_import_format_guide">Описание формата</string>
+    <string name="content_import_error_format">Файл не соответствует требуемому формату.</string>
+    <string name="content_import_error_details">Сверьте данные книги с описанием формата.</string>
+    <string name="content_import_error_reserved">Это название уже используется встроенной книгой.</string>
+    <string name="content_import_error_unreadable">Не удалось прочитать файл.</string>
+    <string name="content_import_error_too_large">Файл слишком большой для импорта.</string>
+    <string name="content_import_book_title">Название книги</string>
+    <string name="content_import_author">Автор</string>
+    <string name="content_import_short_name">Краткое название</string>
+    <string name="content_import_language">Язык</string>
+    <string name="content_import_translation_added">Перевод добавлен</string>
+    <string name="content_import_tafsir_added">Тафсир добавлен</string>
+    <string name="content_import_replace_translation">Этот перевод уже существует и будет заменён.</string>
+    <string name="content_import_replace_tafsir">Этот тафсир уже существует и будет заменён.</string>
 </resources>

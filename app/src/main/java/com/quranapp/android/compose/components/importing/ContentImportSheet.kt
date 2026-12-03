@@ -57,6 +57,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
@@ -82,6 +83,7 @@ import kotlinx.coroutines.withContext
 data class ImportChoice(
     val value: String,
     val label: String,
+    val searchAlias: String,
 )
 
 data class ImportField(
@@ -118,13 +120,14 @@ fun ContentImportSheet(
     onImport: suspend (Context, ImportManifest, Uri) -> Unit,
 ) {
     val context = LocalContext.current
+    val resources = LocalResources.current
     val scope = rememberCoroutineScope()
     val initialValues = remember(fields) { fields.associate { it.id to "" } }
     var values by rememberSaveable(stateSaver = formSaver) { mutableStateOf(initialValues) }
     var fileUri by rememberSaveable(stateSaver = uriSaver) { mutableStateOf(null) }
     var fileName by rememberSaveable { mutableStateOf<String?>(null) }
     var importing by remember { mutableStateOf(false) }
-    var importError by remember { mutableStateOf<String?>(null) }
+    var importError by remember { mutableStateOf<Int?>(null) }
 
     LaunchedEffect(isOpen) {
         if (!isOpen) {
@@ -170,7 +173,7 @@ fun ContentImportSheet(
 
                 Spacer(modifier = Modifier.width(6.dp))
 
-                Text(text = "Format guide")
+                Text(text = stringResource(R.string.content_import_format_guide))
             }
         },
         contentWindowInsets = {
@@ -223,7 +226,7 @@ fun ContentImportSheet(
                 )
 
                 Text(
-                    text = fileName ?: "Select file",
+                    text = fileName ?: stringResource(R.string.labelSelectFile),
                     modifier = Modifier.weight(1f),
                     style = typography.bodyLarge,
                     maxLines = 1,
@@ -233,7 +236,7 @@ fun ContentImportSheet(
 
             importError?.let { message ->
                 Text(
-                    text = message,
+                    text = stringResource(message),
                     color = colorScheme.error,
                     style = typography.bodyMedium,
                 )
@@ -288,20 +291,21 @@ fun ContentImportSheet(
                             onImported()
                             onDismiss()
                         } else {
-                            val explicit = (failure as? ImportException)?.message
-                            if (!explicit.isNullOrBlank()) {
-                                importError = explicit
+                            val importException = failure as? ImportException
+                            val message = when (importException?.failure) {
+                                ImportFailure.DETAILS -> R.string.content_import_error_details
+                                ImportFailure.RESERVED -> R.string.content_import_error_reserved
+                                ImportFailure.UNREADABLE -> R.string.content_import_error_unreadable
+                                ImportFailure.TOO_LARGE -> R.string.content_import_error_too_large
+                                ImportFailure.INVALID, null -> R.string.content_import_error_format
+                            }
+                            if (!importException?.message.isNullOrBlank()) {
+                                importError = message
                             } else {
-                                val message = when ((failure as? ImportException)?.failure) {
-                                    ImportFailure.DETAILS -> "Check the book details against the format guide"
-                                    ImportFailure.RESERVED -> "This book name is already used by a built-in book"
-                                    else -> "This file does not match the required format"
-                                }
-
                                 MessageUtils.showRemovableToast(
                                     context,
-                                    message,
-                                    Toast.LENGTH_LONG
+                                    resources.getString(message),
+                                    Toast.LENGTH_LONG,
                                 )
                             }
                         }
@@ -315,7 +319,7 @@ fun ContentImportSheet(
                         color = colorScheme.onPrimary,
                     )
                 } else {
-                    Text("Import")
+                    Text(stringResource(R.string.labelImport))
                 }
             }
         }
@@ -428,7 +432,8 @@ private fun ImportChoicePicker(
         } else {
             choices.filter { choice ->
                 choice.label.contains(query, ignoreCase = true) ||
-                        choice.value.contains(query, ignoreCase = true)
+                        choice.value.contains(query, ignoreCase = true) ||
+                        choice.searchAlias.contains(query, ignoreCase = true)
             }
         }
     }

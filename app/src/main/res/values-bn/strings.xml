@@ -529,4 +529,20 @@
     <string name="arabic_and_translation">আরবি ও অনুবাদ</string>
     <string name="shareImageFitRejected">এই আয়াতটি বেছে নেওয়া টেমপ্লেটের জন্য অনেক বড়। একটু কম বিষয়বস্তু দেখান, বা অন্য টেমপ্লেট বেছে নিন।</string>
     <string name="about_source_code">সোর্স কোড</string>
+    <string name="developer_mode">ডেভেলপার মোড</string>
+    <string name="developer_mode_description">নিজস্ব অনুবাদ ও তাফসির আমদানি করতে দেয়।</string>
+    <string name="content_import_format_guide">বিন্যাস নির্দেশিকা</string>
+    <string name="content_import_error_format">এই ফাইলটি প্রয়োজনীয় বিন্যাসের সঙ্গে মেলে না।</string>
+    <string name="content_import_error_details">বিন্যাস নির্দেশিকা অনুসারে বইয়ের তথ্য যাচাই করুন।</string>
+    <string name="content_import_error_reserved">এই নামে অ্যাপের একটি অন্তর্ভুক্ত বই ইতিমধ্যেই রয়েছে।</string>
+    <string name="content_import_error_unreadable">এই ফাইলটি পড়া যায়নি।</string>
+    <string name="content_import_error_too_large">ফাইলটি আমদানি করার জন্য খুব বড়।</string>
+    <string name="content_import_book_title">বইয়ের নাম</string>
+    <string name="content_import_author">লেখক</string>
+    <string name="content_import_short_name">সংক্ষিপ্ত নাম</string>
+    <string name="content_import_language">ভাষা</string>
+    <string name="content_import_translation_added">অনুবাদ যোগ হয়েছে</string>
+    <string name="content_import_tafsir_added">তাফসির যোগ হয়েছে</string>
+    <string name="content_import_replace_translation">এই অনুবাদটি ইতিমধ্যেই আছে এবং প্রতিস্থাপন করা হবে।</string>
+    <string name="content_import_replace_tafsir">এই তাফসিরটি ইতিমধ্যেই আছে এবং প্রতিস্থাপন করা হবে।</string>
 </resources>

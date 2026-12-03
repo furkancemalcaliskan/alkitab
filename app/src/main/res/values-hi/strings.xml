@@ -544,4 +544,20 @@
     <string name="arabic_and_translation">अरबी और अनुवाद</string>
     <string name="shareImageFitRejected">यह आयत चुने गए टेम्पलेट के लिए बहुत लंबी है। थोड़ी कम सामग्री दिखाएँ, या दूसरा टेम्पलेट चुनें।</string>
     <string name="about_source_code">स्रोत कोड</string>
+    <string name="developer_mode">डेवलपर मोड</string>
+    <string name="developer_mode_description">अपने अनुवाद और तफ़सीर आयात करने की सुविधा देता है।</string>
+    <string name="content_import_format_guide">प्रारूप मार्गदर्शिका</string>
+    <string name="content_import_error_format">यह फ़ाइल ज़रूरी प्रारूप से मेल नहीं खाती।</string>
+    <string name="content_import_error_details">प्रारूप मार्गदर्शिका के अनुसार किताब की जानकारी जाँचें।</string>
+    <string name="content_import_error_reserved">इस नाम की एक किताब पहले से ऐप में शामिल है।</string>
+    <string name="content_import_error_unreadable">यह फ़ाइल पढ़ी नहीं जा सकी।</string>
+    <string name="content_import_error_too_large">फ़ाइल आयात करने के लिए बहुत बड़ी है।</string>
+    <string name="content_import_book_title">किताब का शीर्षक</string>
+    <string name="content_import_author">लेखक</string>
+    <string name="content_import_short_name">संक्षिप्त नाम</string>
+    <string name="content_import_language">भाषा</string>
+    <string name="content_import_translation_added">अनुवाद जोड़ा गया</string>
+    <string name="content_import_tafsir_added">तफ़सीर जोड़ी गई</string>
+    <string name="content_import_replace_translation">यह अनुवाद पहले से मौजूद है और बदल दिया जाएगा।</string>
+    <string name="content_import_replace_tafsir">यह तफ़सीर पहले से मौजूद है और बदल दी जाएगी।</string>
 </resources>

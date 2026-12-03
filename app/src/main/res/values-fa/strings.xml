@@ -537,4 +537,20 @@
     <string name="arabic_and_translation">عربی و ترجمه</string>
     <string name="shareImageFitRejected">این آیه برای قالب انتخاب‌شده خیلی طولانی است. محتوای کمتری نشان دهید یا قالب دیگری انتخاب کنید.</string>
     <string name="about_source_code">کد منبع</string>
+    <string name="developer_mode">حالت توسعه‌دهنده</string>
+    <string name="developer_mode_description">وارد کردن ترجمه‌ها و تفسیرهای دلخواه را فعال می‌کند.</string>
+    <string name="content_import_format_guide">راهنمای قالب</string>
+    <string name="content_import_error_format">این فایل با قالب لازم مطابقت ندارد.</string>
+    <string name="content_import_error_details">مشخصات کتاب را با راهنمای قالب بررسی کنید.</string>
+    <string name="content_import_error_reserved">این نام از قبل برای یکی از کتاب‌های داخلی برنامه استفاده شده است.</string>
+    <string name="content_import_error_unreadable">خواندن این فایل ممکن نبود.</string>
+    <string name="content_import_error_too_large">اندازهٔ فایل برای وارد کردن بیش از حد بزرگ است.</string>
+    <string name="content_import_book_title">عنوان کتاب</string>
+    <string name="content_import_author">نویسنده</string>
+    <string name="content_import_short_name">نام کوتاه</string>
+    <string name="content_import_language">زبان</string>
+    <string name="content_import_translation_added">ترجمه اضافه شد</string>
+    <string name="content_import_tafsir_added">تفسیر اضافه شد</string>
+    <string name="content_import_replace_translation">این ترجمه از قبل وجود دارد و جایگزین خواهد شد.</string>
+    <string name="content_import_replace_tafsir">این تفسیر از قبل وجود دارد و جایگزین خواهد شد.</string>
 </resources>

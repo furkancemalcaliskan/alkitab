@@ -29,6 +29,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.style.TextOverflow
@@ -42,7 +43,7 @@ fun SearchTextField(
     value: String,
     onValueChange: (String) -> Unit,
     modifier: Modifier = Modifier,
-    placeholder: String = "Search",
+    placeholder: String = stringResource(R.string.strHintSearch),
     enabled: Boolean = true,
     singleLine: Boolean = true,
     shape: Shape = RoundedCornerShape(12.dp),
@@ -120,7 +121,7 @@ fun SearchTextField(
                     ) {
                         Icon(
                             painterResource(R.drawable.dr_icon_close),
-                            contentDescription = "Clear",
+                            contentDescription = stringResource(R.string.clear),
                             tint = colorScheme.onSurfaceVariant
                         )
                     }

@@ -92,6 +92,7 @@ fun TafsirSelectionScreen() {
     val viewModel = viewModel<TafsirViewModel>()
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
     val isDeveloperModeEnabled = AppPreferences.observeDeveloperModeEnabled()
+    val importLabel = stringResource(R.string.labelImport)
     var importSheetOpen by rememberSaveable { mutableStateOf(false) }
 
     Scaffold(
@@ -100,10 +101,10 @@ fun TafsirSelectionScreen() {
                 stringResource(R.string.strTitleTafsir),
                 actions = {
                     if (isDeveloperModeEnabled) {
-                        SimpleTooltip(text = "Import") {
+                        SimpleTooltip(text = importLabel) {
                             IconButton(
                                 painter = painterResource(R.drawable.ic_upload),
-                                contentDescription = "Import",
+                                contentDescription = importLabel,
                             ) {
                                 importSheetOpen = true
                             }
@@ -126,7 +127,7 @@ fun TafsirSelectionScreen() {
         )
     }
 
-    val importFields = remember { tafsirImportFields() }
+    val importFields = tafsirImportFields()
     val existingKeys = remember(uiState.tafsirGroups) {
         uiState.tafsirGroups.flatMap { group -> group.tafsirs.map { it.key } }.toSet()
     }
@@ -134,10 +135,10 @@ fun TafsirSelectionScreen() {
     ContentImportSheet(
         isOpen = importSheetOpen,
         onDismiss = { importSheetOpen = false },
-        title = "Import",
+        title = importLabel,
         fields = importFields,
         doc = DocPage.CUSTOM_TAFSIR,
-        successMessage = "Tafsir added",
+        successMessage = stringResource(R.string.content_import_tafsir_added),
         onImported = { viewModel.onEvent(TafsirEvent.RefreshQuiet) },
         details = { TafsirImportDetails(it, existingKeys) },
         canSubmit = { values ->

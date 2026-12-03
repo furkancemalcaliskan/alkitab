@@ -525,4 +525,20 @@
     <string name="arabic_and_translation">阿拉伯语和翻译</string>
     <string name="shareImageFitRejected">这节经文对所选模板来说太长了。请少显示一些内容，或换一个模板。</string>
     <string name="about_source_code">源代码</string>
+    <string name="developer_mode">开发者模式</string>
+    <string name="developer_mode_description">允许导入自定义译文和经注。</string>
+    <string name="content_import_format_guide">格式指南</string>
+    <string name="content_import_error_format">此文件不符合所需格式。</string>
+    <string name="content_import_error_details">请参照格式指南检查书籍信息。</string>
+    <string name="content_import_error_reserved">此书名已被内置书籍使用。</string>
+    <string name="content_import_error_unreadable">无法读取此文件。</string>
+    <string name="content_import_error_too_large">文件过大，无法导入。</string>
+    <string name="content_import_book_title">书名</string>
+    <string name="content_import_author">作者</string>
+    <string name="content_import_short_name">简称</string>
+    <string name="content_import_language">语言</string>
+    <string name="content_import_translation_added">已添加译文</string>
+    <string name="content_import_tafsir_added">已添加经注</string>
+    <string name="content_import_replace_translation">此译文已存在，将被替换。</string>
+    <string name="content_import_replace_tafsir">此经注已存在，将被替换。</string>
 </resources>

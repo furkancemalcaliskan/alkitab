@@ -74,6 +74,7 @@ fun TranslationSelectionScreen() {
     val downloadVm = viewModel<TranslationDownloadViewModel>()
     val download by downloadVm.uiState.collectAsState()
     val isDeveloperModeEnabled = AppPreferences.observeDeveloperModeEnabled()
+    val importLabel = stringResource(R.string.labelImport)
     var importSheetOpen by rememberSaveable { mutableStateOf(false) }
 
     Scaffold(
@@ -85,10 +86,10 @@ fun TranslationSelectionScreen() {
                 onSearchQueryChange = { downloadVm.onEvent(TranslationDownloadEvent.Search(it)) },
                 actions = {
                     if (isDeveloperModeEnabled) {
-                        SimpleTooltip(text = "Import") {
+                        SimpleTooltip(text = importLabel) {
                             IconButton(
                                 painter = painterResource(R.drawable.ic_upload),
-                                contentDescription = "Import",
+                                contentDescription = importLabel,
                             ) {
                                 importSheetOpen = true
                             }
@@ -105,7 +106,7 @@ fun TranslationSelectionScreen() {
         TranslationPickerContent(selectionVm, downloadVm, Modifier.padding(padding))
     }
 
-    val importFields = remember { translationImportFields() }
+    val importFields = translationImportFields()
     val existingSlugs = remember(selection.translationGroups) {
         selection.translationGroups
             .flatMap { group -> group.translations.map { it.bookInfo.slug } }
@@ -114,10 +115,10 @@ fun TranslationSelectionScreen() {
     ContentImportSheet(
         isOpen = importSheetOpen,
         onDismiss = { importSheetOpen = false },
-        title = "Import",
+        title = importLabel,
         fields = importFields,
         doc = DocPage.CUSTOM_TRANSLATION,
-        successMessage = "Translation added",
+        successMessage = stringResource(R.string.content_import_translation_added),
         onImported = { selectionVm.onEvent(TranslationEvent.RefreshQuiet) },
         details = { TranslationImportDetails(it, existingSlugs) },
         canSubmit = { values ->

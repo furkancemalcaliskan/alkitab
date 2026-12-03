@@ -537,4 +537,20 @@
     <string name="arabic_and_translation">Arapça ve meal</string>
     <string name="shareImageFitRejected">Bu ayet seçilen şablon için çok uzun. Biraz daha az içerik gösterin veya başka bir şablon seçin.</string>
     <string name="about_source_code">Kaynak kodu</string>
+    <string name="developer_mode">Geliştirici modu</string>
+    <string name="developer_mode_description">Özel meal ve tefsirleri içe aktarmayı etkinleştirir.</string>
+    <string name="content_import_format_guide">Biçim kılavuzu</string>
+    <string name="content_import_error_format">Bu dosya gerekli biçime uymuyor.</string>
+    <string name="content_import_error_details">Kitap bilgilerini biçim kılavuzuna göre kontrol edin.</string>
+    <string name="content_import_error_reserved">Bu kitap adı uygulamadaki yerleşik bir kitap tarafından kullanılıyor.</string>
+    <string name="content_import_error_unreadable">Bu dosya okunamadı.</string>
+    <string name="content_import_error_too_large">Dosya içe aktarmak için çok büyük.</string>
+    <string name="content_import_book_title">Kitap adı</string>
+    <string name="content_import_author">Yazar</string>
+    <string name="content_import_short_name">Kısa ad</string>
+    <string name="content_import_language">Dil</string>
+    <string name="content_import_translation_added">Meal eklendi</string>
+    <string name="content_import_tafsir_added">Tefsir eklendi</string>
+    <string name="content_import_replace_translation">Bu meal zaten var ve yenisiyle değiştirilecek.</string>
+    <string name="content_import_replace_tafsir">Bu tefsir zaten var ve yenisiyle değiştirilecek.</string>
 </resources>

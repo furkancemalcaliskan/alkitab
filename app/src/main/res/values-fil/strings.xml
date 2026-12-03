@@ -533,4 +533,20 @@
     <string name="arabic_and_translation">Arabic at translation</string>
     <string name="shareImageFitRejected">Masyadong mahaba ang taludtod na ito para sa napiling template. Magpakita ng mas kaunting nilalaman, o pumili ng ibang template.</string>
     <string name="about_source_code">Kodigo ng programa</string>
+    <string name="developer_mode">Mode ng developer</string>
+    <string name="developer_mode_description">Nagbibigay-daan sa pag-import ng sariling mga salin at tafsir.</string>
+    <string name="content_import_format_guide">Gabay sa format</string>
+    <string name="content_import_error_format">Hindi tugma ang talaksang ito sa kinakailangang format.</string>
+    <string name="content_import_error_details">Suriin ang mga detalye ng aklat ayon sa gabay sa format.</string>
+    <string name="content_import_error_reserved">May kasama nang aklat na gumagamit ng pamagat na ito.</string>
+    <string name="content_import_error_unreadable">Hindi mabasa ang talaksang ito.</string>
+    <string name="content_import_error_too_large">Masyadong malaki ang talaksan para ma-import.</string>
+    <string name="content_import_book_title">Pamagat ng aklat</string>
+    <string name="content_import_author">May-akda</string>
+    <string name="content_import_short_name">Maikling pangalan</string>
+    <string name="content_import_language">Wika</string>
+    <string name="content_import_translation_added">Nagdagdag ng salin</string>
+    <string name="content_import_tafsir_added">Nagdagdag ng tafsir</string>
+    <string name="content_import_replace_translation">Mayroon nang ganitong salin at papalitan ito.</string>
+    <string name="content_import_replace_tafsir">Mayroon nang ganitong tafsir at papalitan ito.</string>
 </resources>

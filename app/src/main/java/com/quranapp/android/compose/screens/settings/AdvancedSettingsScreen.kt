@@ -44,8 +44,8 @@ fun AdvancedSettingsScreen() {
             }
 
             SwitchItem(
-                title = "Developer mode",
-                subtitle = "Enables additional developer capabilities, e.g., custom translation import.",
+                title = R.string.developer_mode,
+                subtitle = R.string.developer_mode_description,
                 checked = AppPreferences.observeDeveloperModeEnabled(),
             ) {
                 coroutineScope.launch {

@@ -527,4 +527,20 @@
     <string name="arabic_and_translation">Arab dan terjemahan</string>
     <string name="shareImageFitRejected">Ayat ini terlalu panjang untuk templat yang dipilih. Tampilkan lebih sedikit konten, atau pilih templat lain.</string>
     <string name="about_source_code">Kode sumber</string>
+    <string name="developer_mode">Mode pengembang</string>
+    <string name="developer_mode_description">Memungkinkan Anda mengimpor terjemahan dan tafsir kustom.</string>
+    <string name="content_import_format_guide">Panduan format</string>
+    <string name="content_import_error_format">Berkas ini tidak sesuai dengan format yang diperlukan.</string>
+    <string name="content_import_error_details">Periksa informasi buku berdasarkan panduan format.</string>
+    <string name="content_import_error_reserved">Judul ini sudah digunakan oleh buku bawaan.</string>
+    <string name="content_import_error_unreadable">Berkas ini tidak dapat dibaca.</string>
+    <string name="content_import_error_too_large">Berkas terlalu besar untuk diimpor.</string>
+    <string name="content_import_book_title">Judul buku</string>
+    <string name="content_import_author">Penulis</string>
+    <string name="content_import_short_name">Nama singkat</string>
+    <string name="content_import_language">Bahasa</string>
+    <string name="content_import_translation_added">Terjemahan ditambahkan</string>
+    <string name="content_import_tafsir_added">Tafsir ditambahkan</string>
+    <string name="content_import_replace_translation">Terjemahan ini sudah ada dan akan diganti.</string>
+    <string name="content_import_replace_tafsir">Tafsir ini sudah ada dan akan diganti.</string>
 </resources>
