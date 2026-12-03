@@ -327,8 +327,8 @@
     <string name="endOfRukuNo">Rükû %d Sonu</string>
     <string name="endOfRubNo">Rub %d Sonu</string>
     <string name="endOfManzilNo">Menzil %d Sonu</string>
-    <string name="strTitleReaderHizb">Hizb</string>
-    <string name="labelHizbNo">Hizb %d</string>
+    <string name="strTitleReaderHizb">Hizip</string>
+    <string name="labelHizbNo">Hizip %d</string>
     <string name="tafsirForVerse">%1$d:%2$d ayetinin tefsiri</string>
     <string name="textSizes">Metin boyutları</string>
     <string name="sajda">Secde</string>
@@ -386,7 +386,7 @@
     <string name="nTimes">%d kez</string>
     <string name="msgRepeat">Bir sonrakine geçmeden önce her ayetin kaç kez oynatılacağını ayarlayın. Yalnızca Ses Seçeneklerinde “Yalnızca Kur\'an oynat” etkinleştirildiğinde kullanılabilir.</string>
     <string name="notSupported">Desteklenmiyor</string>
-    <string name="missingTimingData">Missing timing data for %s — cannot play.</string>
+    <string name="missingTimingData">%s için zamanlama verisi yok. Oynatılamıyor.</string>
     <string name="expandedPlayerModeControls">Kontroller</string>
     <string name="expandedPlayerModeSpotlight">Spot ışığı</string>
     <string name="theme_default">Varsayılan</string>
@@ -395,7 +395,7 @@
     <string name="theme_purple">Mor</string>
     <string name="theme_violet">Menekşe</string>
     <string name="theme_yellow">Sarı</string>
-    <string name="theme_mono">Mono</string>
+    <string name="theme_mono">Tek renk</string>
     <string name="theme_amoled">Amoled</string>
     <string name="theme_colors">Tema Renkleri</string>
     <string name="theme_mode">Tema Modu</string>
@@ -536,4 +536,5 @@
     <string name="translation_only">Yalnızca meal</string>
     <string name="arabic_and_translation">Arapça ve meal</string>
     <string name="shareImageFitRejected">Bu ayet seçilen şablon için çok uzun. Biraz daha az içerik gösterin veya başka bir şablon seçin.</string>
+    <string name="about_source_code">Kaynak kodu</string>
 </resources>

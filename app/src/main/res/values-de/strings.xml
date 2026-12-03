@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="about_source_code">Quellcode</string>
-    <string name="strTitleAppVersion">App Version</string>
+    <string name="strTitleAppVersion">App-Version</string>
     <string name="strLabelApply">Hinzufügen</string>
     <string name="strLabelRemove">Entfernen</string>
     <string name="strLabelDelete">Löschen</string>
@@ -357,7 +357,7 @@
     <string name="theme_purple">Lila</string>
     <string name="theme_violet">Violett</string>
     <string name="theme_yellow">Gelb</string>
-    <string name="theme_mono">Mono</string>
+    <string name="theme_mono">Monochrom</string>
     <string name="theme_amoled">Amoled</string>
     <string name="theme_colors">Design Farben</string>
     <string name="theme_mode">Design Modus</string>
@@ -539,4 +539,5 @@
     <string name="translation_only">Nur Übersetzung</string>
     <string name="arabic_and_translation">Arabisch und Übersetzung</string>
     <string name="shareImageFitRejected">Dieser Vers ist für die gewählte Vorlage zu lang. Zeig weniger Inhalt oder wähl eine andere Vorlage.</string>
+    <string name="about_source_code">Quellcode</string>
 </resources>

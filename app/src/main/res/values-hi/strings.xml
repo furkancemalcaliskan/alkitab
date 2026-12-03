@@ -543,4 +543,5 @@
     <string name="translation_only">केवल अनुवाद</string>
     <string name="arabic_and_translation">अरबी और अनुवाद</string>
     <string name="shareImageFitRejected">यह आयत चुने गए टेम्पलेट के लिए बहुत लंबी है। थोड़ी कम सामग्री दिखाएँ, या दूसरा टेम्पलेट चुनें।</string>
+    <string name="about_source_code">स्रोत कोड</string>
 </resources>

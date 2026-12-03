@@ -169,7 +169,7 @@
     <string name="strDescVerseNoWithChapter" formatted="false">Capítulo %1$s, versículo núm. %2$d.</string>
     <string name="strMsgBookmarkDate" formatted="false">%1$s à %2$s</string>
     <string name="strMsgSearchMultResultsFound" formatted="false">Total de resultados encontrados em %1$s: %2$d</string>
-    <string name="strTitleChapInfoRukus">Rukus</string>
+    <string name="strTitleChapInfoRukus">Secções (rukūʿ)</string>
     <string name="strMsgUpdateAvailable2Continue">ATUALIZAÇÃO NECESSÁRIA!
 \nPor favor, atualize o aplicativo para continuar.</string>
     <string name="strTitleSelectReciter">Selecionar recitador</string>
@@ -179,7 +179,7 @@
     <string name="msgDownloadKFQPCResources">Os seguintes recursos têm de ser descarregados antes de poder utilizar este script:</string>
     <string name="labelPreviousTafsir">Tafsir anterior</string>
     <string name="labelNextTafsir">Próximo tafsir</string>
-    <string name="strTitleScripts">Scripts</string>
+    <string name="strTitleScripts">Estilos de escrita</string>
     <string name="strMsgShareApp" formatted="false">A QuranApp é uma aplicação gratuita e de código aberto para ler e explorar o Nobre Alcorão com traduções. Esta aplicação tem uma interface agradável e limpa com funcionalidades como tafsir, recitação, lembrete e muito mais.
 \n
 \nDESCARREGUE AGORA:
@@ -391,14 +391,14 @@
     <string name="notSupported">Não suportado</string>
     <string name="missingTimingData" formatted="false">Dados de tempo em falta para %s — não é possível reproduzir.</string>
     <string name="expandedPlayerModeControls">Controlos</string>
-    <string name="expandedPlayerModeSpotlight">Spotlight</string>
+    <string name="expandedPlayerModeSpotlight">Destaque</string>
     <string name="theme_default">Padrão</string>
     <string name="theme_blue">Azul</string>
     <string name="theme_red">Vermelho</string>
     <string name="theme_purple">Roxo</string>
     <string name="theme_violet">Violeta</string>
     <string name="theme_yellow">Amarelo</string>
-    <string name="theme_mono">Mono</string>
+    <string name="theme_mono">Monocromático</string>
     <string name="theme_amoled">Amoled</string>
     <string name="theme_colors">Cores do Tema</string>
     <string name="theme_mode">Modo do Tema</string>
@@ -544,4 +544,5 @@
     <string name="translation_only">Somente tradução</string>
     <string name="arabic_and_translation">Árabe e tradução</string>
     <string name="shareImageFitRejected">Este versículo é longo demais para o modelo escolhido. Mostre menos conteúdo ou escolha outro modelo.</string>
+    <string name="about_source_code">Código-fonte</string>
 </resources>

@@ -125,7 +125,7 @@
     <string name="continue_reading_2">Lanjutkan membaca »</string>
     <string name="strLabelOrder">Urutan</string>
     <string name="strLabelMoreTranslations" formatted="false">+%d lebih banyak terjemahan</string>
-    <string name="strLabelBookmark">Bookmark</string>
+    <string name="strLabelBookmark">Markah</string>
     <string name="strLabelVerseSerial" formatted="false">%1$d:%2$d</string>
     <string name="strLabelVerseSerialWithChapter" formatted="false">%1$s %2$d:%3$d</string>
     <string name="strLabelFeatureQuranMiniInfo" formatted="false">Surah No. %1$d │ Ayat %2$d–%3$d</string>
@@ -136,7 +136,7 @@
     <string name="strTitleChapInfoChapterNo">Nomor Surah</string>
     <string name="strTitleChapInfoRukus">Tanda ruku\'</string>
     <string name="strTitleChapInfoRevType">Jenis Wahyu</string>
-    <string name="strLabelPause">Pause</string>
+    <string name="strLabelPause">Jeda</string>
     <string name="strLabelCurrentVerse">Ayat saat ini</string>
     <string name="strMsgBookmarkDeleteSelected">Bookmark yang dipilih akan dihapus.</string>
     <string name="strMsgBookmarkNoItems">Tidak ada bookmark</string>
@@ -269,7 +269,7 @@
     <string name="msgExportSuccess">Sukses mengekspor</string>
     <string name="autoBackup">Cadangan otomatis</string>
     <string name="autoBackupDetails">Markah, koleksi, dan pengaturan disimpan ke file yang Anda pilih. File itu diperbarui sekitar sekali sehari.</string>
-    <string name="labelBackupFile">File</string>
+    <string name="labelBackupFile">Berkas</string>
     <string name="labelBackupSchedule">Seberapa sering</string>
     <string name="autoBackupSchedule">Sekitar sekali sehari</string>
     <string name="autoBackupNoFile">Belum ada file dipilih</string>
@@ -315,7 +315,7 @@
     <string name="theme_blue">Biru</string>
     <string name="theme_red">Merah</string>
     <string name="theme_purple">Ungu</string>
-    <string name="theme_violet">Violet</string>
+    <string name="theme_violet">Ungu violet</string>
     <string name="theme_yellow">Kuning</string>
     <string name="theme_colors">Warna Tema</string>
     <string name="theme_mode">Mode Tema</string>
@@ -338,7 +338,7 @@
     <string name="strTitleReaderHizb">Hizb</string>
     <string name="labelHizbNo" formatted="false">Hizb %d</string>
     <string name="sortBy">Urutkan</string>
-    <string name="theme_mono">Mono</string>
+    <string name="theme_mono">Monokrom</string>
     <string name="theme_amoled">Amoled</string>
     <string name="learnMore">Pelajari selengkapnya</string>
     <string name="recitationBulkEnqueueNotifTitle">Memulai unduhan murattal</string>
@@ -372,7 +372,7 @@
     <string name="endOfRubNo" formatted="false">Akhir Rub %d</string>
     <string name="endOfManzilNo" formatted="false">Akhir Manzil %d</string>
     <string name="tafsirForVerse" formatted="false">Tafsir ayat %1$d:%2$d</string>
-    <string name="sajda">Sajda</string>
+    <string name="sajda">Sajdah</string>
     <string name="filterSectionLength">Panjang surah</string>
     <string name="any">Semua</string>
     <string name="withSajda">Dengan sajda</string>
@@ -526,4 +526,5 @@
     <string name="translation_only">Terjemahan saja</string>
     <string name="arabic_and_translation">Arab dan terjemahan</string>
     <string name="shareImageFitRejected">Ayat ini terlalu panjang untuk templat yang dipilih. Tampilkan lebih sedikit konten, atau pilih templat lain.</string>
+    <string name="about_source_code">Kode sumber</string>
 </resources>

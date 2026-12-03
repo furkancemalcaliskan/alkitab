@@ -559,4 +559,5 @@
     <string name="translation_only">الترجمة فقط</string>
     <string name="arabic_and_translation">العربية والترجمة</string>
     <string name="shareImageFitRejected">هذه الآية أطول من القالب المختار. اعرض محتوى أقل، أو اختر قالبًا آخر.</string>
+    <string name="about_source_code">الشيفرة المصدرية</string>
 </resources>

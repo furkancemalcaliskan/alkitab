@@ -78,7 +78,7 @@
     <string name="strTitleChapInfoChapterNo">Numéro de chapitre</string>
     <string name="strTitleChapInfoJuzNo">Juz n°</string>
     <string name="verses">Versets</string>
-    <string name="strTitleChapInfoRukus">Rukus</string>
+    <string name="strTitleChapInfoRukus">Sections (rukūʿ)</string>
     <string name="strTitleChapInfoPages">Pages</string>
     <string name="strTitleChapInfoRevOrder">Ordre de révélation</string>
     <string name="strTitleChapInfoRevType">Type de révélation</string>
@@ -389,7 +389,7 @@
     <string name="nTimes">%d fois</string>
     <string name="msgRepeat">Définissez combien de fois chaque verset doit être lu avant de passer au suivant. Disponible uniquement lorsque \"Lire uniquement le Coran\" est activé.</string>
     <string name="notSupported">Non pris en charge</string>
-    <string name="missingTimingData">Missing timing data for %s — cannot play.</string>
+    <string name="missingTimingData">Les données de synchronisation de %s sont manquantes. La lecture est impossible.</string>
     <string name="expandedPlayerModeControls">Commandes</string>
     <string name="expandedPlayerModeSpotlight">Projecteur</string>
     <string name="theme_default">Par défaut</string>
@@ -398,7 +398,7 @@
     <string name="theme_purple">Violet</string>
     <string name="theme_violet">Mauve</string>
     <string name="theme_yellow">Jaune</string>
-    <string name="theme_mono">Mono</string>
+    <string name="theme_mono">Monochrome</string>
     <string name="theme_amoled">Amoled</string>
     <string name="theme_colors">Couleurs du thème</string>
     <string name="theme_mode">Mode thème</string>
@@ -544,4 +544,5 @@
     <string name="translation_only">Traduction uniquement</string>
     <string name="arabic_and_translation">Arabe et traduction</string>
     <string name="shareImageFitRejected">Ce verset est trop long pour le modèle choisi. Affichez moins de contenu ou choisissez un autre modèle.</string>
+    <string name="about_source_code">Code source</string>
 </resources>

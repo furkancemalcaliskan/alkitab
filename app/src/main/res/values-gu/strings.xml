@@ -390,7 +390,7 @@
     <string name="nTimes">%d વાર</string>
     <string name="msgRepeat">આગલી આયત પર જતા પહેલા દરેક આયત કેટલી વાર વગાડવી જોઈએ તે સેટ કરો. ઓડિયો વિકલ્પોમાં જ્યારે “ફક્ત કુરાન વગાડો” સક્ષમ હોય ત્યારે જ ઉપલબ્ધ છે.</string>
     <string name="notSupported">સમર્થિત નથી</string>
-    <string name="missingTimingData">Missing timing data for %s — cannot play.</string>
+    <string name="missingTimingData">%s માટે સમયની માહિતી ઉપલબ્ધ નથી, તેથી તેને વગાડી શકાતું નથી.</string>
     <string name="expandedPlayerModeControls">નિયંત્રણો</string>
     <string name="expandedPlayerModeSpotlight">સ્પોટલાઇટ</string>
     <string name="theme_default">ડિફોલ્ટ</string>
@@ -539,4 +539,5 @@
     <string name="translation_only">ફક્ત અનુવાદ</string>
     <string name="arabic_and_translation">અરબી અને અનુવાદ</string>
     <string name="shareImageFitRejected">આ આયત પસંદ કરેલા ટેમ્પલેટ માટે ઘણી લાંબી છે. થોડી ઓછી સામગ્રી બતાવો, અથવા બીજું ટેમ્પલેટ પસંદ કરો.</string>
+    <string name="about_source_code">સ્રોત કોડ</string>
 </resources>

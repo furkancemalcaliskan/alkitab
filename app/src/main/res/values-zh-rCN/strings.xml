@@ -316,8 +316,8 @@
     <string name="endOfRukuNo" formatted="false">第 %d 个 Ruku 结束</string>
     <string name="endOfRubNo" formatted="false">第 %d 个 Rub 结束</string>
     <string name="endOfManzilNo" formatted="false">第 %d 个 Manzil 结束</string>
-    <string name="strTitleReaderHizb">Hizb</string>
-    <string name="labelHizbNo" formatted="false">Hizb %d</string>
+    <string name="strTitleReaderHizb">希兹布</string>
+    <string name="labelHizbNo" formatted="false">第 %d 希兹布</string>
     <string name="tafsirForVerse" formatted="false">第 %1$d:%2$d 节的经注 (Tafsir)</string>
     <string name="textSizes">文本大小</string>
     <string name="sajda">叩头 (Sajda)</string>
@@ -524,4 +524,5 @@
     <string name="translation_only">仅翻译</string>
     <string name="arabic_and_translation">阿拉伯语和翻译</string>
     <string name="shareImageFitRejected">这节经文对所选模板来说太长了。请少显示一些内容，或换一个模板。</string>
+    <string name="about_source_code">源代码</string>
 </resources>

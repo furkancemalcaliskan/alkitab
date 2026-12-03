@@ -16,11 +16,11 @@
     <string name="strLabelBack">Bumalik</string>
     <string name="strLabelTop">I-taas</string>
     <string name="strLabelRetry">Ulitin</string>
-    <string name="strLabelUpdate">Update</string>
+    <string name="strLabelUpdate">I-update</string>
     <string name="strLabelOn">Naka-On</string>
     <string name="strLabelOff">Naka-Off</string>
     <string name="strLabelThemeDark">Madilim</string>
-    <string name="strLabelSystemDefault">System Default</string>
+    <string name="strLabelSystemDefault">Paunang setting ng sistema</string>
     <string name="strLabelPreviousVerse">Nakaraang taludtod</string>
     <string name="strLabelNextVerse">Susunod na taludtod</string>
     <string name="labelPreviousTafsir">Nakaraang tafsir</string>
@@ -38,8 +38,8 @@
     <string name="strLabelFeatureQuranMiniInfo" formatted="false">Kabanata No. %1$d │ Taludtod %2$d–%3$d</string>
     <string name="strTitleQuran">Koran</string>
     <string name="strTitleHolyQuran">Ang Banal na Koran</string>
-    <string name="strTitleMakki">Meccan</string>
-    <string name="strTitleMadani">Medinan</string>
+    <string name="strTitleMakki">Ipinahayag sa Mecca</string>
+    <string name="strTitleMadani">Ipinahayag sa Medina</string>
     <string name="strTitleFootnote">Talababa</string>
     <string name="strTitleFootnotes">Mga Talababa</string>
     <string name="strTitleReaderChapters">Mga Surat (Mga Kabanata)</string>
@@ -50,7 +50,7 @@
     <string name="strTitleAboutUs">Tungkol Samin</string>
     <string name="strTitleBookmarks">Mga bookmarks</string>
     <string name="strTitleShareApp">I-share ang App</string>
-    <string name="strTitleNote">Note</string>
+    <string name="strTitleNote">Tala</string>
     <string name="strTitleSelectTafsir">Piliin ang tafsir</string>
     <string name="strTitleAboutSurah">Tungkol sa Surat</string>
     <string name="strTitleTranslations">Mga Translation</string>
@@ -187,12 +187,12 @@
     <string name="strMsgCouldNotOpenPage">Hindi mabuksan ang pahina.</string>
     <string name="strMsgEnterValidRange">Mangyaring magpasok ng wastong hanay</string>
     <string name="strLabelNavSearch">Maghanap</string>
-    <string name="library">Library</string>
+    <string name="library">Aklatan</string>
     <string name="strMsgTranslNoneSelected">Walang napiling pagsasalin. Pumunta sa mga setting para maghanap ng mga pagsasalin.</string>
     <string name="strMsgTranslSelectionLimit" formatted="false">Ang maximum na %d na pagsasalin ay maaaring piliin nang sabay-sabay. Mangyaring alisin sa pagkakapili ang isa bago pumili ng isa pa. Ito ay upang maiwasan ang pagkawala ng pagganap.</string>
     <string name="strMsgSomethingWrong">Nagkaproblema!</string>
     <string name="strMsgUpdateAvailable2Continue">KINAKAILANGAN ANG UPDATE!\nPaki-update ang app para magpatuloy.</string>
-    <string name="autoScroll">Auto scroll</string>
+    <string name="autoScroll">Awtomatikong pag-scroll</string>
     <string name="msgClearReadHistory">I-clear ang kasaysayan ng pagbasa</string>
     <string name="titleResourceDownloadSource">Pinagmulan ng pag-download ng mapagkukunan</string>
     <string name="msgResourceDownloadSource">Gamitin ang opsyong ito upang mag-download ng data ng Quran mula sa ibang pinagmulan kung hindi gumagana ang isa</string>
@@ -214,11 +214,11 @@
     <string name="noItems">Walang item</string>
     <string name="verseSyncOn">Pag-sync ng taludtod : NAKA-ON</string>
     <string name="verseSyncOff">Pag-sync ng taludtod : NAKA-OFF</string>
-    <string name="inPlaces" formatted="false">in %s</string>
+    <string name="inPlaces" formatted="false">sa %s</string>
     <string name="inPlacesMore" formatted="false">sa %1$s &amp; %2$d pa</string>
     <string name="onboardDescTheme">Maaari mong baguhin ito palagi sa ibang pagkakataon.</string>
     <string name="onboardDescTranslations">Maaari mong baguhin ito palagi sa ibang pagkakataon. Maaari kang mag-download ng higit pang mga pagsasalin mula sa mga setting.</string>
-    <string name="labelArabic">Arabic</string>
+    <string name="labelArabic">Arabe</string>
     <string name="labelTranslation">Pagsasalin</string>
     <string name="titleRemoveFromFavourites">Alisin sa mga paborito</string>
     <string name="msgNoFavouriteChapters">Magdagdag ng isang kabanata sa mga paborito upang makita dito.</string>
@@ -232,7 +232,7 @@
     <string name="msgExportSuccess">Matagumpay na na-export</string>
     <string name="autoBackup">Awtomatikong backup</string>
     <string name="autoBackupDetails">Ang mga bookmark, koleksyon, at setting ay sine-save sa file na pipiliin mo. Ang file na iyon ay ina-update nang halos isang beses sa isang araw.</string>
-    <string name="labelBackupFile">File</string>
+    <string name="labelBackupFile">Talaksan</string>
     <string name="labelBackupSchedule">Gaano kadalas</string>
     <string name="autoBackupSchedule">Halos isang beses sa isang araw</string>
     <string name="autoBackupNoFile">Walang napiling file</string>
@@ -258,7 +258,7 @@
     <string name="msgImportCollections">Pagsasamahin ang mga koleksyong magkapareho ang pangalan at pananatilihin ang mga talata at talang naroon na</string>
     <string name="labelSelectFile">Pumili ng file</string>
     <string name="titleConfirmImport">I-import ang napili?</string>
-    <string name="startAutoScroll">Simulan ang auto scroll</string>
+    <string name="startAutoScroll">Simulan ang awtomatikong pag-scroll</string>
     <string name="autoScrollSpeed">Itakda ang bilis</string>
     <string name="clear">I-clear</string>
     <string name="strLabelDownloaded">Na-download na</string>
@@ -307,8 +307,8 @@
     <string name="labelRecommended">Inirerekomenda</string>
     <string name="strTitleMajorSins">Mga Pangunahing Kasalanan sa Quran</string>
     <string name="modeVerseByVerse">Bersikulo-por-bersikulo na mode</string>
-    <string name="modeMushaf">Mushaf mode</string>
-    <string name="readingLayoutFlow">Scroll</string>
+    <string name="modeMushaf">Mode ng Mushaf</string>
+    <string name="readingLayoutFlow">Pag-scroll</string>
     <string name="readingLayoutPage">Pahina ng Mushaf</string>
     <string name="titleGlobalSearch">Pandaigdigang Paghahanap</string>
     <string name="searchIndexingInProgress">Inihahanda ang paghahanap. Maaaring hindi pa lumabas ang lahat ng resulta hangga\'t hindi tapos ang pag-index.</string>
@@ -369,7 +369,7 @@
     <string name="labelTransliteration">Transliterasyon</string>
     <string name="favourites">Mga Paborito</string>
     <string name="strMsgSearchHistoryDeleteAll">Lahat ng kasaysayan ng paghahanap ay aalisin.</string>
-    <string name="stopAutoScroll">Itigil ang auto scroll</string>
+    <string name="stopAutoScroll">Itigil ang awtomatikong pag-scroll</string>
     <string name="titleCancelDownload">I-cancel ang download?</string>
     <string name="yesCancelDownload">Oo, i-cancel</string>
     <string name="noContinueDownload">Hindi, ituloy</string>
@@ -384,14 +384,14 @@
     <string name="notSupported">Hindi suportado</string>
     <string name="missingTimingData" formatted="false">Nawawalang timing data para sa %s — hindi matutugtog.</string>
     <string name="expandedPlayerModeControls">Mga Kontrol</string>
-    <string name="expandedPlayerModeSpotlight">Spotlight</string>
-    <string name="theme_default">Default</string>
+    <string name="expandedPlayerModeSpotlight">Pokus</string>
+    <string name="theme_default">Karaniwan</string>
     <string name="theme_blue">Asul</string>
     <string name="theme_red">Pula</string>
     <string name="theme_purple">Lila</string>
     <string name="theme_violet">Bayolet</string>
     <string name="theme_yellow">Dilaw</string>
-    <string name="theme_mono">Mono</string>
+    <string name="theme_mono">Iisang kulay</string>
     <string name="theme_amoled">Amoled</string>
     <string name="theme_colors">Mga Kulay ng Tema</string>
     <string name="theme_mode">Mode ng Tema</string>
@@ -452,9 +452,9 @@
     <string name="wbwAudioTimingsCouldNotLoad">Hindi ma-load ang timings ng bawat salita. Suriin ang koneksyon at subukang muli.</string>
     <string name="wbwAudioCouldNotPlay">Hindi ma-play ang audio ng salita.</string>
     <string name="wbwAudioDownloadHint">I-download ang word-by-word audio para sa offline na pakikinig at mas maayos na playback.</string>
-    <string name="wbwAudio">Word-by-word audio</string>
+    <string name="wbwAudio">Audio ng bawat salita</string>
     <string name="wbwAudioDownloadAll">I-download lahat</string>
-    <string name="wbwAudioDownloadAllConfirm">I-download ang word-by-word recitation audio ng lahat ng surah? Maaaring malaki ang magamit nitong storage at mobile data.</string>
+    <string name="wbwAudioDownloadAllConfirm">I-download ang audio ng pagbigkas ng bawat salita sa lahat ng surah? Maaaring gumamit ito ng malaking espasyo at maraming mobile data.</string>
     <string name="wbwAudioBulkWaitForChapterDownloads">Hintayin munang matapos ang mga indibidwal na download ng surah bago i-download lahat.</string>
     <string name="wbwAudioChapterWaitForBulk">Hintayin munang matapos ang buong download bago mag-download ng isang surah.</string>
     <string name="ontologyExplorer">Tagahanap ng mga Paksa</string>
@@ -513,8 +513,8 @@
     </plurals>
 
     <plurals name="item_count">
-        <item quantity="one">%d item</item>
-        <item quantity="other">%d items</item>
+        <item quantity="one">%d aytem</item>
+        <item quantity="other">%d aytem</item>
     </plurals>
 
     <string name="advanced_settings">Mga advanced na setting</string>
@@ -532,4 +532,5 @@
     <string name="translation_only">Translation lang</string>
     <string name="arabic_and_translation">Arabic at translation</string>
     <string name="shareImageFitRejected">Masyadong mahaba ang taludtod na ito para sa napiling template. Magpakita ng mas kaunting nilalaman, o pumili ng ibang template.</string>
+    <string name="about_source_code">Kodigo ng programa</string>
 </resources>

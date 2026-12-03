@@ -1,11 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="tajweed_silent_letter">Silent letter</string>
-    <string name="tajweed_normal_madd">Normal madd (2)</string>
-    <string name="tajweed_separated_madd">Separated madd (2/4/6)</string>
-    <string name="tajweed_connected_madd">Connected madd (4/5)</string>
-    <string name="tajweed_necessary_madd">Necessary madd (6)</string>
-    <string name="tajweed_ghunna">Ghunna/ikhfa’</string>
-    <string name="tajweed_qalqala">Qalqala (echo)</string>
-    <string name="tajweed_tafkhim">Tafkhim (heavy)</string>
+    <string name="tajweed_silent_letter">ઉચ્ચાર ન થતો અક્ષર</string>
+    <string name="tajweed_normal_madd">સામાન્ય મદ્દ (૨)</string>
+    <string name="tajweed_separated_madd">અલગ મદ્દ (૨/૪/૬)</string>
+    <string name="tajweed_connected_madd">જોડાયેલ મદ્દ (૪/૫)</string>
+    <string name="tajweed_necessary_madd">અનિવાર્ય મદ્દ (૬)</string>
+    <string name="tajweed_ghunna">ગુન્ના / ઇખ્ફા</string>
+    <string name="tajweed_qalqala">કલકલા (પડઘો)</string>
+    <string name="tajweed_tafkhim">તફ્ખીમ (ભારે ઉચ્ચાર)</string>
 </resources>

@@ -102,7 +102,7 @@
     <string name="strChapInfoSeeMore">Vedi maggiori informazioni ›</string>
     <string name="strTitleChapInfoChapterNo">Numero di capitolo</string>
     <string name="verses">Versi</string>
-    <string name="strTitleChapInfoRukus">Rukus</string>
+    <string name="strTitleChapInfoRukus">Sezioni (rukūʿ)</string>
     <string name="strTitleChapInfoPages">Pagine</string>
     <string name="strTitleChapInfoRevOrder">Ordine di rivelazione</string>
     <string name="strTitleChapInfoRevType">Ordine di rivelazione</string>
@@ -223,7 +223,7 @@
     <string name="titleDownloadScriptResources">Scaricare le risorse per questo script?</string>
     <string name="msgDownloadKFQPCResources">Le risorse seguenti hanno bisogno di essere scaricate prima di poter usare questo script:</string>
     <string name="msgDownloadFontsSize" formatted="false">Dimensione download: ~%1$dMB\nDopo il download, l\'app userà ~%2$dMB.</string>
-    <string name="strTitleScripts">Scripts</string>
+    <string name="strTitleScripts">Stili di scrittura</string>
     <string name="appLogs">Log dell\'App</string>
     <string name="crashLogs">Registri di crash</string>
     <string name="suppressedLogs">Log suppressi</string>
@@ -389,7 +389,7 @@
     <string name="theme_purple">Viola</string>
     <string name="theme_violet">Violetto</string>
     <string name="theme_yellow">Giallo</string>
-    <string name="theme_mono">Mono</string>
+    <string name="theme_mono">Monocromatico</string>
     <string name="theme_amoled">Amoled</string>
     <string name="theme_colors">Colori del tema</string>
     <string name="theme_mode">Modalità tema</string>
@@ -535,4 +535,5 @@
     <string name="translation_only">Solo traduzione</string>
     <string name="arabic_and_translation">Arabo e traduzione</string>
     <string name="shareImageFitRejected">Questo verso è troppo lungo per il modello scelto. Mostra meno contenuto o scegli un altro modello.</string>
+    <string name="about_source_code">Codice sorgente</string>
 </resources>

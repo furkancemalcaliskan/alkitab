@@ -557,4 +557,5 @@
     <string name="translation_only">Только перевод</string>
     <string name="arabic_and_translation">Арабский и перевод</string>
     <string name="shareImageFitRejected">Этот аят слишком длинный для выбранного шаблона. Покажите меньше текста или выберите другой шаблон.</string>
+    <string name="about_source_code">Исходный код</string>
 </resources>

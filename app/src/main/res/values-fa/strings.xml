@@ -386,7 +386,7 @@
     <string name="nTimes">%d بار</string>
     <string name="msgRepeat">تعیین کنید که هر آیه قبل از رفتن به آیه بعدی چند بار پخش شود. فقط زمانی در دسترس است که «فقط پخش قرآن» در گزینه‌های صوتی فعال باشد.</string>
     <string name="notSupported">پشتیبانی نمی‌شود</string>
-    <string name="missingTimingData">Missing timing data for %s — cannot play.</string>
+    <string name="missingTimingData">داده‌های زمان‌بندی برای %s موجود نیست؛ پخش ممکن نیست.</string>
     <string name="expandedPlayerModeControls">کنترل‌ها</string>
     <string name="expandedPlayerModeSpotlight">تمرکز</string>
     <string name="theme_default">پیش‌فرض</string>
@@ -536,4 +536,5 @@
     <string name="translation_only">فقط ترجمه</string>
     <string name="arabic_and_translation">عربی و ترجمه</string>
     <string name="shareImageFitRejected">این آیه برای قالب انتخاب‌شده خیلی طولانی است. محتوای کمتری نشان دهید یا قالب دیگری انتخاب کنید.</string>
+    <string name="about_source_code">کد منبع</string>
 </resources>

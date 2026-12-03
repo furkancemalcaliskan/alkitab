@@ -386,7 +386,7 @@
     <string name="nTimes">%d جار</string>
     <string name="msgRepeat">دیاریبکە کە هەر ئایەتێک چەند جار دووبارە ببێتەوە پێش ئەوەی بچێتە سەر ئایەتی دواتر. تەنها کاتێک بەردەستە کە \"تەنها قورئان بخوێنەوە\" لە بژاردەکانی دەنگدا چالاک کرابێت.</string>
     <string name="notSupported">پشتگیری ناکرێت</string>
-    <string name="missingTimingData">Missing timing data for %s — cannot play.</string>
+    <string name="missingTimingData">زانیاریی کات‌بەندی بۆ %s بەردەست نییە؛ ناتوانرێت لێ بدرێت.</string>
     <string name="expandedPlayerModeControls">کۆنترۆڵەکان</string>
     <string name="expandedPlayerModeSpotlight">تیشکخستنە سەر</string>
     <string name="theme_default">بنەڕەتی</string>
@@ -536,4 +536,5 @@
     <string name="translation_only">تەنها وەرگێڕان</string>
     <string name="arabic_and_translation">عەرەبی و وەرگێڕان</string>
     <string name="shareImageFitRejected">ئەم ئایەتە زۆر درێژە بۆ قاڵبی هەڵبژێردراو. ناوەڕۆکی کەمتر پیشان بدە، یان قاڵبێکی تر هەڵبژێرە.</string>
+    <string name="about_source_code">کۆدی سەرچاوە</string>
 </resources>

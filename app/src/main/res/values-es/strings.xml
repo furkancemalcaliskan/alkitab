@@ -189,7 +189,7 @@
     <string name="strMsgReferenceInQuran" formatted="false">%s en el Corán</string>
     <string name="github">GitHub</string>
     <string name="strTitleRecitations">Recitales</string>
-    <string name="strTitleScripts">Scripts</string>
+    <string name="strTitleScripts">Estilos de escritura</string>
     <string name="labelDownload">Descargar</string>
     <string name="msgDownloadFontsSize" formatted="false">Tamaño de descarga: ~%1$dMB\nDespués de descargar, la app usará ~%2$dMB.</string>
     <string name="titleDownloadScriptResources">¿Descargar recursos para este script\?</string>
@@ -389,7 +389,7 @@
     <string name="nTimes">%d veces</string>
     <string name="msgRepeat">Establece cuántas veces debe reproducirse cada versículo antes de pasar al siguiente. Disponible solo cuando la opción \"Solo Corán\" está habilitada.</string>
     <string name="notSupported">No soportado</string>
-    <string name="missingTimingData">Missing timing data for %s — cannot play.</string>
+    <string name="missingTimingData">Faltan los datos de sincronización de %s. No se puede reproducir.</string>
     <string name="expandedPlayerModeControls">Controles</string>
     <string name="expandedPlayerModeSpotlight">Foco</string>
     <string name="theme_default">Predeterminado</string>
@@ -398,7 +398,7 @@
     <string name="theme_purple">Púrpura</string>
     <string name="theme_violet">Violeta</string>
     <string name="theme_yellow">Amarillo</string>
-    <string name="theme_mono">Mono</string>
+    <string name="theme_mono">Monocromo</string>
     <string name="theme_amoled">Amoled</string>
     <string name="theme_colors">Colores de tema</string>
     <string name="theme_mode">Modo de tema</string>
@@ -544,4 +544,5 @@
     <string name="translation_only">Solo traducción</string>
     <string name="arabic_and_translation">Árabe y traducción</string>
     <string name="shareImageFitRejected">Este verso es demasiado largo para la plantilla elegida. Muestra menos contenido o elige otra plantilla.</string>
+    <string name="about_source_code">Código fuente</string>
 </resources>

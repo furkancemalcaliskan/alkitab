@@ -379,7 +379,7 @@
     <string name="nTimes">%d முறைகள்</string>
     <string name="msgRepeat">ஒரு வசனம் எத்தனை முறை ஒலிக்க வேண்டும் என்பதை அமைக்கவும். “குர்ஆன் மட்டும் ஒலிக்கவும்” என்பது அமைக்கப்பட்டிருந்தால் மட்டுமே இது செயல்படும்.</string>
     <string name="notSupported">ஆதரவு இல்லை</string>
-    <string name="missingTimingData">Missing timing data for %s.</string>
+    <string name="missingTimingData">%sக்கான நேரத் தகவல் கிடைக்கவில்லை. இயக்க முடியாது.</string>
     <string name="expandedPlayerModeControls">கட்டுப்பாடுகள்</string>
     <string name="expandedPlayerModeSpotlight">முக்கிய அம்சம்</string>
     <string name="theme_default">இயல்பான</string>
@@ -529,4 +529,5 @@
     <string name="translation_only">மொழிபெயர்ப்பு மட்டும்</string>
     <string name="arabic_and_translation">அரபும் மொழிபெயர்ப்பும்</string>
     <string name="shareImageFitRejected">இந்த வசனம் தேர்ந்தெடுத்த வார்ப்புருவுக்கு மிக நீளமானது. கொஞ்சம் குறைவான உள்ளடக்கத்தைக் காட்டுங்கள், அல்லது வேறு வார்ப்புருவைத் தேர்ந்தெடுங்கள்.</string>
+    <string name="about_source_code">மூலக் குறியீடு</string>
 </resources>

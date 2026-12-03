@@ -384,7 +384,7 @@
     <string name="nTimes">%d തവണ</string>
     <string name="msgRepeat">ഓരോ വചനവും എത്ര തവണ കേൾപ്പിക്കണമെന്ന് ക്രമീകരിക്കുക. ഓഡിയോ ക്രമീകരണത്തിൽ “ഖുർആൻ മാത്രം” തിരഞ്ഞെടുക്കുമ്പോൾ മാത്രമേ ഇത് ലഭ്യമാകൂ.</string>
     <string name="notSupported">പിന്തുണയ്ക്കുന്നില്ല</string>
-    <string name="missingTimingData">Missing timing data for %s.</string>
+    <string name="missingTimingData">%s-ന്റെ സമയക്രമ വിവരങ്ങൾ ലഭ്യമല്ല. പ്ലേ ചെയ്യാനാകില്ല.</string>
     <string name="expandedPlayerModeControls">നിയന്ത്രണങ്ങൾ</string>
     <string name="expandedPlayerModeSpotlight">സ്പോട്ട്ലൈറ്റ്</string>
     <string name="theme_default">സാധാരണ</string>
@@ -534,4 +534,5 @@
     <string name="translation_only">വിവർത്തനം മാത്രം</string>
     <string name="arabic_and_translation">അറബിയും വിവർത്തനവും</string>
     <string name="shareImageFitRejected">ഈ വാക്യം തിരഞ്ഞെടുത്ത ടെംപ്ലേറ്റിന് വളരെ ദൈർഘ്യമുള്ളതാണ്. കുറച്ച് ഉള്ളടക്കം കാണിക്കുക, അല്ലെങ്കിൽ മറ്റൊരു ടെംപ്ലേറ്റ് തിരഞ്ഞെടുക്കുക.</string>
+    <string name="about_source_code">സോഴ്‌സ് കോഡ്</string>
 </resources>

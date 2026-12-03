@@ -528,4 +528,5 @@
     <string name="translation_only">শুধু অনুবাদ</string>
     <string name="arabic_and_translation">আরবি ও অনুবাদ</string>
     <string name="shareImageFitRejected">এই আয়াতটি বেছে নেওয়া টেমপ্লেটের জন্য অনেক বড়। একটু কম বিষয়বস্তু দেখান, বা অন্য টেমপ্লেট বেছে নিন।</string>
+    <string name="about_source_code">সোর্স কোড</string>
 </resources>
