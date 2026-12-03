@@ -24,7 +24,7 @@ android {
         versionCode = 23_11_11_147
         versionName = "2026.11.16.1"
 
-        resValue("string", "app_name", "QuranApp")
+        resValue("string", "app_name", "Al-Kitab: Quran & Tafsir")
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
 
@@ -38,14 +38,14 @@ android {
         buildConfig = true
     }
 
-    val keystorePath = System.getenv("QURANAPP_KEYSTORE_FILE")
-        ?: (project.findProperty("QURANAPP_KEYSTORE_FILE") as String?)
-    val releaseStorePassword = System.getenv("QURANAPP_KEYSTORE_PASSWORD")
-        ?: (project.findProperty("QURANAPP_KEYSTORE_PASSWORD") as String?)
-    val releaseKeyAlias = System.getenv("QURANAPP_KEY_ALIAS")
-        ?: (project.findProperty("QURANAPP_KEY_ALIAS") as String?)
-    val releaseKeyPassword = System.getenv("QURANAPP_KEY_PASSWORD")
-        ?: (project.findProperty("QURANAPP_KEY_PASSWORD") as String?)
+    val keystorePath = System.getenv("ALKITAB_KEYSTORE_FILE")
+        ?: (project.findProperty("ALKITAB_KEYSTORE_FILE") as String?)
+    val releaseStorePassword = System.getenv("ALKITAB_KEYSTORE_PASSWORD")
+        ?: (project.findProperty("ALKITAB_KEYSTORE_PASSWORD") as String?)
+    val releaseKeyAlias = System.getenv("ALKITAB_KEY_ALIAS")
+        ?: (project.findProperty("ALKITAB_KEY_ALIAS") as String?)
+    val releaseKeyPassword = System.getenv("ALKITAB_KEY_PASSWORD")
+        ?: (project.findProperty("ALKITAB_KEY_PASSWORD") as String?)
 
     val keystoreFile = keystorePath?.let { rootProject.file(it) }
 
@@ -75,7 +75,7 @@ android {
             applicationIdSuffix = ".debug"
             versionNameSuffix = "-debug"
 
-            resValue("string", "app_name", "QuranApp Debug")
+            resValue("string", "app_name", "Al-Kitab Debug")
 
             /* ---------------------------------------------------------------- */
             resValue("string", "cleartextTrafficPermitted", "true")
