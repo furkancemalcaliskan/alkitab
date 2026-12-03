@@ -19,5 +19,4 @@ local.properties
 *.keystore
 keystore.jks
 ktlint.jar
-AGENTS.md
 TEMPLATE_SPEC.md
