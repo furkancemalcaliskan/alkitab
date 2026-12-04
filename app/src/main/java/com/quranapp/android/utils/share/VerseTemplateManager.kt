@@ -255,7 +255,6 @@ object VerseTemplateManager {
             previewBitmapCache.evictAll()
         }
 
-        VerseTemplateRenderer.clearLogoCache()
     }
 
     private fun decodeSampledBitmap(

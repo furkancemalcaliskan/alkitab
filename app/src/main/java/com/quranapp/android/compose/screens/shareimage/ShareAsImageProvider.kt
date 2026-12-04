@@ -365,7 +365,6 @@ fun ShareAsImageProvider(
             showArabic = showArabic,
             showTranslation = showTranslation,
             showReference = true,
-            showLogo = true,
         )
     }
 

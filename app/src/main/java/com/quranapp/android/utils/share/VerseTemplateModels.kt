@@ -123,56 +123,6 @@ data class ReferenceBlockStyle(
     val bottom: Float,
 )
 
-enum class LogoAnchor {
-    BOTTOM_CENTER,
-    BOTTOM_LEFT,
-    BOTTOM_RIGHT,
-    TOP_CENTER,
-    TOP_LEFT,
-    TOP_RIGHT;
-
-    val isHorizontalCenter: Boolean
-        get() = this == BOTTOM_CENTER || this == TOP_CENTER
-
-    val isLeft: Boolean
-        get() = this == BOTTOM_LEFT || this == TOP_LEFT
-
-    val isTop: Boolean
-        get() = this == TOP_CENTER || this == TOP_LEFT || this == TOP_RIGHT
-
-    companion object {
-        fun fromRaw(raw: String?): LogoAnchor = when (raw?.trim()?.lowercase()) {
-            "bottom_left" -> BOTTOM_LEFT
-            "bottom_right" -> BOTTOM_RIGHT
-            "top_center" -> TOP_CENTER
-            "top_left" -> TOP_LEFT
-            "top_right" -> TOP_RIGHT
-            else -> BOTTOM_CENTER
-        }
-    }
-}
-
-enum class LogoVariant {
-    DARK,
-    LIGHT;
-
-    companion object {
-        fun fromRaw(raw: String?): LogoVariant = when (raw?.trim()?.lowercase()) {
-            "light" -> LIGHT
-            else -> DARK
-        }
-    }
-}
-
-data class LogoBlockStyle(
-    val anchor: LogoAnchor,
-    val insetX: Float,
-    val insetY: Float,
-    val maximumWidth: Float,
-    val opacity: Float,
-    val variant: LogoVariant,
-)
-
 data class VerseTemplateLayout(
     val aspectRatioRaw: String,
     val aspectRatio: Float,
@@ -183,7 +133,6 @@ data class VerseTemplateLayout(
     val arabic: TextBlockStyle,
     val translation: TextBlockStyle,
     val reference: ReferenceBlockStyle,
-    val logo: LogoBlockStyle,
 )
 
 object VerseTemplateParser {
@@ -313,7 +262,6 @@ object VerseTemplateParser {
         )
 
         val reference = parseReferenceStyle(obj.safeJsonObject("reference"))
-        val logo = parseLogoStyle(obj.safeJsonObject("logo"))
 
         return VerseTemplateLayout(
             aspectRatioRaw = aspectRatioRaw,
@@ -325,7 +273,6 @@ object VerseTemplateParser {
             arabic = arabic,
             translation = translation,
             reference = reference,
-            logo = logo,
         )
     }
 
@@ -502,25 +449,6 @@ object VerseTemplateParser {
             top = top,
             right = right,
             bottom = bottom,
-        )
-    }
-
-    private fun parseLogoStyle(obj: JsonObject?): LogoBlockStyle {
-        val anchor = LogoAnchor.fromRaw(obj.safeString("anchor"))
-        val insetX = obj.safeFloat("insetX", 0.035f).coerceIn(0f, 0.48f)
-        val insetY = (obj.safeFloat("insetY") ?: obj.safeFloat("bottomInset") ?: 0.035f)
-            .coerceIn(0f, 0.48f)
-        val maximumWidth = obj.safeFloat("maximumWidth", 0.25f).coerceIn(0.03f, 0.8f)
-        val opacity = obj.safeFloat("opacity", 1f).coerceIn(0f, 1f)
-        val variant = LogoVariant.fromRaw(obj.safeString("variant"))
-
-        return LogoBlockStyle(
-            anchor = anchor,
-            insetX = insetX,
-            insetY = insetY,
-            maximumWidth = maximumWidth,
-            opacity = opacity,
-            variant = variant,
         )
     }
 

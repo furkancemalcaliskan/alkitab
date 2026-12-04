@@ -3,7 +3,6 @@ package com.quranapp.android.utils.share
 import android.app.ActivityManager
 import android.content.Context
 import android.graphics.Bitmap
-import android.graphics.BitmapFactory
 import android.graphics.Canvas
 import android.graphics.Color
 import android.graphics.Paint
@@ -54,7 +53,6 @@ data class VerseRenderInput(
     val showArabic: Boolean,
     val showTranslation: Boolean,
     val showReference: Boolean,
-    val showLogo: Boolean,
 )
 
 private class UnitAtlasGlyph(
@@ -103,15 +101,6 @@ internal class PreparedFreeRef(
     val staticLayout: StaticLayout,
 )
 
-internal class PreparedLogo(
-    val bitmap: Bitmap,
-    val left: Float,
-    val top: Float,
-    val right: Float,
-    val bottom: Float,
-    val alpha: Int,
-)
-
 class PreparedVerseScene internal constructor(
     val templateId: String,
     val canvasWidth: Int,
@@ -120,10 +109,8 @@ class PreparedVerseScene internal constructor(
     val fallbackBgColor: Int,
     private val flowBlocks: List<PreparedFlowBlock>,
     private val freeRef: PreparedFreeRef?,
-    private val logo: PreparedLogo?,
 ) {
     private val bgPaint = Paint(Paint.ANTI_ALIAS_FLAG or Paint.FILTER_BITMAP_FLAG)
-    private val logoPaint = Paint(Paint.ANTI_ALIAS_FLAG or Paint.FILTER_BITMAP_FLAG)
     private val fallbackPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
         style = Paint.Style.FILL
     }
@@ -198,14 +185,6 @@ class PreparedVerseScene internal constructor(
                 freeRef.staticLayout.draw(this)
             }
         }
-
-        // 4. Logo
-        if (logo != null && !logo.bitmap.isRecycled && logo.alpha > 0) {
-            srcRect.set(0, 0, logo.bitmap.width, logo.bitmap.height)
-            dstRectF.set(logo.left, logo.top, logo.right, logo.bottom)
-            logoPaint.alpha = logo.alpha
-            canvas.drawBitmap(logo.bitmap, srcRect, dstRectF, logoPaint)
-        }
     }
 
     private fun drawAtlasBlock(
@@ -257,48 +236,6 @@ object VerseTemplateRenderer {
     private const val PREVIEW_WIDTH = 720
     private const val PREVIEW_WIDTH_LOW_RAM = 480
     private const val PREVIEW_WIDTH_MIN = 280
-
-    private val logoCacheLock = Any()
-    private var cachedDarkLogo: Bitmap? = null
-    private var cachedLightLogo: Bitmap? = null
-
-    fun clearLogoCache() {
-        synchronized(logoCacheLock) {
-            cachedDarkLogo = null
-            cachedLightLogo = null
-        }
-    }
-
-    private fun getLogoBitmap(context: Context, variant: LogoVariant): Bitmap? {
-        synchronized(logoCacheLock) {
-            val existing = if (variant == LogoVariant.LIGHT) cachedLightLogo else cachedDarkLogo
-            if (existing != null && !existing.isRecycled) {
-                return existing
-            }
-
-            val resId = if (variant == LogoVariant.LIGHT) {
-                R.drawable.logo_light
-            } else {
-                R.drawable.logo_dark
-            }
-
-            val opts = BitmapFactory.Options().apply {
-                inScaled = false
-                inPreferredConfig = Bitmap.Config.ARGB_8888
-            }
-
-            val decoded = BitmapFactory.decodeResource(context.resources, resId, opts)
-                ?: return null
-
-            if (variant == LogoVariant.LIGHT) {
-                cachedLightLogo = decoded
-            } else {
-                cachedDarkLogo = decoded
-            }
-
-            return decoded
-        }
-    }
 
     fun scriptFactorsFor(scriptCode: String): ScriptFactors = when (scriptCode) {
         QuranScriptUtils.SCRIPT_UTHMANI -> ScriptFactors(1f, 1f)
@@ -628,17 +565,6 @@ object VerseTemplateRenderer {
             )
         }
 
-        val preparedLogo = if (input.showLogo && layout.logo.opacity > 0f) {
-            buildPreparedLogo(
-                context = appContext,
-                logo = layout.logo,
-                canvasWidth = canvasWidth.toFloat(),
-                canvasHeight = canvasHeight.toFloat(),
-            )
-        } else {
-            null
-        }
-
         val fallbackBg = if (isArabicLightText) {
             0xFF142024.toInt()
         } else {
@@ -653,7 +579,6 @@ object VerseTemplateRenderer {
             fallbackBgColor = fallbackBg,
             flowBlocks = preparedFlow,
             freeRef = preparedFreeRef,
-            logo = preparedLogo,
         )
     }
 
@@ -981,44 +906,6 @@ object VerseTemplateRenderer {
             color = color,
             glyphs = glyphList.toTypedArray(),
             dstCoords = coords,
-        )
-    }
-
-    private fun buildPreparedLogo(
-        context: Context,
-        logo: LogoBlockStyle,
-        canvasWidth: Float,
-        canvasHeight: Float,
-    ): PreparedLogo? {
-        val logoBitmap = getLogoBitmap(context, logo.variant) ?: return null
-        if (logoBitmap.width <= 0 || logoBitmap.height <= 0) return null
-
-        val alphaInt = (logo.opacity.coerceIn(0f, 1f) * 255f).roundToInt().coerceIn(0, 255)
-        if (alphaInt <= 0) return null
-
-        val targetLogoWidth = (logo.maximumWidth * canvasWidth).coerceAtLeast(1f)
-        val logoAspect = logoBitmap.width.toFloat() / logoBitmap.height.toFloat()
-        val targetLogoHeight = targetLogoWidth / logoAspect
-
-        val logoLeft = when {
-            logo.anchor.isHorizontalCenter -> (canvasWidth - targetLogoWidth) * 0.5f
-            logo.anchor.isLeft -> logo.insetX * canvasWidth
-            else -> canvasWidth - logo.insetX * canvasWidth - targetLogoWidth
-        }
-
-        val logoTop = if (logo.anchor.isTop) {
-            logo.insetY * canvasHeight
-        } else {
-            canvasHeight - logo.insetY * canvasHeight - targetLogoHeight
-        }
-
-        return PreparedLogo(
-            bitmap = logoBitmap,
-            left = logoLeft,
-            top = logoTop,
-            right = logoLeft + targetLogoWidth,
-            bottom = logoTop + targetLogoHeight,
-            alpha = alphaInt,
         )
     }
 
