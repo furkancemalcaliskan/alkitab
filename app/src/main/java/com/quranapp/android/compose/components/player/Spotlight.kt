@@ -74,7 +74,6 @@ import com.quranapp.android.utils.mediaplayer.RecitationController
 import com.quranapp.android.utils.reader.FontResolver
 import com.quranapp.android.utils.reader.QuranScriptUtils
 import com.quranapp.android.utils.reader.QuranTextStyleParams
-import com.quranapp.android.utils.reader.TranslUtils
 import com.quranapp.android.utils.reader.TranslationTextStyleParams
 import com.quranapp.android.utils.reader.atlas.LocalQuranAtlasBundle
 import com.quranapp.android.utils.reader.atlas.getForWord
@@ -242,13 +241,12 @@ private fun SpotlightVersePanel(
                                 arabicEnabled
                             )
                                 ?: return@withContext null
-                            val aSlug = slugs.firstOrNull() ?: TranslUtils.TRANSL_SLUG_DEFAULT
 
                             vwd.apply {
                                 translations =
                                     DatabaseProvider.getTranslationRepository(context).let {
                                         it.getTranslations(
-                                            setOf(aSlug),
+                                            slugs.take(1),
                                             chapterNo,
                                             verseNo,
                                         )

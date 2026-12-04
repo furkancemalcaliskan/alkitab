@@ -20,7 +20,6 @@ import com.quranapp.android.utils.Log
 import com.quranapp.android.utils.quran.QuranConstants
 import com.quranapp.android.utils.reader.TranslUtils
 import com.quranapp.android.utils.univ.FileUtils
-import com.quranapp.android.utils.univ.StringUtils
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
@@ -57,7 +56,6 @@ class TranslationRepository(
                     withContext(Dispatchers.IO) {
                         TranslationLegacyCopy(database).copyIfPresent(appContext)
                         importLegacyFiles(appContext)
-                        syncPrebuilt(appContext)
                     }
 
                     prepared = true
@@ -115,9 +113,7 @@ class TranslationRepository(
         return books.associate { it.slug to it.toModel() }
     }
 
-    suspend fun getDownloadedBooks(): Map<String, TranslationBookInfoModel> {
-        return getBooks().filterKeys { !TranslUtils.isPrebuilt(it) }
-    }
+    suspend fun getDownloadedBooks(): Map<String, TranslationBookInfoModel> = getBooks()
 
     suspend fun getTranslation(
         slug: String,
@@ -230,20 +226,6 @@ class TranslationRepository(
 
     suspend fun getVerseTexts(slug: String): List<TranslationVerseText> {
         return dao().getVerseTexts(slug)
-    }
-
-    private suspend fun syncPrebuilt(context: Context) {
-        for (bookInfo in TranslUtils.preBuiltTranslBooksInfo(context)) {
-            val required = if (bookInfo.version > 0) bookInfo.version else 1L
-            val current = rawDao.getBook(bookInfo.slug)?.version
-
-            if (current != null && current >= required) continue
-
-            val path = TranslUtils.getPrebuiltTranslPath(bookInfo.slug) ?: continue
-            val text = StringUtils.readInputStream(context.assets.open(path))
-
-            storeParsed(rawDao, bookInfo, text)
-        }
     }
 
     private suspend fun importLegacyFiles(context: Context) {

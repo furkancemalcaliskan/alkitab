@@ -31,91 +31,10 @@ object TranslUtils {
     const val TRANSL_FILE_NAME_FORMAT = "translation_%d_%s_%s.json"
     const val TRANSL_AVAILABLE_DOWNLOADS_FILE_NAME = "available_downloads.json"
 
-    const val TRANSL_SLUG_EN_SAHIH_INTERNATIONAL = "en_101_sahih-international"
-    const val TRANSL_SLUG_EN_THE_CLEAR_QURAN = "en_102_the-clear-quran"
-    const val TRANSL_SLUG_UR_JUNAGARHI = "ur_201_junagarhi"
-
     private const val TRANSL_TRANSLITERATION_SLUG_PART = "transliteration"
-
-    const val TRANSL_SLUG_DEFAULT = TRANSL_SLUG_EN_SAHIH_INTERNATIONAL
     const val TRANSL_MAX_SELECTION_LIMIT = 6
 
-    private data class PrebuiltSpec(
-        val slug: String,
-        val manifestPath: String,
-        val defaultLangCode: String,
-        val defaultLangName: String,
-        val defaultDownloadPath: String,
-    )
-
-    private val prebuiltSpecs = listOf(
-        PrebuiltSpec(
-            slug = TRANSL_SLUG_EN_SAHIH_INTERNATIONAL,
-            manifestPath = "prebuilt_translations/en_saheeh_v1_1_1/manifest.json",
-            defaultLangCode = "en",
-            defaultLangName = "English",
-            defaultDownloadPath = "prebuilt_translations/en_saheeh_v1_1_1/en_saheeh_v1_1_1.json",
-        ),
-        PrebuiltSpec(
-            slug = TRANSL_SLUG_EN_THE_CLEAR_QURAN,
-            manifestPath = "prebuilt_translations/en_the_clear_quran/manifest.json",
-            defaultLangCode = "en",
-            defaultLangName = "English",
-            defaultDownloadPath = "prebuilt_translations/en_the_clear_quran/en_the_clear_quran.json",
-        ),
-        PrebuiltSpec(
-            slug = TRANSL_SLUG_UR_JUNAGARHI,
-            manifestPath = "prebuilt_translations/ur_junagarhi/manifest.json",
-            defaultLangCode = "ur",
-            defaultLangName = "Urdu",
-            defaultDownloadPath = "prebuilt_translations/ur_junagarhi/ur_junagarhi.json",
-        ),
-    )
-
-    fun defaultTranslationSlugs(): HashSet<String> = hashSetOf(TRANSL_SLUG_DEFAULT)
-
-    fun preBuiltTranslBooksInfo(context: Context): List<TranslationBookInfoModel> {
-        return prebuiltSpecs.map { createPrebuiltTranslBookInfo(context, it) }
-    }
-
-    private fun createPrebuiltTranslBookInfo(
-        context: Context,
-        spec: PrebuiltSpec,
-    ): TranslationBookInfoModel {
-        val model = TranslationBookInfoModel(spec.slug)
-        val manifest = readPrebuiltManifest(context, spec.manifestPath)
-        model.langCode = manifest?.optString("langCode").orEmpty().ifBlank { spec.defaultLangCode }
-        model.langName = manifest?.optString("langName").orEmpty().ifBlank { spec.defaultLangName }
-        model.bookName = manifest?.optString("book").orEmpty()
-        model.authorName = manifest?.optString("author").orEmpty()
-        model.displayName = manifest?.optString("displayName").orEmpty().ifBlank { model.bookName }
-        model.downloadPath =
-            manifest?.optString("downloadPath").orEmpty().ifBlank { spec.defaultDownloadPath }
-        model.version = manifest?.optLong("version", 1L) ?: 1L
-        model.lastUpdated = model.version
-        return model
-    }
-
-    private fun readPrebuiltManifest(context: Context, path: String): JSONObject? {
-        return runCatching {
-            val raw = StringUtils.readInputStream(context.assets.open(path))
-            JSONObject(raw)
-        }.onFailure {
-            Log.saveError(it, "TranslUtils.readPrebuiltManifest")
-        }.getOrNull()
-    }
-
-    fun getPrebuiltTranslInfoPath(slug: String): String? {
-        return prebuiltSpecs.firstOrNull { it.slug == slug }?.manifestPath
-    }
-
-    fun getPrebuiltTranslPath(slug: String): String? {
-        return prebuiltSpecs.firstOrNull { it.slug == slug }?.defaultDownloadPath
-    }
-
-    fun isPrebuilt(slug: String): Boolean {
-        return prebuiltSpecs.any { it.slug == slug }
-    }
+    fun defaultTranslationSlugs(): HashSet<String> = hashSetOf()
 
     fun isUrdu(slug: String): Boolean {
         val parts = slug.split('_', '-')
@@ -214,7 +133,6 @@ object TranslUtils {
         val jsonObject = JSONObject(json)
 
         val slug = jsonObject.optString("slug", "")
-        if (isPrebuilt(slug)) return null
 
         val id = jsonObject.optInt("id")
         val langCode = jsonObject.optString("langCode", jsonObject.optString("lang-code", ""))

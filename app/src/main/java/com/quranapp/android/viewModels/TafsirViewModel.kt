@@ -13,7 +13,6 @@ import com.quranapp.android.utils.managers.TafsirDownloadManager
 import com.quranapp.android.utils.reader.tafsir.TafsirManager
 import com.quranapp.android.utils.reader.translation.isCustomImportSlug
 import com.quranapp.android.utils.receivers.NetworkStateReceiver
-import com.quranapp.android.utils.sharedPrefs.SPAppActions
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -31,7 +30,12 @@ data class TafsirUiState(
     val downloadStates: Map<String, ResourceDownloadStatus> = emptyMap(),
     val downloadedTafsirKeys: Set<String> = emptySet(),
     val tafsirSelectionChanged: Boolean = false
-)
+) {
+    val isDownloading: Boolean
+        get() = downloadStates.values.any {
+            it is ResourceDownloadStatus.Started || it is ResourceDownloadStatus.InProgress
+        }
+}
 
 
 sealed interface TafsirEvent {
@@ -55,19 +59,11 @@ class TafsirViewModel(application: Application) : AndroidViewModel(application) 
 
     init {
         TafsirDownloadManager.initialize(context)
-        loadDownloadedTafsirKeys()
         observeDownloadStates()
   
         viewModelScope.launch {
             initialTafsirKey = ReaderPreferences.getTafsirId()
-            loadTafsirs(force = SPAppActions.getFetchTafsirsForce(context))
-        }
-    }
-
-    private fun loadDownloadedTafsirKeys() {
-        viewModelScope.launch {
-            val downloadedKeys = withContext(Dispatchers.IO) { readDownloadedKeys() }
-            _uiState.update { it.copy(downloadedTafsirKeys = downloadedKeys) }
+            loadTafsirs(force = NetworkStateReceiver.isNetworkConnected(context))
         }
     }
 
@@ -115,7 +111,8 @@ class TafsirViewModel(application: Application) : AndroidViewModel(application) 
                     val models = TafsirManager.getModels()
 
                     if (!models.isNullOrEmpty()) {
-                        val savedKey = ReaderPreferences.getTafsirId()
+                        val downloadedKeys = withContext(Dispatchers.IO) { readDownloadedKeys() }
+                        val savedKey = ReaderPreferences.getTafsirId()?.takeIf { it in downloadedKeys }
                         val groups = parseAvailableTafsirs(models, savedKey)
                         
                         _uiState.update {
@@ -123,6 +120,7 @@ class TafsirViewModel(application: Application) : AndroidViewModel(application) 
                                 isLoading = false,
                                 tafsirGroups = groups,
                                 selectedTafsirKey = savedKey,
+                                downloadedTafsirKeys = downloadedKeys,
                                 error = null
                             )
                         }
@@ -169,7 +167,7 @@ class TafsirViewModel(application: Application) : AndroidViewModel(application) 
     private fun refreshQuiet() {
         viewModelScope.launch {
             val downloadedKeys = withContext(Dispatchers.IO) { readDownloadedKeys() }
-            val savedKey = ReaderPreferences.getTafsirId()
+            val savedKey = ReaderPreferences.getTafsirId()?.takeIf { it in downloadedKeys }
             val models = TafsirManager.getModels().orEmpty()
            
             _uiState.update {
@@ -203,6 +201,8 @@ class TafsirViewModel(application: Application) : AndroidViewModel(application) 
     }
 
     private fun selectTafsir(key: String) {
+        if (key !in _uiState.value.downloadedTafsirKeys) return
+
         viewModelScope.launch {
             ReaderPreferences.setTafsirId(key)
         }
@@ -226,6 +226,9 @@ class TafsirViewModel(application: Application) : AndroidViewModel(application) 
     }
 
     private fun downloadTafsir(key: String) {
+        val state = _uiState.value
+        if (state.isDownloading || key in state.downloadedTafsirKeys) return
+
         val tafsirInfo = findTafsirByKey(key) ?: return
 
         if (!NetworkStateReceiver.canProceed(context)) {
@@ -258,14 +261,16 @@ class TafsirViewModel(application: Application) : AndroidViewModel(application) 
             }
 
             _uiState.update { state ->
+                val selectedKey = state.selectedTafsirKey.takeUnless { it == key }
                 val groups = if (isCustomImportSlug(key)) {
-                    parseAvailableTafsirs(TafsirManager.getModels().orEmpty(), state.selectedTafsirKey)
+                    parseAvailableTafsirs(TafsirManager.getModels().orEmpty(), selectedKey)
                 } else {
                     state.tafsirGroups
                 }
 
                 state.copy(
                     tafsirGroups = groups,
+                    selectedTafsirKey = selectedKey,
                     downloadedTafsirKeys = state.downloadedTafsirKeys - key,
                 )
             }

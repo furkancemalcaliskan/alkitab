@@ -22,6 +22,7 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Card
@@ -66,6 +67,10 @@ fun TranslationDownloadList(
     onEvent: (TranslationDownloadEvent) -> Unit,
     modifier: Modifier = Modifier,
     contentPadding: PaddingValues = PaddingValues(start = 16.dp, end = 16.dp, top = 16.dp, bottom = 48.dp),
+    installedSlugs: Set<String>,
+    onToggleGroup: (TranslationGroupModel) -> Unit,
+    installedRow: @Composable (TranslModel) -> Unit,
+    header: LazyListScope.() -> Unit = {},
 ) {
     val visibleGroups = remember(groups, searchQuery) {
         translationDownloadVisibleGroups(groups, searchQuery)
@@ -76,11 +81,15 @@ fun TranslationDownloadList(
         contentPadding = contentPadding,
         verticalArrangement = Arrangement.spacedBy(10.dp)
     ) {
+        header()
         items(visibleGroups, key = { it.langCode }) { group ->
             LanguageGroupCard(
                 group = group,
                 downloadStates = downloadStates,
                 onEvent = onEvent,
+                installedSlugs = installedSlugs,
+                onToggleGroup = onToggleGroup,
+                installedRow = installedRow,
             )
         }
 
@@ -110,7 +119,7 @@ fun translationDownloadVisibleGroups(
             pattern.matcher(bookName + authorName + langName).find()
         }
 
-        group.copy(translations = ArrayList(filteredTransls))
+        group.copy(translations = ArrayList(filteredTransls), isExpanded = true)
     }.filter { it.translations.isNotEmpty() }
 }
 
@@ -119,6 +128,9 @@ private fun LanguageGroupCard(
     group: TranslationGroupModel,
     downloadStates: Map<String, ResourceDownloadStatus>,
     onEvent: (TranslationDownloadEvent) -> Unit,
+    installedSlugs: Set<String>,
+    onToggleGroup: (TranslationGroupModel) -> Unit,
+    installedRow: @Composable (TranslModel) -> Unit,
 ) {
     val context = LocalContext.current
     val isAnyDownloading = downloadStates.values.any {
@@ -149,9 +161,7 @@ private fun LanguageGroupCard(
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .clickable(onClick = {
-                        onEvent(TranslationDownloadEvent.ToggleGroup(group.langCode))
-                    })
+                    .clickable { onToggleGroup(group) }
                     .padding(horizontal = 16.dp, vertical = 14.dp),
                 horizontalArrangement = Arrangement.SpaceBetween,
                 verticalAlignment = Alignment.CenterVertically
@@ -213,36 +223,40 @@ private fun LanguageGroupCard(
                         val downloadState =
                             downloadStates[slug] ?: ResourceDownloadStatus.Idle
 
-                        ItemRow(
-                            model = model,
-                            isAnyDownloading = isAnyDownloading,
-                            downloadState = downloadState,
-                            onDownload = {
-                                if (!isAnyDownloading) {
-                                    PeaceDialog.newBuilder(context)
-                                        .setTitle(R.string.strTitleDownloadTranslations)
-                                        .setMessage("${bookInfo.bookName}\n${bookInfo.authorName}")
-                                        .setPositiveButton(R.string.labelDownload) { _, _ ->
-                                            onEvent(TranslationDownloadEvent.DownloadTranslation(slug))
-                                        }
-                                        .setNegativeButton(R.string.strLabelCancel, null)
-                                        .show()
-                                }
-                            },
-                            onCancelDownload = {
-                                PeaceDialog.newBuilder(context)
-                                    .setTitle(R.string.titleCancelDownload)
-                                    .setMessage("${bookInfo.bookName}\n${bookInfo.authorName}")
-                                    .setPositiveButton(
-                                        R.string.yesCancelDownload,
-                                        ColorUtils.DANGER
-                                    ) { _, _ ->
-                                        onEvent(TranslationDownloadEvent.CancelDownload(slug))
+                        if (slug in installedSlugs) {
+                            installedRow(model)
+                        } else {
+                            ItemRow(
+                                model = model,
+                                isAnyDownloading = isAnyDownloading,
+                                downloadState = downloadState,
+                                onDownload = {
+                                    if (!isAnyDownloading) {
+                                        PeaceDialog.newBuilder(context)
+                                            .setTitle(R.string.strTitleDownloadTranslations)
+                                            .setMessage("${bookInfo.bookName}\n${bookInfo.authorName}")
+                                            .setPositiveButton(R.string.labelDownload) { _, _ ->
+                                                onEvent(TranslationDownloadEvent.DownloadTranslation(slug))
+                                            }
+                                            .setNegativeButton(R.string.strLabelCancel, null)
+                                            .show()
                                     }
-                                    .setNegativeButton(R.string.noContinueDownload, null)
-                                    .show()
-                            },
-                        )
+                                },
+                                onCancelDownload = {
+                                    PeaceDialog.newBuilder(context)
+                                        .setTitle(R.string.titleCancelDownload)
+                                        .setMessage("${bookInfo.bookName}\n${bookInfo.authorName}")
+                                        .setPositiveButton(
+                                            R.string.yesCancelDownload,
+                                            ColorUtils.DANGER
+                                        ) { _, _ ->
+                                            onEvent(TranslationDownloadEvent.CancelDownload(slug))
+                                        }
+                                        .setNegativeButton(R.string.noContinueDownload, null)
+                                        .show()
+                                },
+                            )
+                        }
 
                         if (index < group.translations.lastIndex) {
                             HorizontalDivider(

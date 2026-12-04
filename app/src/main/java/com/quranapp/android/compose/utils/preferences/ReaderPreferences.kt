@@ -69,7 +69,7 @@ object ReaderPreferences {
     val KEY_TRANSLATIONS =
         PrefKey(
             stringSetPreferencesKey(TranslUtils.KEY_TRANSLATIONS),
-            TranslUtils.defaultTranslationSlugs()
+            emptySet()
         )
 
     val KEY_SCRIPT =
@@ -238,8 +238,6 @@ object ReaderPreferences {
                 }
                 val repairedTranslations = storedTranslations.filterTo(hashSetOf()) {
                     it in availableTranslationSlugs
-                }.ifEmpty {
-                    TranslUtils.defaultTranslationSlugs()
                 }
 
                 if (working != storedScript ||
@@ -348,15 +346,13 @@ object ReaderPreferences {
 
     suspend fun primaryTranslationSlug(): String {
         val saved = getTranslations()
-        return saved.firstOrNull { !TranslUtils.isTransliteration(it) }
-            ?: TranslUtils.TRANSL_SLUG_DEFAULT
+        return saved.firstOrNull { !TranslUtils.isTransliteration(it) }.orEmpty()
     }
 
     @Composable
     fun observePrimaryTranslationSlug(): String {
         val saved = observeTranslations()
-        return saved.firstOrNull { !TranslUtils.isTransliteration(it) }
-            ?: TranslUtils.TRANSL_SLUG_DEFAULT
+        return saved.firstOrNull { !TranslUtils.isTransliteration(it) }.orEmpty()
     }
 
     suspend fun setTranslations(translSlugsSet: Set<String>) {

@@ -79,8 +79,6 @@ class TranslationVersionManager private constructor(context: Context) {
                     val downloaded = repo.getDownloadedBooks()
 
                     for ((slug, bookInfo) in downloaded) {
-                        if (TranslUtils.isPrebuilt(slug)) continue
-
                         val remote = remoteMap[slug] ?: continue
                         if (remote.downloadPath.isBlank()) continue
                         

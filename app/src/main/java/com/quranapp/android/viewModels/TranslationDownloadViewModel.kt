@@ -15,7 +15,6 @@ import com.quranapp.android.utils.Log
 import com.quranapp.android.utils.managers.ResourceDownloadStatus
 import com.quranapp.android.utils.managers.TranslationDownloadManager
 import com.quranapp.android.db.DatabaseProvider
-import com.quranapp.android.repository.TranslationRepository
 import com.quranapp.android.utils.reader.translation.TranslationVersionManager
 import com.quranapp.android.utils.receivers.NetworkStateReceiver
 import com.quranapp.android.utils.sharedPrefs.SPAppActions
@@ -46,7 +45,6 @@ data class TranslationDownloadUiState(
 
 sealed interface TranslationDownloadEvent {
     object Refresh : TranslationDownloadEvent
-    data class ToggleGroup(val langCode: String) : TranslationDownloadEvent
     data class DownloadTranslation(val slug: String) : TranslationDownloadEvent
     data class CancelDownload(val slug: String) : TranslationDownloadEvent
     data class Search(val query: String) : TranslationDownloadEvent
@@ -86,7 +84,6 @@ class TranslationDownloadViewModel(application: Application) : AndroidViewModel(
     fun onEvent(event: TranslationDownloadEvent) {
         when (event) {
             is TranslationDownloadEvent.Refresh -> loadAvailableTranslations(force = true)
-            is TranslationDownloadEvent.ToggleGroup -> toggleGroup(event.langCode)
             is TranslationDownloadEvent.DownloadTranslation -> downloadTranslation(event.slug)
             is TranslationDownloadEvent.CancelDownload -> cancelDownload(event.slug)
             is TranslationDownloadEvent.Search -> _uiState.update { it.copy(searchQuery = event.query) }
@@ -131,12 +128,8 @@ class TranslationDownloadViewModel(application: Application) : AndroidViewModel(
         }
     }
 
-    private suspend fun parseAvailableTranslations(data: String): List<TranslationGroupModel> {
+    private fun parseAvailableTranslations(data: String): List<TranslationGroupModel> {
         val translationGroups = LinkedList<TranslationGroupModel>()
-
-        val downloadedSlugs = DatabaseProvider.getTranslationRepository(application).let { factory ->
-            factory.getDownloadedSlugs()
-        }
 
         val obj = JsonHelper.json.parseToJsonElement(data).jsonObject
         obj["translations"]?.jsonObject?.let { translations ->
@@ -151,8 +144,6 @@ class TranslationDownloadViewModel(application: Application) : AndroidViewModel(
                 val translationItems = ArrayList<TranslModel>()
 
                 for (slug in slugs) {
-                    if (slug in downloadedSlugs) continue
-
                     val model = readTranslInfo(
                         langCode,
                         slug,
@@ -201,23 +192,6 @@ class TranslationDownloadViewModel(application: Application) : AndroidViewModel(
         return TranslModel(bookInfo)
     }
 
-    private fun toggleGroup(langCode: String) {
-        _uiState.update { state ->
-            val updatedGroups = state.groups.map { group ->
-                if (group.langCode == langCode) {
-                    TranslationGroupModel(group.langCode).apply {
-                        langName = group.langName
-                        translations = group.translations
-                        isExpanded = !group.isExpanded
-                    }
-                } else {
-                    group
-                }
-            }
-            state.copy(groups = updatedGroups)
-        }
-    }
-
     private fun downloadTranslation(slug: String) {
         val model = findTranslationBySlug(slug) ?: return
         val bookInfo = model.bookInfo
@@ -254,7 +228,6 @@ class TranslationDownloadViewModel(application: Application) : AndroidViewModel(
         _uiState.update { state ->
             var newState = state
             val newDownloadStates = state.downloadStates.toMutableMap()
-            val newGroups = state.groups.toMutableList()
 
             // Remove completed/cancelled states, keep failed for retry UI
             when (status) {
@@ -292,18 +265,6 @@ class TranslationDownloadViewModel(application: Application) : AndroidViewModel(
                         versionManager.markTranslationUpdated(slug)
                     }
 
-                    // remove from available list
-                    for (group in newGroups) {
-                        val iterator = group.translations.iterator()
-                        while (iterator.hasNext()) {
-                            val t = iterator.next()
-                            if (t.bookInfo.slug == slug) {
-                                iterator.remove()
-                                break
-                            }
-                        }
-                    }
-
                     newState = newState.copy(isAnyDownloadCompleted = true)
                 }
 
@@ -317,8 +278,7 @@ class TranslationDownloadViewModel(application: Application) : AndroidViewModel(
             }
 
             newState.copy(
-                downloadStates = newDownloadStates,
-                groups = newGroups.filterNot { it.translations.isEmpty() }
+                downloadStates = newDownloadStates
             )
         }
     }

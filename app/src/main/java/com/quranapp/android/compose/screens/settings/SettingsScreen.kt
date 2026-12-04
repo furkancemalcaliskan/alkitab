@@ -59,11 +59,14 @@ val LocalSettingsNavController = compositionLocalOf<NavHostController> {
 @Composable
 fun SettingsScreen(intent: Intent?, isNewIntent: Boolean, isTab: Boolean = false) {
     val navController = rememberNavController()
+    val requestedDestination = intent?.getStringExtra(Keys.NAV_DESTINATION)?.let {
+        if (it == SettingRoutes.TRANSLATIONS_DOWNLOAD) SettingRoutes.TRANSLATIONS else it
+    }
 
     LaunchedEffect(intent, isNewIntent) {
         if (!isNewIntent) return@LaunchedEffect
 
-        val startDestination = intent?.getStringExtra(Keys.NAV_DESTINATION)
+        val startDestination = requestedDestination
 
         if (startDestination != null) {
             navController.navigate(startDestination) {
@@ -73,7 +76,7 @@ fun SettingsScreen(intent: Intent?, isNewIntent: Boolean, isTab: Boolean = false
         }
     }
 
-    val startDestination = intent?.getStringExtra(Keys.NAV_DESTINATION)
+    val startDestination = requestedDestination
         ?: SettingRoutes.MAIN.arg(false)
 
     CompositionLocalProvider(LocalSettingsNavController provides navController) {
@@ -98,7 +101,6 @@ fun SettingsScreen(intent: Intent?, isNewIntent: Boolean, isTab: Boolean = false
                 route(SettingRoutes.LANGUAGE) { LanguageSelectionScreen() }
                 route(SettingRoutes.THEME) { SettingsThemeScreen() }
                 route(SettingRoutes.TRANSLATIONS) { TranslationSelectionScreen() }
-                route(SettingRoutes.TRANSLATIONS_DOWNLOAD) { TranslationDownloadScreen() }
                 route(SettingRoutes.TAFSIR) { TafsirSelectionScreen() }
                 route(SettingRoutes.SCRIPT) { ScriptsScreen() }
                 route(SettingRoutes.WWB) { SettingsWbwScreen() }

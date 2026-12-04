@@ -87,7 +87,12 @@ class TranslationViewModel(application: Application) : AndroidViewModel(applicat
         viewModelScope.launch {
             TranslationDownloadManager.observeDownloadsAsFlow().collect { (slug, status) ->
                 val isUpdating = _uiState.value.updatingSlugs.contains(slug)
-                if (!isUpdating) return@collect
+                if (!isUpdating) {
+                    if (status is ResourceDownloadStatus.Completed) {
+                        loadTranslations(silent = true)
+                    }
+                    return@collect
+                }
 
                 when (status) {
                     is ResourceDownloadStatus.Completed -> {
@@ -192,10 +197,6 @@ class TranslationViewModel(application: Application) : AndroidViewModel(applicat
     }
 
     private suspend fun deleteTranslationNow(slug: String) {
-        if (TranslUtils.isPrebuilt(slug)) {
-            return
-        }
-
         var updatedSelectedSlugs: Set<String> = emptySet()
         DatabaseProvider.getTranslationRepository(application).let {
             it.delete(slug)
@@ -224,7 +225,6 @@ class TranslationViewModel(application: Application) : AndroidViewModel(applicat
     }
 
     private fun updateTranslation(slug: String) {
-        if (TranslUtils.isPrebuilt(slug)) return
         if (!_uiState.value.outdatedSlugs.contains(slug)) return
         if (!NetworkStateReceiver.canProceed(context.applicationContext)) return
 

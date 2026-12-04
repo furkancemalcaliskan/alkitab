@@ -5,7 +5,6 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import com.quranapp.android.compose.components.common.AlertCard
 import com.quranapp.android.compose.components.common.AlertType
-import com.quranapp.android.utils.reader.TranslUtils
 import com.quranapp.android.utils.reader.importing.ImportFieldId
 import com.quranapp.android.utils.reader.translation.importLanguages
 import com.quranapp.android.utils.reader.translation.isCustomImportSlug
@@ -41,7 +40,7 @@ fun TranslationImportDetails(
         values[ImportFieldId.BOOK].orEmpty(),
     ) ?: return
 
-    if (slug !in existingSlugs || TranslUtils.isPrebuilt(slug)) return
+    if (slug !in existingSlugs) return
 
     AlertCard(type = AlertType.Warning) {
         Text(

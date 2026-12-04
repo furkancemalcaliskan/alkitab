@@ -25,6 +25,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Card
@@ -55,6 +56,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
@@ -82,6 +84,7 @@ import com.quranapp.android.utils.reader.translation.translationSlug
 import com.quranapp.android.utils.managers.ResourceDownloadStatus
 import com.quranapp.android.utils.univ.MessageUtils
 import com.quranapp.android.viewModels.TafsirEvent
+import com.quranapp.android.viewModels.TafsirUiState
 import com.quranapp.android.viewModels.TafsirViewModel
 
 @Composable
@@ -116,25 +119,11 @@ fun TafsirSelectionScreen() {
             )
         }
     ) {
-        Box(
-            modifier = Modifier
-                .padding(it)
-        ) {
-            when {
-                uiState.isLoading -> LoadingState()
-                uiState.error != null -> ErrorMessageCard(
-                    error = uiState.error!!,
-                    onRetry = { viewModel.onEvent(TafsirEvent.Refresh) }
-                )
-
-                else -> TafsirContent(
-                    groups = uiState.tafsirGroups,
-                    selectedKey = uiState.selectedTafsirKey,
-                    downloadStates = uiState.downloadStates,
-                    downloadedTafsirKeys = uiState.downloadedTafsirKeys
-                )
-            }
-        }
+        TafsirPickerContent(
+            uiState = uiState,
+            onEvent = viewModel::onEvent,
+            modifier = Modifier.padding(it),
+        )
     }
 
     val importFields = remember { tafsirImportFields() }
@@ -165,59 +154,53 @@ fun TafsirSelectionScreen() {
 }
 
 @Composable
-private fun LoadingState() {
-    Box(
-        modifier = Modifier.fillMaxSize(),
-        contentAlignment = Alignment.Center
-    ) {
-        CircularProgressIndicator(
-            color = MaterialTheme.colorScheme.primary,
-            modifier = Modifier.size(36.dp),
-            strokeWidth = 3.dp
-        )
-    }
-}
-
-@Composable
-private fun TafsirContent(
-    groups: List<TafsirGroupModel>,
-    selectedKey: String?,
-    downloadStates: Map<String, ResourceDownloadStatus>,
-    downloadedTafsirKeys: Set<String>
+internal fun TafsirPickerContent(
+    uiState: TafsirUiState,
+    onEvent: (TafsirEvent) -> Unit,
+    modifier: Modifier = Modifier,
 ) {
-    LazyColumn(
-        modifier = Modifier.fillMaxSize(),
-        contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = 16.dp, bottom = 48.dp),
-        verticalArrangement = Arrangement.spacedBy(10.dp)
-    ) {
-        items(groups, key = { it.langCode }) { group ->
-            LanguageGroupCard(
-                group = group,
-                selectedKey = selectedKey,
-                downloadStates = downloadStates,
-                downloadedTafsirKeys = downloadedTafsirKeys
-            )
-        }
+    val error = uiState.error
+    Box(modifier) {
+        when {
+            uiState.isLoading -> Box(
+                modifier = Modifier.fillMaxSize(),
+                contentAlignment = Alignment.Center,
+            ) {
+                CircularProgressIndicator(
+                    color = colorScheme.primary,
+                    modifier = Modifier.size(36.dp),
+                    strokeWidth = 3.dp,
+                )
+            }
 
-        item { Spacer(modifier = Modifier.height(60.dp)) }
+            error != null -> ErrorMessageCard(
+                error = error,
+                onRetry = { onEvent(TafsirEvent.Refresh) },
+                modifier = Modifier.fillMaxSize(),
+            )
+
+            else -> LazyColumn(
+                modifier = Modifier.fillMaxSize(),
+                contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = 16.dp, bottom = 48.dp),
+                verticalArrangement = Arrangement.spacedBy(10.dp),
+            ) {
+                items(uiState.tafsirGroups, key = { it.langCode }) { group ->
+                    LanguageGroupCard(group, uiState, onEvent)
+                }
+
+                item { Spacer(modifier = Modifier.height(60.dp)) }
+            }
+        }
     }
 }
 
 @Composable
 private fun LanguageGroupCard(
     group: TafsirGroupModel,
-    selectedKey: String?,
-    downloadStates: Map<String, ResourceDownloadStatus>,
-    downloadedTafsirKeys: Set<String>
+    uiState: TafsirUiState,
+    onEvent: (TafsirEvent) -> Unit,
 ) {
-    val viewModel = viewModel<TafsirViewModel>()
-    val isAnyDownloading = downloadStates.values.any {
-        it is ResourceDownloadStatus.Started || it is ResourceDownloadStatus.InProgress
-    }
-
-    val hasSelection = remember(group.tafsirs, selectedKey) {
-        group.tafsirs.any { it.key == selectedKey }
-    }
+    val hasSelection = group.tafsirs.any { it.key == uiState.selectedTafsirKey }
 
     val chevronRotation by animateFloatAsState(
         targetValue = if (group.isExpanded) 90f else 0f,
@@ -243,7 +226,7 @@ private fun LanguageGroupCard(
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .clickable(onClick = { viewModel.onEvent(TafsirEvent.ToggleGroup(group.langCode)) })
+                    .clickable(onClick = { onEvent(TafsirEvent.ToggleGroup(group.langCode)) })
                     .padding(horizontal = 16.dp, vertical = 14.dp),
                 horizontalArrangement = Arrangement.SpaceBetween,
                 verticalAlignment = Alignment.CenterVertically
@@ -310,25 +293,7 @@ private fun LanguageGroupCard(
                     )
 
                     group.tafsirs.forEachIndexed { index, tafsir ->
-                        val downloadState =
-                            downloadStates[tafsir.key] ?: ResourceDownloadStatus.Idle
-                        val isDownloaded = downloadedTafsirKeys.contains(tafsir.key)
-
-                        TafsirRow(
-                            tafsir = tafsir,
-                            isSelected = tafsir.key == selectedKey,
-                            isDownloaded = isDownloaded,
-                            isAnyDownloading = isAnyDownloading,
-                            downloadState = downloadState,
-                            onSelect = { viewModel.onEvent(TafsirEvent.SelectTafsir(tafsir.key)) },
-                            onDownload = {
-                                if (!isAnyDownloading) {
-                                    viewModel.onEvent(TafsirEvent.DownloadTafsir(tafsir.key))
-                                }
-                            },
-                            onCancelDownload = { viewModel.onEvent(TafsirEvent.CancelDownload(tafsir.key)) },
-                            onDelete = { viewModel.onEvent(TafsirEvent.DeleteTafsir(tafsir.key)) }
-                        )
+                        TafsirPickerRow(tafsir, uiState, onEvent)
 
                         if (index < group.tafsirs.lastIndex) {
                             HorizontalDivider(
@@ -345,19 +310,18 @@ private fun LanguageGroupCard(
 }
 
 @Composable
-private fun TafsirRow(
+private fun TafsirPickerRow(
     tafsir: TafsirInfoModel,
-    isSelected: Boolean,
-    isDownloaded: Boolean,
-    isAnyDownloading: Boolean,
-    downloadState: ResourceDownloadStatus,
-    onSelect: () -> Unit,
-    onDownload: () -> Unit,
-    onCancelDownload: () -> Unit,
-    onDelete: () -> Unit
+    uiState: TafsirUiState,
+    onEvent: (TafsirEvent) -> Unit,
 ) {
     val context = LocalContext.current
     val appLocale = LocalAppLocale.current
+    val key = tafsir.key
+    val isDownloaded = key in uiState.downloadedTafsirKeys
+    val isSelected = isDownloaded && key == uiState.selectedTafsirKey
+    val canDownload = !uiState.isDownloading
+    val downloadState = uiState.downloadStates[key] ?: ResourceDownloadStatus.Idle
 
     Row(
         modifier = Modifier
@@ -366,10 +330,13 @@ private fun TafsirRow(
     ) {
         Row(
             modifier = Modifier
-                .clickable(
+                .selectable(
+                    selected = isSelected,
+                    enabled = isDownloaded,
+                    role = Role.RadioButton,
                     interactionSource = remember { MutableInteractionSource() },
-                    indication = ripple(color = MaterialTheme.colorScheme.primary),
-                    onClick = onSelect
+                    indication = ripple(color = colorScheme.primary),
+                    onClick = { onEvent(TafsirEvent.SelectTafsir(key)) },
                 )
                 .padding(start = 4.dp, end = 8.dp, top = 6.dp, bottom = 6.dp)
                 .weight(1f),
@@ -377,7 +344,9 @@ private fun TafsirRow(
         ) {
             RadioButton(
                 selected = isSelected,
-                onClick = onSelect,
+                onClick = null,
+                modifier = Modifier.padding(horizontal = 12.dp),
+                enabled = isDownloaded,
                 colors = RadioButtonDefaults.colors(
                     selectedColor = MaterialTheme.colorScheme.primary,
                     unselectedColor = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.6f)
@@ -499,7 +468,7 @@ private fun TafsirRow(
                                         R.string.yesCancelDownload,
                                         ColorUtils.DANGER
                                     ) { _, _ ->
-                                        onCancelDownload()
+                                        onEvent(TafsirEvent.CancelDownload(key))
                                     }
                                     .setNegativeButton(R.string.noContinueDownload, null)
                                     .show()
@@ -519,7 +488,8 @@ private fun TafsirRow(
                 is ResourceDownloadStatus.Failed -> {
                     // Retry button
                     IconButton(
-                        onClick = onDownload,
+                        onClick = { onEvent(TafsirEvent.DownloadTafsir(key)) },
+                        enabled = canDownload,
                         modifier = Modifier.size(40.dp)
                     ) {
                         Icon(
@@ -545,7 +515,7 @@ private fun TafsirRow(
                                     btn = context.getString(R.string.strLabelDelete),
                                     btnColor = ColorUtils.DANGER,
                                     action = {
-                                        onDelete()
+                                        onEvent(TafsirEvent.DeleteTafsir(key))
                                     }
                                 )
                             },
@@ -560,15 +530,15 @@ private fun TafsirRow(
                         }
                     } else {
                         IconButton(
-                            onClick = onDownload,
+                            onClick = { onEvent(TafsirEvent.DownloadTafsir(key)) },
                             modifier = Modifier.size(40.dp),
-                            enabled = !isAnyDownloading
+                            enabled = canDownload
                         ) {
                             Icon(
                                 painter = painterResource(R.drawable.dr_icon_download),
                                 contentDescription = stringResource(R.string.labelDownload),
-                                tint = if (isAnyDownloading) colorScheme.onSurfaceVariant.copy(alpha = 0.3f)
-                                else colorScheme.onSurfaceVariant,
+                                tint = if (canDownload) colorScheme.onSurfaceVariant
+                                else colorScheme.onSurfaceVariant.copy(alpha = 0.3f),
                                 modifier = Modifier.size(20.dp)
                             )
                         }

@@ -7,7 +7,6 @@ import com.quranapp.android.search.SearchIndexScheduler
 import com.quranapp.android.utils.Log
 import com.quranapp.android.utils.quran.QuranConstants
 import com.quranapp.android.utils.quran.QuranMeta
-import com.quranapp.android.utils.reader.TranslUtils
 import com.quranapp.android.db.DatabaseProvider
 import com.quranapp.android.utils.reader.importing.ImportException
 import com.quranapp.android.utils.reader.importing.ImportFailure
@@ -23,10 +22,6 @@ object CustomTranslationImporter {
 
     suspend fun import(context: Context, manifest: ImportManifest, uri: Uri) {
         try {
-            if (TranslUtils.isPrebuilt(manifest.slug)) {
-                throw ImportException(ImportFailure.RESERVED)
-            }
-
             val text = readImportText(context, uri)
             val root = try {
                 JSONObject(text)

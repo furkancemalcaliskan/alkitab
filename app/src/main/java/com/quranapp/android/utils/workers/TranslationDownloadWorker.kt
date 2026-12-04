@@ -149,7 +149,7 @@ class TranslationDownloadWorker(
         val activityIntent = Intent(ctx, ActivitySettings::class.java).apply {
             putExtra(
                 Keys.NAV_DESTINATION,
-                SettingRoutes.TRANSLATIONS_DOWNLOAD
+                SettingRoutes.TRANSLATIONS
             )
         }
         val pendingIntent = PendingIntent.getActivity(
