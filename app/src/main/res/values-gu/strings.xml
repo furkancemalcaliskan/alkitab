@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <string name="about_source_code">સ્રોત કોડ</string>
     <string name="strTitleAppVersion">એપ્લિકેશન સંસ્કરણ</string>
     <string name="strLabelClose">બંધ</string>
     <string name="strLabelGotIt">જાણ્યું</string>

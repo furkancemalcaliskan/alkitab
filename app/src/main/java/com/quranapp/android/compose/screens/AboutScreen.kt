@@ -23,7 +23,6 @@ import com.quranapp.android.R
 import com.quranapp.android.api.ApiConfig
 import com.quranapp.android.compose.components.common.AppBar
 import com.quranapp.android.compose.components.common.ListItem
-import com.quranapp.android.utils.app.InfoUtils
 import com.quranapp.android.utils.extensions.copyToClipboard
 import com.quranapp.android.utils.univ.MessageUtils
 
@@ -35,34 +34,9 @@ private data class AboutItem(
 
 private val items = listOf(
     AboutItem(
-        R.drawable.dr_icon_info,
-        R.string.strTitleAboutUs,
-        onClick = { InfoUtils.openAbout(it) }
-    ),
-    AboutItem(
-        R.drawable.dr_icon_bug,
-        R.string.strTitleSendFeedback,
-        onClick = { InfoUtils.openFeedbackPage(it) }
-    ),
-    AboutItem(
-        R.drawable.dr_icon_help,
-        R.string.strTitleHelpSupport,
-        onClick = { InfoUtils.openHelp(it) }
-    ),
-    AboutItem(
-        R.drawable.dr_icon_privacy_policy,
-        R.string.strTitlePrivacyPolicy,
-        onClick = { InfoUtils.openPrivacyPolicy(it) }
-    ),
-    AboutItem(
         R.drawable.icon_github_2,
-        R.string.github,
+        R.string.about_source_code,
         onClick = { AppBridge.newOpener(it).browseLink(ApiConfig.GITHUB_REPOSITORY_URL) }
-    ),
-    AboutItem(
-        R.drawable.icon_discord,
-        R.string.discord,
-        onClick = { InfoUtils.openDiscord(it) }
     ),
 )
 

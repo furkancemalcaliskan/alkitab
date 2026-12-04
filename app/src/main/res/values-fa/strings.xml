@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <string name="about_source_code">کد منبع</string>
     <string name="strLabelVerseWithChapNameWithBar" formatted="false">سوره %1$s │ آیه %2$d</string>
     <string name="strTitleFootnotes">پانویسها و منابع</string>
     <string name="strTitleAppVersion">نسخهٔ برنامه</string>

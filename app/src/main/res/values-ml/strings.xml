@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <string name="about_source_code">സോഴ്‌സ് കോഡ്</string>
     <string name="strLabelTop">മുകളിൽ</string>
     <string name="strTitleAppVersion">അപ്ലിക്കേഷൻ പതിപ്പ്</string>
     <string name="strLabelRemove">നീക്കം ചെയ്യുക</string>

@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <string name="about_source_code">Quellcode</string>
     <string name="strTitleAppVersion">App Version</string>
     <string name="strLabelApply">Hinzufügen</string>
     <string name="strLabelRemove">Entfernen</string>

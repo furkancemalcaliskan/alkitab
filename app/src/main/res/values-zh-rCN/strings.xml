@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <string name="about_source_code">源代码</string>
     <string name="strTitleAppVersion">应用版本</string>
     <string name="strMsgShareApp" formatted="false">QuranApp 是一款免费开源的应用程序，用于阅读与探索带有译文的《古兰经》。该应用程序界面简洁美观，功能丰富，包括经注、朗诵、提醒等等。\n\n立即下载：\n%s</string>
     <string name="strLabelClose">关闭</string>

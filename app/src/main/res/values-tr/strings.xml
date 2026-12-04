@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <string name="about_source_code">Kaynak kodu</string>
     <string name="strLabelRemove">Kaldır</string>
     <string name="strLabelGotIt">Anladım</string>
     <string name="strLabelDelete">Sil</string>

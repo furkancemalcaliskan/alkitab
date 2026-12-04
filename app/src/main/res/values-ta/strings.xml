@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <string name="about_source_code">மூலக் குறியீடு</string>
     <string name="labelPreviousTafsir">முந்தைய தஃப்சிர்</string>
     <string name="labelNextTafsir">அடுத்த தஃப்சிர்</string>
     <string name="strLabelSurah" formatted="false">சூரா %s</string>

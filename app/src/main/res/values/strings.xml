@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="settings_alkitab_section" translatable="false">Al-Kitab</string>
+    <string name="about_source_code">Source code</string>
     <string name="strTitleAppVersion">App version</string>
     <string name="strMsgShareApp" formatted="false">QuranApp is a free and open-source app to read and explore the Noble Qur\'an with translations. This app has a nice and clean interface with features like tafsir, recitation, reminder and many more. \n\nDOWNLOAD NOW:\n%s</string>
     <string name="strTitleDownloadSunnahApp">Download SunnahApp</string>

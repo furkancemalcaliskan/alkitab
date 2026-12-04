@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <string name="about_source_code">Codice sorgente</string>
     <string name="strLabelClose">Chiudi</string>
     <string name="strLabelGotIt">Fatto</string>
     <string name="strLabelCancel">Annulla</string>

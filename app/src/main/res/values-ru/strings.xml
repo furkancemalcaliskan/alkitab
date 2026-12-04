@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <string name="about_source_code">Исходный код</string>
     <string name="strTitleAppVersion">Версия приложения</string>
     <string name="strMsgShareApp" formatted="false">QuranApp – бесплатное open-source приложение для чтения и изучения Священного Корана с переводами. Приложение имеет удобный и чистый интерфейс с такими функциями, как толкование, декламация, напоминания и многое другое.
 \n

@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <string name="about_source_code">سورس کوڈ</string>
     <string name="strTitleAppVersion">ایپ ورژن</string>
     <string name="strLabelClose">بند کریں</string>
     <string name="strLabelGotIt">سمجھ گیے</string>

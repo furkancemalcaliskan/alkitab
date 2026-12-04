@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <string name="about_source_code">الشيفرة المصدرية</string>
     <string name="strTitleHolyQuran">القرآن الكريم</string>
     <string name="strTitleQuran">القرآن</string>
     <string name="strTitleMadani">مدنية</string>

@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <string name="about_source_code">Código-fonte</string>
     <string name="strTitleAppVersion">Versão do aplicativo</string>
     <string name="strLabelClose">Fechar</string>
     <string name="strLabelCancel">Cancelar</string>

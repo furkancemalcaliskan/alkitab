@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <string name="about_source_code">সোর্স কোড</string>
     <string name="strLabelSurah" formatted="false">সূরা %s দেখুন</string>
     <string name="strLabelGotIt">বুঝেছি</string>
     <string name="strLabelEdit">এডিট করুন</string>

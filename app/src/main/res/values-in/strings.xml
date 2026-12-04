@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <string name="about_source_code">Kode sumber</string>
     <string name="strLabelThemeLight">Terang</string>
     <string name="strLabelNext">Berikutnya</string>
     <string name="strLabelGotIt">Mengerti</string>

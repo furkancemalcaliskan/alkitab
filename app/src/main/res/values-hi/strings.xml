@@ -2,6 +2,7 @@
 <!--
   ~ (c) Faisal Khan. Created on 24/10/2021.
   --><resources>
+    <string name="about_source_code">स्रोत कोड</string>
     <string name="strTitleAppVersion">ऐप संस्करण</string>
     <string name="strLabelClose">बंद करें</string>
     <string name="strLabelGotIt">समझ गए</string>

@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <string name="about_source_code">Code source</string>
     <string name="strTitleAppVersion">Version de l\'application</string>
     <string name="strLabelClose">Fermer</string>
     <string name="strLabelGotIt">J\'ai compris</string>

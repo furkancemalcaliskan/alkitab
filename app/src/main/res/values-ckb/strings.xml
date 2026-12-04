@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <string name="about_source_code">کۆدی سەرچاوە</string>
     <string name="strTitleVerseRecitation">خوێندنەوەی ئایەت</string>
     <string name="strTitleReadVerseRange" formatted="false">خوێندنەوەی ئایەتەکانی %1$d - %2$d</string>
     <string name="strTitleGotoVerseNo" formatted="false">چوون بۆ ئایەتی %d</string>

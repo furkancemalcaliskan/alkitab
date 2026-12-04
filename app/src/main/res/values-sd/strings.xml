@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="strMsgShareApp" formatted="false">قرآن ايپ هڪ مفت ۽ اوپن سورس ايپ آهي جيڪا ترجمي سان گڏ قرآن پاڪ پڙهڻ ۽ ڳولڻ جي لاءِ آهي. هن ايپ ۾ هڪ بهترين ۽ صاف انٽرفيس آهي جنهن ۾ تفسير، تلاوت، ياد ڏياريندڙ ۽ ٻيون ڪيتريون ئي خاصيتون آهن.\n\nهاڻي ئي ڊائون لوڊ ڪريو:\n%s</string>
+    <string name="about_source_code">ماخذ ڪوڊ</string>
     <string name="labelPreviousTafsir">پوئين تفسير</string>
     <string name="strLabelVerseSerial" formatted="false">%1$d:%2$d</string>
     <string name="appLogs">ايپ لاگ</string>
