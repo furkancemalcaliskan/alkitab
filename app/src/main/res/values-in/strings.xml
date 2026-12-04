@@ -1,11 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="about_source_code">Kode sumber</string>
     <string name="strLabelThemeLight">Terang</string>
     <string name="strLabelNext">Berikutnya</string>
     <string name="strLabelGotIt">Mengerti</string>
     <string name="strLabelCancel">Batal</string>
     <string name="strTitleAppVersion">Versi aplikasi</string>
+    <string name="about_source_code">Kode sumber</string>
     <string name="strLabelClose">Tutup</string>
     <string name="strLabelApply">Terapkan</string>
     <string name="strLabelRemove">Hapus</string>
@@ -35,7 +35,6 @@
     <string name="strLabelVersesWithColon" formatted="false">Ayat : %1$d–%2$d</string>
     <string name="strLabelVerseWithChapNo" formatted="false">Ayat %1$d:%2$d</string>
     <string name="strLabelVerseWithChapNameAndNo" formatted="false">Surah %1$s %2$d: Ayat %3$d</string>
-    <string name="strLabelVerseWithChapNameWithBar" formatted="false">Surah %1$s │ Ayat %2$d</string>
     <string name="strTitleHolyQuran">Kitab suci Al Quran</string>
     <string name="strTitleQuran">Al Quran</string>
     <string name="strTitleMakki">Makkiyah</string>
@@ -44,23 +43,15 @@
     <string name="strTitleVerseOptions">Pilihan ayat</string>
     <string name="strTitleVerseRecitation">Pelafalan Ayat</string>
     <string name="strTitleReaderVerseInformation" formatted="false">Surat %1$s : %2$d</string>
-    <string name="strTitleGotoVerseNo" formatted="false">Pergi ke ayat %d</string>
-    <string name="strTitleReadVerseRange" formatted="false">Baca Ayat %1$d - %2$d</string>
     <string name="strTitleReaderTextSizeArabic">Ukuran teks Bahasa Arab</string>
     <string name="strTitleReaderTextSizeTransl">Ukuran teks terjemahan</string>
     <string name="strTitleSettings">Pengaturan</string>
-    <string name="strTitleBookmark">Penanda Buku</string>
-    <string name="strTitleHelpSupport">Bantu &amp; Dukung</string>
     <string name="strTitleAboutUs">Tentang Kami</string>
     <string name="strTitleBookmarks">Bookmark</string>
-    <string name="strTitleShareApp">Berbagi Aplikasi</string>
     <string name="strTitleAddNote">Tambahkan catatan</string>
     <string name="strTitleNote">Catatan</string>
-    <string name="strTitleRateApp">Beri Rating</string>
     <string name="strTitleFilters">Filter</string>
-    <string name="strTitleMenu">Menu</string>
     <string name="strTitleTafsir">Tafsir</string>
-    <string name="strTitleAboutSurah">Tentang Surah</string>
     <string name="strTitleTranslations">Terjemahan</string>
     <string name="strTitleDownloadTranslations">Unduh</string>
     <string name="strTitleSelectReciter">Pilih Pembaca</string>
@@ -68,47 +59,35 @@
     <string name="strTitleBookmarkDeleteAll">Hapus semua bookmark\?</string>
     <string name="strTitleBookmarkDeleteCount" formatted="false">Hapus bookmark %d \?</string>
     <string name="strTitleShareVerse">Bagikan Ayat</string>
-    <string name="strTitleProphets">Nabi dan Rasul</string>
-    <string name="strTitleFeaturedProphets">Nabi dan Rasul dalam Al Quran</string>
     <string name="strLabelPageNo" formatted="false">Halaman %d</string>
     <string name="strLabelJuzNo" formatted="false">Bagian %d</string>
     <string name="strLabelVerseNoWithColon" formatted="false">Ayat : %d</string>
     <string name="strTitleFootnotes">Catatan Kaki</string>
-    <string name="strTitleSendFeedback">Beri Umpan Balik</string>
-    <string name="strTitleFeaturedQuran">Bacaan Unggulan</string>
     <string name="strTitleTranslDelete">Hapus terjemahan\?</string>
     <string name="strTitleVOTD">Ayat Hari Ini</string>
-    <string name="strTitlePrivacyPolicy">Kebijakan Privasi</string>
     <string name="strTitleFailed">Gagal</string>
     <string name="strTitleSuccess">Berhasil</string>
-    <string name="strChapInfoSeeMore">Lihat info selengkapnya ›</string>
-    <string name="strTitleChapInfoJuzNo">Nomor Juz</string>
     <string name="verses">Ayat</string>
     <string name="strTitleChapInfoPages">Halaman</string>
-    <string name="strMsgChapInfoFailedLoad">Gagal memuat informasi surah. Silakan coba lagi nanti.</string>
     <string name="strTitleAppSettings">Pengaturan Aplikasi</string>
     <string name="strTitleReaderSettings">Pengaturan Pembaca</string>
     <string name="strTitleAppLanguage">Bahasa</string>
     <string name="strTitleTheme">Tema</string>
     <string name="strTitleNoInternet">Tidak ada internet</string>
     <string name="strLabelPlay">Putar</string>
-    <string name="strLabelRemoveBookmark">Hapus Bookmark</string>
     <string name="strLabelShare">Bagikan</string>
     <string name="strLabelReport">Laporkan</string>
     <string name="strLabelSelectedCount" formatted="false">%d dipilih</string>
     <string name="strLabelSelectVerse">Pilih Ayat</string>
     <string name="strLabelVerseRange">Rentang ayat</string>
     <string name="strLabelSelectTranslations">Pilih terjemahan</string>
-    <string name="strLabelSelectTranslation">Pilih terjemahan</string>
     <string name="strLabelWhatsappStyling">Gaya Whatsapp</string>
     <string name="strLabelIncludeArabic">Sertakan Bahasa Arab</string>
     <string name="strLabelIncludeFootnotes">Sertakan catatan kaki</string>
     <string name="includeBookmarkNote">Sertakan catatan bookmark (jika ada)</string>
-    <string name="strLabelQuickLinks">Tautan cepat</string>
     <string name="strLabelLater">Nanti</string>
     <string name="strHintSearchQuran">Ketik kata kunci (contoh: \"Kehidupan\")</string>
     <string name="strHintSearch">Pencarian</string>
-    <string name="strHintSearchProphet">Cari Nabi</string>
     <string name="strHintSearchChapter">Cari surah</string>
     <string name="strHintFromVerse">Dari ayat</string>
     <string name="strHintToVerse">Ke ayat</string>
@@ -124,19 +103,16 @@
     <string name="strMsgBookmarkRemoveFailed">Ayat gagal dihapus dari Bookmark</string>
     <string name="continue_reading_2">Lanjutkan membaca »</string>
     <string name="strLabelOrder">Urutan</string>
-    <string name="strLabelMoreTranslations" formatted="false">+%d lebih banyak terjemahan</string>
-    <string name="strLabelBookmark">Bookmark</string>
+    <string name="strLabelBookmark">Markah</string>
     <string name="strLabelVerseSerial" formatted="false">%1$d:%2$d</string>
     <string name="strLabelVerseSerialWithChapter" formatted="false">%1$s %2$d:%3$d</string>
-    <string name="strLabelFeatureQuranMiniInfo" formatted="false">Surah No. %1$d │ Ayat %2$d–%3$d</string>
     <string name="strTitleReaderJuz">Juz</string>
-    <string name="strTitleChapInfoRevOrder">Urutan Wahyu</string>
     <string name="strLabelOn">Hidup</string>
     <string name="strTitleReaderChapters">Surah</string>
     <string name="strTitleChapInfoChapterNo">Nomor Surah</string>
     <string name="strTitleChapInfoRukus">Tanda ruku\'</string>
     <string name="strTitleChapInfoRevType">Jenis Wahyu</string>
-    <string name="strLabelPause">Pause</string>
+    <string name="strLabelPause">Jeda</string>
     <string name="strLabelCurrentVerse">Ayat saat ini</string>
     <string name="strMsgBookmarkDeleteSelected">Bookmark yang dipilih akan dihapus.</string>
     <string name="strMsgBookmarkNoItems">Tidak ada bookmark</string>
@@ -144,45 +120,26 @@
     <string name="strMsgReadShowupHere">Histori bacaan Anda akan muncul disini.</string>
     <string name="strMsgBookmarkDate" formatted="false">%1$s di %2$s</string>
     <string name="strMsgReadHistoryDeleteAll">Semua histori bacaan akan dihapus.</string>
-    <string name="strMsgSearchMultResultsFound" formatted="false">Total hasil ditemukan dalam %1$s: %2$d</string>
-    <string name="strMsgHistoryRemoved" formatted="false">\"%s\" dihapus dari histori</string>
-    <string name="strMsgHistoryRemove">Hapus histori ini\?</string>
     <string name="strMsgBookmarkDateToday" formatted="false">Hari ini di %s</string>
-    <string name="strMsgSearchNoResultsFound">Hasil tidak ditemukan. Mohon cek filter pencarian atau cari di terjemahan lain.</string>
-    <string name="strMsgSearchNoResultsFoundIn" formatted="false">Hasil tidak ditemukan dalam %s. Mohon cek filter pencarian atau cari di terjemahan lain.</string>
-    <string name="strMsgSearchOneResultFoundIn" formatted="false">Hanya satu hasil ditemukan dalam %s</string>
-    <string name="strMsgSearchWordPart">Cari bagian kata</string>
     <string name="strMsgSearchNoResultsFoundAbsolute">Hasil tidak ditemukan. Mohon cek filter pencarian.</string>
-    <string name="strMsgSearchWordPartExample">Contoh : \'manusia\' dalam \'umat manusia\'</string>
     <string name="strMsgEnterValidRange">Mohon masukkan rentang ayat yang valid</string>
     <string name="strMsgShareRange" formatted="false">Ketik rentangan ayat diantara %1$d–%2$d</string>
     <string name="strMsgTranslDownloaded" formatted="false">Terunduh: \"%s\".</string>
     <string name="strMsgTranslFailedToDownload" formatted="false">Gagal mengunduh \"%s\".</string>
-    <string name="strMsgTranslNoneSelected">Tidak ada terjemahan yang dipilih. Pergi ke pengaturan untuk menemukan terjemahan.</string>
     <string name="strMsgTranslSelectionLimit" formatted="false">%d maksimum terjemahan yang bisa dipilih. Mohon batalkan satu pilihan sebelum memilih yang lain untuk menghindari kehilangan performa.</string>
     <string name="strDescGoBack">Kembali</string>
-    <string name="strDescAddToBookmarks">Tambahkan ke bookmark</string>
-    <string name="strDescClose">Tutup</string>
     <string name="strDescVerseNoWithChapter" formatted="false">Surah %1$s, ayat %2$d.</string>
     <string name="strMsgSomethingWrong">Terjadi kesalahan!</string>
     <string name="strMsgNoInternetLong">Tidak ada koneksi internet. Pastikan Wi-Fi dan data seluler anda hidup, dan coba kembali.</string>
     <string name="strMsgNoInternet">Mohon periksa koneksi internet anda.</string>
-    <string name="strLabelNavHome">Beranda</string>
-    <string name="strMsgCouldNotOpenPage">Tidak dapat memuat halaman.</string>
     <string name="strMsgTryLater">Mohon coba lagi nanti.</string>
     <string name="strTextPleaseWait">Mohon tunggu…</string>
     <string name="strLabelNavSearch">Pencarian</string>
     <string name="library">Pustaka</string>
-    <string name="strTitleOops">Ups!</string>
     <string name="strTitleInfo">Informasi!</string>
-    <string name="strAyatulKursi">Ayat Kursi</string>
     <string name="strMsgUpdateAvailable">PEMBARUAN TERSEDIA! Tolong perbarui aplikasi untuk mendapatkan fitur terbaru.</string>
     <string name="strMsgUpdateAvailable4Dialog">PEMBARUAN TERSEDIA!\nTolong perbarui aplikasi.</string>
     <string name="strMsgUpdateAvailable2Continue">PEMBARUAN DIPERLUKAN!\nTolong perbarui aplikasi untuk melanjutkan.</string>
-    <string name="strLabelAllChapters">Semua Surah</string>
-    <string name="strMsgReferenceFoundPlaces" formatted="false">Menemukan ayat yang sesuai %1$s dengan total %2$d lokasi.</string>
-    <string name="strMsgReferenceInQuran" formatted="false">%s di Al Quran</string>
-    <string name="strMsgReferenceDuas">Mengumpulkan doa-doa dari Al Quran.</string>
     <string name="strMsgReadHistoryNoItems">Tidak ada histori bacaan</string>
     <string name="strMsgBookmarkDeleteAll">Semua bookmark akan dihapus.</string>
     <string name="strTitleRecitations">Murattal</string>
@@ -204,7 +161,6 @@
 \nSumber daya yang bisa dibersihkan:</string>
     <string name="recitationCanBeFreedUp" formatted="false">%1$d file murattal yang tersimpan %2$d qori murattal bisa dibersihkan.</string>
     <string name="translationCanBeFreedUp" formatted="false">%d terjemahan yang terunduh bisa dibersihkan.</string>
-    <string name="msgVerseReminderNotifPermission">Izin notifikasi diperlukan untuk mengaktifkan pengingat ayat.</string>
     <string name="pasteCrashLogGithubIssue">Log kerusakan telah disalin ke clipboard. Silakan tempelkan di permasalahan GitHub.</string>
     <string name="createIssue">Buat permasalahan</string>
     <string name="copiedToClipboard">Disalin ke papan klip.</string>
@@ -216,13 +172,11 @@
     <string name="titleRecitationCleanup">Hapus Murattal\?</string>
     <string name="strPreviewTextTransl">Dengan nama Allah Yang Maha Pengasih, Maha Penyayang</string>
     <string name="msgScriptCleanup" formatted="false">%s cetakan dan seluruh font yang tersimpan akan dihapus. Anda perlu mengunduh ulang untuk menggunakannya kembali.</string>
-    <string name="nFiles" formatted="false">%d file</string>
     <string name="nScriptsAndFonts" formatted="false">%1$d cetakan dan %2$d font</string>
     <string name="nothingToCleanup">Tidak ada yang perlu dibersihkan.</string>
     <string name="inPlaces">dalam %s</string>
     <string name="inPlacesMore">di %1$s dan %2$d lainnya</string>
     <string name="onboardDescTheme">Anda selalu dapat mengubahnya nanti.</string>
-    <string name="strTitleReadTafsirOfVerse" formatted="false">Baca tafsir ayat ke%d</string>
     <string name="strTitleSelectTafsir">Pilih tafsir</string>
     <string name="onboardDescTranslations">Anda selalu dapat mengubahnya nanti. Anda dapat mengunduh banyak terjemahan lainnya dari pengaturan.</string>
     <string name="noFootnotesForThisVerse">Tidak ada catatan kaki untuk ayat ini.</string>
@@ -249,12 +203,7 @@
     <string name="msgChapterAddedToFavourites">Surah telah ditambah ke favorit.</string>
     <string name="labelNextTafsir">Tafsir selanjutnya</string>
     <string name="labelPreviousTafsir">Tafsir sebelumnya</string>
-    <string name="strMsgShareApp" formatted="false">QuranApp adalah aplikasi sumber terbuka dan gratis untuk membaca dan menjelajahi Al Quran dengan terjemahan. Aplikasi ini memiliki antarmuka yang bagus dan bersih dengan fitur-fitur seperti tafsir, murattal, pengingat, dan banyak lagi. \n \nUNDUH SEKARANG: \n%s</string>
-    <string name="titleEtiquetteVerses">Adab dalam Al Quran</string>
-    <string name="strMsgDuaOf" formatted="false">Dua dari %s</string>
     <string name="msgClearSearchHistory">Hapus riwayat pencarian</string>
-    <string name="titleResourceDownloadSource">Sumber unduhan materi</string>
-    <string name="msgResourceDownloadSource">Gunakan opsi ini untuk mengunduh data Al Quran dari sumber lain jika sumber yang satu tidak berfungsi</string>
     <string name="msgClearReadHistory">Hapus riwayat bacaan</string>
     <string name="titleArabicTextToggle">Tampilkan Teks Ayat Arab</string>
     <string name="msgArabicTextToggle">Menonaktifkan fitur ini akan menyembunyikan teks ayat Arab di seluruh aplikasi.</string>
@@ -269,7 +218,7 @@
     <string name="msgExportSuccess">Sukses mengekspor</string>
     <string name="autoBackup">Cadangan otomatis</string>
     <string name="autoBackupDetails">Markah, koleksi, dan pengaturan disimpan ke file yang Anda pilih. File itu diperbarui sekitar sekali sehari.</string>
-    <string name="labelBackupFile">File</string>
+    <string name="labelBackupFile">Berkas</string>
     <string name="labelBackupSchedule">Seberapa sering</string>
     <string name="autoBackupSchedule">Sekitar sekali sehari</string>
     <string name="autoBackupNoFile">Belum ada file dipilih</string>
@@ -299,7 +248,6 @@
     <string name="strLabelDownloaded">Terunduh</string>
     <string name="strTitleDeleteTafsir">Hapus Tafsir?</string>
     <string name="strMsgDeleteTafsir" formatted="false">Apakah Anda yakin ingin menghapus \"%s\"? Pilihan ini akan menghapus data tafsir yang diunduh dari perangkat Anda.</string>
-    <string name="strTitleMajorSins">Dosa Besar dalam Al Quran</string>
     <string name="titleCancelDownload">Batalkan unduhan?</string>
     <string name="yesCancelDownload">Ya, batalkan</string>
     <string name="noContinueDownload">Tidak, lanjutkan</string>
@@ -309,18 +257,16 @@
     <string name="modeMushaf">Mode mushaf</string>
     <string name="readingLayoutFlow">Gulir</string>
     <string name="readingLayoutPage">Halaman mushaf</string>
-    <string name="dailyReminderMsg">Dapatkan notifikasi pengingat harian.</string>
     <string name="strHintSearchBy">Cari juz atau surah</string>
     <string name="strHintSearchPage">Cari halaman</string>
     <string name="theme_blue">Biru</string>
     <string name="theme_red">Merah</string>
     <string name="theme_purple">Ungu</string>
-    <string name="theme_violet">Violet</string>
+    <string name="theme_violet">Ungu violet</string>
     <string name="theme_yellow">Kuning</string>
     <string name="theme_colors">Warna Tema</string>
     <string name="theme_mode">Mode Tema</string>
     <string name="dynamic_color_description">Ubah warna tema berdasarkan warna sistem</string>
-    <string name="topics">Topik</string>
     <string name="stopAutoScroll">Hentikan gulir otomatis</string>
     <string name="once">Sekali</string>
     <string name="twice">Dua kali</string>
@@ -330,18 +276,13 @@
     <string name="favourites">Favorit</string>
     <string name="noNoteProvided">Tidak ada catatan tersedia…</string>
     <string name="recitationDownloadChaptersProgress" formatted="false">%1$d /%2$d surah</string>
-    <string name="alphabetically">Abjad</string>
     <string name="dynamic_color">Warna Dinamis</string>
-    <string name="notification_permission">Ijin Notifikasi</string>
     <string name="recitationDownloadAllComplete">Seluruh surah telah terunduh</string>
-    <string name="recitationBulkDownloadNotifProgress" formatted="false">%1$d /%2$d surah terunduh</string>
     <string name="strTitleReaderHizb">Hizb</string>
     <string name="labelHizbNo" formatted="false">Hizb %d</string>
-    <string name="sortBy">Urutkan</string>
-    <string name="theme_mono">Mono</string>
+    <string name="theme_mono">Monokrom</string>
     <string name="theme_amoled">Amoled</string>
     <string name="learnMore">Pelajari selengkapnya</string>
-    <string name="recitationBulkEnqueueNotifTitle">Memulai unduhan murattal</string>
     <string name="strHintSearchHizb">Cari hizb atau surah</string>
     <string name="strMsgNoVerseTiming">Memutar seluruh audio surah tanpa sinkronisasi ayat</string>
     <string name="msgRecitationGroupSize">Pilih jumlah ayat Al Quran yang diputar sebelum terjemahan dimulai. Contoh: jika Anda memilih 3, maka 3 ayat Al Quran akan diputar kemudian dilanjut oleh terjemahannya.</string>
@@ -351,14 +292,9 @@
     <string name="playbackCount">Jumlah pemutaran</string>
     <string name="recitationDownloadWaitForOtherReciter">Sedang mengunduh murattal Qari lain. Tunggu hingga selesai atau batalkan sebelum memulai unduhan baru</string>
     <string name="modeVerseByVerse">Mode ayat per ayat</string>
-    <string name="donate">Donasi kepada kami</string>
-    <string name="about_this_page">Tentang halaman ini</string>
     <string name="msgRepeat">Atur berapa kali setiap ayat harus diputar sebelum beralih ke ayat berikutnya. Tersedia hanya jika \"Putar hanya Al-Qur\'an\" diaktifkan di Opsi Audio.</string>
     <string name="textSizeVerseByVerseOnly">Pengaturan ini tidak diterapkan pada mode mushaf.</string>
-    <string name="chronological">Urutan Kronologis</string>
-    <string name="recitationDownloadSomeFailed">Beberapa surah gagal diunduh. Ketuk ulangi untuk mengantrekan surah yang belum berhasil.</string>
     <string name="clear">Bersihkan</string>
-    <string name="strLabelAll">Semua</string>
     <string name="strLabelPrevious">Sebelumnya</string>
     <string name="nextChapter">Surah berikutnya</string>
     <string name="previousChapter">Surah sebelumnya</string>
@@ -366,13 +302,12 @@
     <string name="previousJuz">Juz sebelumnya</string>
     <string name="nextHizb">Hizb berikutnya</string>
     <string name="previousHizb">Hizb sebelumnya</string>
-    <string name="strLabelRukuNo" formatted="false">Rukuk %d</string>
     <string name="endOfPageNo" formatted="false">Akhir Halaman %d</string>
     <string name="endOfRukuNo" formatted="false">Akhir Rukuk %d</string>
     <string name="endOfRubNo" formatted="false">Akhir Rub %d</string>
     <string name="endOfManzilNo" formatted="false">Akhir Manzil %d</string>
     <string name="tafsirForVerse" formatted="false">Tafsir ayat %1$d:%2$d</string>
-    <string name="sajda">Sajda</string>
+    <string name="sajda">Sajdah</string>
     <string name="filterSectionLength">Panjang surah</string>
     <string name="any">Semua</string>
     <string name="withSajda">Dengan sajda</string>
@@ -384,9 +319,7 @@
     <string name="chapterFilters">Filter surah</string>
     <string name="strMsgReciterDownloadHint">Unduh audio murattal untuk mendengarkan secara offline dan pemutaran yang lebih lancar.</string>
     <string name="recitationDownloadConfirmMessage">Unduh seluruh murattal oleh Qari ini? Ini mungkin menggunakan penyimpanan dan data yang signifikan.</string>
-    <string name="recitationBulkEnqueueNotifText" formatted="false">%1$s — mengantrekan %2$d dari %3$d</string>
     <string name="titleRecitationGroupSize">Ukuran Grup Ayat Al Quran</string>
-    <string name="labelRecommended">Disarankan</string>
     <string name="titleGlobalSearch">Pencarian Global</string>
     <string name="searchIndexingInProgress">Menyiapkan pencarian. Beberapa hasil mungkin belum muncul hingga proses pengindeksan selesai.</string>
     <string name="search_match">Jenis kecocokan</string>
@@ -398,7 +331,6 @@
     <string name="search_match_exact_phrase_desc">Temukan kata-kata dengan urutan yang sama, seperti “hari kebangkitan”.</string>
     <string name="textPreparingAudio">Mempersiapkan audio…</string>
     <string name="noResults">Tidak ada hasil</string>
-    <string name="labelTransliteration">Transliterasi</string>
     <string name="strMsgSearchHistoryDeleteAll">Semua riwayat pencarian akan dihapus.</string>
     <string name="missingTimingData" formatted="false">Data waktu untuk %s tidak tersedia — tidak dapat diputar.</string>
     <string name="expandedPlayerModeSpotlight">Sorotan</string>
@@ -430,8 +362,6 @@
     <string name="exitFullscreen">Keluar layar penuh</string>
     <string name="belowWord">Di bawah kata</string>
     <string name="inTooltip">Di tooltip</string>
-    <string name="discord">Discord</string>
-    <string name="strTitleDownloadSunnahApp">Unduh SunnahApp</string>
     <string name="tajweedColors">Warna Tajwid</string>
     <string name="similarVerses">Ayat serupa</string>
     <string name="noSimilarVerses">Tidak ada ayat serupa untuk ayat ini.</string>
@@ -450,25 +380,19 @@
 
     <string name="wbwAudioTimingsCouldNotLoad">Timing per kata tidak dapat dimuat. Periksa koneksi Anda lalu coba lagi.</string>
     <string name="wbwAudioCouldNotPlay">Audio kata tidak dapat diputar.</string>
-    <string name="wbwAudioDownloadHint">Unduh audio kata-per-kata untuk didengarkan offline dan pemutaran yang lebih lancar.</string>
     <string name="wbwAudio">Audio kata-per-kata</string>
     <string name="wbwAudioDownloadAll">Unduh semua</string>
     <string name="wbwAudioDownloadAllConfirm">Unduh audio tilawah kata-per-kata untuk semua surah? Ini dapat menggunakan banyak penyimpanan dan data seluler.</string>
     <string name="wbwAudioBulkWaitForChapterDownloads">Tunggu unduhan surah satuan selesai sebelum mengunduh semuanya.</string>
     <string name="wbwAudioChapterWaitForBulk">Tunggu unduhan penuh selesai sebelum mengunduh satu surah.</string>
-    <string name="ontologyExplorer">Penjelajah Topik</string>
-    <string name="thematicTopics">Topik berdasarkan tema</string>
-    <string name="englishContentOnly">Konten di halaman ini hanya tersedia dalam bahasa Inggris.</string>
     <string name="estimatedSize">Perkiraan ukuran: %s</string>
     <string name="msgPreparingPrebuiltAtlas">Sedang menyiapkan teks Al-Qur\'an untuk pertama kali. Ini akan memakan beberapa detik.</string>
 
     <string name="create">Buat</string>
-    <string name="strLabelManage">Kelola</string>
     <string name="update_note">Perbarui catatan</string>
     <string name="updateAvailable">Pembaruan tersedia</string>
     <string name="recitationDownloadUpdateConfirmTitle">Perbarui murattal</string>
     <string name="recitationDownloadUpdateConfirmMessage">Ada audio terbaru untuk qari ini. Memperbarui akan mengganti surah yang sudah diunduh.</string>
-    <string name="recitationDownloadBannerUpdateAvailable">Audio murattal yang diunduh punya pembaruan.</string>
     <string name="continue_reading">Lanjutkan membaca</string>
     <string name="recitationPlayer">Pemutar murattal</string>
     <string name="desc_recitation_player_widget">Kendalikan murattal Al-Qur\'an dari layar utama</string>
@@ -511,6 +435,7 @@
         <item quantity="other">%d item</item>
     </plurals>
 
+
     <string name="advanced_settings">Pengaturan lanjutan</string>
 
     <string name="recent_history">Riwayat terbaru</string>
@@ -526,4 +451,20 @@
     <string name="translation_only">Terjemahan saja</string>
     <string name="arabic_and_translation">Arab dan terjemahan</string>
     <string name="shareImageFitRejected">Ayat ini terlalu panjang untuk templat yang dipilih. Tampilkan lebih sedikit konten, atau pilih templat lain.</string>
+    <string name="developer_mode">Mode pengembang</string>
+    <string name="developer_mode_description">Memungkinkan Anda mengimpor terjemahan dan tafsir kustom.</string>
+    <string name="content_import_format_guide">Panduan format</string>
+    <string name="content_import_error_format">Berkas ini tidak sesuai dengan format yang diperlukan.</string>
+    <string name="content_import_error_details">Periksa informasi buku berdasarkan panduan format.</string>
+    <string name="content_import_error_reserved">Judul ini sudah digunakan oleh buku bawaan.</string>
+    <string name="content_import_error_unreadable">Berkas ini tidak dapat dibaca.</string>
+    <string name="content_import_error_too_large">Berkas terlalu besar untuk diimpor.</string>
+    <string name="content_import_book_title">Judul buku</string>
+    <string name="content_import_author">Penulis</string>
+    <string name="content_import_short_name">Nama singkat</string>
+    <string name="content_import_language">Bahasa</string>
+    <string name="content_import_translation_added">Terjemahan ditambahkan</string>
+    <string name="content_import_tafsir_added">Tafsir ditambahkan</string>
+    <string name="content_import_replace_translation">Terjemahan ini sudah ada dan akan diganti.</string>
+    <string name="content_import_replace_tafsir">Tafsir ini sudah ada dan akan diganti.</string>
 </resources>
