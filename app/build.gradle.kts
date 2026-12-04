@@ -142,7 +142,6 @@ room3 {
 dependencies {
     testImplementation("junit:junit:4.13.2")
     androidTestImplementation("androidx.test.ext:junit:1.3.0")
-    androidTestImplementation("androidx.test.espresso:espresso-core:3.7.0")
 
     implementation(project(":peacedesign"))
 
@@ -156,12 +155,10 @@ dependencies {
     implementation(libs.compose.material3.windowSizeClass)
     implementation(libs.compose.material3.adaptive)
     implementation(libs.compose.runtime.livedata)
-    implementation(libs.compose.ui.tooling)
     implementation(libs.lifecycle.viewmodel.compose)
 
     implementation(libs.androidx.coreKtx)
     implementation(libs.lifecycle.runtime)
-    implementation(libs.lifecycle.service)
     implementation(libs.androidx.annotation)
     implementation(libs.androidx.legacySupport)
     implementation(libs.androidx.appcompat)
@@ -175,7 +172,6 @@ dependencies {
     implementation(libs.media3Datasource)
     implementation(libs.media3Database)
     implementation(libs.media3Session)
-    implementation(libs.media3UI)
 
     coreLibraryDesugaring(libs.desugaring)
     implementation(libs.material)
