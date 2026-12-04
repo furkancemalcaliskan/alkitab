@@ -4,7 +4,4 @@
 
 <resources>
     <dimen name="dmnCommonSize">17sp</dimen>
-    <dimen name="dmnCommonSize1_5">16sp</dimen>
-    <dimen name="dmnCommonSize2">15sp</dimen>
-    <dimen name="dmnCommonSize3">13sp</dimen>
 </resources>

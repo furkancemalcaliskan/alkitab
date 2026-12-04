@@ -3,8 +3,6 @@
     <string name="settings_alkitab_section" translatable="false">Al-Kitab</string>
     <string name="about_source_code">Source code</string>
     <string name="strTitleAppVersion">App version</string>
-    <string name="strMsgShareApp" formatted="false">QuranApp is a free and open-source app to read and explore the Noble Qur\'an with translations. This app has a nice and clean interface with features like tafsir, recitation, reminder and many more. \n\nDOWNLOAD NOW:\n%s</string>
-    <string name="strTitleDownloadSunnahApp">Download SunnahApp</string>
     <string name="strLabelClose">Close</string>
     <string name="clear">Clear</string>
     <string name="strLabelGotIt">Got it</string>
@@ -26,7 +24,6 @@
     <string name="strLabelOpenInReader">Open in Reader</string>
     <string name="strLabelRead">Read »</string>
     <string name="strLabelViewAll">View all</string>
-    <string name="strLabelAll">All</string>
     <string name="strLabelSkip">Skip</string>
     <string name="strLabelNext">Next</string>
     <string name="strLabelPrevious">Previous</string>
@@ -34,7 +31,6 @@
     <string name="labelDownload">Download</string>
     <string name="strLabelUpdate">Update</string>
     <string name="create">Create</string>
-    <string name="strLabelManage">Manage</string>
     <string name="strLabelOn">On</string>
     <string name="strLabelOff">Off</string>
     <string name="strLabelThemeDark">Dark</string>
@@ -52,7 +48,6 @@
     <string name="previousHizb">Previous hizb</string>
     <string name="strLabelSurah" formatted="false">Surah %s</string>
     <string name="strLabelPageNo" formatted="false">Page %d</string>
-    <string name="strLabelRukuNo" formatted="false">Ruku %d</string>
     <string name="strLabelJuzNo" formatted="false">Juz %d</string>
     <string name="endOfPageNo" formatted="false">End of Page %d</string>
     <string name="endOfRukuNo" formatted="false">End of Ruku %d</string>
@@ -66,8 +61,6 @@
     <string name="strLabelVerseSerial" formatted="false">%1$d:%2$d</string>
     <string name="strLabelVerseSerialWithChapter" formatted="false">%1$s %2$d:%3$d</string>
     <string name="strLabelVerseWithChapNameAndNo" formatted="false">Surah %1$s %2$d: Verse %3$d</string>
-    <string name="strLabelVerseWithChapNameWithBar" formatted="false">Surah %1$s │ Verse %2$d</string>
-    <string name="strLabelFeatureQuranMiniInfo" formatted="false">Chapter No. %1$d │ Verses %2$d–%3$d</string>
     <string name="strTitleHolyQuran">The Holy Quran</string>
     <string name="strTitleQuran">Quran</string>
     <string name="strTitleMakki">Meccan</string>
@@ -82,25 +75,17 @@
     <string name="strTitleVerseOptions">Verse options</string>
     <string name="strTitleVerseRecitation">Verse Recitation</string>
     <string name="strTitleReaderVerseInformation" formatted="false">Surah %1$s : %2$d</string>
-    <string name="strTitleGotoVerseNo" formatted="false">Go to Verse %d</string>
-    <string name="strTitleReadVerseRange" formatted="false">Read Verses %1$d - %2$d</string>
-    <string name="strTitleReadTafsirOfVerse" formatted="false">Read tafsir of verse %d</string>
     <string name="tafsirForVerse" formatted="false">Tafsir for verse %1$d:%2$d</string>
     <string name="textSizes">Text sizes</string>
     <string name="strTitleReaderTextSizeArabic">Arabic text size</string>
     <string name="strTitleReaderTextSizeTransl">Translation text size</string>
     <string name="titleReaderTextSizeTafsir">Tafsir text Size</string>
     <string name="strTitleSettings">Settings</string>
-    <string name="strTitleBookmark">Bookmark</string>
-    <string name="strTitleSendFeedback">Send Feedback</string>
-    <string name="strTitleHelpSupport">Help &amp; Support</string>
     <string name="strTitleAboutUs">About Us</string>
     <string name="strTitleBookmarks">Bookmarks</string>
-    <string name="strTitleShareApp">Share App</string>
     <string name="strTitleAddNote">Add note</string>
     <string name="update_note">Update note</string>
     <string name="strTitleNote">Note</string>
-    <string name="strTitleRateApp">Rate App</string>
     <string name="strTitleFilters">Filters</string>
     <string name="sajda">Sajda</string>
     <string name="filterSectionLength">Chapter length</string>
@@ -112,10 +97,8 @@
     <string name="chapterFilterLengthLong">Long (150+ verses)</string>
     <string name="clearFilters">Clear filters</string>
     <string name="chapterFilters">Chapter filters</string>
-    <string name="strTitleMenu">Menu</string>
     <string name="strTitleTafsir">Tafsir</string>
     <string name="strTitleSelectTafsir">Select Tafsir</string>
-    <string name="strTitleAboutSurah">About Surah</string>
     <string name="strTitleTranslations">Translations</string>
     <string name="strTitleDownloadTranslations">Download</string>
     <string name="strTitleRecitations">Recitations</string>
@@ -129,12 +112,7 @@
     <string name="updateAvailable">Update available</string>
     <string name="recitationDownloadUpdateConfirmTitle">Update recitations</string>
     <string name="recitationDownloadUpdateConfirmMessage">A newer audio version is available for this reciter. Updating will replace the downloaded chapters.</string>
-    <string name="recitationDownloadBannerUpdateAvailable">Downloaded recitation audio has updates available.</string>
-    <string name="recitationDownloadSomeFailed">Some chapters failed. Tap retry to queue missing chapters again.</string>
     <string name="recitationDownloadWaitForOtherReciter">Another reciter is already downloading. Wait for it to finish or cancel it before starting a new download.</string>
-    <string name="recitationBulkDownloadNotifProgress" formatted="false">%1$d / %2$d chapters downloaded</string>
-    <string name="recitationBulkEnqueueNotifTitle">Preparing recitation downloads</string>
-    <string name="recitationBulkEnqueueNotifText" formatted="false">%1$s — queued %2$d of %3$d</string>
     <string name="audioOption">Audio option</string>
     <string name="playbackSpeed">Playback speed</string>
     <string name="playbackCount">Playback count</string>
@@ -162,25 +140,14 @@
     <string name="translation_only">Translation only</string>
     <string name="arabic_and_translation">Arabic and translation</string>
     <string name="shareImageFitRejected">This verse is too long for the selected template. Show less content or choose another template.</string>
-    <string name="strTitleFeaturedQuran">Featured Reading</string>
     <string name="strTitleVOTD">Verse of The Day</string>
-    <string name="labelRecommended">Recommended</string>
-    <string name="strTitleProphets">Prophets</string>
-    <string name="titleEtiquetteVerses">Etiquette in Quran</string>
-    <string name="strTitleFeaturedProphets">Prophets in Quran</string>
-    <string name="strTitleMajorSins">Major Sins in Quran</string>
-    <string name="strTitlePrivacyPolicy">Privacy Policy</string>
     <string name="strTitleFailed">Failed</string>
     <string name="strTitleSuccess">Success</string>
-    <string name="strChapInfoSeeMore">See more info ›</string>
     <string name="strTitleChapInfoChapterNo">Chapter Number</string>
-    <string name="strTitleChapInfoJuzNo">Juz No.</string>
     <string name="verses">Verses</string>
     <string name="strTitleChapInfoRukus">Rukus</string>
     <string name="strTitleChapInfoPages">Pages</string>
-    <string name="strTitleChapInfoRevOrder">Revelation Order</string>
     <string name="strTitleChapInfoRevType">Revelation Type</string>
-    <string name="strMsgChapInfoFailedLoad">Failed to load chapter information. Please try again later.</string>
     <string name="strTitleAppSettings">App Settings</string>
     <string name="strTitleReaderSettings">Reader Settings</string>
     <string name="titleOtherSettings">Other Settings</string>
@@ -190,7 +157,6 @@
     <string name="strLabelPlay">Play</string>
     <string name="strLabelPause">Pause</string>
     <string name="strLabelBookmark">Bookmark</string>
-    <string name="strLabelRemoveBookmark">Remove Bookmark</string>
     <string name="strLabelShare">Share</string>
     <string name="strLabelReport">Report</string>
     <string name="continue_reading">Continue reading</string>
@@ -201,17 +167,14 @@
     <string name="readingLayoutFlow">Scroll</string>
     <string name="strLabelOrder">Order</string>
     <string name="strLabelSelectedCount" formatted="false">%d selected</string>
-    <string name="strLabelMoreTranslations" formatted="false">+%d more translations</string>
     <string name="strLabelSelectVerse">Select Verses</string>
     <string name="strLabelCurrentVerse">Current verse</string>
     <string name="strLabelVerseRange">Verse range</string>
     <string name="strLabelSelectTranslations">Select translations</string>
-    <string name="strLabelSelectTranslation">Select translation</string>
     <string name="strLabelWhatsappStyling">Whatsapp styling</string>
     <string name="strLabelIncludeArabic">Include arabic</string>
     <string name="strLabelIncludeFootnotes">Include footnotes</string>
     <string name="includeBookmarkNote">Include bookmark note (if any)</string>
-    <string name="strLabelQuickLinks">Quick links</string>
     <string name="strLabelLater">Later</string>
     <string name="titleGlobalSearch">Global Search</string>
     <string name="searchIndexingInProgress">Preparing search. Results may be incomplete until indexing finishes.</string>
@@ -224,7 +187,6 @@
     <string name="search_match_exact_phrase_desc">Find words in the same order, like “day of resurrection”.</string>
     <string name="strHintSearch">Search</string>
     <string name="strHintSearchQuran">Type a term e.g., “Life”</string>
-    <string name="strHintSearchProphet">Search prophet</string>
     <string name="strHintSearchChapter">Search surah</string>
     <string name="strHintSearchBy">Search juz or surah</string>
     <string name="strHintSearchHizb">Search hizb or surah</string>
@@ -235,7 +197,6 @@
     <string name="noNoteProvided">No note provided…</string>
     <string name="strMsgThemeDark">Dark mode reduces power consumption.</string>
     <string name="strMsgThemeDefault">Adjust according to system settings.</string>
-    <string name="dailyReminderMsg">Get a daily reminder notification.</string>
     <string name="strMsgInvalidChapterNo" formatted="false">%d is not a valid Surah No.</string>
     <string name="strMsgInvalidJuzNo" formatted="false">%d is not a valid Juz (Para) No.</string>
     <string name="strMsgBookmarkAdded">Verse successfully added to bookmarks</string>
@@ -252,46 +213,26 @@
     <string name="strMsgReadHistoryDeleteAll">All read histories will be removed.</string>
     <string name="strMsgBookmarkDate" formatted="false">%1$s at %2$s</string>
     <string name="strMsgBookmarkDateToday" formatted="false">Today at %s</string>
-    <string name="strMsgHistoryRemove">Remove this history?</string>
-    <string name="strMsgHistoryRemoved" formatted="false">“%s” removed from history</string>
-    <string name="strMsgSearchMultResultsFound" formatted="false">Total results found in %1$s: %2$d</string>
-    <string name="strMsgSearchOneResultFoundIn" formatted="false">Only 1 result found in %s</string>
-    <string name="strMsgSearchNoResultsFoundIn" formatted="false">No results found in %s. Please check the search filters or search in another translation.</string>
-    <string name="strMsgSearchNoResultsFound">No results found. Please check the search filters or search in another translation.</string>
     <string name="strMsgSearchNoResultsFoundAbsolute">No results found. Please check the search filters.</string>
-    <string name="strMsgSearchWordPart">Search for word part</string>
-    <string name="strMsgSearchWordPartExample">For example: \'man\' in \'mankind\'</string>
     <string name="strMsgShareRange" formatted="false">Enter range between %1$d–%2$d</string>
     <string name="strMsgEnterValidRange">Please enter a valid range</string>
     <string name="strMsgTranslFailedToDownload" formatted="false">Failed to download “%s”.</string>
     <string name="strMsgTranslDownloaded" formatted="false">Downloaded: “%s”.</string>
-    <string name="strMsgTranslNoneSelected">No translation is selected. Go to settings to find translations.</string>
     <string name="strMsgTranslSelectionLimit" formatted="false">Maximum %d translations can be selected at once. Please unselect one before selecting another. This is to avoid performance loss.</string>
-    <string name="strDescAddToBookmarks">Add to bookmarks</string>
     <string name="strDescGoBack">Go back</string>
-    <string name="strDescClose">Close</string>
     <string name="strDescVerseNoWithChapter" formatted="false">Surah %1$s, verse number %2$d.</string>
     <string name="strMsgNoInternet">Please check your internet connection.</string>
     <string name="strMsgNoInternetLong">No internet connection. Make sure Wi-Fi or cellular data is turned on, then try again.</string>
     <string name="strMsgSomethingWrong">Something went wrong!</string>
     <string name="strMsgNoVerseTiming">Playing full chapter audio without verse sync</string>
     <string name="strMsgTryLater">Please try again later.</string>
-    <string name="strMsgCouldNotOpenPage">Could not open the page.</string>
-    <string name="strLabelNavHome">Home</string>
     <string name="strLabelNavSearch">Search</string>
     <string name="library">Library</string>
     <string name="strTextPleaseWait">Please wait…</string>
-    <string name="strAyatulKursi">Ayatul Kursi</string>
     <string name="strTitleInfo">Info!</string>
-    <string name="strTitleOops">Oops!</string>
     <string name="strMsgUpdateAvailable">UPDATE AVAILABLE! Please update the app to get the latest features.</string>
     <string name="strMsgUpdateAvailable4Dialog">UPDATE AVAILABLE!\nPlease update the app.</string>
     <string name="strMsgUpdateAvailable2Continue">UPDATE REQUIRED!\nPlease update the app to continue.</string>
-    <string name="strLabelAllChapters">All Chapters</string>
-    <string name="strMsgDuaOf" formatted="false">Dua of %s</string>
-    <string name="strMsgReferenceInQuran" formatted="false">%s in Quran</string>
-    <string name="strMsgReferenceFoundPlaces" formatted="false">Found verses related to %1$s at total %2$d places.</string>
-    <string name="strMsgReferenceDuas">Gathered some duas from the Quran.</string>
     <string name="titleDownloadScriptResources">Download resources for this script\?</string>
     <string name="msgDownloadKFQPCResources">Following resources need downloading before you can use this script:</string>
     <string name="msgDownloadFontsSize" formatted="false">Download size: ~%1$dMB\nAfter download, the app will use ~%2$dMB.</string>
@@ -308,11 +249,6 @@
     <string name="copiedToClipboard">Copied to clipboard.</string>
     <string name="pasteCrashLogGithubIssue">Log has been copied to clipboard. Please paste it in the GitHub issue.</string>
     <string name="github">GitHub</string>
-    <string name="discord">Discord</string>
-    <string name="notification_permission">
-        Notification Permission
-    </string>
-    <string name="msgVerseReminderNotifPermission">Notification permission is required to enable verse reminder.</string>
     <string name="titleStorageCleanup">Storage cleanup</string>
     <string name="titleExportData">Export &amp; Import</string>
     <string name="storageCleanupMessage">Free up space by deleting unused downloaded resources. This will not delete any bookmarks or settings.\n\nFollowing resources can be freed up:</string>
@@ -326,7 +262,6 @@
     <string name="msgRecitationCleanup" formatted="false">All the stored recitation from %s will be deleted. To individually delete recitations by surah, go to the settings.</string>
     <string name="titleScriptCleanup">Delete script\?</string>
     <string name="msgScriptCleanup" formatted="false">%s script and all its stored fonts will be deleted. You will need to re-download to use them again.</string>
-    <string name="nFiles" formatted="false">%d files</string>
     <string name="nScriptsAndFonts" formatted="false">%1$d scripts and %2$d fonts</string>
     <string name="nothingToCleanup">There is nothing to clean up.</string>
     <string name="noItems">No items</string>
@@ -341,7 +276,6 @@
     <string name="onboardDescTafsir">Select a commentary to read alongside verses. You can download and manage tafsirs in settings.</string>
     <string name="labelArabic">Arabic</string>
     <string name="labelTranslation">Translation</string>
-    <string name="labelTransliteration">Transliteration</string>
     <string name="favourites">Favourites</string>
     <string name="titleRemoveFromFavourites">Remove from favourites</string>
     <string name="msgNoFavouriteChapters">Add a chapter to favourites to see here.</string>
@@ -352,8 +286,6 @@
     <string name="msgClearReadHistory">Clear read history</string>
     <string name="msgClearSearchHistory">Clear search history</string>
     <string name="strMsgSearchHistoryDeleteAll">All search history will be removed.</string>
-    <string name="titleResourceDownloadSource">Resource download source</string>
-    <string name="msgResourceDownloadSource">Use this option to download Quran data from a different source if one is not working</string>
     <string name="titleArabicTextToggle">Show Arabic Verse Text</string>
     <string name="msgArabicTextToggle">Disabling this feature will hide Arabic verse text from all over the app.</string>
     <string name="titleKeepScreenOnWhileReading">Keep screen on while reading</string>
@@ -399,10 +331,6 @@
     <string name="readingTafsirMultiVerses">
         Reading tafsir for multiple verses:
     </string>
-    <string name="donate">
-        Donate to Us
-    </string>
-    <string name="about_this_page">About this page</string>
     <string name="once">Once</string>
     <string name="twice">Twice</string>
     <string name="nTimes" formatted="false">%d times</string>
@@ -428,9 +356,6 @@
     <string name="dynamic_color">Dynamic Color</string>
     <string name="dynamic_color_description">Change theme color based on the system colors</string>
     <string name="textSizeVerseByVerseOnly">This setting is not applied in mushaf mode.</string>
-    <string name="sortBy">Sort by</string>
-    <string name="alphabetically">Alphabetical</string>
-    <string name="chronological">Chronological Order</string>
     <string name="translationHelp">
         Don’t see your language? Help translate or improve it and make it accessible to more people!
     </string>
@@ -461,7 +386,6 @@
     <string name="nextWord">Next word</string>
     <string name="wbwSelectLanguage">Select word-by-word language</string>
     <string name="results">Results</string>
-    <string name="topics">Topics</string>
     <string name="titleRecentSearches">Recent searches</string>
     <string name="searchInQuran">Search in the Quran</string>
     <string name="searchTipsTitle">Search tips</string>
@@ -495,7 +419,6 @@
 
     <string name="wbwAudioTimingsCouldNotLoad">Word timings could not be loaded. Check your connection and try again.</string>
     <string name="wbwAudioCouldNotPlay">Could not play word audio.</string>
-    <string name="wbwAudioDownloadHint">Download word-by-word audios for offline listening and smoother playback.</string>
     <string name="wbwAudio">Word-by-word audio</string>
     <string name="wbwAudioDownloadAll">Download all</string>
     <string name="wbwAudioDownloadAllConfirm">
@@ -503,9 +426,6 @@
     </string>
     <string name="wbwAudioBulkWaitForChapterDownloads">Wait for individual chapter downloads to finish before downloading all.</string>
     <string name="wbwAudioChapterWaitForBulk">Wait for the full download to finish before downloading a single chapter.</string>
-    <string name="ontologyExplorer">Ontology Explorer</string>
-    <string name="thematicTopics">Topics by Theme</string>
-    <string name="englishContentOnly">Content on this page is available in English only.</string>
     <string name="estimatedSize">Estimated size: %s</string>
     <string name="msgPreparingPrebuiltAtlas">Preparing Quran script for the first time. This will take a few seconds.</string>
 
@@ -565,4 +485,21 @@
         <item quantity="one">%d item</item>
         <item quantity="other">%d items</item>
     </plurals>
+
+    <string name="developer_mode">Developer mode</string>
+    <string name="developer_mode_description">Enables importing custom translations and tafsirs.</string>
+    <string name="content_import_format_guide">Format guide</string>
+    <string name="content_import_error_format">This file does not match the required format.</string>
+    <string name="content_import_error_details">Check the book details against the format guide.</string>
+    <string name="content_import_error_reserved">This book name is already used by a built-in book.</string>
+    <string name="content_import_error_unreadable">Could not read this file.</string>
+    <string name="content_import_error_too_large">The file is too large to import.</string>
+    <string name="content_import_book_title">Book title</string>
+    <string name="content_import_author">Author</string>
+    <string name="content_import_short_name">Short name</string>
+    <string name="content_import_language">Language</string>
+    <string name="content_import_translation_added">Translation added</string>
+    <string name="content_import_tafsir_added">Tafsir added</string>
+    <string name="content_import_replace_translation">This translation already exists and will be replaced.</string>
+    <string name="content_import_replace_tafsir">This tafsir already exists and will be replaced.</string>
 </resources>
