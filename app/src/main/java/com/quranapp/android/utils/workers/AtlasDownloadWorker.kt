@@ -12,6 +12,7 @@ import androidx.work.WorkManager
 import androidx.work.WorkerParameters
 import androidx.work.workDataOf
 import com.quranapp.android.R
+import com.quranapp.android.api.ApiConfig
 import com.quranapp.android.activities.ActivitySettings
 import com.quranapp.android.compose.navigation.SettingRoutes
 import com.quranapp.android.db.DatabaseProvider
@@ -66,7 +67,7 @@ class AtlasDownloadWorker(
 
         try {
             downloadGithubRawContentToFile(
-                url = "ghraw://AlfaazPlus/QuranAppInventory/master/atlas/${scriptKey.toAtlasBundleDownloadKey()}/${densityLevel}x.zip",
+                url = "${ApiConfig.CONTENT_RAW_BASE_URL}atlas/${scriptKey.toAtlasBundleDownloadKey()}/${densityLevel}x.zip",
                 dest = tmpFile,
             ) { progress ->
                 if (!isStopped) {

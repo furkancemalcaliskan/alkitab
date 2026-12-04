@@ -3,7 +3,6 @@ package com.quranapp.android.viewModels
 import android.app.Application
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
-import com.quranapp.android.api.RetrofitInstance
 import com.quranapp.android.api.models.tafsir.TafsirInfoModel
 import com.quranapp.android.api.models.tafsir.TafsirModel
 import com.quranapp.android.components.reader.ChapterVersePair
@@ -23,6 +22,7 @@ import com.quranapp.android.utils.tafsir.TafsirUtils
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
+import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -307,9 +307,8 @@ class TafsirReaderViewModel(application: Application) : AndroidViewModel(applica
                             return@withContext LoadOutcome.NoNetwork
                         }
 
-                        val response = RetrofitInstance.alfaazplus.getTafsirsByVerse(
-                            tafsirKey, verseKey
-                        )
+                        val response = TafsirManager.downloadChapterBatch(tafsirKey, chapterNo)
+                        ensureActive()
 
                         dbHelper.storeTafsirs(
                             response.tafsirs,

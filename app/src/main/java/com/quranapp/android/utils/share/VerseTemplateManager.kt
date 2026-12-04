@@ -76,7 +76,7 @@ object VerseTemplateManager {
         return File(getImagesDir(context), "$safeName.webp")
     }
 
-    fun resolveTemplateImageModel(context: Context, template: VerseTemplate): Any {
+    fun resolveTemplateImageModel(context: Context, template: VerseTemplate): Any? {
         val local = getCachedImageFile(context, template.id)
 
         if (local.isFile && local.length() > 0L) {
@@ -90,7 +90,7 @@ object VerseTemplateManager {
      * Picker/list thumb: prefer inline catalog WebP (`thumbBase64`), else full bg.
      * Never use this for export/render backgrounds.
      */
-    fun resolveTemplateThumbModel(context: Context, template: VerseTemplate): Any {
+    fun resolveTemplateThumbModel(context: Context, template: VerseTemplate): Any? {
         template.thumbBytes?.let { return it }
         return resolveTemplateImageModel(context, template)
     }

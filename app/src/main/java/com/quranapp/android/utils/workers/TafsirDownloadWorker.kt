@@ -11,7 +11,6 @@ import androidx.work.WorkerParameters
 import androidx.work.workDataOf
 import com.quranapp.android.R
 import com.quranapp.android.activities.ActivitySettings
-import com.quranapp.android.api.RetrofitInstance
 import com.quranapp.android.api.models.tafsir.TafsirInfoModel
 import com.quranapp.android.compose.navigation.SettingRoutes
 import com.quranapp.android.db.tafsir.QuranTafsirDBHelper
@@ -20,6 +19,7 @@ import com.quranapp.android.utils.Logger
 import com.quranapp.android.utils.app.NotificationUtils
 import com.quranapp.android.utils.app.NotificationUtils.createForegroundInfoFallback
 import com.quranapp.android.utils.quran.QuranMeta
+import com.quranapp.android.utils.reader.tafsir.TafsirManager
 import com.quranapp.android.utils.univ.Keys
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
@@ -75,47 +75,23 @@ class TafsirDownloadWorker(
     private suspend fun download(
         bookInfo: TafsirInfoModel
     ) = withContext(Dispatchers.IO) {
-        // max=10 is supported by the server
-        val batchSize = 10
         val chapterRange = QuranMeta.chapterRange
-        var downloadedChapters = setOf<Int>()
-
         val dbHelper = QuranTafsirDBHelper(ctx)
 
         try {
-            for (start in chapterRange step batchSize) {
+            for (start in chapterRange step TafsirManager.CHAPTER_BATCH_SIZE) {
                 ensureActive()
 
-                if (isStopped) break
-
-                val end = (start + batchSize - 1).coerceAtMost(chapterRange.last)
-
-                if (downloadedChapters.containsAll((start..end).toList())) {
-                    Logger.d("Tafsir ${bookInfo.key} chapters $start-$end already downloaded, skipping")
-                    continue
-                }
-
-                val range = "$start-$end"
-                Logger.d("Downloading tafsir ${bookInfo.key} chapters $range")
-
-                val response = RetrofitInstance.alfaazplus.getTafsirsByChapter(bookInfo.key, range)
-
+                val response = TafsirManager.downloadChapterBatch(bookInfo.key, start)
+                ensureActive()
                 dbHelper.storeTafsirs(response.tafsirs, response.version, response.timestamp1)
 
-                // newly downloaded chapter range
-                val newChapters = response.surahs.sorted()
-                val newFrom = newChapters.firstOrNull() ?: -1
-                val newTo = newChapters.lastOrNull() ?: -1
-
-                if (newFrom != -1 && newTo != -1) {
-                    downloadedChapters = downloadedChapters + (newFrom..newTo).toList()
-                }
-
-                val progress = ((end * 100) / chapterRange.last)
+                val progress = response.surahs.last() * 100 / chapterRange.last
                 setProgressAsync(workDataOf("progress" to progress))
                 setForeground(createForegroundInfo(bookInfo, progress))
             }
 
+            ensureActive()
             dbHelper.storeTafsirInfo(bookInfo.apply {
                 isDownloaded = true
             })

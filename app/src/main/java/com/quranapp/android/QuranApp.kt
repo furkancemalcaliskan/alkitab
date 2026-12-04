@@ -11,7 +11,6 @@ import com.quranapp.android.compose.utils.preferences.ReaderPreferences
 import com.quranapp.android.compose.utils.refreshAppLocale
 import com.quranapp.android.db.bookmark.UserDataMigrationManager
 import com.quranapp.android.search.SearchIndexScheduler
-import com.quranapp.android.utils.app.DownloadSourceUtils
 import com.quranapp.android.utils.app.NotificationUtils
 import com.quranapp.android.utils.exceptions.CustomExceptionHandler
 import com.quranapp.android.utils.mediaplayer.RecitationModelManager
@@ -38,7 +37,6 @@ class QuranApp : Application() {
         super.onCreate()
         DataStoreManager.init(this)
         refreshAppLocale(applicationContext)
-        DownloadSourceUtils.resetDownloadSourceBaseUrl()
         NotificationUtils.createNotificationChannels(this)
         updateTheme()
         startRecitationPlayerWidgetObserver(this)

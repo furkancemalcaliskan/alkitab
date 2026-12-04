@@ -1,114 +1,107 @@
 package com.quranapp.android.utils.reader.tafsir
 
 import android.content.Context
+import android.util.AtomicFile
 import com.quranapp.android.api.JsonHelper
 import com.quranapp.android.api.RetrofitInstance
 import com.quranapp.android.api.models.tafsir.AvailableTafsirsModel
 import com.quranapp.android.api.models.tafsir.TafsirInfoModel
+import com.quranapp.android.api.models.tafsir.TafsirResponseModel
 import com.quranapp.android.compose.utils.preferences.ReaderPreferences
 import com.quranapp.android.db.tafsir.QuranTafsirDBHelper
 import com.quranapp.android.utils.Log
+import com.quranapp.android.utils.quran.QuranMeta
 import com.quranapp.android.utils.reader.translation.isCustomImportSlug
 import com.quranapp.android.utils.sharedPrefs.SPAppActions
 import com.quranapp.android.utils.univ.FileUtils
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.sync.Mutex
+import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
+import kotlinx.serialization.ExperimentalSerializationApi
+import kotlinx.serialization.json.decodeFromStream
 import java.io.IOException
 
 object TafsirManager {
+    const val CHAPTER_BATCH_SIZE = 10
+
+    @OptIn(ExperimentalSerializationApi::class)
+    suspend fun downloadChapterBatch(tafsirKey: String, chapterNo: Int): TafsirResponseModel {
+        val chapters = QuranMeta.chapterRange
+        require(chapterNo in chapters)
+        val start = chapters.first +
+            (chapterNo - chapters.first) / CHAPTER_BATCH_SIZE * CHAPTER_BATCH_SIZE
+        val end = (start + CHAPTER_BATCH_SIZE - 1).coerceAtMost(chapters.last)
+
+        val response = RetrofitInstance.github.getTafsirsByChapter(tafsirKey, "$start-$end").use {
+            JsonHelper.json.decodeFromStream<TafsirResponseModel>(it.byteStream())
+        }
+        if (response.surahs != listOf(start, end) || response.tafsirs.any { it.key != tafsirKey }) {
+            throw IOException("Unexpected tafsir data for $tafsirKey, chapters $start-$end")
+        }
+        return response
+    }
+
+    private val catalogMutex = Mutex()
     private var availableTafsirsModel: AvailableTafsirsModel? = null
 
     @JvmStatic
     fun prepare(
         ctx: Context,
         force: Boolean,
-        readyCallback: () -> Unit
+        readyCallback: () -> Unit,
     ) {
         if (!force && availableTafsirsModel != null) {
             readyCallback()
             return
         }
 
-        loadTafsirs(ctx, force) { availableTafsirsModel ->
-            TafsirManager.availableTafsirsModel = availableTafsirsModel
+        val context = ctx.applicationContext
+        CoroutineScope(Dispatchers.Main).launch {
+            val catalog = withContext(Dispatchers.IO) {
+                catalogMutex.withLock {
+                    val manifest = FileUtils.newInstance(context).tafsirsManifestFile
+                    val cache = AtomicFile(manifest)
+                    val remote = if (force || !manifest.isFile) {
+                        runCatching {
+                            val bytes = RetrofitInstance.github.getAvailableTafsirs().use { it.bytes() }
+                            val model = JsonHelper.json.decodeFromString<AvailableTafsirsModel>(
+                                bytes.decodeToString(),
+                            )
+                            val output = cache.startWrite()
+                            try {
+                                output.write(bytes)
+                                cache.finishWrite(output)
+                            } catch (error: IOException) {
+                                cache.failWrite(output)
+                                Log.saveError(error, "TafsirManager.writeCatalog")
+                            }
+                            SPAppActions.setFetchTafsirsForce(context, false)
+                            model
+                        }.onFailure { Log.saveError(it, "TafsirManager.refreshCatalog") }.getOrNull()
+                    } else {
+                        null
+                    }
+                    val loaded = remote ?: runCatching {
+                        JsonHelper.json.decodeFromString<AvailableTafsirsModel>(
+                            cache.readFully().decodeToString(),
+                        )
+                    }.onFailure { Log.saveError(it, "TafsirManager.readCatalog") }.getOrNull()
+
+                    loaded?.let { model ->
+                        val savedKey = ReaderPreferences.getTafsirId()
+                        model.tafsirs.values.flatten().forEach { it.isChecked = it.key == savedKey }
+                        runCatching { withCustom(context, model) }
+                            .onFailure { Log.saveError(it, "TafsirManager.loadCustomTafsirs") }
+                            .getOrDefault(model)
+                    }
+                }
+            }
+
+            if (catalog != null) availableTafsirsModel = catalog
             readyCallback()
-        }
-    }
-
-
-    private fun loadTafsirs(
-        ctx: Context,
-        force: Boolean,
-        callback: (AvailableTafsirsModel?) -> Unit
-    ) {
-        val fileUtils = FileUtils.newInstance(ctx)
-
-        val tafsirsFile = fileUtils.tafsirsManifestFile
-        if (force) {
-            CoroutineScope(Dispatchers.IO).launch {
-                try {
-                    val stringData = RetrofitInstance.alfaazplus.getAvailableTafsirs().string()
-
-                    fileUtils.createFile(tafsirsFile)
-                    tafsirsFile.writeText(stringData)
-
-                    withContext(Dispatchers.Main) {
-                        postTafsirsLoad(ctx, stringData, callback)
-                    }
-                } catch (e: Exception) {
-                    Log.saveError(e, "loadTafsirs")
-                    e.printStackTrace()
-                    withContext(Dispatchers.Main) {
-                        callback(null)
-                    }
-                }
-            }
-        } else {
-            if (!tafsirsFile.exists()) {
-                loadTafsirs(ctx, true, callback)
-                return
-            }
-
-            try {
-                val stringData = tafsirsFile.readText()
-                if (stringData.isEmpty()) {
-                    loadTafsirs(ctx, true, callback)
-                    return
-                }
-
-                CoroutineScope(Dispatchers.Main).launch {
-                    postTafsirsLoad(ctx, stringData, callback)
-                }
-            } catch (e: IOException) {
-                Log.saveError(e, "loadTafsirs")
-                e.printStackTrace()
-                loadTafsirs(ctx, true, callback)
-            }
-        }
-    }
-
-    private suspend fun postTafsirsLoad(
-        ctx: Context,
-        stringData: String,
-        callback: (AvailableTafsirsModel?) -> Unit
-    ) {
-        SPAppActions.setFetchTafsirsForce(ctx, false)
-        val savedTafsirKey = ReaderPreferences.getTafsirId()
-
-        try {
-            val loaded = JsonHelper.json.decodeFromString<AvailableTafsirsModel>(stringData)
-            loaded.tafsirs.values.forEach { tafsirModels ->
-                tafsirModels.forEach { tafsirModel ->
-                    tafsirModel.isChecked = tafsirModel.key == savedTafsirKey
-                }
-            }
-            callback(withCustom(ctx, loaded))
-        } catch (e: Exception) {
-            Log.saveError(e, "postTafsirsLoad")
-            e.printStackTrace()
-            callback(null)
         }
     }
 

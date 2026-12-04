@@ -23,7 +23,7 @@ object RetrofitInstance {
             Logger.print(chain.request().url)
 
             val newRequest = chain.request().newBuilder()
-                .addHeader("X-QuranApp-Version", BuildConfig.VERSION_CODE.toString())
+                .addHeader("X-Al-Kitab-Version", BuildConfig.VERSION_CODE.toString())
                 .build()
 
             return@addInterceptor chain.proceed(newRequest)
@@ -31,42 +31,16 @@ object RetrofitInstance {
         .cache(null)
         .build()
 
-    private var githubApi: GithubApi? = null
-    private var githubLikeApi: GithubLikeApi? = null
-    var githubProxyBaseUrl: String = ApiConfig.GH_PROXY_BASE_URL
-    var githubLikeProxyBaseUrl: String = ApiConfig.GH_PROXY_ROOT
-
-    val github: GithubApi
-        get() {
-            if (githubApi == null) {
-                githubApi = Retrofit.Builder()
-                    .baseUrl(githubProxyBaseUrl)
-                    .addConverterFactory(
-                        JsonHelper.json.asConverterFactory("application/json".toMediaType())
-                    )
-                    .client(client)
-                    .build()
-                    .create(GithubApi::class.java)
-            }
-
-            return githubApi!!
-        }
-
-    val githubLike: GithubLikeApi
-        get() {
-            if (githubLikeApi == null) {
-                githubLikeApi = Retrofit.Builder()
-                    .baseUrl(githubLikeProxyBaseUrl)
-                    .addConverterFactory(
-                        JsonHelper.json.asConverterFactory("application/json".toMediaType())
-                    )
-                    .client(client)
-                    .build()
-                    .create(GithubLikeApi::class.java)
-            }
-
-            return githubLikeApi!!
-        }
+    val github: GithubApi by lazy {
+        Retrofit.Builder()
+            .baseUrl(ApiConfig.CONTENT_RAW_BASE_URL)
+            .addConverterFactory(
+                JsonHelper.json.asConverterFactory("application/json".toMediaType())
+            )
+            .client(client)
+            .build()
+            .create(GithubApi::class.java)
+    }
 
     val any: AnyApi by lazy {
         Retrofit.Builder()
@@ -77,22 +51,5 @@ object RetrofitInstance {
             .client(client)
             .build()
             .create(AnyApi::class.java)
-    }
-
-
-    val alfaazplus: AlfaazPlusApi by lazy {
-        Retrofit.Builder()
-            .baseUrl(ApiConfig.ALFAAZPLUS_API_ROOT_URL)
-            .addConverterFactory(
-                JsonHelper.json.asConverterFactory("application/json".toMediaType())
-            )
-            .client(client)
-            .build()
-            .create(AlfaazPlusApi::class.java)
-    }
-
-    fun resetGithubApi() {
-        githubApi = null
-        githubLikeApi = null
     }
 }

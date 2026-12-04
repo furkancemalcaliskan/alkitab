@@ -25,7 +25,6 @@ import com.quranapp.android.api.models.translation.TranslationBookInfoModel
 import com.quranapp.android.components.quran.subcomponents.Translation
 import com.quranapp.android.compose.utils.DataLoadError
 import com.quranapp.android.compose.utils.formattedStringResource
-import com.quranapp.android.compose.utils.preferences.AppPreferences
 import com.quranapp.android.compose.utils.preferences.ReaderPreferences
 import com.quranapp.android.db.DatabaseProvider
 import com.quranapp.android.db.relations.VerseWithDetails
@@ -101,7 +100,6 @@ fun ShareAsImageProvider(
     val scope = rememberCoroutineScope()
     val fontResolver = remember { FontResolver.getInstance(context) }
     val translRepo = TranslationRepository.remember(context)
-    val downloadProxy = AppPreferences.observeResourceDownloadProxy()
 
     var templates by remember { mutableStateOf<List<VerseTemplate>>(emptyList()) }
     var isTemplatesLoading by remember { mutableStateOf(true) }
@@ -133,7 +131,7 @@ fun ShareAsImageProvider(
         }
     }
 
-    LaunchedEffect(templatesReloadToken, downloadProxy) {
+    LaunchedEffect(templatesReloadToken) {
         isTemplatesLoading = true
         templatesError = null
 
@@ -289,7 +287,7 @@ fun ShareAsImageProvider(
         VerseTemplateRenderer.computePreviewDimensions(layout, previewTargetWidthPx)
     }
 
-    LaunchedEffect(selectedTemplate?.id, selectedTemplate?.bgSrc, previewCanvasSize, downloadProxy) {
+    LaunchedEffect(selectedTemplate?.id, selectedTemplate?.bgSrc, previewCanvasSize) {
         val tpl = selectedTemplate
         val size = previewCanvasSize
         if (tpl == null || size == null) {

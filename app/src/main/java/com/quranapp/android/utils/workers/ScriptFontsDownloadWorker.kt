@@ -13,6 +13,7 @@ import androidx.work.WorkerParameters
 import androidx.work.workDataOf
 import com.quranapp.android.R
 import com.quranapp.android.activities.ActivitySettings
+import com.quranapp.android.api.ApiConfig
 import com.quranapp.android.api.RetrofitInstance
 import com.quranapp.android.compose.navigation.SettingRoutes
 import com.quranapp.android.compose.utils.appFallbackLanguageCodes
@@ -82,12 +83,12 @@ class ScriptFontsDownloadWorker(
             else -> throw IllegalArgumentException("Unknown script key: $scriptKey")
         }
 
-        val url = "https://github.com/AlfaazPlus/QuranAppInventory/releases/download/qpc/$fileName"
         val tempFile = File.createTempFile("tmp", fileName, ctx.filesDir)
 
-
         try {
-            val response = RetrofitInstance.any.downloadStreaming(url)
+            val response = RetrofitInstance.any.downloadStreaming(
+                "${ApiConfig.CONTENT_RELEASES_BASE_URL}qpc/$fileName",
+            )
 
             if (!response.isSuccessful || response.body() == null) {
                 throw Error("Failed")

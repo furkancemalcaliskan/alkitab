@@ -1,37 +1,27 @@
 package com.quranapp.android.api
 
-import com.quranapp.android.utils.app.DownloadSourceUtils
+import okhttp3.HttpUrl.Companion.toHttpUrl
+import okhttp3.HttpUrl.Companion.toHttpUrlOrNull
 import okhttp3.ResponseBody
 import retrofit2.Response
+import java.io.IOException
 
-/**
- * Resolves inventory URLs based on current download source preference.
- *
- * - `ghraw://relative/path` - converted into a fully qualified URL with the
- *   active mirror root from [DownloadSourceUtils.getDownloadSourceRoot].
- * - Any other string - returned as-is.
- */
-fun resolveInventoryUrl(url: String): String {
-    return if (url.startsWith("ghraw://")) {
-        DownloadSourceUtils.getDownloadSourceRoot() + url.removePrefix("ghraw://").trimStart('/')
-    } else {
-        url
+private val contentBase = ApiConfig.CONTENT_RAW_BASE_URL.toHttpUrl()
+
+fun resolveInventoryUrl(url: String): String? {
+    if (url.isBlank()) return null
+
+    val resolved = url.toHttpUrlOrNull() ?: contentBase.resolve(url) ?: return null
+    val normalizedUrl = resolved.toString()
+    return normalizedUrl.takeIf {
+        it.startsWith(ApiConfig.CONTENT_RAW_BASE_URL) ||
+            it.startsWith(ApiConfig.CONTENT_RELEASES_BASE_URL)
     }
 }
 
-/**
- * Resolves inventory URLs for streaming download.
- *
- * - `ghraw://relative/path` - relative path after the scheme is fetched via [RetrofitInstance.githubLike]
- *   (mirror root from user settings).
- * - Any other string - treated as a full URL and fetched via [RetrofitInstance.any].
- */
+// Audio payloads have separate download clients and use the reciter's URLs.
 suspend fun fetchInventoryStreamingResponse(url: String): Response<ResponseBody> {
-    return if (url.startsWith("ghraw://")) {
-        RetrofitInstance.githubLike.getRawContent(
-            url.removePrefix("ghraw://").trimStart('/'),
-        )
-    } else {
-        RetrofitInstance.any.downloadStreaming(url)
-    }
+    val contentUrl = resolveInventoryUrl(url)
+        ?: throw IOException("Invalid Al-Kitab content URL")
+    return RetrofitInstance.any.downloadStreaming(contentUrl)
 }

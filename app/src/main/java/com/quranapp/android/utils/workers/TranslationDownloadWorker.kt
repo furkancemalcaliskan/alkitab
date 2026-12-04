@@ -13,7 +13,7 @@ import androidx.work.WorkerParameters
 import androidx.work.workDataOf
 import com.quranapp.android.R
 import com.quranapp.android.activities.ActivitySettings
-import com.quranapp.android.api.RetrofitInstance
+import com.quranapp.android.api.fetchInventoryStreamingResponse
 import com.quranapp.android.api.models.translation.TranslationBookInfoModel
 import com.quranapp.android.compose.navigation.SettingRoutes
 import com.quranapp.android.search.SearchIndexScheduler
@@ -82,7 +82,7 @@ class TranslationDownloadWorker(
             ctx.cacheDir
         )
 
-        val response = RetrofitInstance.github.getTranslation(bookInfo.downloadPath)
+        val response = fetchInventoryStreamingResponse(bookInfo.downloadPath)
 
         if (!response.isSuccessful) throw Exception("HTTP ${response.code()}")
         val body = response.body() ?: throw Exception("Empty body")

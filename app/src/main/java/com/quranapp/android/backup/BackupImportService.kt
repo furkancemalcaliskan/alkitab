@@ -11,7 +11,6 @@ import com.quranapp.android.compose.utils.preferences.ReaderPreferences
 import com.quranapp.android.compose.utils.preferences.RecitationPreferences
 import com.quranapp.android.db.DatabaseProvider
 import com.quranapp.android.db.entities.user.BookmarkEntity
-import com.quranapp.android.utils.app.ResourceDownloadProxy
 import com.quranapp.android.utils.reader.QuranScriptVariant
 import com.quranapp.android.utils.sharedPrefs.SPAppConfigs
 import kotlinx.serialization.json.JsonElement
@@ -105,8 +104,6 @@ class BackupImportService(private val context: Context) {
         values[SettingsContract.THEME] = JsonPrimitive(ThemeUtils.getThemeMode())
         values[SettingsContract.THEME_COLOR] = JsonPrimitive(ThemeUtils.getThemeColor())
         values[SettingsContract.DYNAMIC_COLOR] = JsonPrimitive(ThemeUtils.getDynamicColor())
-        values[SettingsContract.DOWNLOAD_SOURCE] =
-            JsonPrimitive(AppPreferences.getResourceDownloadProxy().value)
         values[SettingsContract.DEVELOPER_MODE] =
             JsonPrimitive(AppPreferences.getDeveloperModeEnabled())
         values[SettingsContract.AUTO_SCROLL_SPEED] =
@@ -200,12 +197,6 @@ class BackupImportService(private val context: Context) {
 
             SettingsContract.DYNAMIC_COLOR -> {
                 ThemeUtils.setDynamicColor((setting.value as SettingValue.Bool).value)
-            }
-
-            SettingsContract.DOWNLOAD_SOURCE -> {
-                AppPreferences.setResourceDownloadProxy(
-                    ResourceDownloadProxy.entries.first { it.value == (setting.value as SettingValue.Text).value }
-                )
             }
 
             SettingsContract.DEVELOPER_MODE -> {

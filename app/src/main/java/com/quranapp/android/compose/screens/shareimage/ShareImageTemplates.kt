@@ -40,7 +40,6 @@ import androidx.compose.ui.unit.sp
 import coil3.compose.AsyncImage
 import coil3.request.ImageRequest
 import com.quranapp.android.R
-import com.quranapp.android.compose.utils.preferences.AppPreferences
 import com.quranapp.android.utils.share.VerseTemplate
 import com.quranapp.android.utils.share.VerseTemplateManager
 
@@ -96,10 +95,9 @@ private fun TemplateThumb(
 ) {
     val context = LocalContext.current
     val density = LocalDensity.current
-    val downloadProxy = AppPreferences.observeResourceDownloadProxy()
     val thumbPx = with(density) { 112.dp.roundToPx() }.coerceIn(96, 256)
 
-    val imageData = remember(template.id, template.thumbBytes, template.bgSrc, downloadProxy, context) {
+    val imageData = remember(template.id, template.thumbBytes, template.bgSrc, context) {
         VerseTemplateManager.resolveTemplateThumbModel(context, template)
     }
 

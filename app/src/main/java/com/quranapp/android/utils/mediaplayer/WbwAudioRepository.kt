@@ -5,6 +5,7 @@ import android.net.Uri
 import android.util.JsonReader
 import androidx.core.net.toUri
 import androidx.room3.withWriteTransaction
+import com.quranapp.android.api.ApiConfig
 import com.quranapp.android.api.fetchInventoryStreamingResponse
 import com.quranapp.android.db.DatabaseProvider
 import com.quranapp.android.db.entities.wbw.WbwAudioTimingEntity
@@ -40,7 +41,7 @@ object WbwAudioRepository {
     const val AUDIO_ID = "wbw_a1"
 
     private const val TIMING_URL =
-        "ghraw://AlfaazPlus/QuranAppInventory/master/wbw_timings/wbw_a1.json.gz"
+        "${ApiConfig.CONTENT_RAW_BASE_URL}wbw_timings/wbw_a1.json.gz"
 
     private const val AUDIO_URL_TEMPLATE =
         "https://github.com/dabatase/wbw_a1/releases/download/v1/{chapNo:%03d}.webm"

@@ -6,7 +6,6 @@ import com.quranapp.android.compose.components.reader.ReaderMode
 import com.quranapp.android.compose.components.reader.ReadingLayout
 import com.quranapp.android.compose.utils.NumeralSystem
 import com.quranapp.android.compose.utils.ThemeUtils
-import com.quranapp.android.utils.app.ResourceDownloadProxy
 import com.quranapp.android.utils.reader.QuranScriptVariant
 import com.quranapp.android.utils.sharedPrefs.SPAppConfigs
 import kotlinx.serialization.json.JsonArray
@@ -50,7 +49,6 @@ object SettingsContract {
     const val THEME = "appearance.themeId"
     const val THEME_COLOR = "appearance.colorId"
     const val DYNAMIC_COLOR = "appearance.dynamicColor"
-    const val DOWNLOAD_SOURCE = "downloads.sourceId"
     const val DAILY_REMINDER = "reminders.dailyVerse.enabled"
     const val AUTO_SCROLL_SPEED = "reader.autoScroll.speed"
     const val ARABIC_ENABLED = "reader.text.arabic.enabled"
@@ -119,13 +117,6 @@ object SettingsContract {
             ),
         ),
         SettingSpec(DYNAMIC_COLOR, SettingKind.BOOLEAN, true),
-        SettingSpec(
-            DOWNLOAD_SOURCE,
-            SettingKind.TEXT,
-            true,
-            allowed = ResourceDownloadProxy.entries.map { it.value }.toSet(),
-            v1Key = "config.dlSrc",
-        ),
         SettingSpec(
             AUTO_SCROLL_SPEED,
             SettingKind.NUMBER,

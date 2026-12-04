@@ -134,16 +134,7 @@
             }
           }
         },
-        "downloads": {
-          "type": "object",
-          "additionalProperties": true,
-          "properties": {
-            "sourceId": {
-              "type": "string",
-              "enum": ["alfaazplus", "github", "jsdelivr"]
-            }
-          }
-        },
+
         "reader": { "$ref": "#/$defs/readerSettings" },
         "audio": { "$ref": "#/$defs/audioSettings" }
       }
