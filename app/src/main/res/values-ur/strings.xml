@@ -301,7 +301,6 @@
     <string name="backupFailed">یہ بیک اپ پڑھا نہیں جا سکا۔</string>
     <string name="backupUnsupportedVersion">یہ بیک اپ ایپ کے نئے ورژن کا ہے۔</string>
     <string name="backupTooLarge">یہ بیک اپ فائل کھولنے کے لیے بہت بڑی ہے۔</string>
-    <string name="desc_votd_widget">ہر روز ایک نئی آیت حاصل کریں</string>
     <string name="autoScroll">خودکار سکرول</string>
     <string name="startAutoScroll">خودکار اسکرول شروع کریں</string>
     <string name="autoScrollSpeed">رفتار سیٹ کریں</string>

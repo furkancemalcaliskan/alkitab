@@ -251,7 +251,6 @@
     <string name="backupFailed">هي بيڪ اپ پڙهي نه سگهيو.</string>
     <string name="backupUnsupportedVersion">هي بيڪ اپ ايپ جي نئين ورزن جو آهي.</string>
     <string name="backupTooLarge">هي بيڪ اپ فائل کولڻ لاءِ تمام وڏي آهي.</string>
-    <string name="desc_votd_widget">هر روز هڪ نئين آيت حاصل ڪريو</string>
     <string name="autoScroll">پاڻمرادو اسڪرول</string>
     <string name="startAutoScroll">پاڻمرادو اسڪرول شروع ڪريو</string>
     <string name="autoScrollSpeed">رفتار سيٽ ڪريو</string>

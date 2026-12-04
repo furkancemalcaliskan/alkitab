@@ -1,5 +1,3 @@
-@file:OptIn(ExperimentalCoroutinesApi::class)
-
 package com.quranapp.android.compose.utils.preferences
 
 import androidx.compose.runtime.Composable
@@ -10,10 +8,6 @@ import androidx.datastore.preferences.core.stringPreferencesKey
 import com.quranapp.android.compose.utils.preferences.DataStoreManager
 import com.quranapp.android.compose.utils.preferences.PrefKey
 import com.quranapp.android.components.reader.ChapterVersePair
-import kotlinx.coroutines.ExperimentalCoroutinesApi
-import kotlinx.coroutines.flow.Flow
-import kotlinx.coroutines.flow.distinctUntilChanged
-import kotlinx.coroutines.flow.map
 
 object VersePreferences {
     val KEY_VOTD_DATE = PrefKey(longPreferencesKey("votd_timestamp"), -1)
@@ -47,20 +41,6 @@ object VersePreferences {
             this[KEY_VOTD_VERSE_NO.key] = verseNo
             this[KEY_VOTD_DATE.key] = timestamp
         }
-    }
-
-    fun votdStorageFlow(): Flow<Triple<Long, Int, Int>> {
-        return DataStoreManager.flowMultiple(
-            KEY_VOTD_DATE,
-            KEY_VOTD_CHAPTER_NO,
-            KEY_VOTD_VERSE_NO,
-        ).map { result ->
-            Triple(
-                result.get(KEY_VOTD_DATE),
-                result.get(KEY_VOTD_CHAPTER_NO),
-                result.get(KEY_VOTD_VERSE_NO),
-            )
-        }.distinctUntilChanged()
     }
 
     suspend fun removeVotd() {

@@ -299,7 +299,6 @@
     <string name="msgImportCollections">Fusionne les collections du même nom et conserve les versets et notes existants</string>
     <string name="labelSelectFile">Choisir un fichier</string>
     <string name="titleConfirmImport">Importer la sélection ?</string>
-    <string name="desc_votd_widget">Obtenez un nouveau verset quotidiennement</string>
     <string name="autoScroll">Défilement automatique</string>
     <string name="startAutoScroll">Démarrer le défilement automatique</string>
     <string name="autoScrollSpeed">Régler la vitesse</string>

@@ -295,7 +295,6 @@
     <string name="msgImportCollections">کۆکراوە هاوناوەکان تێکەڵ دەکات و ئایەت و تێبینییەکانی ئێستا دەهێڵێتەوە</string>
     <string name="labelSelectFile">فایل هەڵبژێرە</string>
     <string name="titleConfirmImport">هەڵبژێردراوەکان بهێنرێن؟</string>
-    <string name="desc_votd_widget">هەموو ڕۆژێک ئایەتێکی نوێ فێربە</string>
     <string name="autoScroll">جوڵانی خۆکاری</string>
     <string name="titleExportData">هەڵگرتن و هێنان</string>
     <string name="labelExport">هەڵگرتن</string>

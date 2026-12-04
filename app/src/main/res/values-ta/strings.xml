@@ -362,7 +362,6 @@
     <string name="backupFailed">இந்தக் காப்பைப் படிக்க முடியவில்லை.</string>
     <string name="backupUnsupportedVersion">இந்தக் காப்பு செயலியின் புதிய பதிப்பிலிருந்து வந்தது.</string>
     <string name="backupTooLarge">இந்தக் காப்புக் கோப்பைத் திறக்க முடியாத அளவுக்குப் பெரியது.</string>
-    <string name="desc_votd_widget">தினமும் ஒரு புதிய வசனத்தைப் பெறுக</string>
     <string name="autoScroll">தானியங்கி நகர்வு</string>
     <string name="startAutoScroll">தானியங்கி நகர்வைத் தொடங்கு</string>
     <string name="stopAutoScroll">தானியங்கி நகர்வை நிறுத்து</string>

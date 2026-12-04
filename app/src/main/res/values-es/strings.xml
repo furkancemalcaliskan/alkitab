@@ -303,7 +303,6 @@
     <string name="strLabelDownloaded">Descargado</string>
     <string name="titleCancelDownload">¿Cancelar descarga?</string>
     <string name="autoScrollSpeed">Poner velocidad</string>
-    <string name="desc_votd_widget">Obtener un verso nuevo cada día</string>
     <string name="autoScroll">Auto arrastrar</string>
     <string name="startAutoScroll">Iniciar auto arrastrar</string>
     <string name="yesCancelDownload">Sí, cancelar</string>

@@ -388,7 +388,6 @@
     <string name="backupFailed">Could not read this backup.</string>
     <string name="backupUnsupportedVersion">This backup was made with a newer version of the app.</string>
     <string name="backupTooLarge">This backup file is too large to open.</string>
-    <string name="desc_votd_widget">Get a new verse every day</string>
     <string name="autoScroll">Auto scroll</string>
     <string name="startAutoScroll">Start auto scroll</string>
     <string name="stopAutoScroll">Stop auto scroll</string>

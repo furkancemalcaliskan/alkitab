@@ -287,7 +287,6 @@
     <string name="backupUnsupportedVersion">هذه النسخة الاحتياطية من إصدار أحدث من التطبيق.</string>
     <string name="backupTooLarge">ملف النسخة الاحتياطية كبير جدًا ولا يمكن فتحه.</string>
     <string name="labelExport">تصدير</string>
-    <string name="desc_votd_widget">احصل على آية جديدة كل يوم</string>
     <string name="autoScroll">التمرير التلقائي</string>
     <string name="startAutoScroll">بدء التمرير التلقائي</string>
     <string name="autoScrollSpeed">ضبط السرعة</string>

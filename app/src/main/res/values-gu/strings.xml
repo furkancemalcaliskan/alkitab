@@ -373,7 +373,6 @@
     <string name="backupFailed">આ બેકઅપ વાંચી શકાયું નહીં.</string>
     <string name="backupUnsupportedVersion">આ બેકઅપ એપના નવા વર્ઝનનું છે.</string>
     <string name="backupTooLarge">આ બેકઅપ ફાઇલ ખોલવા માટે ખૂબ મોટી છે.</string>
-    <string name="desc_votd_widget">દરરોજ એક નવી આયત મેળવો</string>
     <string name="autoScroll">ઓટો સ્ક્રોલ</string>
     <string name="startAutoScroll">ઓટો સ્ક્રોલ શરૂ કરો</string>
     <string name="stopAutoScroll">ઓટો સ્ક્રોલ બંધ કરો</string>

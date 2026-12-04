@@ -297,7 +297,6 @@
     <string name="backupFailed">Bu yedek okunamadı.</string>
     <string name="backupUnsupportedVersion">Bu yedek uygulamanın daha yeni bir sürümünden.</string>
     <string name="backupTooLarge">Bu yedek dosyası açmak için çok büyük.</string>
-    <string name="desc_votd_widget">Her gün yeni bir ayet alın</string>
     <string name="autoScroll">Otomatik kaydırma</string>
     <string name="startAutoScroll">Otomatik kaydırmayı başlat</string>
     <string name="autoScrollSpeed">Hızı ayarla</string>

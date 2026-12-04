@@ -267,7 +267,6 @@
     <string name="msgArabicTextToggle">इस सुविधा को अक्षम करने से कुरान की आयतें पूरे ऐप से छिप जाएंगी।</string>
     <string name="titleKeepScreenOnWhileReading">पढ़ते समय स्क्रीन चालू रखें</string>
     <string name="msgKeepScreenOnWhileReading">रीडर खुला होने पर स्क्रीन बंद नहीं होगी। बैटरी बचाने के लिए इसे बंद करें।</string>
-    <string name="desc_votd_widget">हर दिन एक नया आयात प्राप्त करें</string>
     <string name="autoScroll">स्वतः स्क्रॉल</string>
     <string name="startAutoScroll">स्वतः स्क्रॉल प्रारंभ करें</string>
     <string name="autoScrollSpeed">गति सेट करें</string>

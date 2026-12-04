@@ -291,7 +291,6 @@
     <string name="backupFailed">无法读取此备份。</string>
     <string name="backupUnsupportedVersion">此备份来自更新版本的应用。</string>
     <string name="backupTooLarge">此备份文件太大，无法打开。</string>
-    <string name="desc_votd_widget">每天获得一句经文</string>
     <string name="autoScroll">自动滚动</string>
     <string name="startAutoScroll">开始自动滚动</string>
     <string name="autoScrollSpeed">设置速度</string>

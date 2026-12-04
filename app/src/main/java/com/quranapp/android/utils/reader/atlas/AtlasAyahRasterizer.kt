@@ -35,9 +35,7 @@ private data class WordGlyphLayout(
  * This rasterizer uses a software [Canvas] and [Bitmap] for rendering. This means all drawing
  * operations happen on the CPU.
  *
- * Use cases:
- * - Static widgets (e.g., VotdWidgetReceiver)
- * - Image sharing/export (e.g., QuranVerseWebHtml)
+ * Used for image sharing and export (e.g., QuranVerseWebHtml).
  *
  * AVOID using this in the main UI reader or scrollable lists, as it will cause jank and high
  * memory pressure. For the main UI, use QuranAtlasText which is hardware-accelerated.

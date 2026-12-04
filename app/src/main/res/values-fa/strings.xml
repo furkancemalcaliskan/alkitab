@@ -369,7 +369,6 @@
     <string name="backupFailed">این پشتیبان خوانده نشد.</string>
     <string name="backupUnsupportedVersion">این پشتیبان از نسخهٔ جدیدتر برنامه است.</string>
     <string name="backupTooLarge">این فایل پشتیبان برای باز کردن خیلی بزرگ است.</string>
-    <string name="desc_votd_widget">دریافت یک آیه جدید در هر روز</string>
     <string name="autoScroll">پیمایش خودکار</string>
     <string name="startAutoScroll">شروع پیمایش خودکار</string>
     <string name="stopAutoScroll">توقف پیمایش خودکار</string>

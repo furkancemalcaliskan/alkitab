@@ -193,7 +193,6 @@
     <string name="backupFailed">Бул көчүрмө окулган жок.</string>
     <string name="backupUnsupportedVersion">Бул көчүрмө колдонмонун жаңыраак версиясынан.</string>
     <string name="backupTooLarge">Бул көчүрмө файлы ачууга өтө чоң.</string>
-    <string name="desc_votd_widget">Күндүн аятын күн сайын алыңыз</string>
     <string name="autoScroll">Авто жылдыруу</string>
     <string name="startAutoScroll">Авто жылдырууну баштоо</string>
     <string name="stopAutoScroll">Авто-жылдырууну токтотуу</string>

@@ -291,7 +291,6 @@
     <string name="backupFailed">無法讀取此備份。</string>
     <string name="backupUnsupportedVersion">此備份來自較新版本的應用程式。</string>
     <string name="backupTooLarge">此備份檔案太大，無法開啟。</string>
-    <string name="desc_votd_widget">每天獲得一句經文</string>
     <string name="autoScroll">自動滾動</string>
     <string name="startAutoScroll">開始自動滾動</string>
     <string name="autoScrollSpeed">設定速度</string>

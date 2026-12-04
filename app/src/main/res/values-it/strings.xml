@@ -366,7 +366,6 @@
     <string name="backupFailed">Impossibile leggere questo backup.</string>
     <string name="backupUnsupportedVersion">Questo backup proviene da una versione più recente dell\'app.</string>
     <string name="backupTooLarge">Questo file di backup è troppo grande per essere aperto.</string>
-    <string name="desc_votd_widget">Ricevi un nuovo versetto ogni giorno</string>
     <string name="autoScroll">Scorrimento automatico</string>
     <string name="startAutoScroll">Avvia scorrimento automatico</string>
     <string name="stopAutoScroll">Ferma scorrimento automatico</string>

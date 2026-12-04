@@ -300,7 +300,6 @@
     <string name="backupFailed">Diese Sicherung konnte nicht gelesen werden.</string>
     <string name="backupUnsupportedVersion">Diese Sicherung stammt aus einer neueren Version der App.</string>
     <string name="backupTooLarge">Diese Sicherungsdatei ist zu groß zum Öffnen.</string>
-    <string name="desc_votd_widget">Erhalte jeden Tag einen neuen Vers</string>
     <string name="autoScroll">Automatisches Scrollen</string>
     <string name="startAutoScroll">Automatisches Scrollen starten</string>
     <string name="autoScrollSpeed">Geschwindigkeit einstellen</string>

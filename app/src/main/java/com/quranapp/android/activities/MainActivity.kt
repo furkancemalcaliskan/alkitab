@@ -11,18 +11,11 @@ import com.quranapp.android.utils.app.AppActions.checkForCrashLogs
 import com.quranapp.android.utils.app.AppActions.scheduleActions
 import com.quranapp.android.utils.app.UpdateManager
 import com.quranapp.android.utils.sharedPrefs.SPAppActions
-import com.quranapp.android.views.reader.updateAllVotdWidgets
 
 class MainActivity : BaseActivity() {
     private var mUpdateManager: UpdateManager? = null
 
     override fun getLayoutResource() = 0
-
-    override fun onResume() {
-        super.onResume()
-
-        updateAllVotdWidgets(this)
-    }
 
     override fun initCreate(savedInstanceState: Bundle?) {
         if (UpdateManager.getInstance(this).check4CriticalUpdate()) {

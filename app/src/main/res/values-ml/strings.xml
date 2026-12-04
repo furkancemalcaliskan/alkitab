@@ -367,7 +367,6 @@
     <string name="backupFailed">ഈ ബാക്കപ്പ് വായിക്കാനായില്ല.</string>
     <string name="backupUnsupportedVersion">ഈ ബാക്കപ്പ് ആപ്പിന്റെ പുതിയ പതിപ്പിൽ നിന്നുള്ളതാണ്.</string>
     <string name="backupTooLarge">ഈ ബാക്കപ്പ് ഫയൽ തുറക്കാൻ വളരെ വലുതാണ്.</string>
-    <string name="desc_votd_widget">ദിവസവും ഓരോ പുതിയ വചനങ്ങൾ നേടുക</string>
     <string name="autoScroll">ഓട്ടോ സ്ക്രോൾ</string>
     <string name="startAutoScroll">ഓട്ടോ സ്ക്രോൾ തുടങ്ങുക</string>
     <string name="stopAutoScroll">ഓട്ടോ സ്ക്രോൾ നിർത്തുക</string>
