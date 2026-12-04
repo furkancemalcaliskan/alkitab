@@ -27,13 +27,6 @@ object NotificationUtils {
     private const val CHANNEL_DESC_DEFAULT = "Miscellaneous notifications"
 
     const val CHANNEL_ID_VOTD = "votd"
-    private const val CHANNEL_NAME_VOTD = "Verse of The Day"
-    private const val CHANNEL_DESC_VOTD = "Daily verse reminder notifications"
-
-    const val CHANNEL_ID_RECOMMENDED_REMINDER = "recommended_reminder"
-    private const val CHANNEL_NAME_RECOMMENDED_REMINDER = "Recommended reading"
-    private const val CHANNEL_DESC_RECOMMENDED_REMINDER =
-        "Curated reading suggestions based on time and day"
 
     const val CHANNEL_ID_RECITATION_PLAYER = "recitation_player"
     private const val CHANNEL_NAME_RECITATION_PLAYER = "Recitation Player"
@@ -48,8 +41,8 @@ object NotificationUtils {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
             ctx.getSystemService(NotificationManager::class.java).apply {
                 createNotificationChannel(createDefaultChannel())
-                createNotificationChannel(createVOTDChannel())
-                createNotificationChannel(createRecommendedReminderChannel())
+                deleteNotificationChannel(CHANNEL_ID_VOTD)
+                deleteNotificationChannel("recommended_reminder")
                 createNotificationChannel(createDownloadsChannel())
                 createNotificationChannel(createRecitationChannel())
             }
@@ -64,58 +57,6 @@ object NotificationUtils {
             NotificationManager.IMPORTANCE_DEFAULT
         ).apply {
             description = CHANNEL_DESC_DEFAULT
-            lightColor = Color.GREEN
-            lockscreenVisibility = Notification.VISIBILITY_PUBLIC
-            vibrationPattern = longArrayOf(500, 500)
-
-            enableLights(true)
-            setShowBadge(true)
-            enableVibration(true)
-
-            setSound(
-                Settings.System.DEFAULT_NOTIFICATION_URI,
-                AudioAttributes.Builder().apply {
-                    setUsage(AudioAttributes.USAGE_NOTIFICATION)
-                    setContentType(AudioAttributes.CONTENT_TYPE_SPEECH)
-                }.build()
-            )
-        }
-    }
-
-    @RequiresApi(api = Build.VERSION_CODES.O)
-    private fun createVOTDChannel(): NotificationChannel {
-        return NotificationChannel(
-            CHANNEL_ID_VOTD,
-            CHANNEL_NAME_VOTD,
-            NotificationManager.IMPORTANCE_HIGH
-        ).apply {
-            description = CHANNEL_DESC_VOTD
-            lightColor = Color.GREEN
-            lockscreenVisibility = Notification.VISIBILITY_PUBLIC
-            vibrationPattern = longArrayOf(500, 500)
-
-            enableLights(true)
-            setShowBadge(true)
-            enableVibration(true)
-
-            setSound(
-                Settings.System.DEFAULT_NOTIFICATION_URI,
-                AudioAttributes.Builder().apply {
-                    setUsage(AudioAttributes.USAGE_NOTIFICATION)
-                    setContentType(AudioAttributes.CONTENT_TYPE_SPEECH)
-                }.build()
-            )
-        }
-    }
-
-    @RequiresApi(api = Build.VERSION_CODES.O)
-    private fun createRecommendedReminderChannel(): NotificationChannel {
-        return NotificationChannel(
-            CHANNEL_ID_RECOMMENDED_REMINDER,
-            CHANNEL_NAME_RECOMMENDED_REMINDER,
-            NotificationManager.IMPORTANCE_HIGH
-        ).apply {
-            description = CHANNEL_DESC_RECOMMENDED_REMINDER
             lightColor = Color.GREEN
             lockscreenVisibility = Notification.VISIBILITY_PUBLIC
             vibrationPattern = longArrayOf(500, 500)

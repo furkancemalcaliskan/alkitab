@@ -79,20 +79,6 @@
         <activity android:name=".activities.ActivityCollections" />
         <activity android:name=".activities.ActivityReadHistory" />
         <activity
-                android:name=".activities.reference.ActivityReference"
-                android:exported="true">
-            <intent-filter>
-                <action android:name="com.quranapp.android.action.OPEN_REFERENCE" />
-
-                <category android:name="android.intent.category.DEFAULT" />
-            </intent-filter>
-        </activity>
-        <activity android:name=".activities.reference.ActivityProphets" />
-        <activity android:name=".activities.reference.ActivityExclusiveVerses" />
-        <activity android:name=".activities.reference.ActivityQuranicTopics">
-
-        </activity>
-        <activity
                 android:name=".activities.ActivityTafsir"
                 android:exported="true"
                 android:launchMode="singleTask">
@@ -100,28 +86,6 @@
                 <action android:name="com.quranapp.android.action.OPEN_TAFSIR" />
 
                 <category android:name="android.intent.category.DEFAULT" />
-            </intent-filter>
-        </activity>
-        <activity
-                android:name=".activities.ActivityChapInfo"
-                android:exported="true"
-                android:launchMode="singleTask">
-            <intent-filter>
-                <action android:name="com.quranapp.android.action.OPEN_CHAPTER_INFO" />
-
-                <category android:name="android.intent.category.DEFAULT" />
-            </intent-filter>
-            <intent-filter
-                    android:autoVerify="true"
-                    android:label="About Surah (QuranApp)">
-                <action android:name="android.intent.action.VIEW" />
-
-                <category android:name="android.intent.category.DEFAULT" />
-                <category android:name="android.intent.category.BROWSABLE" />
-
-                <data android:scheme="https" />
-                <data android:host="quran.com" />
-                <data android:pathPattern="/chapter_info/.*" />
             </intent-filter>
         </activity>
         <activity

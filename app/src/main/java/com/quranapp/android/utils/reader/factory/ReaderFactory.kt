@@ -4,9 +4,6 @@ import android.content.Context
 import android.content.Intent
 import com.quranapp.android.activities.ActivityReader
 import com.quranapp.android.activities.ActivityTafsir
-import com.quranapp.android.activities.reference.ActivityReference
-import com.quranapp.android.components.ReferenceThumbnail
-import com.quranapp.android.components.ReferenceVerseModel
 import com.quranapp.android.components.reader.ChapterVersePair
 import com.quranapp.android.compose.components.reader.ReaderMode
 import com.quranapp.android.compose.utils.preferences.ReaderPreferences
@@ -131,18 +128,6 @@ object ReaderFactory {
     @JvmStatic
     fun prepareVerseRangeIntent(chapterNo: Int, range: Pair<Int, Int>): Intent {
         return prepareVerseRangeIntent(chapterNo, range.first, range.second)
-    }
-
-    fun startReferenceVerse(context: Context, referenceVerseModel: ReferenceVerseModel) {
-        val intent = prepareReferenceVerseIntent(referenceVerseModel)
-        intent.setClass(context, ActivityReference::class.java)
-        context.startActivity(intent)
-    }
-
-    fun prepareReferenceVerseIntent(referenceVerseModel: ReferenceVerseModel): Intent {
-        return Intent().apply {
-            putExtras(referenceVerseModel.toBundle())
-        }
     }
 
     fun prepareLastVersesIntent(

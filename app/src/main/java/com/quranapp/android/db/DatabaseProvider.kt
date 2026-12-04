@@ -6,7 +6,6 @@ import androidx.sqlite.driver.bundled.BundledSQLiteDriver
 import com.quranapp.android.db.migrations.ExternalQuranDatabaseMigrations
 import com.quranapp.android.db.searchindex.SearchIndexDatabase
 import com.quranapp.android.repository.QuranRepository
-import com.quranapp.android.repository.TopicsRepository
 import com.quranapp.android.repository.TranslationRepository
 import com.quranapp.android.repository.UserRepository
 import kotlinx.coroutines.Dispatchers
@@ -105,29 +104,6 @@ object DatabaseProvider {
             .build()
     }
 
-    private val topicsDatabase = LazySingleton { appContext ->
-        replaceDatabaseIfStale(
-            appContext,
-            TOPICS_DATABASE_NAME,
-            TOPICS_DATABASE_VERSION,
-        )
-
-        Room.databaseBuilder(
-            appContext,
-            TopicsDatabase::class.java,
-            TOPICS_DATABASE_NAME
-        )
-            .setDriver(BundledSQLiteDriver())
-            .setQueryCoroutineContext(Dispatchers.IO)
-            .createFromAsset("db/topics.db")
-            .fallbackToDestructiveMigration(true)
-            .build()
-    }
-
-    private val topicsRepository = LazySingleton { appContext ->
-        TopicsRepository(appContext, getTopicsDatabase(appContext))
-    }
-
     fun getUserDatabase(context: Context): UserDatabase = userDatabase.get(context)
 
     fun getUserRepository(context: Context): UserRepository = userRepository.get(context)
@@ -144,10 +120,6 @@ object DatabaseProvider {
 
     fun getSearchIndexDatabase(context: Context): SearchIndexDatabase =
         searchIndexDatabase.get(context)
-
-    private fun getTopicsDatabase(context: Context): TopicsDatabase = topicsDatabase.get(context)
-
-    fun getTopicsRepository(context: Context): TopicsRepository = topicsRepository.get(context)
 
     /**
      * Deletes an older destructible db file, including its WAL, before Room opens it.

@@ -19,7 +19,6 @@ import androidx.annotation.Nullable;
 import androidx.core.content.FileProvider;
 
 import com.quranapp.android.utils.app.AppUtils;
-import com.quranapp.android.utils.chapterInfo.ChapterInfoUtils;
 import com.quranapp.android.utils.reader.QuranScriptUtils;
 import com.quranapp.android.utils.reader.TranslUtils;
 import com.quranapp.android.utils.reader.recitation.RecitationUtils;
@@ -97,16 +96,6 @@ public final class FileUtils {
     public File getTranslsManifestFile() {
         File availableDownloads = makeAndGetAppResourceDir(TranslUtils.DIR_NAME_4_AVAILABLE_DOWNLOADS);
         return new File(availableDownloads, TRANSL_AVAILABLE_DOWNLOADS_FILE_NAME);
-    }
-
-    public File getChapterInfoDir() {
-        return makeAndGetAppResourceDir(ChapterInfoUtils.DIR_NAME);
-    }
-
-    public File getChapterInfoFile(String langCode, int chapterNo) {
-        File chapterInfoDir = getChapterInfoDir();
-        String chapterInfoSubPath = ChapterInfoUtils.prepareChapterInfoFilePath(langCode, chapterNo);
-        return new File(chapterInfoDir, chapterInfoSubPath);
     }
 
     public File getTafsirsManifestFile() {

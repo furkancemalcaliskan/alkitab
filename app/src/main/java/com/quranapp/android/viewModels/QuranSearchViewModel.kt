@@ -11,8 +11,6 @@ import com.quranapp.android.db.DatabaseProvider
 import com.quranapp.android.db.relations.SurahWithLocalizations
 import com.quranapp.android.db.search.SearchHistoryEntry
 import com.quranapp.android.db.search.SearchHistoryStore
-import com.quranapp.android.search.CollectionSearchResult
-import com.quranapp.android.search.ExclusiveVersesSearchProvider
 import com.quranapp.android.search.FtsQueryBuilder
 import com.quranapp.android.search.QuickLinkItem
 import com.quranapp.android.search.SearchFilters
@@ -123,18 +121,6 @@ class QuranSearchViewModel(private val application: Application) : AndroidViewMo
             viewModelScope,
             started = SharingStarted.Lazily,
             initialValue = null,
-        )
-
-    val topicResults: StateFlow<List<CollectionSearchResult>> = debouncedQuery
-        .mapLatest { query ->
-            withContext(Dispatchers.IO) {
-                ExclusiveVersesSearchProvider.search(getApplication(), query)
-            }
-        }
-        .stateIn(
-            viewModelScope,
-            started = SharingStarted.Lazily,
-            initialValue = emptyList(),
         )
 
     val searchResults: Flow<PagingData<SearchResult>> = combine(

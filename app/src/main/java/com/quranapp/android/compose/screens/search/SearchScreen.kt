@@ -70,7 +70,6 @@ import com.quranapp.android.compose.components.common.Loader
 import com.quranapp.android.compose.components.dialogs.AlertDialog
 import com.quranapp.android.compose.components.dialogs.AlertDialogAction
 import com.quranapp.android.compose.components.dialogs.SimpleTooltip
-import com.quranapp.android.compose.components.search.ExclusiveSearchResults
 import com.quranapp.android.compose.components.search.QuickLinks
 import com.quranapp.android.compose.components.search.SearchEmptyScrollContent
 import com.quranapp.android.compose.components.search.SearchFiltersSheet
@@ -96,7 +95,7 @@ private fun LazyPagingItems<SearchResult>.resultsCountLabel(): String? {
 }
 
 private enum class SearchResultTab {
-    results, chapters, topics,
+    results, chapters,
 }
 
 @Composable
@@ -375,7 +374,6 @@ private fun ColumnScope.TabbedResults(viewModel: QuranSearchViewModel) {
         listOf(
             SearchResultTab.results,
             SearchResultTab.chapters,
-            SearchResultTab.topics,
         )
     }
 
@@ -398,14 +396,12 @@ private fun ColumnScope.TabbedResults(viewModel: QuranSearchViewModel) {
     }
 
     val surahResults by viewModel.surahResults.collectAsState()
-    val exclusiveResults by viewModel.topicResults.collectAsState()
 
     SearchResultTabs(
         tabs,
         counts = mapOf(
             SearchResultTab.results to searchResults.resultsCountLabel(),
             SearchResultTab.chapters to surahResults?.size?.toString(),
-            SearchResultTab.topics to exclusiveResults.size.toString(),
         ),
         selectedTabIndex = pagerState.currentPage,
     ) {
@@ -423,7 +419,6 @@ private fun ColumnScope.TabbedResults(viewModel: QuranSearchViewModel) {
         when (page) {
             0 -> TextSearchResults(viewModel, searchResults, !filterState.isEmpty)
             1 -> SurahSearchResults(viewModel, surahResults)
-            2 -> ExclusiveSearchResults(viewModel, exclusiveResults)
         }
     }
 }
@@ -465,7 +460,6 @@ private fun SearchResultTabs(
                                     when (tab) {
                                         SearchResultTab.results -> R.string.results
                                         SearchResultTab.chapters -> R.string.strTitleReaderChapters
-                                        SearchResultTab.topics -> R.string.topics
                                     }
                                 ),
                                 style = MaterialTheme.typography.labelMedium,

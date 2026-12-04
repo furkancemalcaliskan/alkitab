@@ -27,7 +27,6 @@ import com.quranapp.android.activities.ActivityExportImport
 import com.quranapp.android.activities.ActivityStorageCleanup
 import com.quranapp.android.compose.components.common.AppBar
 import com.quranapp.android.compose.components.common.SwitchItem
-import com.quranapp.android.compose.components.settings.DailyReminderSheet
 import com.quranapp.android.compose.components.settings.ListItemCategoryLabel
 import com.quranapp.android.compose.components.settings.SettingsItem
 import com.quranapp.android.compose.components.settings.TextSizeSheet
@@ -37,7 +36,6 @@ import com.quranapp.android.compose.utils.ThemeUtils
 import com.quranapp.android.compose.utils.formatString
 import com.quranapp.android.compose.utils.formattedStringResource
 import com.quranapp.android.compose.utils.preferences.ReaderPreferences
-import com.quranapp.android.compose.utils.preferences.VersePreferences
 import com.quranapp.android.utils.extensions.getStringArray
 import com.quranapp.android.utils.reader.ReaderTextSizeUtils
 import com.quranapp.android.utils.reader.getQuranScriptName
@@ -56,7 +54,6 @@ fun SettingsMainScreen(
     val coroutineScope = rememberCoroutineScope()
     val appLocale = LocalAppLocale.current
 
-    var showDailyReminderSheet by rememberSaveable { mutableStateOf(false) }
     var showTextSizesSheet by rememberSaveable { mutableStateOf(false) }
 
     val selectedLanguage = remember(context) {
@@ -73,7 +70,6 @@ fun SettingsMainScreen(
         }
     }
 
-    val votdEnabled = VersePreferences.observeVOTDReminderEnabled()
     val slugs = ReaderPreferences.observeTranslations()
     val tafsirId = ReaderPreferences.observeTafsirId()
     val selectedTafsirName by produceState("", context, tafsirId) {
@@ -196,12 +192,6 @@ fun SettingsMainScreen(
             if (!showReaderSettingsOnly) {
                 ListItemCategoryLabel(title = stringResource(R.string.titleOtherSettings))
 
-                SettingsItem(
-                    title = R.string.strTitleVOTD,
-                    subtitle = if (votdEnabled) R.string.strLabelOn else R.string.strLabelOff,
-                    icon = if (votdEnabled) R.drawable.ic_bell_ring else R.drawable.ic_bell,
-                ) { showDailyReminderSheet = true }
-
                 SettingsItem(title = R.string.titleStorageCleanup, icon = R.drawable.icon_clean) {
                     context.startActivity(Intent(context, ActivityStorageCleanup::class.java))
                 }
@@ -222,12 +212,6 @@ fun SettingsMainScreen(
                 }
             }
 
-            DailyReminderSheet(
-                isOpen = showDailyReminderSheet,
-                onClose = {
-                    showDailyReminderSheet = false
-                },
-            )
             TextSizeSheet(isOpen = showTextSizesSheet) {
                 showTextSizesSheet = false
             }

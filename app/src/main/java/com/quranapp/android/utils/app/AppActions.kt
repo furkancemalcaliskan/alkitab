@@ -6,20 +6,17 @@ package com.quranapp.android.utils.app
 import android.content.Context
 import android.content.ContextWrapper
 import android.widget.Toast
+import androidx.work.WorkManager
 import com.peacedesign.android.utils.AppBridge
 import com.peacedesign.android.widget.dialog.base.PeaceDialog
 import com.quranapp.android.R
 import com.quranapp.android.api.ApiConfig
 import com.quranapp.android.backup.AutoBackup
 import com.quranapp.android.backup.BackupPreferences
-import com.quranapp.android.compose.utils.RecommendedReminderScheduler
-import com.quranapp.android.compose.utils.VerseOfTheDayScheduler
-import com.quranapp.android.compose.utils.preferences.VersePreferences
 import com.quranapp.android.utils.Log
 import com.quranapp.android.utils.extensions.copyToClipboard
 import com.quranapp.android.utils.managers.TranslationDownloadManager
 import com.quranapp.android.db.DatabaseProvider
-import com.quranapp.android.repository.TranslationRepository
 import com.quranapp.android.utils.sharedPrefs.SPLog
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -49,9 +46,10 @@ object AppActions {
 
     @JvmStatic
     fun scheduleActions(ctx: Context) {
-        if (VersePreferences.getVOTDReminderEnabled()) {
-            VerseOfTheDayScheduler.scheduleDailyNotification(ctx)
-            RecommendedReminderScheduler.schedule(ctx)
+        // Cancel periodic jobs persisted by versions that offered these reminders.
+        WorkManager.getInstance(ctx).apply {
+            cancelUniqueWork("recommended_reminder")
+            cancelUniqueWork("votd_reminder")
         }
 
         CoroutineScope(Dispatchers.IO).launch {

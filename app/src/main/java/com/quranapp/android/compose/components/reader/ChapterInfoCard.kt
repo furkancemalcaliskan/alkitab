@@ -1,6 +1,5 @@
 package com.quranapp.android.compose.components.reader
 
-import android.content.Intent
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.expandVertically
 import androidx.compose.animation.fadeIn
@@ -34,18 +33,15 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.res.colorResource
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.quranapp.android.R
-import com.quranapp.android.activities.ActivityChapInfo
 import com.quranapp.android.compose.utils.LocalAppLocale
 import com.quranapp.android.db.DatabaseProvider
 import com.quranapp.android.db.entities.quran.RevelationType
 import com.quranapp.android.db.relations.SurahWithLocalizations
-import com.quranapp.android.utils.univ.Keys
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 
@@ -128,13 +124,6 @@ fun ChapterInfoCard(chapterNo: Int) {
                 Row(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .clip(RoundedCornerShape(bottomStart = 12.dp, bottomEnd = 12.dp))
-                        .clickable {
-                            val intent = Intent(context, ActivityChapInfo::class.java).apply {
-                                putExtra(Keys.READER_KEY_CHAPTER_NO, chapterNo)
-                            }
-                            context.startActivity(intent)
-                        }
                         .padding(horizontal = 15.dp, vertical = 12.dp),
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
@@ -184,13 +173,6 @@ fun ChapterInfoCard(chapterNo: Int) {
                                         ),
                             )
                         }
-
-                        Text(
-                            text = stringResource(R.string.strChapInfoSeeMore),
-                            style = typography.bodySmall,
-                            color = colorResource(R.color.colorText2),
-                            modifier = Modifier.padding(top = 4.dp),
-                        )
                     }
 
                     Image(

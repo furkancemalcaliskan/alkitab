@@ -9,7 +9,6 @@ import com.quranapp.android.compose.utils.ThemeUtils
 import com.quranapp.android.compose.utils.preferences.AppPreferences
 import com.quranapp.android.compose.utils.preferences.ReaderPreferences
 import com.quranapp.android.compose.utils.preferences.RecitationPreferences
-import com.quranapp.android.compose.utils.preferences.VersePreferences
 import com.quranapp.android.db.DatabaseProvider
 import com.quranapp.android.db.entities.user.BookmarkEntity
 import com.quranapp.android.utils.app.ResourceDownloadProxy
@@ -106,8 +105,6 @@ class BackupImportService(private val context: Context) {
         values[SettingsContract.THEME] = JsonPrimitive(ThemeUtils.getThemeMode())
         values[SettingsContract.THEME_COLOR] = JsonPrimitive(ThemeUtils.getThemeColor())
         values[SettingsContract.DYNAMIC_COLOR] = JsonPrimitive(ThemeUtils.getDynamicColor())
-        values[SettingsContract.DAILY_REMINDER] =
-            JsonPrimitive(VersePreferences.getVOTDReminderEnabled())
         values[SettingsContract.DOWNLOAD_SOURCE] =
             JsonPrimitive(AppPreferences.getResourceDownloadProxy().value)
         values[SettingsContract.DEVELOPER_MODE] =
@@ -191,9 +188,7 @@ class BackupImportService(private val context: Context) {
                 SPAppConfigs.setNumeralSystem(context, (setting.value as SettingValue.Text).value)
             }
 
-            SettingsContract.DAILY_REMINDER -> {
-                VersePreferences.setVOTDReminderEnabled((setting.value as SettingValue.Bool).value)
-            }
+            SettingsContract.DAILY_REMINDER -> Unit // Accepted for older backups.
 
             SettingsContract.THEME -> {
                 ThemeUtils.setThemeMode((setting.value as SettingValue.Text).value)
