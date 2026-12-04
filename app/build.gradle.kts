@@ -10,11 +10,11 @@ plugins {
 }
 
 android {
-    namespace = "com.quranapp.android"
+    namespace = "com.furkancemalcaliskan.alkitab"
     compileSdk = 37
 
     defaultConfig {
-        applicationId = "com.quranapp.android"
+        applicationId = "com.furkancemalcaliskan.alkitab"
         minSdk = 24
         targetSdk = 36
 
@@ -24,7 +24,7 @@ android {
         versionCode = 23_11_11_147
         versionName = "2026.11.16.1"
 
-        resValue("string", "app_name", "QuranApp")
+        resValue("string", "app_name", "Al-Kitab: Quran & Tafsir")
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
 
@@ -33,19 +33,18 @@ android {
 
     buildFeatures {
         viewBinding = true
-        dataBinding = true
         compose = true
         buildConfig = true
     }
 
-    val keystorePath = System.getenv("QURANAPP_KEYSTORE_FILE")
-        ?: (project.findProperty("QURANAPP_KEYSTORE_FILE") as String?)
-    val releaseStorePassword = System.getenv("QURANAPP_KEYSTORE_PASSWORD")
-        ?: (project.findProperty("QURANAPP_KEYSTORE_PASSWORD") as String?)
-    val releaseKeyAlias = System.getenv("QURANAPP_KEY_ALIAS")
-        ?: (project.findProperty("QURANAPP_KEY_ALIAS") as String?)
-    val releaseKeyPassword = System.getenv("QURANAPP_KEY_PASSWORD")
-        ?: (project.findProperty("QURANAPP_KEY_PASSWORD") as String?)
+    val keystorePath = System.getenv("ALKITAB_KEYSTORE_FILE")
+        ?: (project.findProperty("ALKITAB_KEYSTORE_FILE") as String?)
+    val releaseStorePassword = System.getenv("ALKITAB_KEYSTORE_PASSWORD")
+        ?: (project.findProperty("ALKITAB_KEYSTORE_PASSWORD") as String?)
+    val releaseKeyAlias = System.getenv("ALKITAB_KEY_ALIAS")
+        ?: (project.findProperty("ALKITAB_KEY_ALIAS") as String?)
+    val releaseKeyPassword = System.getenv("ALKITAB_KEY_PASSWORD")
+        ?: (project.findProperty("ALKITAB_KEY_PASSWORD") as String?)
 
     val keystoreFile = keystorePath?.let { rootProject.file(it) }
 
@@ -75,7 +74,7 @@ android {
             applicationIdSuffix = ".debug"
             versionNameSuffix = "-debug"
 
-            resValue("string", "app_name", "QuranApp Debug")
+            resValue("string", "app_name", "Al-Kitab Debug")
 
             /* ---------------------------------------------------------------- */
             resValue("string", "cleartextTrafficPermitted", "true")
@@ -142,7 +141,6 @@ room3 {
 dependencies {
     testImplementation("junit:junit:4.13.2")
     androidTestImplementation("androidx.test.ext:junit:1.3.0")
-    androidTestImplementation("androidx.test.espresso:espresso-core:3.7.0")
 
     implementation(project(":peacedesign"))
 
@@ -153,34 +151,25 @@ dependencies {
     implementation(libs.compose.foundation)
     implementation(libs.compose.foundation.layout)
     implementation(libs.compose.material3)
-    implementation(libs.compose.material3.windowSizeClass)
     implementation(libs.compose.material3.adaptive)
-    implementation(libs.compose.runtime.livedata)
-    implementation(libs.compose.ui.tooling)
     implementation(libs.lifecycle.viewmodel.compose)
 
     implementation(libs.androidx.coreKtx)
     implementation(libs.lifecycle.runtime)
-    implementation(libs.lifecycle.service)
     implementation(libs.androidx.annotation)
-    implementation(libs.androidx.legacySupport)
     implementation(libs.androidx.appcompat)
     implementation(libs.androidx.webkit)
-    implementation(libs.androidx.browser)
     implementation(libs.androidx.activityKtx)
     implementation(libs.androidx.activityCompose)
-    implementation(libs.androidx.fragmentKtx)
 
     implementation(libs.media3ExoPlayer)
     implementation(libs.media3Datasource)
     implementation(libs.media3Database)
     implementation(libs.media3Session)
-    implementation(libs.media3UI)
 
     coreLibraryDesugaring(libs.desugaring)
     implementation(libs.material)
     implementation(libs.guava)
-    implementation(libs.viewbinding)
 
     /* kotlinx serialization */
     implementation(libs.retrofit)
@@ -205,10 +194,7 @@ dependencies {
 
 
     implementation(libs.compose.navigation)
-    implementation(libs.navigation.fragment.ktx)
-    implementation(libs.navigation.ui.ktx)
 
-    implementation(libs.accompanist.permissions)
     implementation(libs.glance)
     implementation(libs.glance.appwidget)
     implementation(libs.coil.compose)

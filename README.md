@@ -1,123 +1,47 @@
 <div align="center">
 
-<img src="app/src/main/res/mipmap-xxxhdpi/icon_launcher_round.webp" alt='QuranApp logo' height="140"/>
+<img src="app/src/main/res/drawable-nodpi/alkitab_transparent.png" alt="Al-Kitab icon" width="96" />
 
-### QuranApp: Read and Explore
+# Al-Kitab: Quran & Tafsir
 
-The QuranApp is an ad-free and privacy-focused mobile application that facilitates reading and exploring the Holy Qur’an on daily basis at any time and place.
+**An open-source, offline-first Quran reader for Android.**
 
-[![CI](https://github.com/AlfaazPlus/QuranApp/actions/workflows/ci.yml/badge.svg)](https://github.com/AlfaazPlus/QuranApp/actions/workflows/ci.yml)
-[![Version](https://img.shields.io/github/v/release/AlfaazPlus/QuranApp?include_prereleases&sort=semver&color=025e3e&style=flat-square)](https://github.com/AlfaazPlus/QuranApp/releases/latest)
-[![Downloads (QuranApp)](https://img.shields.io/github/downloads/AlfaazPlus/QuranApp/total?logo=github&color=025e3e&style=flat-square)](https://github.com/AlfaazPlus/QuranApp/releases/latest)
-[![License](https://img.shields.io/github/license/AlfaazPlus/QuranApp?color=025e3e&style=flat-square)](https://github.com/AlfaazPlus/QuranApp/blob/master/LICENSE)
+Read, study, and listen to the Quran with translations, tafsir, and recitations available for offline use.
 
-<hr />
-
-**Download QuranApp:**
-
-[<img src="https://play.google.com/intl/en_us/badges/static/images/badges/en_badge_web_generic.png"
-alt='Get it on Google Play'
-height="80">](https://play.google.com/store/apps/details?id=com.quranapp.android)
-[<img src="https://gitlab.com/IzzyOnDroid/repo/-/raw/master/assets/IzzyOnDroid.png"
-alt='Get it on IzzyOnDroid'
-height="80">](https://apt.izzysoft.de/fdroid/index/apk/com.quranapp.android)
-[<img src="https://user-images.githubusercontent.com/69304392/148696068-0cfea65d-b18f-4685-82b5-329a330b1c0d.png"
-alt='Get it on GitHub'
-height="80">](https://github.com/alfaazplus/quranapp/releases/latest)
-
-**Join the community:**
-
-[![Discord](repo_assets/widgets/discord.svg)](https://discord.com/invite/vtutnwzxRb)
-[![Matrix](repo_assets/widgets/matrix.svg)](https://matrix.to/#/#quranapp:matrix.org)
-[![Telegram](repo_assets/widgets/telegram.svg)](https://t.me/thequranapp)
-
-**Check out more apps:**
-
-[<img src="https://github.com/AlfaazPlus/SunnahApp/raw/master/app/src/main/res/mipmap-xxxhdpi/ic_launcher_round.webp" alt='SunnahApp logo' height="80"/>](https://github.com/AlfaazPlus/SunnahApp)
-
-**[SunnahApp](https://github.com/AlfaazPlus/SunnahApp)**
-
-</div>
-
-<hr />
-
-<div align="left">
-
-<details>
-<summary>Table of Contents</summary>
-
-- [Screenshots](#screenshots)
-- Features
-    - [Highlights](#features)
-    - [All features](/FEATURES.md)
-- [Custom imports](#custom-imports)
-- [Credits](#credits)
-- Contribute
-    - [Contributing](#contributing)
-    - [Contributors](/CONTRIBUTORS.md)
-- [License](/LICENSE)
-</details>
-
-## Screenshots
-
-<div style="width:100%;">
-      <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/Screenshot_1.png" alt='Screenshot 1' width='24%' />
-      <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/Screenshot_2.png" alt='Screenshot 2' width='24%' />
-      <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/Screenshot_3.png" alt='Screenshot 3' width='24%' />
-      <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/Screenshot_4.png" alt='Screenshot 4' width='24%' />
-</div>
-<div style="width:100%;">
-      <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/Screenshot_5.png" alt='Screenshot 5' width='24%' />
-      <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/Screenshot_6.png" alt='Screenshot 6' width='24%' />
-      <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/Screenshot_7.png" alt='Screenshot 7' width='24%' />
-      <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/Screenshot_8.png" alt='Screenshot 8' width='24%' />
 </div>
 
 ## Features
 
-| Salient Features                           |     |
-|--------------------------------------------|-----|
-| 🚫 No Ads or Purchases                     | ✅   |
-| 🛡️ No permission required *               | ✅   |
-| 📙 Multiple Translations and Tafsirs       | ✅   |
-| 🎙️ Multiple Recitations with Translations | ✅   |
-| 🔤 Multiple Quran Fonts                    | ✅   |
-| 📄 Mushaf Mode                             | ✅   |
-| 🎨 Material Colors                         | ✅   |
-| ❤️ Verse Reminder                          | ✅   |
-| ⚡ [Many more...](/FEATURES.md)             | ✅   |
+- **Quran reading** — Read the Arabic Quran in verse or mushaf view, even without an internet connection.
+- **Navigation** — Browse by surah, ayah, juz, hizb, or page.
+- **Search & bookmarks** — Search the Quran, resume reading, and organize bookmarks into collections.
+- **Translations & tafsir** — Download and manage translations and commentaries in supported languages.
+- **Recitations** — Download Quran recitations for offline listening.
 
-<sub>_* Privacy-sensitive permissions such as storage, location, and camera are not required._</sub>
+Explore the complete [feature list](FEATURES.md).
 
-A full overview of the features is in [FEATURES.md](/FEATURES.md).
+## Platforms
 
-## Custom imports
+Al-Kitab currently targets **Android**. An iOS application is planned for future development.
 
-You can bring your own translation or tafsir into the app. Turn on **Developer mode** in **Settings → Advanced settings**, then import a JSON file from **Settings → Translations** or **Settings → Tafsirs**. Importing the same book again replaces the copy already on the device.
+## Content & resources
 
-- [Import a custom translation](/docs/custom-translation/README.md)
-- [Import a custom tafsir](/docs/custom-tafsir/README.md)
+Downloadable translations, tafsirs, mushaf atlases, word-by-word data, audio timing data, and QPC fonts are maintained in the [Al-Kitab Content](https://github.com/furkancemalcaliskan/alkitab-content) repository.
+
+Recitation audio is provided by the sources listed in the content catalog.
+
+For custom content, see the guides for [translations](docs/custom-translation/README.md) and [tafsirs](docs/custom-tafsir/README.md).
 
 ## Credits
 
-- [QuranEnc](https://quranenc.com/en/home)
-- [Tanzil](https://tanzil.net/)
-- [quran.com](https://quran.com/)
-- [qurandb.com](https://qurandb.com)
-- [tarteel.ai](https://tarteel.ai)
-- [quranicaudio.com](https://quranicaudio.com)
-- [everyayah.com](https://everyayah.com/)
-- [qud.dev](https://qud.dev/)
+Al-Kitab is a fork of [QuranApp](https://github.com/AlfaazPlus/QuranApp).
 
-See [this page](/CONTRIBUTORS.md) to know about the contributors.
+Special thanks to [Faisal Khan](https://github.com/faisalcodes), the AlfaazPlus contributors, and everyone who contributed to the original project.
 
-## Contributing
-
-If you want to contribute, please visit [CONTRIBUTING.md](/CONTRIBUTING.md) to learn the ways to get started.
-
+The original project acknowledges QuranEnc, Tanzil, Quran.com, QuranDB, Tarteel, QuranicAudio, EveryAyah, and Qud.
 
 ## License
 
-[![License: GPL v3](https://img.shields.io/badge/License-GPLv3-blue.svg)](/LICENSE)
+The application source code is licensed under the [GNU General Public License v3.0](LICENSE).
 
-</div>
+Third-party content, fonts, and audio recordings may be subject to separate licenses and usage terms. See the [content repository](https://github.com/furkancemalcaliskan/alkitab-content) for additional information.

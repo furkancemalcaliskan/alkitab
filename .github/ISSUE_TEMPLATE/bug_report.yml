@@ -1,5 +1,5 @@
 name: 🐞 Issue Report
-description: Report an issue to help us improve the QuranApp
+description: Report an issue to help us improve Al-Kitab
 labels: [bug]
 body:
 
@@ -35,11 +35,11 @@ body:
       required: true
 
   - type: input
-    id: quranapp-version
+    id: alkitab-version
     attributes:
-      label: QuranApp version
+      label: Al-Kitab version
       description: |
-        You can find your QuranApp version in **Menu > About Us**.
+        You can find your Al-Kitab version in **Settings > About Us**.
     validations:
       required: true
 

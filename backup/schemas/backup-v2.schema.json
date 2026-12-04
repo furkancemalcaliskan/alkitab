@@ -1,13 +1,13 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://schema.alfaazplus.com/quran/backup-v2.schema.json",
-  "title": "QuranApp backup V2",
+  "$id": "urn:alkitab:backup:v2",
+  "title": "Al-Kitab backup v2",
   "type": "object",
   "additionalProperties": false,
   "required": ["$schema", "formatVersion", "exportedAt", "data"],
   "properties": {
     "$schema": {
-      "const": "https://schema.alfaazplus.com/quran/backup-v2.schema.json"
+      "const": "urn:alkitab:backup:v2"
     },
     "formatVersion": {
       "const": 2
@@ -131,16 +131,6 @@
               "properties": {
                 "enabled": { "type": "boolean" }
               }
-            }
-          }
-        },
-        "downloads": {
-          "type": "object",
-          "additionalProperties": true,
-          "properties": {
-            "sourceId": {
-              "type": "string",
-              "enum": ["alfaazplus", "github", "jsdelivr"]
             }
           }
         },

@@ -1,15 +1,15 @@
 <resources xmlns:tools="http://schemas.android.com/tools">
     <!-- Base application theme. -->
-    <style name="Theme.QuranApp" parent="Theme.MaterialComponents.DayNight.NoActionBar">
+    <style name="Theme.AlKitab" parent="Theme.MaterialComponents.DayNight.NoActionBar">
         <!-- Primary brand color. -->
         <item name="colorPrimary">@color/colorPrimary</item>
         <item name="colorOnPrimary">@color/white</item>
         <item name="colorSecondary">@color/colorSecondary</item>
         <item name="colorOnSecondary">@color/white</item>
-        <item name="colorAccent">@color/colorPrimary</item>
+        <item name="colorAccent">@color/colorAccent</item>
 
         <item name="android:colorPrimary">@color/colorPrimary</item>
-        <item name="android:colorAccent">@color/colorPrimary</item>
+        <item name="android:colorAccent">@color/colorAccent</item>
 
         <item name="colorControlNormal">@color/colorIcon</item>
 
@@ -29,10 +29,16 @@
         <item name="android:colorEdgeEffect">@android:color/transparent</item>
     </style>
 
-    <style name="Theme.QuranApp.Splash">
+    <style name="Theme.AlKitab.Splash">
+        <item name="startupBackground">@color/splash_default</item>
+        <item name="startupLightBars">@bool/splash_light_bars</item>
         <item name="android:windowBackground">@drawable/dr_bg_splash</item>
-        <item name="android:statusBarColor">@color/colorBGPage</item>
-        <item name="android:navigationBarColor">@color/colorBGPage</item>
+        <item name="android:windowSplashScreenBackground" tools:targetApi="s">?attr/startupBackground</item>
+        <item name="android:windowSplashScreenAnimatedIcon" tools:targetApi="s">@drawable/alkitab_system_splash_icon</item>
+        <item name="android:statusBarColor">?attr/startupBackground</item>
+        <item name="android:navigationBarColor">?attr/startupBackground</item>
+        <item name="android:windowLightStatusBar">?attr/startupLightBars</item>
+        <item name="android:windowLightNavigationBar" tools:targetApi="27">?attr/startupLightBars</item>
     </style>
 
     <!-- Translucent host for cross-app verse sheet; dimming comes from ModalBottomSheet scrim. -->

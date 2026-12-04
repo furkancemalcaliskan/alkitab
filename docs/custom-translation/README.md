@@ -1,5 +1,7 @@
 # Import a custom translation
 
+This guide covers importing custom translations into Al-Kitab on Android.
+
 - Turn on **Developer mode** in **Settings → Advanced settings**.
 - Open **Settings → Translations**.
 - Choose **Import**.
