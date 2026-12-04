@@ -5,13 +5,13 @@
     <color name="splash_dynamic_dark">@android:color/system_neutral2_900</color>
     <color name="splash_dynamic">@color/splash_dynamic_light</color>
 
-    <style name="Theme.QuranApp.Splash.Dynamic" parent="Theme.QuranApp.Splash">
+    <style name="Theme.AlKitab.Splash.Dynamic" parent="Theme.AlKitab.Splash">
         <item name="startupBackground">@color/splash_dynamic</item>
     </style>
-    <style name="Theme.QuranApp.Splash.Dynamic.Light" parent="Theme.QuranApp.Splash.Light">
+    <style name="Theme.AlKitab.Splash.Dynamic.Light" parent="Theme.AlKitab.Splash.Light">
         <item name="startupBackground">@color/splash_dynamic_light</item>
     </style>
-    <style name="Theme.QuranApp.Splash.Dynamic.Dark" parent="Theme.QuranApp.Splash.Dark">
+    <style name="Theme.AlKitab.Splash.Dynamic.Dark" parent="Theme.AlKitab.Splash.Dark">
         <item name="startupBackground">@color/splash_dynamic_dark</item>
     </style>
 </resources>

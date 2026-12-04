@@ -10,11 +10,11 @@ plugins {
 }
 
 android {
-    namespace = "com.quranapp.android"
+    namespace = "com.furkancemalcaliskan.alkitab"
     compileSdk = 37
 
     defaultConfig {
-        applicationId = "com.quranapp.android"
+        applicationId = "com.furkancemalcaliskan.alkitab"
         minSdk = 24
         targetSdk = 36
 
@@ -33,7 +33,6 @@ android {
 
     buildFeatures {
         viewBinding = true
-        dataBinding = true
         compose = true
         buildConfig = true
     }
@@ -152,21 +151,16 @@ dependencies {
     implementation(libs.compose.foundation)
     implementation(libs.compose.foundation.layout)
     implementation(libs.compose.material3)
-    implementation(libs.compose.material3.windowSizeClass)
     implementation(libs.compose.material3.adaptive)
-    implementation(libs.compose.runtime.livedata)
     implementation(libs.lifecycle.viewmodel.compose)
 
     implementation(libs.androidx.coreKtx)
     implementation(libs.lifecycle.runtime)
     implementation(libs.androidx.annotation)
-    implementation(libs.androidx.legacySupport)
     implementation(libs.androidx.appcompat)
     implementation(libs.androidx.webkit)
-    implementation(libs.androidx.browser)
     implementation(libs.androidx.activityKtx)
     implementation(libs.androidx.activityCompose)
-    implementation(libs.androidx.fragmentKtx)
 
     implementation(libs.media3ExoPlayer)
     implementation(libs.media3Datasource)
@@ -176,7 +170,6 @@ dependencies {
     coreLibraryDesugaring(libs.desugaring)
     implementation(libs.material)
     implementation(libs.guava)
-    implementation(libs.viewbinding)
 
     /* kotlinx serialization */
     implementation(libs.retrofit)
@@ -201,10 +194,7 @@ dependencies {
 
 
     implementation(libs.compose.navigation)
-    implementation(libs.navigation.fragment.ktx)
-    implementation(libs.navigation.ui.ktx)
 
-    implementation(libs.accompanist.permissions)
     implementation(libs.glance)
     implementation(libs.glance.appwidget)
     implementation(libs.coil.compose)
