@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="strTitleAppVersion">એપ્લિકેશન સંસ્કરણ</string>
+    <string name="about_source_code">સ્રોત કોડ</string>
     <string name="strLabelClose">બંધ</string>
     <string name="strLabelGotIt">જાણ્યું</string>
     <string name="strLabelCancel">રદ કરો</string>
@@ -44,8 +45,6 @@
     <string name="strTitleVerseOptions">આયત વિકલ્પો</string>
     <string name="strTitleVerseRecitation">આયત પઠન</string>
     <string name="strTitleReaderVerseInformation" formatted="false">સૂરહ %1$s : %2$d</string>
-    <string name="strTitleGotoVerseNo" formatted="false">આયત %d પર જાઓ</string>
-    <string name="strTitleReadVerseRange" formatted="false">આયત %1$d - %2$d વાંચો</string>
     <string name="strLabelSelectedCount" formatted="false">%d પસંદ કર્યું</string>
     <string name="strLabelSelectVerse">આયત પસંદ કરો</string>
     <string name="strLabelRemoveAll">બધા દૂર કરો</string>
@@ -57,15 +56,10 @@
     <string name="strLabelVerseSerialWithChapter" formatted="false">%1$s %2$d:%3$d</string>
     <string name="strLabelVerseWithChapNameAndNo" formatted="false">સૂરહ %1$s %2$d: આયત %3$d</string>
     <string name="noFootnotesForThisVerse">આ આયત માટે કોઈ પાદટીપ નથી.</string>
-    <string name="strLabelVerseWithChapNameWithBar" formatted="false">સૂરહ %1$s │ આયત %2$d</string>
-    <string name="strLabelFeatureQuranMiniInfo" formatted="false">સૂરહ નંબર %1$d │ આયત %2$d–%3$d</string>
-    <string name="strTitleReadTafsirOfVerse" formatted="false">આયત %d ની તફસીર વાંચો</string>
     <string name="continue_reading">વાંચન ચાલુ રાખો</string>
     <string name="continue_reading_2">વાંચન ચાલુ રાખો »</string>
     <string name="strLabelOrder">ઓર્ડર</string>
-    <string name="strLabelMoreTranslations" formatted="false">+%d વધુ અનુવાદો</string>
     <string name="strLabelCurrentVerse">વર્તમાન આયત</string>
-    <string name="strLabelSelectTranslation">અનુવાદ પસંદ કરો</string>
     <string name="strLabelWhatsappStyling">વોટ્સેપ સ્ટાઇલ</string>
     <string name="strLabelIncludeArabic">અરબી શામેલ કરો</string>
     <string name="strLabelLater">બાદમાં</string>
@@ -89,12 +83,8 @@
     <string name="strMsgReadHistoryNoItems">વાંચનનો ઇતિહાસ નથી</string>
     <string name="strMsgReadHistoryDeleteAll">બધા વાંચેલા ઇતિહાસ દૂર કરવામાં આવશે.</string>
     <string name="strMsgBookmarkDateToday" formatted="false">આજે %s વાગ્યે</string>
-    <string name="strMsgHistoryRemove">આ ઇતિહાસ કાઢી નાખીએ\?</string>
-    <string name="strMsgSearchNoResultsFoundIn" formatted="false">%s માં કોઈ પરિણામો મળ્યા નથી. કૃપા કરીને શોધ ફિલ્ટર્સ તપાસો અથવા અન્ય અનુવાદમાં શોધો.</string>
     <string name="strMsgSearchNoResultsFoundAbsolute">કોઈ પરિણામો મળ્યા નથી. કૃપા કરીને શોધ ફિલ્ટર્સ તપાસો.</string>
-    <string name="strMsgSearchWordPart">શબ્દ ભાગ માટે શોધો</string>
     <string name="strMsgShareRange" formatted="false">%1$d–%2$d ની વચ્ચેની શ્રેણી દાખલ કરો</string>
-    <string name="nFiles" formatted="false">%d ફાઇલો</string>
     <string name="nScriptsAndFonts" formatted="false">%1$d સ્ક્રિપ્ટ અને %2$d ફોન્ટ</string>
     <string name="nothingToCleanup">સાફ કરવા માટે કંઈ નથી.</string>
     <string name="verseSyncOn">આયત સમન્વય: ચાલુ</string>
@@ -107,16 +97,9 @@
     <string name="strLabelIncludeFootnotes">પાદટીપ શામેલ કરો</string>
     <string name="includeBookmarkNote">બુકમાર્ક નોંધ ઉમેરો (જો હોય તો)</string>
     <string name="strLabelSelectTranslations">અનુવાદો પસંદ કરો</string>
-    <string name="strLabelQuickLinks">ઝડપી સંપર્ક</string>
-    <string name="strHintSearchProphet">પ્રોફેટ શોધો</string>
     <string name="strHintBookmarkViewerNote">આ બુકમાર્ક પર વધારાની નોંધ અહીં લખો…</string>
     <string name="strHintFromVerse">આયત માંથી</string>
     <string name="strTitleReadHistory">ઇતિહાસ વાંચો</string>
-    <string name="strMsgHistoryRemoved" formatted="false">ઇતિહાસમાંથી \"%s\" દૂર કર્યું</string>
-    <string name="strMsgSearchMultResultsFound" formatted="false">%1$s માં કુલ પરિણામો મળ્યા: %2$d</string>
-    <string name="strMsgSearchOneResultFoundIn" formatted="false">%s માં માત્ર 1 પરિણામ મળ્યું</string>
-    <string name="strMsgSearchNoResultsFound">કોઈ પરિણામો મળ્યા નથી. કૃપા કરીને શોધ ફિલ્ટર્સ તપાસો અથવા અન્ય અનુવાદમાં શોધો.</string>
-    <string name="strMsgSearchWordPartExample">ઉદાહરણ માટે: \'માણસ\' માં \'માનવજાત\'</string>
     <string name="titleScriptCleanup">સ્ક્રિપ્ટ કાઢી નાખીએ\?</string>
     <string name="msgScriptCleanup" formatted="false">%s સ્ક્રિપ્ટ અને તેના બધા સંગ્રહિત ફોન્ટ્સ કાઢી નાખવામાં આવશે. તેનો ઉપયોગ કરવા માટે તમારે ફરીથી ડાઉનલોડ કરવાની જરૂર પડશે.</string>
     <string name="onboardDescTranslations">તમે આને પછીથી હંમેશા બદલી શકો છો. તમે સેટિંગ્સમાંથી વધુ અનુવાદો ડાઉનલોડ કરી શકો છો.</string>
@@ -131,26 +114,18 @@
     <string name="audioOnlyArabic">ફક્ત અરબી રમો</string>
     <string name="audioOnlyTranslation">ફક્ત અનુવાદ ચલાવો</string>
     <string name="strTitleBookmarkDeleteCount" formatted="false">%d બુકમાર્ક્સ દૂર કરીએ\?</string>
-    <string name="strMsgChapInfoFailedLoad">સુરાહ માહિતી લોડ કરવામાં નિષ્ફળ. પછીથી ફરી પ્રયત્ન કરો.</string>
-    <string name="strTitlePrivacyPolicy">ગોપનીયતા નીતિ</string>
-    <string name="strTitleChapInfoJuzNo">પારા નં.</string>
     <string name="strTitleFailed">નિષ્ફળ</string>
     <string name="strTitleChapInfoRukus">રુકૂઅ</string>
     <string name="strTitleAppLanguage">એપ્લિકેશન ભાષા</string>
     <string name="strTitleNoInternet">ઇન્ટરનેટ નથી</string>
     <string name="strMsgTranslDownloaded" formatted="false">ડાઉનલોડ કરેલ: \"%s\".</string>
-    <string name="strMsgTranslNoneSelected">કોઈ અનુવાદ પસંદ કરેલ નથી. અનુવાદો શોધવા માટે સેટિંગ્સ પર જાઓ.</string>
     <string name="strLabelShare">શેર કરો</string>
     <string name="strLabelBookmark">બુકમાર્ક</string>
-    <string name="strLabelRemoveBookmark">બુકમાર્ક દૂર કરો</string>
     <string name="strMsgTranslFailedToDownload" formatted="false">\"%s\" ડાઉનલોડ કરવામાં નિષ્ફળ.</string>
     <string name="strMsgTranslSelectionLimit" formatted="false">મહત્તમ %d અનુવાદો એકવારમાં પસંદ કરી શકાય છે. કૃપા કરીને બીજું પસંદ કરતા પહેલા એકને નાપસંદ કરો. આ કામગીરીના નુકસાનને ટાળવા માટે છે.</string>
     <string name="strDescVerseNoWithChapter" formatted="false">સૂરહ %1$s, આયત નંબર %2$d.</string>
     <string name="strMsgNoInternetLong">ઇન્ટરનેટ કનેક્શન નથી. ખાતરી કરો કે વાઇ-ફાઇ અથવા સેલ્યુલર ડેટા ચાલુ છે, પછી ફરી પ્રયાસ કરો.</string>
     <string name="strMsgSomethingWrong">કંઈક ખોટું થયું!</string>
-    <string name="strLabelNavHome">ઘર</string>
-    <string name="strLabelAllChapters">બધા સૂરહ</string>
-    <string name="strMsgReferenceDuas">કુરાનમાંથી કેટલીક દુઆઓ એકઠી કરી.</string>
     <string name="msgDownloadFontsSize" formatted="false">ડાઉનલોડ કદ: ~%1$dMB\nડાઉનલોડ પછી, એપ અંદાજે ~%2$dMB વાપરશે.</string>
     <string name="msgDownloadKFQPCResources">તમે આ સ્ક્રિપ્ટનો ઉપયોગ કરી શકો તે પહેલાં નીચેના સંસાધનોને ડાઉનલોડ કરવાની જરૂર છે:</string>
     <string name="appLogs">એપ્લિકેશન લૉગ્સ</string>
@@ -158,7 +133,6 @@
     <string name="pasteCrashLogGithubIssue">લૉગ ક્લિપબોર્ડ પર કૉપિ કરવામાં આવ્યો છે. કૃપા કરીને તેને ગીટહબ અંકમાં પેસ્ટ કરો.</string>
     <string name="createIssue">મુદ્દો બનાવો</string>
     <string name="copiedToClipboard">ક્લિપબોર્ડ પર કૉપિ કરી.</string>
-    <string name="msgVerseReminderNotifPermission">આયત રીમાઇન્ડર સક્ષમ કરવા માટે સૂચના પરવાનગી જરૂરી છે.</string>
     <string name="storageCleanupMessage">ન વપરાયેલ ડાઉનલોડ કરેલ સંસાધનો કાઢી નાખીને જગ્યા ખાલી કરો. આ કોઈપણ બુકમાર્ક્સ અથવા સેટિંગ્સને કાઢી નાખશે નહીં.
 \n
 \nનીચેના સંસાધનો મુક્ત કરી શકાય છે:</string>
@@ -171,20 +145,13 @@
     <string name="strTitleReaderTextSizeTransl">અનુવાદ ટેક્સ્ટનું કદ</string>
     <string name="titleReaderTextSizeTafsir">તફસીર ટેક્સ્ટનું કદ</string>
     <string name="strTitleSettings">સેટિંગ્સ</string>
-    <string name="strTitleBookmark">બુકમાર્ક</string>
-    <string name="strTitleSendFeedback">પ્રતિસાદ મોકલ</string>
-    <string name="strTitleHelpSupport">મદદ અને આધાર</string>
     <string name="strTitleAboutUs">અમારા વિશે</string>
     <string name="strTitleBookmarks">બુકમાર્ક્સ</string>
-    <string name="strTitleShareApp">એપ શેર કરો</string>
     <string name="strTitleAddNote">નોંધ ઉમેરો</string>
     <string name="strTitleNote">નૉૅધ</string>
-    <string name="strTitleRateApp">એપ્લિકેશનને રેટ કરો</string>
     <string name="strTitleFilters">ફિલ્ટર્સ</string>
-    <string name="strTitleMenu">મેનુ</string>
     <string name="strTitleTafsir">તફસીર</string>
     <string name="strTitleSelectTafsir">તફસીર પસંદ કરો</string>
-    <string name="strTitleAboutSurah">સુરા વિશે</string>
     <string name="strTitleTranslations">અનુવાદો</string>
     <string name="strTitleDownloadTranslations">ડાઉનલોડ કરો</string>
     <string name="strTitleRecitations">પઠન</string>
@@ -196,17 +163,12 @@
     <string name="strTitleBookmarkDeleteThis">આ બુકમાર્ક દૂર કરીએ\?</string>
     <string name="strTitleTranslDelete">અનુવાદ કાઢી નાખીએ\?</string>
     <string name="strTitleShareVerse">આયત શેર કરો</string>
-    <string name="strTitleFeaturedQuran">ફીચર્ડ વાંચન</string>
     <string name="strTitleVOTD">દિવસનો આયત</string>
-    <string name="strTitleProphets">પયગંબર</string>
-    <string name="strTitleFeaturedProphets">કુરાનમાં પયગંબર</string>
     <string name="strTitleSuccess">સફળતા</string>
-    <string name="strChapInfoSeeMore">વધુ માહિતી જુઓ ›</string>
     <string name="strTitleChapInfoChapterNo">પ્રકરણ નંબર</string>
     <string name="verses">આયત</string>
     <string name="strTitleChapInfoPages">પન્ના</string>
     <string name="strTitleChapInfoRevType">સાક્ષાત્કાર પ્રકાર</string>
-    <string name="strTitleChapInfoRevOrder">સાક્ષાત્કાર ઓર્ડર</string>
     <string name="strTitleAppSettings">એપ્લિકેશન સેટિંગ્સ</string>
     <string name="strTitleReaderSettings">રીડર સેટિંગ્સ</string>
     <string name="titleOtherSettings">અન્ય સેટિંગ્સ</string>
@@ -215,25 +177,18 @@
     <string name="strLabelPause">વિરામ</string>
     <string name="strLabelReport">જાણ કરો</string>
     <string name="strMsgEnterValidRange">કૃપા કરીને માન્ય શ્રેણી દાખલ કરો</string>
-    <string name="strDescAddToBookmarks">બુકમાર્ક્સમાં ઉમેરો</string>
     <string name="strDescGoBack">પાછા જાવ</string>
-    <string name="strDescClose">બંધ</string>
     <string name="strMsgNoInternet">કૃપા કરીને તમારું ઇન્ટરનેટ કનેક્શન તપાસો.</string>
     <string name="strMsgTryLater">પછીથી ફરી પ્રયત્ન કરો.</string>
-    <string name="strMsgCouldNotOpenPage">પેજ ખોલી શકાયું નથી.</string>
     <string name="strLabelNavSearch">શોધો</string>
     <string name="library">લાઇબ્રેરી</string>
     <string name="strTextPleaseWait">મહેરબાની કરી રાહ જુવો…</string>
-    <string name="strAyatulKursi">આયતુલ કુર્સી</string>
     <string name="strTitleInfo">માહિતી!</string>
-    <string name="strTitleOops">અરે!</string>
     <string name="strMsgUpdateAvailable">અપડેટ ઉપલબ્ધ! નવીનતમ સુવિધાઓ મેળવવા માટે કૃપા કરીને એપ્લિકેશનને અપડેટ કરો.</string>
     <string name="strMsgUpdateAvailable4Dialog">અપડેટ ઉપલબ્ધ!
 \nકૃપા કરીને એપ્લિકેશન અપડેટ કરો.</string>
     <string name="strMsgUpdateAvailable2Continue">અપડેટ જરૂરી!
 \nચાલુ રાખવા માટે કૃપા કરીને એપ્લિકેશન અપડેટ કરો.</string>
-    <string name="strMsgReferenceInQuran" formatted="false">કુરાનમાં %s</string>
-    <string name="strMsgReferenceFoundPlaces" formatted="false">કુલ %2$d સ્થાનો પર %1$s થી સંબંધિત આયત મળ્યા.</string>
     <string name="titleDownloadScriptResources">આ સ્ક્રિપ્ટ માટે સંસાધનો ડાઉનલોડ કરીએ\?</string>
     <string name="msgDownloadingFonts">ફોન્ટ ડાઉનલોડ કરી રહ્યું છે</string>
     <string name="textDownloading">ડાઉનલોડ કરી રહ્યું છે…</string>
@@ -254,17 +209,10 @@
     <string name="strPreviewTextTransl">અલ્લાહના નામથી, (શરૂ કરું છું), જે અત્યંત કૃપાળુ અને દયાળુ છે</string>
     <string name="labelNextTafsir">આગામી તફસીર</string>
     <string name="labelPreviousTafsir">અગાઉની તફસીર</string>
-    <string name="strMsgDuaOf" formatted="false">%s ની દુઆ</string>
-    <string name="titleEtiquetteVerses">કુરાનમાં શિષ્ટાચાર</string>
-    <string name="strMsgShareApp" formatted="false">કુરાન એપ અનુવાદો સાથે નોબલ કુરાન વાંચવા અને અન્વેષણ કરવા માટે એક મફત અને ઓપન સોર્સ એપ્લિકેશન છે. આ એપમાં તફસીર, પઠન, રીમાઇન્ડર અને બીજી ઘણી સુવિધાઓ સાથે સરસ અને સ્વચ્છ ઈન્ટરફેસ છે.
-\n
-\nડાઉનલોડ કરો:
-\n%s</string>
     <string name="clear">સાફ કરો</string>
     <string name="strLabelDownloaded">ડાઉનલોડ કરેલ</string>
     <string name="strTitleDeleteTafsir">તફસીર કાઢી નાખવી છે?</string>
     <string name="strMsgDeleteTafsir">શું તમે ચોક્કસપણે “%s” ને કાઢી નાખવા માંગો છો? આ તમારા ઉપકરણમાંથી ડાઉનલોડ કરેલ તફસીર ડેટાને દૂર કરશે.</string>
-    <string name="strLabelAll">બધા</string>
     <string name="strLabelPrevious">અગાઉનું</string>
     <string name="nextChapter">આગલી સુરાહ</string>
     <string name="previousChapter">અગાઉની સૂરહ</string>
@@ -272,7 +220,6 @@
     <string name="previousJuz">અગાઉનો જુઝ</string>
     <string name="nextHizb">આગલો હિઝબ</string>
     <string name="previousHizb">અગાઉનો હિઝબ</string>
-    <string name="strLabelRukuNo">રુકુ %d</string>
     <string name="endOfPageNo">પૃષ્ઠ %d નો અંત</string>
     <string name="endOfRukuNo">રુકુ %d નો અંત</string>
     <string name="endOfRubNo">રુબ %d નો અંત</string>
@@ -296,16 +243,10 @@
     <string name="recitationDownloadAllComplete">બધી સુરાહ ડાઉનલોડ થઈ ગઈ</string>
     <string name="recitationDownloadConfirmTitle">તિલાવત ડાઉનલોડ કરો</string>
     <string name="recitationDownloadConfirmMessage">આ કારી માટે બધી સુરાહ ડાઉનલોડ કરવી છે? આમાં ઘણું સ્ટોરેજ અને ડેટા વપરાઈ શકે છે.</string>
-    <string name="recitationDownloadSomeFailed">કેટલીક સુરાહ નિષ્ફળ રહી. બાકીની સુરાહ ફરીથી કતારમાં મૂકવા માટે ફરીથી પ્રયાસ કરો પર ટેપ કરો.</string>
     <string name="recitationDownloadWaitForOtherReciter">અન્ય કારી પહેલેથી જ ડાઉનલોડ થઈ રહ્યા છે. નવું ડાઉનલોડ શરૂ કરતા પહેલા તે પૂર્ણ થાય તેની રાહ જુઓ અથવા તેને રદ કરો.</string>
-    <string name="recitationBulkDownloadNotifProgress">%1$d / %2$d સુરાહ ડાઉનલોડ થઈ</string>
-    <string name="recitationBulkEnqueueNotifTitle">તૈયારી કરી રહ્યા છીએ</string>
-    <string name="recitationBulkEnqueueNotifText">%1$s — %3$d માંથી %2$d કતારમાં છે</string>
     <string name="playbackCount">પ્લેબેક ગણતરી</string>
     <string name="titleRecitationGroupSize">કુરાન આયત જૂથ કદ</string>
     <string name="msgRecitationGroupSize">અનુવાદ શરૂ થાય તે પહેલા કેટલી કુરાન આયતો વગાડવી તે પસંદ કરો. ઉદાહરણ: જો તમે 3 પસંદ કરો છો, તો તે 3 કુરાન આયતો અને ત્યારબાદ તેમના અનુવાદો વગાડે છે.</string>
-    <string name="labelRecommended">ભલામણ કરેલ</string>
-    <string name="strTitleMajorSins">કુરાનમાં મોટા ગુનાઓ</string>
     <string name="modeVerseByVerse">આયત-દર-આયત મોડ</string>
     <string name="modeMushaf">મુસહફ મોડ</string>
     <string name="readingLayoutFlow">સ્ક્રોલ</string>
@@ -323,21 +264,16 @@
     <string name="strHintSearchHizb">હિઝબ અથવા સુરાહ શોધો</string>
     <string name="strHintSearchPage">પૃષ્ઠ શોધો</string>
     <string name="noNoteProvided">કોઈ નોંધ આપવામાં આવી નથી…</string>
-    <string name="dailyReminderMsg">દૈનિક રીમાઇન્ડર સૂચના મેળવો.</string>
     <string name="strMsgNoVerseTiming">આયત સિંક વિના આખી સુરાહનો ઓડિયો વગાડી રહ્યા છીએ</string>
     <string name="msgExtractingFonts">ફોન્ટ્સ કાઢી રહ્યા છીએ</string>
     <string name="textPreparingAudio">ઓડિયો તૈયાર કરી રહ્યા છીએ…</string>
-    <string name="notification_permission">સૂચના પરવાનગી</string>
     <string name="titleExportData">નિકાસ અને આયાત</string>
     <string name="noResults">કોઈ પરિણામ નથી</string>
     <string name="onboardDescTafsir">આયતોની સાથે વાંચવા માટે મંતવ્ય પસંદ કરો. તમે સેટિંગ્સમાં તફસીર ડાઉનલોડ અને સંચાલિત કરી શકો છો.</string>
-    <string name="labelTransliteration">લિપિંતર</string>
     <string name="favourites">મનપસંદ</string>
     <string name="msgClearReadHistory">વાંચન ઇતિહાસ સાફ કરો</string>
     <string name="msgClearSearchHistory">શોધ ઇતિહાસ સાફ કરો</string>
     <string name="strMsgSearchHistoryDeleteAll">આખો શોધ ઇતિહાસ દૂર કરવામાં આવશે.</string>
-    <string name="titleResourceDownloadSource">સંસાધન ડાઉનલોડ સ્ત્રોત</string>
-    <string name="msgResourceDownloadSource">જો કોઈ કામ ન કરી રહ્યું હોય તો અલગ સ્ત્રોતમાંથી કુરાન ડેટા ડાઉનલોડ કરવા માટે આ વિકલ્પનો ઉપયોગ કરો</string>
     <string name="titleArabicTextToggle">અરબી આયત લખાણ બતાવો</string>
     <string name="msgArabicTextToggle">આ સુવિધાને અક્ષમ કરવાથી આખી એપ્લિકેશનમાંથી અરબી આયત લખાણ છુપાવવામાં આવશે.</string>
     <string name="titleKeepScreenOnWhileReading">વાંચતી વખતે સ્ક્રીન ચાલુ રાખો</string>
@@ -381,15 +317,12 @@
     <string name="yesCancelDownload">હા, રદ કરો</string>
     <string name="noContinueDownload">ના, ચાલુ રાખો</string>
     <string name="readingTafsirMultiVerses">અનેક આયતો માટે તફસીર વાંચવી:</string>
-    <string name="donate">અમને દાન કરો</string>
-    <string name="topics">વિષયો</string>
-    <string name="about_this_page">આ પૃષ્ઠ વિશે</string>
     <string name="once">એક વાર</string>
     <string name="twice">બે વાર</string>
     <string name="nTimes">%d વાર</string>
     <string name="msgRepeat">આગલી આયત પર જતા પહેલા દરેક આયત કેટલી વાર વગાડવી જોઈએ તે સેટ કરો. ઓડિયો વિકલ્પોમાં જ્યારે “ફક્ત કુરાન વગાડો” સક્ષમ હોય ત્યારે જ ઉપલબ્ધ છે.</string>
     <string name="notSupported">સમર્થિત નથી</string>
-    <string name="missingTimingData">Missing timing data for %s — cannot play.</string>
+    <string name="missingTimingData">%s માટે સમયની માહિતી ઉપલબ્ધ નથી, તેથી તેને વગાડી શકાતું નથી.</string>
     <string name="expandedPlayerModeControls">નિયંત્રણો</string>
     <string name="expandedPlayerModeSpotlight">સ્પોટલાઇટ</string>
     <string name="theme_default">ડિફોલ્ટ</string>
@@ -405,9 +338,6 @@
     <string name="dynamic_color">ગતિશીલ રંગ</string>
     <string name="dynamic_color_description">સિસ્ટમ રંગોના આધારે થીમ રંગ બદલો</string>
     <string name="textSizeVerseByVerseOnly">આ સેટિંગ મુસહફ મોડમાં લાગુ પડતું નથી.</string>
-    <string name="sortBy">આના દ્વારા સૉર્ટ કરો</string>
-    <string name="alphabetically">મૂળાક્ષરો પ્રમાણે</string>
-    <string name="chronological">સમયાનુક્રમે</string>
     <string name="translationHelp">તમારી ભાષા દેખાતી નથી? અનુવાદ કરવામાં અથવા તેને સુધારવામાં મદદ કરો!</string>
     <string name="learnMore">વધુ જાણો</string>
     <string name="wordByWord">શબ્દ-દર-શબ્દ</string>
@@ -438,8 +368,6 @@
     <string name="exitFullscreen">પૂર્ણ સ્ક્રીનમાંથી બહાર નીકળો</string>
     <string name="belowWord">શબ્દ નીચે</string>
     <string name="inTooltip">ટૂલટિપમાં</string>
-    <string name="discord">ડિસ્કોર્ડ</string>
-    <string name="strTitleDownloadSunnahApp">SunnahApp ડાઉનલોડ કરો</string>
     <string name="tajweedColors">તાજવીદના રંગો</string>
     <string name="similarVerses">સમાન આયતો</string>
     <string name="noSimilarVerses">આ આયત માટે કોઈ સમાન આયત નથી.</string>
@@ -458,25 +386,19 @@
 
     <string name="wbwAudioTimingsCouldNotLoad">શબ્દોના સમયચિહ્નો લોડ થઈ શક્યા નથી. કનેક્શન તપાસો અને ફરી પ્રયાસ કરો.</string>
     <string name="wbwAudioCouldNotPlay">શબ્દનો ઓડિયો ચલાવી શકાયો નથી.</string>
-    <string name="wbwAudioDownloadHint">ઓફલાઇન સાંભળવા અને વધુ સ્મૂથ પ્લેબેક માટે શબ્દ-દર-શબ્દ ઓડિયો ડાઉનલોડ કરો.</string>
     <string name="wbwAudio">શબ્દ-દર-શબ્દ ઓડિયો</string>
     <string name="wbwAudioDownloadAll">બધું ડાઉનલોડ કરો</string>
     <string name="wbwAudioDownloadAllConfirm">બધી સૂરાઓ માટે શબ્દ-દર-શબ્દ તિલાવત ઓડિયો ડાઉનલોડ કરશો? તે વધુ સ્ટોરેજ અને મોબાઇલ ડેટા વાપરી શકે છે.</string>
     <string name="wbwAudioBulkWaitForChapterDownloads">બધું ડાઉનલોડ કરતા પહેલાં અલગ સૂરાઓના ડાઉનલોડ પૂર્ણ થવા દો.</string>
     <string name="wbwAudioChapterWaitForBulk">એક જ સૂરા ડાઉનલોડ કરતા પહેલાં સંપૂર્ણ ડાઉનલોડ પૂર્ણ થવાની રાહ જુઓ.</string>
-    <string name="ontologyExplorer">વિષય એક્સપ્લોરર</string>
-    <string name="thematicTopics">થીમ મુજબ વિષયો</string>
-    <string name="englishContentOnly">આ પેજનું સામગ્રી માત્ર અંગ્રેજી ભાષામાં ઉપલબ્ધ છે.</string>
     <string name="estimatedSize">અંદાજિત કદ: %s</string>
     <string name="msgPreparingPrebuiltAtlas">પ્રથમ વખત કુરાનનું લખાણ તૈયાર કરવામાં આવી રહ્યું છે. તેમાં થોડા સેકન્ડ લાગી શકે છે.</string>
 
     <string name="create">બનાવો</string>
-    <string name="strLabelManage">વ્યવસ્થા કરો</string>
     <string name="update_note">નોંધ અપડેટ કરો</string>
     <string name="updateAvailable">અપડેટ ઉપલબ્ધ છે</string>
     <string name="recitationDownloadUpdateConfirmTitle">તિલાવત અપડેટ કરો</string>
     <string name="recitationDownloadUpdateConfirmMessage">આ કારીની નવી ઑડિયો ઉપલબ્ધ છે. અપડેટ કરવાથી ડાઉનલોડ કરેલી સૂરાઓ બદલાઈ જશે.</string>
-    <string name="recitationDownloadBannerUpdateAvailable">ડાઉનલોડ કરેલી તિલાવત માટે અપડેટ ઉપલબ્ધ છે.</string>
     <string name="recitationPlayer">તિલાવત પ્લેયર</string>
     <string name="desc_recitation_player_widget">હોમ સ્ક્રીનથી કુરાનની તિલાવત ચલાવો</string>
     <string name="my_collections">મારા સંગ્રહ</string>
@@ -523,6 +445,7 @@
         <item quantity="other">%d આઇટમ</item>
     </plurals>
 
+
     <string name="advanced_settings">અદ્યતન સેટિંગ્સ</string>
 
     <string name="recent_history">તાજેતરનો ઇતિહાસ</string>
@@ -538,4 +461,20 @@
     <string name="translation_only">ફક્ત અનુવાદ</string>
     <string name="arabic_and_translation">અરબી અને અનુવાદ</string>
     <string name="shareImageFitRejected">આ આયત પસંદ કરેલા ટેમ્પલેટ માટે ઘણી લાંબી છે. થોડી ઓછી સામગ્રી બતાવો, અથવા બીજું ટેમ્પલેટ પસંદ કરો.</string>
+    <string name="developer_mode">વિકાસકર્તા મોડ</string>
+    <string name="developer_mode_description">પોતાની અનુવાદ અને તફસીરની ફાઇલો આયાત કરવાની સુવિધા આપે છે.</string>
+    <string name="content_import_format_guide">ફોર્મેટ માર્ગદર્શિકા</string>
+    <string name="content_import_error_format">આ ફાઇલ જરૂરી ફોર્મેટ સાથે મેળ ખાતી નથી.</string>
+    <string name="content_import_error_details">ફોર્મેટ માર્ગદર્શિકા મુજબ પુસ્તકની વિગતો તપાસો.</string>
+    <string name="content_import_error_reserved">આ નામ પહેલેથી જ ઍપમાં સામેલ પુસ્તક માટે વપરાય છે.</string>
+    <string name="content_import_error_unreadable">આ ફાઇલ વાંચી શકાઈ નથી.</string>
+    <string name="content_import_error_too_large">ફાઇલ આયાત કરવા માટે ખૂબ મોટી છે.</string>
+    <string name="content_import_book_title">પુસ્તકનું શીર્ષક</string>
+    <string name="content_import_author">લેખક</string>
+    <string name="content_import_short_name">ટૂંકું નામ</string>
+    <string name="content_import_language">ભાષા</string>
+    <string name="content_import_translation_added">અનુવાદ ઉમેરાયો</string>
+    <string name="content_import_tafsir_added">તફસીર ઉમેરાઈ</string>
+    <string name="content_import_replace_translation">આ અનુવાદ પહેલેથી જ છે અને તેને બદલવામાં આવશે.</string>
+    <string name="content_import_replace_tafsir">આ તફસીર પહેલેથી જ છે અને તેને બદલવામાં આવશે.</string>
 </resources>

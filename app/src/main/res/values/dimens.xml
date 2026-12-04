@@ -1,20 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!--  Texts  -->
-    <dimen name="dmnCommonSizeLarger">20sp</dimen>
     <dimen name="dmnCommonSize">16sp</dimen>
-    <dimen name="dmnCommonSize1_5">15sp</dimen>
-    <dimen name="dmnCommonSize2">14sp</dimen>
-    <dimen name="dmnCommonSize3">12sp</dimen>
 
-    <!--  Views  -->
-    <dimen name="dmnAppBarHeight">55dp</dimen>
-
-    <!--  Padding  -->
-    <dimen name="dmnPadHuge">100dp</dimen>
-
-    <dimen name="dmnActionButton">38dp</dimen>
-    <dimen name="dmnActionButtonSmall">30dp</dimen>
     <dimen name="dmnActionButtonTiny">25dp</dimen>
 
     <dimen name="dmnReaderTextSizeArIndoPakMedium">28sp</dimen>
@@ -29,7 +17,4 @@
     <dimen name="dmnReaderTextSizeArQpcV2Medium">22sp</dimen>
     <dimen name="dmnReaderTextSizeArQpcV2Small">17sp</dimen>
 
-    <dimen name="dmnChapterIcon2">25sp</dimen>
-
-    <dimen name="dmnProgressBarSize">35dp</dimen>
 </resources>

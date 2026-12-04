@@ -1,11 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="strMsgShareApp" formatted="false">قرآن ايپ هڪ مفت ۽ اوپن سورس ايپ آهي جيڪا ترجمي سان گڏ قرآن پاڪ پڙهڻ ۽ ڳولڻ جي لاءِ آهي. هن ايپ ۾ هڪ بهترين ۽ صاف انٽرفيس آهي جنهن ۾ تفسير، تلاوت، ياد ڏياريندڙ ۽ ٻيون ڪيتريون ئي خاصيتون آهن.\n\nهاڻي ئي ڊائون لوڊ ڪريو:\n%s</string>
     <string name="labelPreviousTafsir">پوئين تفسير</string>
     <string name="strLabelVerseSerial" formatted="false">%1$d:%2$d</string>
     <string name="appLogs">ايپ لاگ</string>
     <string name="strLabelThemeLight">روشنائي</string>
     <string name="strTitleAppVersion">ايپ جو ورزن</string>
+    <string name="about_source_code">ماخذ ڪوڊ</string>
     <string name="strLabelClose">بند ڪريو</string>
     <string name="strLabelGotIt">اهو ملي ويو</string>
     <string name="strLabelCancel">رد ڪريو</string>
@@ -44,8 +44,6 @@
     <string name="strLabelVersesWithColon" formatted="false">آيتون: %1$d–%2$d</string>
     <string name="strLabelVerseWithChapNo" formatted="false">آيت %1$d:%2$d</string>
     <string name="strLabelVerseWithChapNameAndNo" formatted="false">سورة %1$s %2$d: آيت %3$d</string>
-    <string name="strLabelVerseWithChapNameWithBar" formatted="false">سورة %1$s │ آيت %2$d</string>
-    <string name="strLabelFeatureQuranMiniInfo" formatted="false">سورة نمبر %1$d │ آيتون %2$d–%3$d</string>
     <string name="strTitleHolyQuran">قرآن پاڪ</string>
     <string name="strTitleQuran">قرآن</string>
     <string name="strTitleMakki">مَڪِي</string>
@@ -57,23 +55,15 @@
     <string name="strTitleVerseOptions">آيت جا اختيار</string>
     <string name="strTitleVerseRecitation">آيت جي تلاوت</string>
     <string name="strTitleReaderVerseInformation" formatted="false">سورة %1$s : %2$d</string>
-    <string name="strTitleGotoVerseNo" formatted="false">آيت %d ڏانهن وڃو</string>
     <string name="titleReaderTextSizeTafsir">تفسير متن جي سائيز</string>
     <string name="strTitleSettings">سيٽنگون</string>
-    <string name="strTitleBookmark">بُڪ مارڪ</string>
-    <string name="strTitleSendFeedback">راءِ موڪليو</string>
-    <string name="strTitleHelpSupport">مدد ۽ پٺڀرائي</string>
     <string name="strTitleAboutUs">اسان بابت</string>
     <string name="strTitleBookmarks">بُڪ مارڪَ</string>
-    <string name="strTitleShareApp">ايپ جي ورڇ ڪريو</string>
     <string name="strTitleAddNote">نشان داخل ڪريو</string>
     <string name="strTitleNote">نشان</string>
-    <string name="strTitleRateApp">ايپ جي ريٽنگ ڏيو</string>
     <string name="strTitleFilters">پروڻا</string>
-    <string name="strTitleMenu">فهرست</string>
     <string name="strTitleTafsir">تفسير</string>
     <string name="strTitleSelectTafsir">تفسير منتخب ڪريو</string>
-    <string name="strTitleAboutSurah">سورت جي باري ۾</string>
     <string name="strTitleTranslations">ترجما</string>
     <string name="strTitleDownloadTranslations">ڊائون لوڊ</string>
     <string name="strTitleRecitations">تلاوتون</string>
@@ -87,20 +77,12 @@
     <string name="strTitleBookmarkDeleteAll">سڀ بُڪ مارڪ ڊاهيون؟</string>
     <string name="strTitleBookmarkDeleteCount" formatted="false">%d بُڪ مارڪَ هٽايون؟</string>
     <string name="strTitleShareVerse">آيت ورڇ ڪريو</string>
-    <string name="strTitleFeaturedQuran">پڙهڻ لاءِ خاص</string>
     <string name="strTitleVOTD">اڄ جي آيت</string>
-    <string name="strTitleProphets">انبياءَ</string>
-    <string name="titleEtiquetteVerses">قرآني آداب</string>
-    <string name="strTitlePrivacyPolicy">ڳجهه پاليسي</string>
     <string name="strTitleFailed">ناڪام</string>
     <string name="strTitleSuccess">سوڀ</string>
-    <string name="strChapInfoSeeMore">وڌيڪ معلومات ڏسو ›</string>
     <string name="strTitleChapInfoChapterNo">سورت نمبر</string>
-    <string name="strTitleChapInfoJuzNo">جُز نمبر</string>
     <string name="strTitleChapInfoPages">پنا</string>
-    <string name="strTitleChapInfoRevOrder">وحي جي ترتيب</string>
     <string name="strTitleChapInfoRevType">وحي جو قسم</string>
-    <string name="strMsgChapInfoFailedLoad">سورة جي معلومات لوڊ ڪرڻ ۾ ناڪامي. مھرباني ڪري بعد ۾ ٻيهر ڪوشش ڪريو.</string>
     <string name="strTitleAppSettings">ايپ جي ترتيب</string>
     <string name="strTitleReaderSettings">پڙهندڙ جي ترتيب</string>
     <string name="strTitleAppLanguage">ايپ جي ٻولي</string>
@@ -109,7 +91,6 @@
     <string name="strLabelPlay">پلي</string>
     <string name="strLabelPause">وقفو</string>
     <string name="strLabelBookmark">بُڪ مارڪ</string>
-    <string name="strLabelRemoveBookmark">بُڪ مارڪ هٽايو</string>
     <string name="strLabelShare">ورڇ ڪريو</string>
     <string name="strLabelReport">اطلاع</string>
     <string name="continue_reading_2">پڙهڻ جاري رکو »</string>
@@ -118,15 +99,12 @@
     <string name="strLabelCurrentVerse">روان آيت</string>
     <string name="strLabelVerseRange">آيت جي حد</string>
     <string name="strLabelSelectTranslations">ترجما چونڊيو</string>
-    <string name="strLabelSelectTranslation">ترجمو چونڊيو</string>
     <string name="strLabelWhatsappStyling">واٽس ايپ وانگر وضع</string>
     <string name="strLabelIncludeFootnotes">حاشيا شامل ڪريو</string>
     <string name="includeBookmarkNote">بڪ مارڪ نوٽ شامل ڪريو (جيڪڏهن هجي)</string>
-    <string name="strLabelQuickLinks">تڪڙيون ڳنڍڻيون</string>
     <string name="strLabelLater">پوءِ</string>
     <string name="strHintSearch">کوجنا</string>
     <string name="strHintSearchQuran">هڪ اصطلاح لکو مثال طور، \"Life\"</string>
-    <string name="strHintSearchProphet">نبي جي کوجنا ڪريو</string>
     <string name="strHintSearchChapter">سورة ڳوليو</string>
     <string name="strHintToVerse">آيت ڏانهن</string>
     <string name="strHintBookmarkViewerNote">هن بُڪ مارڪ تي هڪ اضافي نوٽ لکو…</string>
@@ -145,49 +123,31 @@
     <string name="strMsgReadHistoryDeleteAll">سڀ پڙهيل ختم ڪيون وينديون.</string>
     <string name="strMsgBookmarkDate" formatted="false">%2$s تي %1$s</string>
     <string name="strMsgBookmarkDateToday" formatted="false">اڄ %s تي</string>
-    <string name="strMsgHistoryRemove">هي پڙهيل هٽائي؟</string>
-    <string name="strMsgHistoryRemoved" formatted="false">\"%s\" پڙهيل مان هٽايو ويو</string>
-    <string name="strMsgSearchOneResultFoundIn" formatted="false">%s ۾ صرف 1 نتيجو مليو</string>
-    <string name="strMsgSearchNoResultsFoundIn" formatted="false">%s ۾ ڪو به نتيجو نه مليو. مھرباني ڪري ڳولا فلٽر چيڪ ڪريو يا ٻئي ترجمي ۾ ڳولا ڪريو.</string>
     <string name="strMsgSearchNoResultsFoundAbsolute">ڪي به نتيجا نه مليا. مھرباني ڪري ڳولا فلٽر چيڪ ڪريو.</string>
-    <string name="strMsgSearchWordPart">لفظ جي حصي جي ڳولا ڪريو</string>
-    <string name="strMsgSearchWordPartExample">مثال طور: \'man\' ۾ \'mankind\'</string>
     <string name="strMsgShareRange" formatted="false">%1$d–%2$d جي وچ حد داخل ڪريو</string>
     <string name="strMsgEnterValidRange">مھرباني ڪري ھڪ صحيح حد داخل ڪريو</string>
     <string name="strMsgTranslDownloaded" formatted="false">ڊائون لوڊ ٿيل: \"%s\".</string>
-    <string name="strMsgTranslNoneSelected">ڪو به ترجمو نه چونڊيو ويو آهي. ترجما ڳولڻ لاءِ سيٽنگز ڏانهن وڃو.</string>
     <string name="strMsgTranslSelectionLimit" formatted="false">وڌ ۾ وڌ %d ترجما هڪ ڀيرو چونڊي سگھجن ٿا. مھرباني ڪري ٻيو چونڊڻ کان اڳ ھڪ کي غير منتخب ڪريو. ھي پرفارمينس جي نقصان کان بچڻ لاءِ آھي.</string>
-    <string name="strDescAddToBookmarks">بُڪ مارڪ ۾ شامل ڪريو</string>
     <string name="strDescGoBack">واپس وڃو</string>
-    <string name="strDescClose">بند ڪريو</string>
     <string name="strDescVerseNoWithChapter" formatted="false">سورة %1$s، آيت نمبر %2$d.</string>
     <string name="strMsgNoInternet">مھرباني ڪري پنھنجو انٽرنيٽ ڪنيڪشن چيڪ ڪريو.</string>
     <string name="strMsgNoInternetLong">انٽرنيٽ ڪنيڪشن ناهي. پڪ ڪريو ته وائي فائي يا سيلولر ڊيٽا کليل آهي، پوءِ ٻيهر ڪوشش ڪريو.</string>
     <string name="strMsgSomethingWrong">ڪجهه غلط ٿي ويو!</string>
     <string name="strMsgTryLater">مهرباني ڪري ڪجھہ دير رکي ٻيهر ڪوشش ڪندا.</string>
-    <string name="strMsgCouldNotOpenPage">صفحو کُلي نه سگهيو.</string>
-    <string name="strLabelNavHome">گهر</string>
     <string name="strLabelNavSearch">کوجنا</string>
     <string name="library">لائبريري</string>
     <string name="textDownloading">ڊائونلوڊنگ…</string>
     <string name="lastCrashLog">آخري ڪريش جو لاگ</string>
     <string name="crashLogs">ڪريش لاگ</string>
     <string name="suppressedLogs">دٻايل لاگ</string>
-    <string name="strAyatulKursi">آيت الڪرسي</string>
     <string name="strTitleInfo">ڄاڻ!</string>
-    <string name="strTitleOops">اڙي!</string>
     <string name="strMsgUpdateAvailable2Continue">اپڊيٽ گهربل آهي!\nجاري رکڻ لاءِ مهرباني ڪري ايپ کي اپڊيٽ ڪريو.</string>
-    <string name="strLabelAllChapters">سڀ سورتون</string>
-    <string name="strMsgReferenceInQuran" formatted="false">قرآن ۾ %s</string>
-    <string name="strMsgReferenceFoundPlaces" formatted="false">ڪُل %2$d هنڌن تي %1$s سان لاڳاپيل آيتون مليون.</string>
-    <string name="strMsgReferenceDuas">قرآن مان ڪجھ دعائون گڏ ڪيون ويون.</string>
     <string name="msgDownloadFontsSize" formatted="false">ڊائون لوڊ سائيز: ~%1$dMB\nڊائون لوڊ کان پوءِ، ايپ تقريباً ~%2$dMB استعمال ڪندي.</string>
     <string name="msgDownloadingFonts">فونٽ ڊائون لوڊ ڪرڻ</string>
     <string name="msgExtractingFonts">فونٽ ڪڍڻ</string>
     <string name="createIssue">اشو جوڙيو</string>
     <string name="copiedToClipboard">ڪلپ بورڊ ڏانهن نقل ڪيو ويو.</string>
     <string name="github">گٽ هب</string>
-    <string name="msgVerseReminderNotifPermission">آيت جي ياد ڏياريندڙ کي فعال ڪرڻ لاءِ اطلاع جي اجازت گهربل آهي.</string>
     <string name="titleStorageCleanup">اسٽوريج جي صفائي</string>
     <string name="titleExportData">ايڪسپورٽ ۽ امپورٽ</string>
     <string name="translationCanBeFreedUp" formatted="false">%d ڊائون لوڊ ڪيل ترجما خالي ڪري سگھجن ٿا.</string>
@@ -198,7 +158,6 @@
     <string name="titleRecitationCleanup">تلاوت ڊليٽ ڪريو؟</string>
     <string name="titleScriptCleanup">اسڪرپٽ ڊليٽ ڪريو ٿا؟</string>
     <string name="msgScriptCleanup" formatted="false">%s اسڪرپٽ ۽ ان جا سڀئي محفوظ ٿيل فانٽ ڊهي ويندا. انهن کي استعمال ڪرڻ لاءِ توهان کي ٻيهر ڊائون لوڊ ڪرڻ جي ضرورت پوندي.</string>
-    <string name="nFiles" formatted="false">%d فائلون</string>
     <string name="nScriptsAndFonts" formatted="false">%1$d اسڪرپٽ ۽ %2$d فانٽ</string>
     <string name="nothingToCleanup">هتي صاف ڪرڻ لاءِ ڪجهه به ناهي.</string>
     <string name="noItems">ڪوبه آئٽم ناهي</string>
@@ -215,7 +174,6 @@
     <string name="textNoLogsFound">ڪوبه لاگ نه مليو</string>
     <string name="msgClearReadHistory">پڙهڻ جي تاريخ صاف ڪريو</string>
     <string name="msgClearSearchHistory">ڳولا جي تاريخ صاف ڪريو</string>
-    <string name="titleResourceDownloadSource">مواد ڊائون لوڊ جو ذريعو</string>
     <string name="titleArabicTextToggle">عربي آيت جو متن ڏيکاريو</string>
     <string name="msgArabicTextToggle">هن خصوصيت کي غير فعال ڪرڻ سان سڄي ايپ مان عربي آيت جو متن لڪجي ويندو.</string>
     <string name="titleKeepScreenOnWhileReading">پڙهڻ دوران اسڪرين آن رکو</string>
@@ -272,19 +230,11 @@
     <string name="strTitleReaderTextSizeTransl">ترجمي جي متن جي سائيز</string>
     <string name="strMsgTranslFailedToDownload" formatted="false">\"%s\" ڊائون لوڊ ڪرڻ ۾ ناڪام ٿيو.</string>
     <string name="titleDownloadScriptResources">هن اسڪرپٽ لاءِ وسيلا ڊائون لوڊ ڪريو؟</string>
-    <string name="strTitleReadVerseRange" formatted="false">آيتون پڙهو %1$d - %2$d</string>
-    <string name="strTitleReadTafsirOfVerse" formatted="false">آيت %d جي تفسير پڙهو</string>
-    <string name="strMsgDuaOf" formatted="false">%s جي دعا</string>
     <string name="strTitleReaderTextSizeArabic">عربي متن جي سائيز</string>
-    <string name="strTitleFeaturedProphets">قرآن ۾ انبياءَ</string>
     <string name="strMsgThemeDark">اونداهو روپ بجلي جي استعمال کي گھٽائي ٿو.</string>
-    <string name="strMsgSearchNoResultsFound">ڪو به نتيجو نه مليو. مھرباني ڪري ڳولا فلٽر چيڪ ڪريو يا ٻئي ترجمي ۾ ڳولا ڪريو.</string>
     <string name="verses">آيتون</string>
     <string name="strTitleChapInfoRukus">رڪوع</string>
     <string name="audioOnlyTranslation">صرف ترجمو هلايو</string>
-    <string name="strMsgSearchMultResultsFound" formatted="false">%1$s ۾ ڪُل نتيجا مليا: %2$d</string>
-    <string name="msgResourceDownloadSource">جيڪڏهن ڪو ٻيو ذريعو ڪم نه ڪري رهيو آهي ته قرآن جي ڊيٽا کي ٻئي ذريعن کان ڊائون لوڊ ڪرڻ لاءِ هي آپشن استعمال ڪريو</string>
-    <string name="strLabelMoreTranslations" formatted="false">+%d وڌيڪ ترجما</string>
     <string name="strLabelSelectVerse">آيَتُون چونڊيو</string>
     <string name="strHintFromVerse">آيت منجهان</string>
     <string name="strMsgUpdateAvailable4Dialog">اپڊيٽ موجود آهي!\nمھرباني ڪري ايپ کي اپڊيٽ ڪريو.</string>
@@ -293,20 +243,14 @@
     <string name="strTextPleaseWait">مهرباني ڪري انتظار ڪريو…</string>
     <string name="strMsgUpdateAvailable">اپڊيٽ موجود آهي! تازيون خاصيتون حاصل ڪرڻ لاءِ مهرباني ڪري ايپ کي اپڊيٽ ڪريو.</string>
     <string name="msgDownloadKFQPCResources">هن اسڪرپٽ کي استعمال ڪرڻ کان اڳ هيٺ ڏنل وسيلن کي ڊائون لوڊ ڪرڻ جي ضرورت آهي:</string>
-    <string name="about_this_page">هن صفحي جي باري ۾</string>
-    <string name="alphabetically">الفابيٽ مطابق</string>
     <string name="any">ڪو به</string>
     <string name="chapterFilterLengthLong">ڊگهي (150+ آيتون)</string>
     <string name="chapterFilterLengthMedium">وچولي (50–150 آيتون)</string>
     <string name="chapterFilterLengthShort">ننڍي (&lt;50 آيتون)</string>
     <string name="chapterFilters">سورت جا فلٽر</string>
-    <string name="chronological">وحي جي ترتيب مطابق</string>
     <string name="clear">صاف ڪريو</string>
     <string name="clearFilters">فلٽر صاف ڪريو</string>
-    <string name="dailyReminderMsg">روزاني ياد ڏياريندڙ نوٽيفڪيشن حاصل ڪريو.</string>
     <string name="deleteData">ڊيٽا ڊليٽ ڪريو؟</string>
-    <string name="discord">ڊسڪورڊ</string>
-    <string name="donate">اسان کي عطيو ڏيو</string>
     <string name="dynamic_color">متحرڪ رنگ (Dynamic Color)</string>
     <string name="dynamic_color_description">سسٽم جي رنگن جي بنياد تي ٿيم جو رنگ تبديل ڪريو</string>
     <string name="endOfManzilNo">منزل %d جي پڄاڻي</string>
@@ -318,8 +262,6 @@
     <string name="favourites">وڻندڙ</string>
     <string name="filterSectionLength">سورت جي ڊيگهه</string>
     <string name="labelHizbNo">حزب %d</string>
-    <string name="labelRecommended">سفارش ڪيل</string>
-    <string name="labelTransliteration">لپيٽ (Transliteration)</string>
     <string name="learnMore">وڌيڪ ڄاڻو</string>
     <string name="missingTimingData">%s لاءِ ٽائيمنگ ڊيٽا موجود ناهي – هلائي نٿو سگهجي.</string>
     <string name="modeMushaf">مصحف موڊ</string>
@@ -339,7 +281,6 @@
     <string name="noResults">ڪي به نتيجا ناهن</string>
     <string name="noWbwAvailable">ورڊ-بائي-ورڊ فيچرز کي کولڻ لاءِ هيٺ ڏنل ٻولي پيڪ ڊائون لوڊ ڪريو.</string>
     <string name="notSupported">سپورٽ ٿيل ناهي</string>
-    <string name="notification_permission">نوٽيفڪيشن جي اجازت</string>
     <string name="onboardDescTafsir">آيتن سان گڏ پڙهڻ لاءِ تفسير چونڊيو. توهان سيٽنگن ۾ تفسير ڊائون لوڊ ۽ منظم ڪري سگهو ٿا.</string>
     <string name="once">هڪ ڀيرو</string>
     <string name="playWord">لفظ هلايو</string>
@@ -348,16 +289,11 @@
     <string name="previousHizb">پوئون حزب</string>
     <string name="previousJuz">پوئون جُز</string>
     <string name="previousWord">پوئون لفظ</string>
-    <string name="topics">موضوع</string>
     <string name="readingTafsirMultiVerses">ڪيترن ئي آيتن لاءِ تفسير پڙهي رهيا آهيون:</string>
-    <string name="recitationBulkDownloadNotifProgress">%1$d / %2$d سورتون ڊائون لوڊ ٿيون</string>
-    <string name="recitationBulkEnqueueNotifText">%1$s – قطار ۾ لڳايو ويو %2$d مان %3$d</string>
-    <string name="recitationBulkEnqueueNotifTitle">تلاوت جي ڊائون لوڊنگ تيار ڪري رهيا آهيون</string>
     <string name="recitationDownloadAllComplete">سڀ سورتون ڊائون لوڊ ٿي ويون</string>
     <string name="recitationDownloadChaptersProgress">%1$d / %2$d سورتون</string>
     <string name="recitationDownloadConfirmMessage">هن قاري لاءِ سڀ سورتون ڊائون لوڊ ڪريون؟ هي اسٽوريج ۽ ڊيٽا جو وڏو استعمال ڪري سگهي ٿو.</string>
     <string name="recitationDownloadConfirmTitle">تلاوتون ڊائون لوڊ ڪريو</string>
-    <string name="recitationDownloadSomeFailed">ڪجهه سورتون ناڪام ٿيون. گم ٿيل سورتن کي ٻيهر قطار ۾ آڻڻ لاءِ ٻيهر ڪوشش تي ٽيپ ڪريو.</string>
     <string name="recitationDownloadWaitForOtherReciter">هڪ ٻيو قاري اڳ ۾ ئي ڊائون لوڊ ڪري رهيو آهي. ان جي پڄاڻي جو انتظار ڪريو يا نئين ڊائون لوڊ شروع ڪرڻ کان اڳ ان کي رد ڪريو.</string>
     <string name="results">نتيجا</string>
     <string name="sajda">سجده</string>
@@ -373,22 +309,17 @@
     <string name="searchTipTranslation">ترجمن ۾ ڳولا ڪريو</string>
     <string name="searchTipsTitle">ڳولا جا ٽوٽڪا</string>
     <string name="selectWbwLanguage">ٻولي چونڊيو</string>
-    <string name="sortBy">ترتيب ڏيو</string>
     <string name="stopAutoScroll">پاڻمرادو اسڪرول روڪيو</string>
     <string name="strHintSearchBy">جُز يا سورت ڳوليو</string>
     <string name="strHintSearchHizb">حزب يا سورت ڳوليو</string>
     <string name="strHintSearchPage">صفحو ڳوليو</string>
-    <string name="strLabelAll">سڀ</string>
     <string name="strLabelDownloaded">ڊائون لوڊ ٿيل</string>
     <string name="strLabelPrevious">پوئتي</string>
-    <string name="strLabelRukuNo">رڪوع %d</string>
     <string name="strMsgDeleteTafsir">ڇا توھان واقعي \"%s\" ڊليٽ ڪرڻ چاھيو ٿا؟ هي توهان جي ڊوائيس مان ڊائون لوڊ ٿيل تفسير ڊيٽا کي ختم ڪري ڇڏيندو.</string>
     <string name="strMsgNoVerseTiming">بغير آيت جي هم وقت سازي جي مڪمل سورت جو آڊيو هلائي رهيا آهيون</string>
     <string name="strMsgReciterDownloadHint">آف لائن ٻڌڻ ۽ بهتر پلي بڪ لاءِ تلاوت آڊيو ڊائون لوڊ ڪريو.</string>
     <string name="strMsgSearchHistoryDeleteAll">سڄي ڳولا جي تاريخ ختم ڪئي ويندي.</string>
     <string name="strTitleDeleteTafsir">تفسير ڊليٽ ڪريو؟</string>
-    <string name="strTitleDownloadSunnahApp">SunnahApp ڊائون لوڊ ڪريو</string>
-    <string name="strTitleMajorSins">قرآن ۾ وڏا گناهه</string>
     <string name="strTitleReaderHizb">حزب</string>
     <string name="tafsirForVerse">آيت %1$d:%2$d لاءِ تفسير</string>
     <string name="textPreparingAudio">آڊيو تيار ڪري رهيا آهيون…</string>
@@ -447,25 +378,19 @@
 
     <string name="wbwAudioTimingsCouldNotLoad">لفظن جي ٽائمنگ لوڊ نه ٿي سگهي۔ پنهنجو ڪنيڪشن چيڪ ڪري ٻيهر ڪوشش ڪريو۔</string>
     <string name="wbwAudioCouldNotPlay">لفظ جو آڊيو هلائي نه سگهيو۔</string>
-    <string name="wbwAudioDownloadHint">آف لائين ٻڌڻ ۽ وڌيڪ هموار پلے بيڪ لاءِ لفظ بہ لفظ آڊيو ڊائون لوڊ ڪريو۔</string>
     <string name="wbwAudio">لفظ بہ لفظ آڊيو</string>
     <string name="wbwAudioDownloadAll">سڀ ڊائون لوڊ ڪريو</string>
     <string name="wbwAudioDownloadAllConfirm">ڇا سڀني سورتن جي لفظ بہ لفظ تلاوت آڊيو ڊائون لوڊ ڪجي؟ هن سان گهڻي اسٽوريج ۽ موبائل ڊيٽا استعمال ٿي سگهي ٿي۔</string>
     <string name="wbwAudioBulkWaitForChapterDownloads">سڀ ڊائون لوڊ ڪرڻ کان اڳ انفرادي سورتن جا ڊائون لوڊ مڪمل ٿيڻ ڏيو۔</string>
     <string name="wbwAudioChapterWaitForBulk">هڪ سورت ڊائون لوڊ ڪرڻ کان اڳ مڪمل ڊائون لوڊ ختم ٿيڻ جو انتظار ڪريو۔</string>
-    <string name="ontologyExplorer">موضوعن جو ڳولاڪار</string>
-    <string name="thematicTopics">موضوع موجب عنوان</string>
-    <string name="englishContentOnly">هن صفحي جو مواد صرف انگريزي ٻولي ۾ موجود آهي.</string>
     <string name="estimatedSize">اندازي مطابق سائيز: %s</string>
     <string name="msgPreparingPrebuiltAtlas">پهريون ڀيرو قرآن جو متن تيار ڪيو پيو وڃي۔ هن ۾ ڪجهه سيڪنڊ لڳندا۔</string>
 
     <string name="create">ٺاهيو</string>
-    <string name="strLabelManage">سنڀاليو</string>
     <string name="update_note">نوٽ اپڊيٽ ڪريو</string>
     <string name="updateAvailable">اپڊيٽ موجود آهي</string>
     <string name="recitationDownloadUpdateConfirmTitle">تلاوت اپڊيٽ ڪريو</string>
     <string name="recitationDownloadUpdateConfirmMessage">هن قاري جي نئين آڊيو موجود آهي. اپڊيٽ ڪرڻ سان ڊائونلوڊ ٿيل سورتون بدلجي وينديون.</string>
-    <string name="recitationDownloadBannerUpdateAvailable">ڊائونلوڊ ٿيل تلاوت لاءِ اپڊيٽ موجود آهي.</string>
     <string name="continue_reading">پڙهڻ جاري رکو</string>
     <string name="recitationPlayer">تلاوت پليئر</string>
     <string name="desc_recitation_player_widget">هوم اسڪرين تان قرآن جي تلاوت هلايو</string>
@@ -513,6 +438,7 @@
         <item quantity="other">%d آئٽمَ</item>
     </plurals>
 
+
     <string name="advanced_settings">اعلي سيٽنگون</string>
 
     <string name="recent_history">تازو پڙهيل</string>
@@ -528,4 +454,20 @@
     <string name="translation_only">صرف ترجمو</string>
     <string name="arabic_and_translation">عربي ۽ ترجمو</string>
     <string name="shareImageFitRejected">هي آيت چونڊيل ٽيمپليٽ لاءِ تمام ڊگهي آهي. ٿورو گهٽ مواد ڏيکاريو، يا ٻيو ٽيمپليٽ چونڊيو.</string>
+    <string name="developer_mode">ڊولپر موڊ</string>
+    <string name="developer_mode_description">پنهنجا ترجما ۽ تفسير درآمد ڪرڻ جي سهولت ڏئي ٿو.</string>
+    <string name="content_import_format_guide">فارميٽ جي رهنمائي</string>
+    <string name="content_import_error_format">هيءَ فائل گهربل فارميٽ سان نٿي ملي.</string>
+    <string name="content_import_error_details">فارميٽ جي رهنمائي مطابق ڪتاب جا تفصيل ڏسو.</string>
+    <string name="content_import_error_reserved">هي نالو اڳ ۾ ئي ايپ ۾ شامل هڪ ڪتاب لاءِ استعمال ٿيل آهي.</string>
+    <string name="content_import_error_unreadable">هيءَ فائل پڙهي نه سگهياسين.</string>
+    <string name="content_import_error_too_large">فائل درآمد ڪرڻ لاءِ تمام وڏي آهي.</string>
+    <string name="content_import_book_title">ڪتاب جو عنوان</string>
+    <string name="content_import_author">ليکڪ</string>
+    <string name="content_import_short_name">مختصر نالو</string>
+    <string name="content_import_language">ٻولي</string>
+    <string name="content_import_translation_added">ترجمو شامل ڪيو ويو</string>
+    <string name="content_import_tafsir_added">تفسير شامل ڪيو ويو</string>
+    <string name="content_import_replace_translation">هي ترجمو اڳ ۾ موجود آهي ۽ مٽايو ويندو.</string>
+    <string name="content_import_replace_tafsir">هي تفسير اڳ ۾ موجود آهي ۽ مٽايو ويندو.</string>
 </resources>

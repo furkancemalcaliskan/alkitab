@@ -37,7 +37,6 @@
     <string name="strLabelVerseWithChapNo" formatted="false">Аят %1$d:%2$d</string>
     <string name="strLabelVerseSerial" formatted="false">%1$d:%2$d</string>
     <string name="strLabelVerseWithChapNameAndNo" formatted="false">(%2$d) %1$s сүрөсү: %3$d - аят</string>
-    <string name="strLabelVerseWithChapNameWithBar" formatted="false">%1$s сүрөсү │ %2$d - аят</string>
     <string name="strTitleHolyQuran">Ыйык Куран</string>
     <string name="strTitleQuran">Куран</string>
     <string name="strTitleMakki">Меккелик</string>
@@ -50,28 +49,18 @@
     <string name="strTitleVerseOptions">Аяттар параметрлери</string>
     <string name="strTitleVerseRecitation">Аят окуу</string>
     <string name="strTitleReaderVerseInformation" formatted="false">%1$s сүрө: %2$d</string>
-    <string name="strTitleGotoVerseNo" formatted="false">%d-аятка өтүү</string>
-    <string name="strTitleReadVerseRange" formatted="false">%1$d–%2$d - аяттарды окуу</string>
     <string name="textSizes">Тексттин өлчөмдөрү</string>
     <string name="strTitleReaderTextSizeArabic">Арабча текст</string>
     <string name="titleReaderTextSizeTafsir">Тафсир текст</string>
-    <string name="strTitleBookmark">Кыстырмалар</string>
-    <string name="strTitleSendFeedback">Пикир жөнөтүү</string>
-    <string name="strTitleHelpSupport">Жардам жана Колдоо</string>
     <string name="strTitleAboutUs">Биз тууралуу</string>
     <string name="strTitleBookmarks">Кыстырмалар</string>
-    <string name="strTitleShareApp">Колдонмону бөлүшүү</string>
     <string name="strTitleAddNote">Эскертме кошуу</string>
-    <string name="strTitleRateApp">Баалоо</string>
     <string name="strTitleFilters">Фильтрлер</string>
-    <string name="strTitleMenu">Меню</string>
     <string name="strTitleSelectTafsir">Тафсир</string>
-    <string name="strTitleAboutSurah">Сүрө тууралуу</string>
     <string name="strTitleTranslations">Котормолор</string>
     <string name="strTitleDownloadTranslations">Жүктөө</string>
     <string name="strTitleRecitations">Куран окуу</string>
     <string name="strTitleSelectReciter">Куран окуучуну тандаңыз</string>
-    <string name="recitationBulkEnqueueNotifText">%1$s — %3$d ичинен %2$d кезекке коюлду</string>
     <string name="audioOption">Үн параметри</string>
     <string name="playbackSpeed">Ылдамдык</string>
     <string name="audioBothArabicTranslation">Арабча жана котормо</string>
@@ -79,20 +68,13 @@
     <string name="strTitleScripts">Шрифттер</string>
     <string name="strTitleBookmarkDeleteThis">Кыстырманы өчүрөсүзбү?</string>
     <string name="strTitleBookmarkDeleteCount" formatted="false">%d кыстарма өчүрүлсүнбү?</string>
-    <string name="strTitleFeaturedQuran">Окууну сунуштайбыз</string>
     <string name="strTitleVOTD">Күндүн аяты</string>
-    <string name="titleEtiquetteVerses">Курандагы адеп-ахлак</string>
-    <string name="strTitlePrivacyPolicy">Купуялык саясаты</string>
     <string name="strTitleFailed">Ката кетти</string>
     <string name="strTitleSuccess">Ийгиликтүү болду</string>
-    <string name="strChapInfoSeeMore">Көбүрөөк маалымат көрүү ›</string>
-    <string name="strTitleChapInfoJuzNo">Жүз номери</string>
     <string name="verses">Аяттар</string>
     <string name="strTitleChapInfoRukus">Рукулар</string>
     <string name="strTitleChapInfoPages">Барактар</string>
-    <string name="strTitleChapInfoRevOrder">Вахий ирети боюнча</string>
     <string name="strTitleChapInfoRevType">Вахий түрү</string>
-    <string name="strMsgChapInfoFailedLoad">Сүрө маалыматын жүктөө ишке ашкан жок. Кийинчерээк кайталап көрүңүз.</string>
     <string name="strTitleAppSettings">Тиркеме орнотуулары</string>
     <string name="strTitleReaderSettings">Окуу баракчасы</string>
     <string name="titleOtherSettings">Башка орнотуулар</string>
@@ -101,34 +83,22 @@
     <string name="strTitleNoInternet">Интернет жок</string>
     <string name="strLabelPlay">Ойнотуу</string>
     <string name="strLabelPause">Пауза</string>
-    <string name="strLabelRemoveBookmark">Кыстырманы өчүрүү</string>
     <string name="strLabelShare">Бөлүшүү</string>
     <string name="strLabelReport">Арыздануу</string>
     <string name="continue_reading_2">Окууну улантуу</string>
     <string name="strMsgTranslFailedToDownload" formatted="false">"%s" жүктөө ийгиликсиз болду.</string>
     <string name="strMsgTranslDownloaded" formatted="false">Жүктөлдү: "%s".</string>
-    <string name="strDescAddToBookmarks">Кыстырмаларга кошуу</string>
     <string name="strDescGoBack">Артка кайтуу</string>
-    <string name="strDescClose">Жабуу</string>
     <string name="strDescVerseNoWithChapter" formatted="false">%1$s сүрөсү, %2$d-аят.</string>
     <string name="strMsgNoInternet">Сураныч, интернет байланышыңызды текшериңиз.</string>
     <string name="strMsgSomethingWrong">Кандайдыр бир ката кетти!</string>
     <string name="strMsgNoVerseTiming">Толук сүрө аяттар менен синхрондоштурулбай ойнотулууда</string>
     <string name="strMsgTryLater">Сураныч, кийинчерээк кайра аракет кылып көрүңүз.</string>
-    <string name="strMsgCouldNotOpenPage">Барак ачылбай койду.</string>
-    <string name="strLabelNavHome">Башкы бет</string>
     <string name="strLabelNavSearch">Издөө</string>
     <string name="library">Китепкана</string>
     <string name="strTextPleaseWait">Сураныч, күтө туруңуз…</string>
-    <string name="strAyatulKursi">Аят ал-Курсий</string>
-    <string name="strTitleOops">Ой!</string>
     <string name="strMsgUpdateAvailable">ЖАҢЫРТУУ ЖЕТКИЛИКТҮҮ! Акыркы функцияларды алуу үчүн тиркемени жаңыртыңыз.</string>
     <string name="strMsgUpdateAvailable2Continue">Жаңыртуу зарыл!\nУлантуу үчүн тиркемени жаңыртыңыз.</string>
-    <string name="strLabelAllChapters">Бардык бөлүмдөр</string>
-    <string name="strMsgDuaOf" formatted="false">%s дубасы</string>
-    <string name="strMsgReferenceInQuran" formatted="false">Куранда %s</string>
-    <string name="strMsgReferenceFoundPlaces" formatted="false">%1$s темасы менен байланышкан аяттар %2$d жерден табылды.</string>
-    <string name="strMsgReferenceDuas">Курандан дубалар чогултулду.</string>
     <string name="titleDownloadScriptResources">Шрифт ресурстарын жүктөйсүңбү?</string>
     <string name="msgDownloadFontsSize" formatted="false">Жүктөп алуу көлөмү: ~%1$dMB\nЖүктөлгөндөн кийин, колдонмо болжол менен ~%2$dMB колдонот.</string>
     <string name="msgDownloadingFonts">Шрифттер жүктөлүүдө</string>
@@ -140,8 +110,6 @@
     <string name="createIssue">Көйгөйдү каттоо</string>
     <string name="copiedToClipboard">Алмашуу буферине көчүрүлдү.</string>
     <string name="github">GitHub</string>
-    <string name="notification_permission">Билдирмелерге уруксат берүү</string>
-    <string name="msgVerseReminderNotifPermission">Билдирүү уруксатын бериңиз.</string>
     <string name="titleStorageCleanup">Сактоо тазалоо</string>
     <string name="translationCanBeFreedUp" formatted="false">Жүктөлгөн %d котормо өчүрүлө алат</string>
     <string name="recitationCanBeFreedUp" formatted="false">%2$d Куран окуусу (б.а %1$d аудио) өчүрүүгө жеткиликтүү</string>
@@ -169,7 +137,6 @@
     <string name="strPreviewTextTransl">Мээримдүү, Ырайымдуу Аллахтын аты менен баштайм</string>
     <string name="msgClearReadHistory">Окуу тарыхын тазалоо</string>
     <string name="msgClearSearchHistory">Издөө тарыхын тазалоо</string>
-    <string name="titleResourceDownloadSource">Ресурстарды жүктөө булагы</string>
     <string name="titleArabicTextToggle">Арабча аятты көрсөтүү</string>
     <string name="msgArabicTextToggle">Бул функцияны өчүрүү колдонмодогу бардык арабча аяттарды жашырат.</string>
     <string name="titleKeepScreenOnWhileReading">Окуганда экранды өчүрбөө</string>
@@ -199,13 +166,11 @@
     <string name="autoScrollSpeed">Ылдамдыкты орнотуу</string>
     <string name="strLabelSurah" formatted="false">%s сүрөсү</string>
     <string name="strTitleAppVersion">Тиркеме нускасы</string>
-    <string name="strMsgShareApp" formatted="false">QuranApp – бул Куранды окуу жана изилдөө үчүн акысыз жана ачык булактуу колдонмо. \n\nАЗЫР ЖҮКТӨП АЛЫҢЫЗ:\n%s</string>
+    <string name="about_source_code">Баштапкы код</string>
     <string name="strLabelVerseSerialWithChapter" formatted="false">%1$s %2$d:%3$d</string>
     <string name="strTitleMadani">Мадиналык</string>
-    <string name="strLabelFeatureQuranMiniInfo" formatted="false">%1$d-сүрө │ %2$d–%3$d - аяттар</string>
     <string name="strLabelThemeLight">Жарык</string>
     <string name="strTitleNote">Эскертме</string>
-    <string name="strTitleReadTafsirOfVerse" formatted="false">%d-аятынын тафсири</string>
     <string name="strTitleReaderTextSizeTransl">Котормо текст</string>
     <string name="strTitleSettings">Жөндөөлөр</string>
     <string name="strTitleTafsir">Тафсир</string>
@@ -219,16 +184,13 @@
     <string name="audioOnlyArabic">Бир гана арабча</string>
     <string name="strLabelRead">Окуу »</string>
     <string name="strLabelStart">Баштоо</string>
-    <string name="strTitleFeaturedProphets">Пайгамбарлар</string>
     <string name="strTitleChapInfoChapterNo">Бөлүм номери</string>
     <string name="strLabelBookmark">Кыстарма</string>
-    <string name="strTitleProphets">Пайгамбарлар</string>
     <string name="strTitleInfo">Маалымат!</string>
     <string name="strMsgNoInternetLong">Интернет жок. Wi-Fi же мобилдик дайындарды күйгүзүңүз жана кайра аракет кылыңыз.</string>
     <string name="msgDownloadKFQPCResources">Бул шрифтти колдоуу үчүн ага керектүү ресурстарды жүктөшүңуз керек:</string>
     <string name="strMsgUpdateAvailable4Dialog">ЖАҢЫРТУУ ЖЕТКИЛИКТҮҮ!\nТиркемени жаңыртыңыз.</string>
     <string name="strMsgTranslSelectionLimit" formatted="false">Эң көп %d котормо тандала алат. Өндүрүмдүүлүктү сактоо үчүн мурунку котормону өчүрүңүз.</string>
-    <string name="strMsgTranslNoneSelected">Котормо тандалган жок. Жөндөөлөрдөн тандаңыз.</string>
     <string name="logRemoved">Журнал өчүрүлдү</string>
     <string name="textDownloading">Жүктөлүүдө…</string>
     <string name="pasteCrashLogGithubIssue">Журнал GitHub маселесине көчүрүлдү.</string>
@@ -238,31 +200,24 @@
     <string name="onboardDescTranslations">Бир нече котормону тандасаңыз да болот.</string>
     <string name="verseSyncOff">Аят синхрон: өчүрүлгөн</string>
     <string name="msgRecitationCleanup" formatted="false">%s окуулары өчүрүлөт. Сүрөө боюнча окууларды өзүнчө өчүрүү үчүн жөндөөлөргө өтүңүз.</string>
-    <string name="nFiles" formatted="false">%d файл</string>
     <string name="nScriptsAndFonts" formatted="false">%1$d шрифт жана %2$d жазуу тиби</string>
-    <string name="msgResourceDownloadSource">Эгер биринчи булак иштебей жатса, башка булакты тандап көрүңүз</string>
     <string name="msgChapterRemovedFromFavourites">Сүрө сүйүктүүлөрдөн өчүрүлдү</string>
     <string name="modeMushaf">Мусхаф режими</string>
     <string name="readingLayoutFlow">Сыдыруу</string>
     <string name="readingLayoutPage">Мусхаф барагы</string>
     <string name="strLabelOrder">Тартип</string>
     <string name="strLabelSelectedCount" formatted="false">%d тандалды</string>
-    <string name="strLabelMoreTranslations" formatted="false">+%d котормо</string>
     <string name="strLabelSelectVerse">Аяттарды тандоо</string>
     <string name="strLabelCurrentVerse">Учурдагы аят</string>
     <string name="strLabelVerseRange">Аяттар диапазону</string>
     <string name="strLabelSelectTranslations">Котормолорду тандаңыз</string>
-    <string name="strLabelSelectTranslation">Котормону тандаңыз</string>
     <string name="strLabelWhatsappStyling">WhatsApp стили</string>
     <string name="strLabelIncludeArabic">Арабча текстти кошуу</string>
     <string name="strLabelIncludeFootnotes">Шилтемелерди камтуу</string>
     <string name="includeBookmarkNote">Кыстарма эскертүүсүн кошуу (эгер бар болсо)</string>
-    <string name="strLabelQuickLinks">Ыкчам шилтемелер</string>
     <string name="strLabelLater">Кийинчерээк</string>
     <string name="strHintSearch">Издөө</string>
     <string name="strHintSearchQuran">Издөө, мисалы: «Орозо»</string>
-    <string name="strHintSearchProphet">Пайгамбарды издөө</string>
-    <string name="dailyReminderMsg">Күн сайын эскертме алып туруңуз.</string>
     <string name="strMsgInvalidChapterNo" formatted="false">%d туура эмес сүрө номери.</string>
     <string name="strHintSearchPage">Баракты издөө</string>
     <string name="strHintFromVerse">Аяттан баштап</string>
@@ -281,16 +236,8 @@
     <string name="strMsgReadHistoryDeleteAll">Бардык окуу тарыхтары өчүрүлөт.</string>
     <string name="strMsgBookmarkDate" formatted="false">%1$s , %2$s\'де</string>
     <string name="strMsgBookmarkDateToday" formatted="false">Бүгүн саат %s</string>
-    <string name="strMsgHistoryRemove">Бул тарыхты өчүрөсүзбү?</string>
-    <string name="strMsgHistoryRemoved" formatted="false">\"%s\" тарыхтан өчүрүлдү</string>
-    <string name="strMsgSearchMultResultsFound" formatted="false">\"%1$s\" китебинен %2$d натыйжа табылды</string>
     <string name="strMsgInvalidJuzNo" formatted="false">%d - жүз(пара) номери туура эмес.</string>
-    <string name="strMsgSearchOneResultFoundIn" formatted="false">\"%s\" китебинен бир эле натыйжа табылды</string>
-    <string name="strMsgSearchNoResultsFoundIn" formatted="false">%s ичинен эч нерсе табылган жок. Издөө чыпкаларын текшериңиз же башка котормодон издеп көрүңүз.</string>
-    <string name="strMsgSearchNoResultsFound">Натыйжа табылган жок. Издөө чыпкаларын текшериңиз же башка котормодон издеңиз.</string>
     <string name="strMsgSearchNoResultsFoundAbsolute">Натыйжа табылбады. Издөө фильтрлерин карап көрүңүз.</string>
-    <string name="strMsgSearchWordPart">Сөздүн бир бөлүгүн издөө</string>
-    <string name="strMsgSearchWordPartExample">Мисалы: \"адамзаттагы\" \"адам\"</string>
     <string name="strMsgShareRange" formatted="false">%1$d-%2$d диапазон аралыгын жазыңыз</string>
     <string name="strMsgEnterValidRange">Жарактуу диапазонду киргизиңиз</string>
     <string name="noNoteProvided">Эскертүү жазылган эмес…</string>
@@ -312,23 +259,16 @@
     <string name="titleConfirmImport">Тандалгандарды импорттойсузбу?</string>
     <string name="strTitleDeleteTafsir">Тафсирди өчүрүү керекпи?</string>
     <string name="strMsgDeleteTafsir" formatted="false">Сиз чын эле \"%s\" тафсирин өчүрүүнү каалайсызбы? Бул сиздин түзмөгүңүзгө жүктөлгөн тафсир маалыматтарын жок кылат.</string>
-    <string name="strTitleMajorSins">Курандагы чоң күнөөлөр</string>
     <string name="titleCancelDownload">Жүктөөнү токтотуу керекпи?</string>
     <string name="yesCancelDownload">Ооба, токтот</string>
     <string name="noContinueDownload">Жок, уланта бер</string>
     <string name="readingTafsirMultiVerses">Бир нече аят үчүн тафсир окуу:</string>
-    <string name="topics">Темалар</string>
-    <string name="about_this_page">Бул баракча жөнүндө</string>
-    <string name="donate">Колдоо көрсөтүңүз</string>
     <string name="strTitleReaderHizb">Хизб</string>
     <string name="recitationDownloadChaptersProgress">%1$d / %2$d сүрө</string>
     <string name="recitationDownloadAllComplete">Бардык сүрөлөр жүктөлдү</string>
     <string name="recitationDownloadConfirmTitle">Кырааттарды жүктөө</string>
     <string name="recitationDownloadConfirmMessage">Бул карынын бардык сүрөлөрүн жүктөө керекпи? Бул көп эс тутумду жана интернетти колдонушу мүмкүн.</string>
-    <string name="recitationDownloadSomeFailed">Кээ бир сүрөлөр жүктөлбөй калды. Жүктөлбөй калгандарды кайра жүктөө үчүн \"кайра аракет кылууну\" басыңыз.</string>
     <string name="recitationDownloadWaitForOtherReciter">Башка карынын кырааты жүктөлүп жатат. Ал бүткүчө күтө туруңуз же жаңы жүктөө баштоодон мурун аны токтотуңуз.</string>
-    <string name="recitationBulkDownloadNotifProgress">%1$d / %2$d сүрө жүктөлдү</string>
-    <string name="recitationBulkEnqueueNotifTitle">Кырааттарды жүктөөгө даярдануу</string>
     <string name="titleRecitationGroupSize">Куран аяттарынын топтук өлчөмү</string>
     <string name="modeVerseByVerse">Аят-аят режими</string>
     <string name="strHintSearchBy">Жүз же сүрө издөө</string>
@@ -347,9 +287,6 @@
     <string name="dynamic_color">Динамикалык түс</string>
     <string name="dynamic_color_description">Теманын түсүн системанын түстөрүнө жараша өзгөртүү</string>
     <string name="textSizeVerseByVerseOnly">Бул жөндөө мусхаф режимине таасир этпейт.</string>
-    <string name="sortBy">Иреттөө</string>
-    <string name="alphabetically">Алфавит боюнча</string>
-    <string name="chronological">Хронологиялык тартип</string>
     <string name="expandedPlayerModeSpotlight">Ээрчүү</string>
     <string name="theme_default">Демейки</string>
     <string name="theme_blue">Көк</string>
@@ -366,14 +303,11 @@
     <string name="strMsgReciterDownloadHint">Оффлайн угуу жана үзгүлтүксүз ойнотуу үчүн кыраат аудиосун жүктөп алыңыз.</string>
     <string name="previousHizb">Мурунку хизб</string>
     <string name="strMsgSearchHistoryDeleteAll">Издөө тарыхынын баары өчүрүлөт.</string>
-    <string name="labelTransliteration">Транслитерация</string>
     <string name="noResults">Натыйжа жок</string>
     <string name="textPreparingAudio">Аудио даярдалууда…</string>
     <string name="chapterFilters">Сүрө чыпкалары</string>
     <string name="tafsirForVerse">%1$d:%2$d аяты үчүн тафсир</string>
-    <string name="strLabelRukuNo">Руку %d</string>
     <string name="endOfManzilNo">%d-манзилдин аягы</string>
-    <string name="strLabelAll">Баары</string>
     <string name="clear">Тазалоо</string>
     <string name="titleGlobalSearch">Жалпы издөө</string>
     <string name="searchIndexingInProgress">Издөө даярдалып жатат. Индекстөө аяктаганга чейин айрым натыйжалар көрүнбөй калышы мүмкүн.</string>
@@ -384,7 +318,6 @@
     <string name="search_match_all_words_desc">Издөө сөздөрүнүн баарын камтыган натыйжаларды табыңыз.</string>
     <string name="search_match_exact_phrase">Так сөз айкашы</string>
     <string name="search_match_exact_phrase_desc">Сөздөрдү ошол эле тартипте табыңыз, мисалы, «кайра тирилүү күнү».</string>
-    <string name="labelRecommended">Сунушталгандар</string>
     <string name="strLabelPrevious">Мурунку</string>
     <string name="nextChapter">Кийинки сүрө</string>
     <string name="previousChapter">Мурунку сүрө</string>
@@ -430,8 +363,6 @@
     <string name="exitFullscreen">Толук экрандан чыгуу</string>
     <string name="belowWord">Сөздүн астында</string>
     <string name="inTooltip">Эскертүү терезесинде</string>
-    <string name="discord">Discord</string>
-    <string name="strTitleDownloadSunnahApp">SunnahApp жүктөп алуу</string>
     <string name="searchInQuran">Курандан издөө</string>
     <string name="tajweedColors">тажвиддин түстөрү</string>
     <string name="similarVerses">Окшош аяттар</string>
@@ -451,25 +382,19 @@
 
     <string name="wbwAudioTimingsCouldNotLoad">Сөздөрдүн убакыт белгилерин жүктөө мүмкүн болгон жок. Байланышыңызды текшерип, кайра аракет кылыңыз.</string>
     <string name="wbwAudioCouldNotPlay">Сөздүн аудиосун ойнотуу мүмкүн болгон жок.</string>
-    <string name="wbwAudioDownloadHint">Оффлайн угуу жана туруктуураак ойнотуу үчүн сөзмө-сөз аудиону жүктөп алыңыз.</string>
     <string name="wbwAudio">Сөзмө-сөз аудио</string>
     <string name="wbwAudioDownloadAll">Баарын жүктөп алуу</string>
     <string name="wbwAudioDownloadAllConfirm">Бардык сүрөлөр үчүн сөзмө-сөз кыраат аудиосун жүктөп алайынбы? Бул көп сактагычты жана мобилдик трафикти колдонушу мүмкүн.</string>
     <string name="wbwAudioBulkWaitForChapterDownloads">Баарын жүктөөдөн мурда өз-өзүнчө сүрө жүктөөлөрү бүтүшүн күтүңүз.</string>
     <string name="wbwAudioChapterWaitForBulk">Бир сүрөнү жүктөөдөн мурда толук жүктөө бүтүшүн күтүңүз.</string>
-    <string name="ontologyExplorer">Темалар изилдегичи</string>
-    <string name="thematicTopics">Темалар боюнча бөлүмдөр</string>
-    <string name="englishContentOnly">Бул беттеги мазмун англис тилинде гана жеткиликтүү.</string>
     <string name="estimatedSize">Болжолдуу өлчөмү: %s</string>
     <string name="msgPreparingPrebuiltAtlas">Куран тексти биринчи жолу даярдалууда. Бул бир нече секунд талап кылат.</string>
 
     <string name="create">Түзүү</string>
-    <string name="strLabelManage">Башкаруу</string>
     <string name="update_note">Эскертмени жаңыртуу</string>
     <string name="updateAvailable">Жаңыртуу бар</string>
     <string name="recitationDownloadUpdateConfirmTitle">Кыраатты жаңыртуу</string>
     <string name="recitationDownloadUpdateConfirmMessage">Бул карынын жаңыраак аудиосу бар. Жаңыртсаңыз, жүктөлгөн сүрөлөр алмашат.</string>
-    <string name="recitationDownloadBannerUpdateAvailable">Жүктөлгөн кырааттар үчүн жаңыртуу бар.</string>
     <string name="continue_reading">Окууну улантуу</string>
     <string name="recitationPlayer">Кыраат ойноткуч</string>
     <string name="desc_recitation_player_widget">Куран кыраатын башкы экрандан башкарыңыз</string>
@@ -517,6 +442,7 @@
         <item quantity="other">%d котормо</item>
     </plurals>
 
+
     <string name="advanced_settings">Кошумча жөндөөлөр</string>
 
     <string name="recent_history">Акыркы тарых</string>
@@ -532,4 +458,20 @@
     <string name="translation_only">Котормо гана</string>
     <string name="arabic_and_translation">Арабча жана котормо</string>
     <string name="shareImageFitRejected">Бул аят тандалган үлгүгө өтө узун. Азыраак мазмун көрсөтүңүз же башка үлгү тандаңыз.</string>
+    <string name="developer_mode">Иштеп чыгуучу режими</string>
+    <string name="developer_mode_description">Өзүңүздүн котормолоруңузду жана тафсирлериңизди импорттоого мүмкүндүк берет.</string>
+    <string name="content_import_format_guide">Формат боюнча колдонмо</string>
+    <string name="content_import_error_format">Бул файл талап кылынган форматка туура келбейт.</string>
+    <string name="content_import_error_details">Китептин маалыматтарын формат колдонмосуна ылайык текшериңиз.</string>
+    <string name="content_import_error_reserved">Бул аталыш колдонмого камтылган китепте колдонулат.</string>
+    <string name="content_import_error_unreadable">Бул файлды окуу мүмкүн болгон жок.</string>
+    <string name="content_import_error_too_large">Файл импорттоо үчүн өтө чоң.</string>
+    <string name="content_import_book_title">Китептин аталышы</string>
+    <string name="content_import_author">Автор</string>
+    <string name="content_import_short_name">Кыска аталыш</string>
+    <string name="content_import_language">Тил</string>
+    <string name="content_import_translation_added">Котормо кошулду</string>
+    <string name="content_import_tafsir_added">Тафсир кошулду</string>
+    <string name="content_import_replace_translation">Бул котормо мурунтан эле бар жана алмаштырылат.</string>
+    <string name="content_import_replace_tafsir">Бул тафсир мурунтан эле бар жана алмаштырылат.</string>
 </resources>
