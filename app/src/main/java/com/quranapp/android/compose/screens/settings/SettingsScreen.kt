@@ -57,7 +57,7 @@ val LocalSettingsNavController = compositionLocalOf<NavHostController> {
 }
 
 @Composable
-fun SettingsScreen(intent: Intent?, isNewIntent: Boolean) {
+fun SettingsScreen(intent: Intent?, isNewIntent: Boolean, isTab: Boolean = false) {
     val navController = rememberNavController()
 
     LaunchedEffect(intent, isNewIntent) {
@@ -91,7 +91,8 @@ fun SettingsScreen(intent: Intent?, isNewIntent: Boolean) {
                     )
                 ) { rsEntry ->
                     SettingsMainScreen(
-                        rsEntry.arguments?.getBoolean(Keys.SHOW_READER_SETTINGS_ONLY) ?: false
+                        showReaderSettingsOnly = rsEntry.arguments?.getBoolean(Keys.SHOW_READER_SETTINGS_ONLY) ?: false,
+                        showNavigationIcon = !isTab,
                     )
                 }
                 route(SettingRoutes.LANGUAGE) { LanguageSelectionScreen() }

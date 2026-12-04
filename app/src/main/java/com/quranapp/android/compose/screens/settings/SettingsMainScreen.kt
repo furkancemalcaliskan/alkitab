@@ -1,6 +1,7 @@
 package com.quranapp.android.compose.screens.settings
 
 
+import android.content.Intent
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxHeight
@@ -21,6 +22,9 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.quranapp.android.R
+import com.quranapp.android.activities.ActivityAbout
+import com.quranapp.android.activities.ActivityExportImport
+import com.quranapp.android.activities.ActivityStorageCleanup
 import com.quranapp.android.compose.components.common.AppBar
 import com.quranapp.android.compose.components.common.SwitchItem
 import com.quranapp.android.compose.components.settings.DailyReminderSheet
@@ -44,7 +48,8 @@ import kotlinx.coroutines.launch
 
 @Composable
 fun SettingsMainScreen(
-    showReaderSettingsOnly: Boolean
+    showReaderSettingsOnly: Boolean,
+    showNavigationIcon: Boolean = true,
 ) {
     val context = LocalContext.current
     val navController = LocalSettingsNavController.current
@@ -85,7 +90,7 @@ fun SettingsMainScreen(
     val selectedScriptVariant = ReaderPreferences.observeQuranScriptVariant()
 
     Scaffold(
-        topBar = { AppBar(title = stringResource(R.string.strTitleSettings)) }
+        topBar = { AppBar(title = stringResource(R.string.strTitleSettings), showNavigationIcon = showNavigationIcon) }
     ) { paddingValues ->
         Column(
             verticalArrangement = Arrangement.spacedBy(10.dp),
@@ -109,25 +114,20 @@ fun SettingsMainScreen(
                     subtitle = ThemeUtils.resolveThemeModeLabel(ThemeUtils.observeThemeMode()),
                     icon = R.drawable.dr_icon_theme,
                 ) { navController.navigate(SettingRoutes.THEME) }
-
-                SettingsItem(
-                    title = R.string.strTitleVOTD,
-                    subtitle = if (votdEnabled) R.string.strLabelOn else R.string.strLabelOff,
-                    icon = if (votdEnabled) R.drawable.ic_bell_ring else R.drawable.ic_bell,
-                ) { showDailyReminderSheet = true }
-
-                SwitchItem(
-                    title = R.string.titleArabicTextToggle,
-                    subtitle = R.string.msgArabicTextToggle,
-                    checked = ReaderPreferences.observeArabicTextEnabled(),
-                ) {
-                    coroutineScope.launch {
-                        ReaderPreferences.setArabicTextEnabled(it)
-                    }
-                }
             }
 
             ListItemCategoryLabel(title = stringResource(R.string.strTitleReaderSettings))
+
+            SettingsItem(
+                title = R.string.strTitleScripts,
+                icon = R.drawable.dr_icon_quran_script,
+                subtitleStr = selectedScript.getQuranScriptName() +
+                        (selectedScriptVariant?.let { " | ${it.getQuranScriptVariantName()}" }
+                            ?: "")
+
+            ) {
+                navController.navigate(SettingRoutes.SCRIPT)
+            }
 
             SettingsItem(
                 title = R.string.textSizes,
@@ -152,6 +152,13 @@ fun SettingsMainScreen(
             }
 
             SettingsItem(
+                title = R.string.wordByWord,
+                icon = R.drawable.ic_verse_end,
+            ) {
+                navController.navigate(SettingRoutes.WWB)
+            }
+
+            SettingsItem(
                 title = R.string.strTitleTafsir,
                 icon = R.drawable.ic_book_open_text,
                 subtitleStr = selectedTafsirName
@@ -160,21 +167,20 @@ fun SettingsMainScreen(
             }
 
             SettingsItem(
-                title = R.string.strTitleScripts,
-                icon = R.drawable.dr_icon_quran_script,
-                subtitleStr = selectedScript.getQuranScriptName() +
-                        (selectedScriptVariant?.let { " | ${it.getQuranScriptVariantName()}" }
-                            ?: "")
-
+                title = R.string.strTitleRecitations,
+                icon = R.drawable.dr_icon_download,
             ) {
-                navController.navigate(SettingRoutes.SCRIPT)
+                navController.navigate(SettingRoutes.RECITATION_DOWNLOAD)
             }
 
-            SettingsItem(
-                title = R.string.wordByWord,
-                icon = R.drawable.ic_verse_end,
+            SwitchItem(
+                title = R.string.titleArabicTextToggle,
+                subtitle = R.string.msgArabicTextToggle,
+                checked = ReaderPreferences.observeArabicTextEnabled(),
             ) {
-                navController.navigate(SettingRoutes.WWB)
+                coroutineScope.launch {
+                    ReaderPreferences.setArabicTextEnabled(it)
+                }
             }
 
             SwitchItem(
@@ -191,22 +197,29 @@ fun SettingsMainScreen(
                 ListItemCategoryLabel(title = stringResource(R.string.titleOtherSettings))
 
                 SettingsItem(
-                    title = R.string.downloadRecitations,
-                    icon = R.drawable.dr_icon_download,
-                ) {
-                    navController.navigate(SettingRoutes.RECITATION_DOWNLOAD)
-                }
+                    title = R.string.strTitleVOTD,
+                    subtitle = if (votdEnabled) R.string.strLabelOn else R.string.strLabelOff,
+                    icon = if (votdEnabled) R.drawable.ic_bell_ring else R.drawable.ic_bell,
+                ) { showDailyReminderSheet = true }
 
+                SettingsItem(title = R.string.titleStorageCleanup, icon = R.drawable.icon_clean) {
+                    context.startActivity(Intent(context, ActivityStorageCleanup::class.java))
+                }
+                SettingsItem(title = R.string.titleExportData, icon = R.drawable.icon_import_export) {
+                    context.startActivity(Intent(context, ActivityExportImport::class.java))
+                }
                 SettingsItem(
                     title = R.string.advanced_settings,
                     icon = R.drawable.ic_wrench,
                 ) {
                     navController.navigate(SettingRoutes.ADVANCED_SETTINGS)
                 }
-            }
 
-            TextSizeSheet(isOpen = showTextSizesSheet) {
-                showTextSizesSheet = false
+                ListItemCategoryLabel(title = stringResource(R.string.settings_alkitab_section))
+
+                SettingsItem(title = R.string.strTitleAboutUs, icon = R.drawable.dr_icon_info) {
+                    context.startActivity(Intent(context, ActivityAbout::class.java))
+                }
             }
 
             DailyReminderSheet(
@@ -215,6 +228,9 @@ fun SettingsMainScreen(
                     showDailyReminderSheet = false
                 },
             )
+            TextSizeSheet(isOpen = showTextSizesSheet) {
+                showTextSizesSheet = false
+            }
         }
     }
 }

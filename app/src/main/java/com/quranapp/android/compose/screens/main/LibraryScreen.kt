@@ -25,14 +25,14 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.quranapp.android.R
 import com.quranapp.android.activities.ActivitySearch
-import com.quranapp.android.compose.components.IndexMenuButton
 import com.quranapp.android.compose.components.common.AppBar
 import com.quranapp.android.compose.components.dialogs.SimpleTooltip
+import com.quranapp.android.compose.components.homepage.AppUpdateBanner
+import com.quranapp.android.compose.components.homepage.AutoBackupDeletedBanner
+import com.quranapp.android.compose.components.homepage.HomeResourceUpdatesBanner
 import com.quranapp.android.compose.components.library.LibrarySectionBookmarks
 import com.quranapp.android.compose.components.library.LibrarySectionCollections
 import com.quranapp.android.compose.components.library.LibrarySectionReadHistory
-
-private const val HOME_HISTORY_LIMIT = 10
 
 @Composable
 fun LibraryScreen() {
@@ -69,8 +69,6 @@ fun LibraryScreen() {
                                 )
                             }
                         }
-
-                        IndexMenuButton()
                     },
                 )
             },
@@ -84,6 +82,11 @@ fun LibraryScreen() {
                     .padding(bottom = 192.dp, top = 20.dp),
                 verticalArrangement = Arrangement.spacedBy(30.dp),
             ) {
+                Column {
+                    AppUpdateBanner()
+                    AutoBackupDeletedBanner()
+                    HomeResourceUpdatesBanner()
+                }
                 LibrarySectionReadHistory()
                 LibrarySectionBookmarks()
                 LibrarySectionCollections()

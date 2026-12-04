@@ -1,10 +1,8 @@
 package com.quranapp.android.compose.components
 
-import android.content.Intent
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.RowScope
@@ -15,7 +13,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.navigationBars
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.Icon
@@ -27,7 +24,6 @@ import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.Dp
@@ -37,7 +33,6 @@ import androidx.navigation.NavGraph.Companion.findStartDestination
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.currentBackStackEntryAsState
 import com.quranapp.android.R
-import com.quranapp.android.activities.ActivityReaderIndexPage
 import com.quranapp.android.compose.theme.alpha
 import com.quranapp.android.utils.univ.MainRoutes
 
@@ -51,8 +46,6 @@ fun mainBottomNavigationOuterHeight(): Dp {
 
 @Composable
 fun MainBottomNavigationBar(navController: NavHostController) {
-    val context = LocalContext.current
-
     val navBackStackEntry by navController.currentBackStackEntryAsState()
     val currentDestination = navBackStackEntry?.destination
 
@@ -80,37 +73,25 @@ fun MainBottomNavigationBar(navController: NavHostController) {
         ) {
 
             BottomItem(
-                R.string.strLabelNavHome,
-                R.drawable.dr_icon_home,
+                R.string.strTitleQuran,
+                R.drawable.ic_book_open_text,
                 currentDestination?.hierarchy?.any { it.route == MainRoutes.HOME } == true,
             ) {
                 handleClick(MainRoutes.HOME)
             }
 
-            Box(
-                modifier = Modifier
-                    .height(52.dp)
-                    .width(140.dp)
-                    .clip(CircleShape)
-                    .background(colorScheme.primary)
-                    .clickable {
-                        context.startActivity(Intent(context, ActivityReaderIndexPage::class.java))
-                    }
-                    .padding(4.dp),
-                contentAlignment = Alignment.Center
+            BottomItem(
+                R.string.library, R.drawable.ic_library,
+                currentDestination?.hierarchy?.any { it.route == MainRoutes.LIBRARY } == true,
             ) {
-                Icon(
-                    painterResource(R.drawable.quran_kareem),
-                    contentDescription = stringResource(R.string.strTitleQuran),
-                    tint = colorScheme.onPrimary
-                )
+                handleClick(MainRoutes.LIBRARY)
             }
 
             BottomItem(
-                R.string.library, R.drawable.ic_library,
-                currentDestination?.hierarchy?.any { it.route == MainRoutes.LIBRARY } == true, // fixme
+                R.string.strTitleSettings, R.drawable.dr_icon_settings,
+                currentDestination?.hierarchy?.any { it.route == MainRoutes.SETTINGS } == true,
             ) {
-                handleClick(MainRoutes.LIBRARY)
+                handleClick(MainRoutes.SETTINGS)
             }
         }
     }

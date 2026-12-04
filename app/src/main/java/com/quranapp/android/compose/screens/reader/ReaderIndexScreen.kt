@@ -1,7 +1,6 @@
 package com.quranapp.android.compose.screens.reader
 
 import android.content.Intent
-import androidx.activity.compose.LocalOnBackPressedDispatcherOwner
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
@@ -16,6 +15,8 @@ import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.WindowInsetsSides
+import androidx.compose.foundation.layout.only
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -46,6 +47,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.MaterialTheme.colorScheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Scaffold
+import androidx.compose.material3.ScaffoldDefaults
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Tab
 import androidx.compose.material3.Text
@@ -163,6 +165,7 @@ fun ReaderIndexScreen() {
     Scaffold(
         modifier = Modifier.nestedScroll(scrollBehavior.nestedScrollConnection),
         containerColor = colorScheme.background,
+        contentWindowInsets = ScaffoldDefaults.contentWindowInsets.only(WindowInsetsSides.Horizontal),
         topBar = {
             ReaderIndexTopBar(scrollBehavior)
         },
@@ -261,10 +264,7 @@ fun ReaderIndexScreen() {
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-private fun ReaderIndexTopBar(
-    scrollBehavior: TopAppBarScrollBehavior
-) {
-    val backDispatcher = LocalOnBackPressedDispatcherOwner.current?.onBackPressedDispatcher
+private fun ReaderIndexTopBar(scrollBehavior: TopAppBarScrollBehavior) {
     val context = LocalContext.current
     val collapsedFraction = scrollBehavior.state.collapsedFraction
 
@@ -305,19 +305,6 @@ private fun ReaderIndexTopBar(
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.SpaceBetween
         ) {
-            IconButton(
-                onClick = { backDispatcher?.onBackPressed() },
-                modifier = Modifier
-                    .size(40.dp)
-                    .clip(CircleShape)
-            ) {
-                Icon(
-                    painter = painterResource(R.drawable.dr_icon_chevron_left),
-                    contentDescription = stringResource(R.string.strLabelBack),
-                    tint = colorScheme.onSurface
-                )
-            }
-
             Spacer(
                 modifier = Modifier.weight(1f)
             )

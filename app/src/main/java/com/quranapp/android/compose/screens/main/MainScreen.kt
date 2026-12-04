@@ -8,16 +8,22 @@ import androidx.compose.animation.slideInHorizontally
 import androidx.compose.animation.slideOutHorizontally
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.unit.dp
 import androidx.navigation.NavBackStackEntry
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import com.quranapp.android.compose.components.MainBottomNavigationBar
 import com.quranapp.android.compose.components.mainBottomNavigationOuterHeight
+import com.quranapp.android.compose.components.player.MINI_PLAYER_HEIGHT
 import com.quranapp.android.compose.components.player.RecitationPlayerSheet
+import com.quranapp.android.compose.components.player.rememberMiniPlayerVisibilityState
+import com.quranapp.android.compose.screens.reader.ReaderIndexScreen
+import com.quranapp.android.compose.screens.settings.SettingsScreen
 import com.quranapp.android.utils.univ.MainRoutes
 
 
@@ -49,13 +55,15 @@ val predictivePopExitTransition:
 @Composable
 fun MainScreen() {
     val navController = rememberNavController()
+    val playerVisibility = rememberMiniPlayerVisibilityState()
 
     Box(Modifier.fillMaxSize()) {
         Column {
             NavHost(
                 navController = navController,
                 startDestination = MainRoutes.HOME,
-                modifier = Modifier.weight(1f),
+                modifier = Modifier.weight(1f)
+                    .padding(bottom = if (playerVisibility.isVisible) MINI_PLAYER_HEIGHT else 0.dp),
                 enterTransition = { enterTransition },
                 exitTransition = { exitTransition },
                 popEnterTransition = { popEnterTransition },
@@ -63,8 +71,9 @@ fun MainScreen() {
                 predictivePopEnterTransition = predictivePopEnterTransition,
                 predictivePopExitTransition = predictivePopExitTransition,
             ) {
-                composable(MainRoutes.HOME) { HomeScreen() }
+                composable(MainRoutes.HOME) { ReaderIndexScreen() }
                 composable(MainRoutes.LIBRARY) { LibraryScreen() }
+                composable(MainRoutes.SETTINGS) { SettingsScreen(null, false, isTab = true) }
             }
 
             MainBottomNavigationBar(navController)
@@ -72,6 +81,7 @@ fun MainScreen() {
 
         RecitationPlayerSheet(
             collapsedBottomInset = mainBottomNavigationOuterHeight(),
+            playerVisibilityState = playerVisibility,
         )
     }
 }

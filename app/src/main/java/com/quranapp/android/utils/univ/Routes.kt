@@ -29,6 +29,7 @@ data class MultiArgRoute(private val route: String, private val argNames: List<S
 object MainRoutes {
     const val HOME = "home"
     const val LIBRARY = "library"
+    const val SETTINGS = "settings"
 }
 
 object CollectionRoutes {
