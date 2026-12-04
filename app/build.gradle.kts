@@ -18,11 +18,8 @@ android {
         minSdk = 24
         targetSdk = 36
 
-        // I don't know why I've used such a weird versioning scheme in the beginning,
-        // but I can't change it now as the app is already in the Play Store
-        // now just incrementing from there
-        versionCode = 23_11_11_147
-        versionName = "2026.11.16.1"
+        versionCode = 231_111_148
+        versionName = "1.0.0"
 
         resValue("string", "app_name", "Al-Kitab: Quran & Tafsir")
 
