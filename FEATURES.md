@@ -1,92 +1,54 @@
-<img src="/repo_assets/banner2.jpg" alt='QuranApp banner' />
+# Al-Kitab features
 
-## Features of QuranApp
-A private, offline-ready app for reading, listening to, and studying the Quran.
+An offline-first Quran reader for Android 7.0 and later.
 
-### 🛡️ Privacy
-- Free of advertisements and in-app purchases
-- No phone permission required
-  <br>_(Privacy-sensitive permissions such as storage, location, and camera are not requested.)_
-- Free of analytics and tracking
-- Personal data is neither collected nor shared
+## Privacy and offline use
 
-### 📙 Translations
-- 51 translations in 25 languages
-- Read multiple translations together
-- Preview footnotes without leaving the verse
-- Preview referenced verses in place
-- Available offline after download
+- Read the bundled Arabic Quran without an internet connection or an account.
+- Reading progress, bookmarks, and collections are stored on the device.
+- Download translations, tafsirs, recitations, and other optional resources for offline use.
 
-### 🎙️ Recitations
-- 21 recitations
-- 11 translation audio tracks
-  - Quran only
-  - Translation only
-  - Quran and translation together
-- Custom repeat
-- Auto-scroll that follows the current verse
-- Adjustable playback speed
-- Spotlight mode
-- Background playback
-- Available offline after download
+## Translations
 
-### 📖️ Tafsir
-- 10 tafsirs in 6 languages
-- Available offline after download
+- Choose from 23 translations in 20 languages.
+- Download and select translations from the same list during onboarding and in Settings.
+- Read multiple translations together and preview footnotes and referenced verses without leaving the reader.
+- Import a custom translation from a file with Developer mode enabled.
 
-### 🔤 Word by Word
-- Available in 14 languages
-- Word meanings and transliteration
-- Word audio
+## Recitations
 
-### 🎨 Fonts
-- Multiple Arabic scripts
-  - Uthmani Hafs
-  - Indopak
-  - KFQPC (v1, v2, and v4)
-- Adjustable Arabic text size
-- Adjustable translation text size
+- Choose from 22 Quran recitations and 11 audio translations in 11 languages.
+- Play Quran recitation, translation audio, or both. Adjust playback speed, repeat passages, and follow the current verse with auto-scroll.
+- Use Spotlight mode, background playback, and the home-screen recitation player widget.
 
-### ⚙ Layout
-- Verse-by-verse reading
-- Mushaf layout with adjustable lines per page
-- Read by chapter, juz, or hizb
+## Tafsir
 
-### ➡️ Navigation
-- Jump directly to any verse, chapter, juz, hizb, or page
+- Choose from 6 tafsirs in 6 languages. Download a tafsir before selecting it during onboarding or in Settings.
+- Open verse references from the commentary and read passages that share a tafsir.
+- Import a custom tafsir from a file with Developer mode enabled.
 
-### ❤️ From the Quran
-- Duas from the Quran
-- Verses on solutions
-- Prophets mentioned in the Quran
-- Etiquette in the Quran
-- Major sins mentioned in the Quran
-- Quran and science
+## Word by word
 
-### 🧭 Topics
-- Ontology explorer
-- Topics by theme
+- Download word meanings in 14 languages. English also includes transliteration.
+- Play individual words where word audio is available.
 
-### 🔍 Search
-- Advanced search across translations
-- Search the Arabic text of the Quran
-- Voice search
-- Search history
-- Open any translation directly from the results
-- Different matching strategies
+## Reading and navigation
 
-### 📝 Bookmarks
-- Save verses for later reading
-- Bookmark a single verse or a range of verses
-- Add notes to bookmarks
-- Export and import bookmarks
+- Open the Quran index from the first tab and access Library and Settings alongside it.
+- Read verse by verse or in Mushaf view. Navigate by surah, ayah, juz, hizb, or page.
+- Choose Uthmani Hafs, IndoPak with 15- or 16-line pages, or King Fahd Complex scripts (v1, v2, and v4 with tajweed colors).
+- Adjust the Arabic and translation text sizes.
 
-### 📂 Collections
-- Create personal verse collections
-- Add notes to collected verses
+## Search and library
 
-### 🔥 Additional features
-- Daily verse reminder
-- Flexible sharing options
-- Light and dark themes, with 7 Material colors and dynamic color
-- Available in 23 languages
+- Search the Arabic Quran or downloaded translations, use matching filters, and revisit previous searches. Voice search is available on devices with a compatible speech recognizer.
+- Resume reading, bookmark a verse or verse range, and organize verses and notes in collections.
+- Export and import bookmarks, collections, and settings. Schedule automatic backups to a file you choose.
+
+## Appearance and sharing
+
+- Choose light, dark, or system appearance, with eight built-in palettes including AMOLED. Dynamic color is available on supported Android versions.
+- Use the app interface in 23 languages.
+- Share verses as text or as images without an Al-Kitab logo.
+
+Content counts reflect the [Al-Kitab Content catalog snapshot](https://github.com/furkancemalcaliskan/alkitab-content/tree/e75ebfb143658929342f63cdb519b8157f96f6de) and can change as the catalog is updated.

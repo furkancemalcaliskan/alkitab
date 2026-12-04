@@ -3,8 +3,7 @@ name: Release APK
 on:
   push:
     tags:
-      # versionName tags, e.g. 2026.09.07.1
-      - "[0-9][0-9][0-9][0-9].*"
+      - "v[0-9]+.[0-9]+.[0-9]+"
 
 permissions:
   contents: write
@@ -26,6 +25,9 @@ jobs:
         with:
           fetch-depth: 0
 
+      - name: Verify the release commit is on main
+        run: git merge-base --is-ancestor HEAD origin/main
+
       - name: Set up JDK 17
         uses: actions/setup-java@v5
         with:
@@ -38,10 +40,10 @@ jobs:
 
       - name: Decode release keystore
         env:
-          KEYSTORE_BASE64: ${{ secrets.QURANAPP_KEYSTORE_BASE64 }}
+          KEYSTORE_BASE64: ${{ secrets.ALKITAB_KEYSTORE_BASE64 }}
         run: |
           if [ -z "$KEYSTORE_BASE64" ]; then
-            echo "::error::Missing secret QURANAPP_KEYSTORE_BASE64"
+            echo "::error::Missing secret ALKITAB_KEYSTORE_BASE64"
             exit 1
           fi
           echo "$KEYSTORE_BASE64" | base64 -d > "$KEYSTORE"
@@ -51,13 +53,13 @@ jobs:
 
       - name: Build signed release APK
         env:
-          QURANAPP_KEYSTORE_FILE: ${{ env.KEYSTORE }}
-          QURANAPP_KEYSTORE_PASSWORD: ${{ secrets.QURANAPP_KEYSTORE_PASSWORD }}
-          QURANAPP_KEY_ALIAS: ${{ secrets.QURANAPP_KEY_ALIAS }}
-          QURANAPP_KEY_PASSWORD: ${{ secrets.QURANAPP_KEY_PASSWORD }}
+          ALKITAB_KEYSTORE_FILE: ${{ env.KEYSTORE }}
+          ALKITAB_KEYSTORE_PASSWORD: ${{ secrets.ALKITAB_KEYSTORE_PASSWORD }}
+          ALKITAB_KEY_ALIAS: ${{ secrets.ALKITAB_KEY_ALIAS }}
+          ALKITAB_KEY_PASSWORD: ${{ secrets.ALKITAB_KEY_PASSWORD }}
         run: |
-          if [ -z "$QURANAPP_KEYSTORE_PASSWORD" ] || [ -z "$QURANAPP_KEY_ALIAS" ] || [ -z "$QURANAPP_KEY_PASSWORD" ]; then
-            echo "::error::Missing one or more signing secrets (QURANAPP_KEYSTORE_PASSWORD, QURANAPP_KEY_ALIAS, QURANAPP_KEY_PASSWORD)"
+          if [ -z "$ALKITAB_KEYSTORE_PASSWORD" ] || [ -z "$ALKITAB_KEY_ALIAS" ] || [ -z "$ALKITAB_KEY_PASSWORD" ]; then
+            echo "::error::Missing one or more signing secrets (ALKITAB_KEYSTORE_PASSWORD, ALKITAB_KEY_ALIAS, ALKITAB_KEY_PASSWORD)"
             exit 1
           fi
           ./gradlew --no-daemon --stacktrace assembleRelease
@@ -70,7 +72,7 @@ jobs:
           MAPPING="${OUT}/mapping/release/mapping.txt"
 
           APK="${OUTPUT}/app-release.apk"
-          RELEASE_APK="${OUTPUT}/QuranApp-${GITHUB_REF_NAME}.apk"
+          RELEASE_APK="${OUTPUT}/Al-Kitab-${GITHUB_REF_NAME}.apk"
           CHECKSUM="${OUTPUT}/SHA256SUMS.txt"
 
           test -f "$APK"
@@ -98,7 +100,7 @@ jobs:
             "$MAPPING_GZ" \
             --draft \
             --verify-tag \
-            --title "v${GITHUB_REF_NAME}" \
+            --title "${GITHUB_REF_NAME}" \
             --generate-notes
 
       - name: Remove keystore

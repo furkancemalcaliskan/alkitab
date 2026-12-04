@@ -1,5 +1,7 @@
 # Import a custom tafsir
 
+This guide covers importing custom tafsirs into Al-Kitab on Android.
+
 - Turn on **Developer mode** in **Settings → Advanced settings**.
 - Open **Settings → Tafsirs**.
 - Choose **Import**.
@@ -48,7 +50,7 @@ A passage for 3:7 through 3:9 is still one block. `verse_key` may be any of thos
 
 Opening any verse in that span shows the same passage, with a note that it covers more than one verse.
 
-The verses in a passage are a continuous span of one chapter. `3:7`, `3:8`, and `3:9` belong together. `3:7` and `3:9` do not, because 3:8 is missing. List each verse once. A verse belongs to only one passage. When a book comments on the same verse in two places, give each place its own span and keep those spans from sharing a verse. [The German tafsir discussion](https://github.com/AlfaazPlus/QuranApp/issues/584) follows that case.
+The verses in a passage are a continuous span of one chapter. `3:7`, `3:8`, and `3:9` belong together. `3:7` and `3:9` do not, because 3:8 is missing. List each verse once. A verse belongs to only one passage. When a book comments on the same verse in two places, give each place its own span and keep those spans from sharing a verse.
 
 Chapters run from 1 to 114, and a verse must exist in its chapter. The file may cover any part of the Qur'an. A chapter with no passage is left without this tafsir.
 

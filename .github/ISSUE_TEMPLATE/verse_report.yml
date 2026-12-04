@@ -3,7 +3,7 @@ description: Report an issue with translations or verses in the app.
 title: "[Verse Report]: "
 labels: ["verse report"]
 assignees:
-  - faisalcodes
+  - furkancemalcaliskan
 body:
 
   - type: textarea
@@ -34,10 +34,10 @@ body:
       required: true
 
   - type: input
-    id: quranapp-version
+    id: alkitab-version
     attributes:
-      label: QuranApp version
+      label: Al-Kitab version
       description: |
-        You can find your QuranApp version in **Menu > About Us**.
+        You can find your Al-Kitab version in **Settings > About Us**.
     validations:
       required: true

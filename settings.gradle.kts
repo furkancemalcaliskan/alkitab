@@ -1,4 +1,4 @@
-rootProject.name = "QuranApp"
+rootProject.name = "Al-Kitab"
 
 include(":app")
 include(":peacedesign")
