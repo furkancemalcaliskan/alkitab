@@ -26,61 +26,61 @@
     <color name="splash_mono">@color/splash_light_default</color>
     <color name="splash_amoled">@color/splash_light_default</color>
 
-    <style name="Theme.QuranApp.Splash.Launcher">
+    <style name="Theme.AlKitab.Splash.Launcher">
         <item name="android:windowDisablePreview">@bool/splash_disable_preview</item>
     </style>
-    <style name="Theme.QuranApp.Splash.Light">
+    <style name="Theme.AlKitab.Splash.Light">
         <item name="startupBackground">@color/splash_light_default</item>
         <item name="startupLightBars">true</item>
     </style>
-    <style name="Theme.QuranApp.Splash.Light.Yellow">
+    <style name="Theme.AlKitab.Splash.Light.Yellow">
         <item name="startupBackground">@color/splash_light_yellow</item>
     </style>
-    <style name="Theme.QuranApp.Splash.Dark">
+    <style name="Theme.AlKitab.Splash.Dark">
         <item name="startupBackground">@color/splash_dark_default</item>
         <item name="startupLightBars">false</item>
     </style>
-    <style name="Theme.QuranApp.Splash.Dark.Blue">
+    <style name="Theme.AlKitab.Splash.Dark.Blue">
         <item name="startupBackground">@color/splash_dark_blue</item>
     </style>
-    <style name="Theme.QuranApp.Splash.Dark.Red">
+    <style name="Theme.AlKitab.Splash.Dark.Red">
         <item name="startupBackground">@color/splash_dark_red</item>
     </style>
-    <style name="Theme.QuranApp.Splash.Dark.Purple">
+    <style name="Theme.AlKitab.Splash.Dark.Purple">
         <item name="startupBackground">@color/splash_dark_purple</item>
     </style>
-    <style name="Theme.QuranApp.Splash.Dark.Violet">
+    <style name="Theme.AlKitab.Splash.Dark.Violet">
         <item name="startupBackground">@color/splash_dark_violet</item>
     </style>
-    <style name="Theme.QuranApp.Splash.Dark.Yellow">
+    <style name="Theme.AlKitab.Splash.Dark.Yellow">
         <item name="startupBackground">@color/splash_dark_yellow</item>
     </style>
-    <style name="Theme.QuranApp.Splash.Dark.Mono">
+    <style name="Theme.AlKitab.Splash.Dark.Mono">
         <item name="startupBackground">@color/splash_dark_mono</item>
     </style>
-    <style name="Theme.QuranApp.Splash.Dark.Amoled">
+    <style name="Theme.AlKitab.Splash.Dark.Amoled">
         <item name="startupBackground">@color/splash_dark_amoled</item>
     </style>
 
-    <style name="Theme.QuranApp.Splash.Blue">
+    <style name="Theme.AlKitab.Splash.Blue">
         <item name="startupBackground">@color/splash_blue</item>
     </style>
-    <style name="Theme.QuranApp.Splash.Red">
+    <style name="Theme.AlKitab.Splash.Red">
         <item name="startupBackground">@color/splash_red</item>
     </style>
-    <style name="Theme.QuranApp.Splash.Purple">
+    <style name="Theme.AlKitab.Splash.Purple">
         <item name="startupBackground">@color/splash_purple</item>
     </style>
-    <style name="Theme.QuranApp.Splash.Violet">
+    <style name="Theme.AlKitab.Splash.Violet">
         <item name="startupBackground">@color/splash_violet</item>
     </style>
-    <style name="Theme.QuranApp.Splash.Yellow">
+    <style name="Theme.AlKitab.Splash.Yellow">
         <item name="startupBackground">@color/splash_yellow</item>
     </style>
-    <style name="Theme.QuranApp.Splash.Mono">
+    <style name="Theme.AlKitab.Splash.Mono">
         <item name="startupBackground">@color/splash_mono</item>
     </style>
-    <style name="Theme.QuranApp.Splash.Amoled">
+    <style name="Theme.AlKitab.Splash.Amoled">
         <item name="startupBackground">@color/splash_amoled</item>
     </style>
 </resources>

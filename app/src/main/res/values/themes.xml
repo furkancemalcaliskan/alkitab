@@ -1,6 +1,6 @@
 <resources xmlns:tools="http://schemas.android.com/tools">
     <!-- Base application theme. -->
-    <style name="Theme.QuranApp" parent="Theme.MaterialComponents.DayNight.NoActionBar">
+    <style name="Theme.AlKitab" parent="Theme.MaterialComponents.DayNight.NoActionBar">
         <!-- Primary brand color. -->
         <item name="colorPrimary">@color/colorPrimary</item>
         <item name="colorOnPrimary">@color/white</item>
@@ -29,12 +29,12 @@
         <item name="android:colorEdgeEffect">@android:color/transparent</item>
     </style>
 
-    <style name="Theme.QuranApp.Splash">
+    <style name="Theme.AlKitab.Splash">
         <item name="startupBackground">@color/splash_default</item>
         <item name="startupLightBars">@bool/splash_light_bars</item>
         <item name="android:windowBackground">@drawable/dr_bg_splash</item>
         <item name="android:windowSplashScreenBackground" tools:targetApi="s">?attr/startupBackground</item>
-        <item name="android:windowSplashScreenAnimatedIcon" tools:targetApi="s">@drawable/system_splash_icon</item>
+        <item name="android:windowSplashScreenAnimatedIcon" tools:targetApi="s">@drawable/alkitab_system_splash_icon</item>
         <item name="android:statusBarColor">?attr/startupBackground</item>
         <item name="android:navigationBarColor">?attr/startupBackground</item>
         <item name="android:windowLightStatusBar">?attr/startupLightBars</item>

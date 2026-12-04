@@ -1,8 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="about_source_code">原始碼</string>
     <string name="strTitleAppVersion">應用版本</string>
-    <string name="strMsgShareApp" formatted="false">QuranApp 是一款免費開源的應用程式，用於閱讀與探索帶有譯文的《古蘭經》。該應用程式介面簡潔美觀，功能豐富，包括經注、朗誦、提醒等等。\n\n立即下載：\n%s</string>
+    <string name="about_source_code">原始碼</string>
     <string name="strLabelClose">關閉</string>
     <string name="strLabelGotIt">知道了</string>
     <string name="strLabelCancel">取消</string>
@@ -45,8 +44,6 @@
     <string name="strLabelVerseSerial" formatted="false">%1$d:%2$d</string>
     <string name="strLabelVerseSerialWithChapter" formatted="false">%1$s %2$d:%3$d</string>
     <string name="strLabelVerseWithChapNameAndNo" formatted="false">%1$s%2$d 章：第 %3$d 節</string>
-    <string name="strLabelVerseWithChapNameWithBar" formatted="false">%1$s 章｜第 %2$d 節</string>
-    <string name="strLabelFeatureQuranMiniInfo" formatted="false">第 %1$d 章｜節 %2$d 至 %3$d</string>
     <string name="strTitleHolyQuran">古蘭經</string>
     <string name="strTitleQuran">古蘭</string>
     <string name="strTitleMakki">麥加</string>
@@ -59,27 +56,17 @@
     <string name="strTitleVerseOptions">經文選項</string>
     <string name="strTitleVerseRecitation">朗誦經文</string>
     <string name="strTitleReaderVerseInformation" formatted="false">%1$s 章：%2$d</string>
-    <string name="strTitleGotoVerseNo" formatted="false">轉到第 %d 節</string>
-    <string name="strTitleReadVerseRange" formatted="false">閱讀第 %1$d 至 %2$d 節</string>
-    <string name="strTitleReadTafsirOfVerse" formatted="false">閱讀第 %d 節的注</string>
     <string name="strTitleReaderTextSizeArabic">阿拉伯文字大小</string>
     <string name="strTitleReaderTextSizeTransl">翻譯文字大小</string>
     <string name="titleReaderTextSizeTafsir">經註文本大小</string>
     <string name="strTitleSettings">設定</string>
-    <string name="strTitleBookmark">書籤</string>
-    <string name="strTitleSendFeedback">傳送反饋</string>
-    <string name="strTitleHelpSupport">幫助與支援</string>
     <string name="strTitleAboutUs">關於我們</string>
     <string name="strTitleBookmarks">書籤</string>
-    <string name="strTitleShareApp">分享應用</string>
     <string name="strTitleAddNote">新增筆記</string>
     <string name="strTitleNote">筆記</string>
-    <string name="strTitleRateApp">評價應用</string>
     <string name="strTitleFilters">過濾</string>
-    <string name="strTitleMenu">選單</string>
     <string name="strTitleTafsir">注</string>
     <string name="strTitleSelectTafsir">選擇經注</string>
-    <string name="strTitleAboutSurah">關於本章</string>
     <string name="strTitleTranslations">翻譯</string>
     <string name="strTitleDownloadTranslations">下載</string>
     <string name="strTitleRecitations">朗誦</string>
@@ -96,24 +83,14 @@
     <string name="strTitleBookmarkDeleteCount" formatted="false">刪除 %d 個書籤？</string>
     <string name="strTitleTranslDelete">刪除翻譯？</string>
     <string name="strTitleShareVerse">分享節</string>
-    <string name="strTitleFeaturedQuran">精選閱讀</string>
     <string name="strTitleVOTD">每日經文</string>
-    <string name="strTitleProphets">先知</string>
-    <string name="titleEtiquetteVerses">古蘭經中的禮儀</string>
-    <string name="strTitleFeaturedProphets">古蘭經中的先知</string>
-    <string name="strTitleMajorSins">古蘭經中的大罪</string>
-    <string name="strTitlePrivacyPolicy">隱私政策</string>
     <string name="strTitleFailed">失敗</string>
     <string name="strTitleSuccess">成功</string>
-    <string name="strChapInfoSeeMore">檢視更多資訊 ›</string>
     <string name="strTitleChapInfoChapterNo">章節號</string>
-    <string name="strTitleChapInfoJuzNo">卷</string>
     <string name="verses">節</string>
     <string name="strTitleChapInfoRukus">段落</string>
     <string name="strTitleChapInfoPages">頁</string>
-    <string name="strTitleChapInfoRevOrder">啟示順序</string>
     <string name="strTitleChapInfoRevType">啟示型別</string>
-    <string name="strMsgChapInfoFailedLoad">載入經文資訊失敗。請稍後再試。</string>
     <string name="strTitleAppSettings">應用設定</string>
     <string name="strTitleReaderSettings">閱讀器設定</string>
     <string name="titleOtherSettings">其他設定</string>
@@ -123,27 +100,22 @@
     <string name="strLabelPlay">播放</string>
     <string name="strLabelPause">暫停</string>
     <string name="strLabelBookmark">書籤</string>
-    <string name="strLabelRemoveBookmark">刪除書籤</string>
     <string name="strLabelShare">分享</string>
     <string name="strLabelReport">報告</string>
     <string name="continue_reading_2">繼續閱讀 »</string>
     <string name="strLabelOrder">順序</string>
     <string name="strLabelSelectedCount" formatted="false">已選擇 %d</string>
-    <string name="strLabelMoreTranslations" formatted="false">更多翻譯 +%d</string>
     <string name="strLabelSelectVerse">選擇節</string>
     <string name="strLabelCurrentVerse">當前節</string>
     <string name="strLabelVerseRange">節句範圍</string>
     <string name="strLabelSelectTranslations">選擇翻譯</string>
-    <string name="strLabelSelectTranslation">選擇翻譯</string>
     <string name="strLabelWhatsappStyling">Whatsapp 風格</string>
     <string name="strLabelIncludeArabic">包括阿拉伯語</string>
     <string name="strLabelIncludeFootnotes">包括腳註</string>
     <string name="includeBookmarkNote">包含書籤備註（如有）</string>
-    <string name="strLabelQuickLinks">快捷連結</string>
     <string name="strLabelLater">稍後</string>
     <string name="strHintSearch">搜尋</string>
     <string name="strHintSearchQuran">輸入關鍵詞，如「生命」</string>
-    <string name="strHintSearchProphet">搜尋先知</string>
     <string name="strHintSearchChapter">搜尋章</string>
     <string name="strHintFromVerse">從節</string>
     <string name="strHintToVerse">至節</string>
@@ -166,45 +138,25 @@
     <string name="strMsgReadHistoryDeleteAll">所有閱讀歷史都將被刪除。</string>
     <string name="strMsgBookmarkDate" formatted="false">%1$s 於 %2$s</string>
     <string name="strMsgBookmarkDateToday" formatted="false">今天於 %s</string>
-    <string name="strMsgHistoryRemove">刪除該歷史？</string>
-    <string name="strMsgHistoryRemoved" formatted="false">「%s」已從歷史中刪除</string>
-    <string name="strMsgSearchMultResultsFound" formatted="false">在 %1$s 找到的總結果數：%2$d</string>
-    <string name="strMsgSearchOneResultFoundIn" formatted="false">在 %s 中僅找到 1 個結果</string>
-    <string name="strMsgSearchNoResultsFoundIn" formatted="false">在 %s 中未找到結果。請檢查搜尋過濾器或使用其他翻譯。</string>
-    <string name="strMsgSearchNoResultsFound">未找到結果。請檢查搜尋過濾器或使用其他翻譯。</string>
     <string name="strMsgSearchNoResultsFoundAbsolute">未找到結果。請檢查搜尋過濾器。</string>
-    <string name="strMsgSearchWordPart">搜尋單詞的部分</string>
-    <string name="strMsgSearchWordPartExample">例如：「人類」中的「人」</string>
     <string name="strMsgShareRange" formatted="false">輸入 %1$d-%2$d 之間的範圍</string>
     <string name="strMsgEnterValidRange">請輸入有效範圍</string>
     <string name="strMsgTranslFailedToDownload" formatted="false">下載「%s」失敗。</string>
     <string name="strMsgTranslDownloaded" formatted="false">已下載：「%s」。</string>
-    <string name="strMsgTranslNoneSelected">未選擇翻譯。前往設定查詢翻譯。</string>
     <string name="strMsgTranslSelectionLimit" formatted="false">同時最多可選擇 %d 個翻譯。請先取消選擇一個，再選擇另一個。這是為了避免效能損失。</string>
-    <string name="strDescAddToBookmarks">新增到書籤</string>
     <string name="strDescGoBack">返回</string>
-    <string name="strDescClose">關閉</string>
     <string name="strDescVerseNoWithChapter" formatted="false">%1$s 章，第 %2$d 節。</string>
     <string name="strMsgNoInternet">請檢查您的網路連線。</string>
     <string name="strMsgNoInternetLong">無網路連線。請確保已開啟 Wi-Fi 或蜂窩網路。</string>
     <string name="strMsgSomethingWrong">出錯了！</string>
     <string name="strMsgTryLater">請稍後再試。</string>
-    <string name="strMsgCouldNotOpenPage">無法開啟頁面。</string>
-    <string name="strLabelNavHome">主頁</string>
     <string name="strLabelNavSearch">搜尋</string>
     <string name="library">收藏</string>
     <string name="strTextPleaseWait">請稍候……</string>
-    <string name="strAyatulKursi">寶座經文</string>
     <string name="strTitleInfo">資訊！</string>
-    <string name="strTitleOops">哎呀！</string>
     <string name="strMsgUpdateAvailable">可更新！請更新應用以獲得最新功能。</string>
     <string name="strMsgUpdateAvailable4Dialog">可更新！\n請更新應用。</string>
     <string name="strMsgUpdateAvailable2Continue">需要更新！\n請更新應用以繼續。</string>
-    <string name="strLabelAllChapters">所有章節</string>
-    <string name="strMsgDuaOf" formatted="false">%s 的祈禱</string>
-    <string name="strMsgReferenceInQuran" formatted="false">古蘭經中的 %s</string>
-    <string name="strMsgReferenceFoundPlaces" formatted="false">找到共 %2$d 處與 %1$s 有關的節句。</string>
-    <string name="strMsgReferenceDuas">古蘭經中的祈禱的摘要。</string>
     <string name="titleDownloadScriptResources">下載該版本的資源？</string>
     <string name="msgDownloadKFQPCResources">在使用此版本前需下載以下資源：</string>
     <string name="msgDownloadFontsSize" formatted="false">下載大小：約 %1$dMB\n下載後，應用程式將使用約 %2$dMB。</string>
@@ -220,7 +172,6 @@
     <string name="copiedToClipboard">已複製到剪貼簿。</string>
     <string name="pasteCrashLogGithubIssue">日誌已複製到剪貼簿。請將其貼上到 GitHub 問題中。</string>
     <string name="github">GitHub</string>
-    <string name="msgVerseReminderNotifPermission">啟用經文提醒需要通知許可權。</string>
     <string name="titleStorageCleanup">儲存清理</string>
     <string name="titleExportData">匯出與匯入</string>
     <string name="storageCleanupMessage">刪除未使用的下載資源以釋放空間。不會刪除任何書籤或設定。\n\n可清理以下資源：</string>
@@ -234,7 +185,6 @@
     <string name="msgRecitationCleanup" formatted="false">將刪除 %s 中儲存的所有朗誦。如需按蘇拉單獨刪除朗誦，請前往設定。</string>
     <string name="titleScriptCleanup">刪除版本？</string>
     <string name="msgScriptCleanup" formatted="false">%s 個版本及其儲存的所有字型將被刪除。您需要重新下載才能使用它們。</string>
-    <string name="nFiles" formatted="false">%d 個檔案</string>
     <string name="nScriptsAndFonts" formatted="false">%1$d 個版本與 %2$d 個字型</string>
     <string name="nothingToCleanup">無需清理。</string>
     <string name="noItems">無專案</string>
@@ -255,8 +205,6 @@
     <string name="strPreviewTextTransl">奉至仁至慈的真主之名</string>
     <string name="msgClearReadHistory">清理閱讀歷史</string>
     <string name="msgClearSearchHistory">清理搜尋歷史</string>
-    <string name="titleResourceDownloadSource">資源下載源</string>
-    <string name="msgResourceDownloadSource">如果一個源無法正常工作，請使用此選項從另一個源下載古蘭經資料</string>
     <string name="titleArabicTextToggle">顯示阿拉伯文經文</string>
     <string name="msgArabicTextToggle">停用此功能後，將隱藏整個應用中的阿拉伯文經文。</string>
     <string name="titleKeepScreenOnWhileReading">閱讀時保持螢幕常亮</string>
@@ -303,7 +251,6 @@
     <string name="strTitleDeleteTafsir">刪除經注？</string>
     <string name="strMsgDeleteTafsir" formatted="false">確定要刪除「%s」嗎？這將從裝置中刪除已下載的經注資料。</string>
     <string name="clear">清除</string>
-    <string name="strLabelAll">全部</string>
     <string name="strLabelPrevious">上一步</string>
     <string name="nextChapter">下一章</string>
     <string name="previousChapter">上一章</string>
@@ -311,7 +258,6 @@
     <string name="previousJuz">上一個 Juz</string>
     <string name="nextHizb">下一個 Hizb</string>
     <string name="previousHizb">上一個 Hizb</string>
-    <string name="strLabelRukuNo" formatted="false">第 %d 個 Ruku</string>
     <string name="endOfPageNo" formatted="false">第 %d 頁結束</string>
     <string name="endOfRukuNo" formatted="false">第 %d 個 Ruku 結束</string>
     <string name="endOfRubNo" formatted="false">第 %d 個 Rub 結束</string>
@@ -335,15 +281,10 @@
     <string name="recitationDownloadAllComplete">所有章節已下載</string>
     <string name="recitationDownloadConfirmTitle">下載誦讀</string>
     <string name="recitationDownloadConfirmMessage">下載此誦讀者的所有章節？這可能會消耗大量的存儲空間和數據。</string>
-    <string name="recitationDownloadSomeFailed">部分章節下載失敗。點按重試以重新將缺失的章節加入隊列。</string>
     <string name="recitationDownloadWaitForOtherReciter">另一個誦讀者正在下載。請等待其完成或取消後再開始新的下載。</string>
-    <string name="recitationBulkDownloadNotifProgress" formatted="false">已下載 %1$d / %2$d 章</string>
-    <string name="recitationBulkEnqueueNotifTitle">正在準備誦讀下載</string>
-    <string name="recitationBulkEnqueueNotifText" formatted="false">%1$s — 已加入隊列 %2$d/%3$d</string>
     <string name="playbackCount">播放次數</string>
     <string name="titleRecitationGroupSize">古蘭經節分組大小</string>
     <string name="msgRecitationGroupSize">選擇在翻譯開始前播放多少節古蘭經經文。例如：如果您選擇 3，它將播放 3 節古蘭經經文，然後是它們的翻譯。</string>
-    <string name="labelRecommended">推薦</string>
     <string name="modeVerseByVerse">逐節模式</string>
     <string name="modeMushaf">穆斯哈夫模式</string>
     <string name="readingLayoutFlow">捲動</string>
@@ -361,19 +302,13 @@
     <string name="strHintSearchHizb">搜索 hizb 或蘇拉 (surah)</string>
     <string name="strHintSearchPage">搜索頁面</string>
     <string name="noNoteProvided">未提供筆記…</string>
-    <string name="dailyReminderMsg">開啟每日提醒通知。</string>
     <string name="strMsgNoVerseTiming">正在播放全章音訊（無章節同步）</string>
     <string name="textPreparingAudio">正在準備音訊…</string>
-    <string name="notification_permission">通知權限</string>
     <string name="noResults">無結果</string>
     <string name="onboardDescTafsir">選擇一個注釋與經文一起閱讀。您可以在設置中下載和管理經注。</string>
-    <string name="labelTransliteration">音譯</string>
     <string name="favourites">收藏</string>
     <string name="strMsgSearchHistoryDeleteAll">所有搜索歷史記錄將被移除。</string>
     <string name="stopAutoScroll">停止自動滾動</string>
-    <string name="donate">捐贈給我們</string>
-    <string name="topics">主題</string>
-    <string name="about_this_page">關於此頁面</string>
     <string name="once">一次</string>
     <string name="twice">兩次</string>
     <string name="nTimes" formatted="false">%d 次</string>
@@ -395,9 +330,6 @@
     <string name="dynamic_color">動態顏色</string>
     <string name="dynamic_color_description">根據系統顏色更改主題顏色</string>
     <string name="textSizeVerseByVerseOnly">此設置不適用於穆斯哈夫模式。</string>
-    <string name="sortBy">排序方式</string>
-    <string name="alphabetically">按字母順序</string>
-    <string name="chronological">按時間順序</string>
     <string name="translationHelp">沒看到您的語言？幫助翻譯或改進它，讓更多人可以使用！</string>
     <string name="learnMore">了解更多</string>
     <string name="wordByWord">逐字閱讀</string>
@@ -428,8 +360,6 @@
     <string name="exitFullscreen">離開全螢幕</string>
     <string name="belowWord">字詞下方</string>
     <string name="inTooltip">在提示框中</string>
-    <string name="discord">Discord</string>
-    <string name="strTitleDownloadSunnahApp">下載 SunnahApp</string>
     <string name="tajweedColors">塔吉威德色彩</string>
     <string name="similarVerses">相似經文</string>
     <string name="noSimilarVerses">此節經文沒有相似經文。</string>
@@ -448,25 +378,19 @@
 
     <string name="wbwAudioTimingsCouldNotLoad">詞級時間軸載入失敗。請檢查網路後再試一次。</string>
     <string name="wbwAudioCouldNotPlay">無法播放該詞語音訊。</string>
-    <string name="wbwAudioDownloadHint">下載逐詞音訊，可離線收聽並讓播放更順暢。</string>
     <string name="wbwAudio">逐詞音訊</string>
     <string name="wbwAudioDownloadAll">全部下載</string>
     <string name="wbwAudioDownloadAllConfirm">要下載所有蘇拉的逐詞誦讀音訊嗎？這可能會耗用較多儲存空間與行動數據。</string>
     <string name="wbwAudioBulkWaitForChapterDownloads">請先等待單個蘇拉下載完成，再執行全部下載。</string>
     <string name="wbwAudioChapterWaitForBulk">請先等待完整下載結束，再下載單個蘇拉。</string>
-    <string name="ontologyExplorer">主題導覽</string>
-    <string name="thematicTopics">依主題分類</string>
-    <string name="englishContentOnly">本頁內容僅提供英文版本。</string>
     <string name="estimatedSize">預估大小：%s</string>
     <string name="msgPreparingPrebuiltAtlas">正在首次準備《古蘭經》文本。這可能需要幾秒鐘。</string>
 
     <string name="create">建立</string>
-    <string name="strLabelManage">管理</string>
     <string name="update_note">更新筆記</string>
     <string name="updateAvailable">有可用更新</string>
     <string name="recitationDownloadUpdateConfirmTitle">更新誦讀</string>
     <string name="recitationDownloadUpdateConfirmMessage">這位誦讀者有較新的音訊。更新後會取代已下載的章節。</string>
-    <string name="recitationDownloadBannerUpdateAvailable">已下載的誦讀音訊有更新。</string>
     <string name="continue_reading">繼續閱讀</string>
     <string name="recitationPlayer">誦讀播放器</string>
     <string name="desc_recitation_player_widget">從主畫面控制古蘭經誦讀</string>
@@ -509,6 +433,7 @@
         <item quantity="other">共 %d 項</item>
     </plurals>
 
+
     <string name="advanced_settings">進階設定</string>
 
     <string name="recent_history">最近歷史</string>
@@ -524,7 +449,6 @@
     <string name="translation_only">僅翻譯</string>
     <string name="arabic_and_translation">阿拉伯語和翻譯</string>
     <string name="shareImageFitRejected">這節經文對所選範本來說太長了。請少顯示一些內容，或換一個範本。</string>
-    <string name="about_source_code">原始碼</string>
     <string name="developer_mode">開發者模式</string>
     <string name="developer_mode_description">允許匯入自訂譯文和經註。</string>
     <string name="content_import_format_guide">格式指南</string>
