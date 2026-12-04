@@ -1,5 +1,6 @@
 package com.quranapp.android.compose.utils
 
+import android.app.Activity
 import android.content.Context
 import android.content.res.Configuration
 import android.os.Build
@@ -9,6 +10,7 @@ import androidx.compose.material3.ColorScheme
 import androidx.compose.material3.dynamicDarkColorScheme
 import androidx.compose.material3.dynamicLightColorScheme
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.graphics.Color
 import androidx.datastore.preferences.core.booleanPreferencesKey
 import androidx.datastore.preferences.core.stringPreferencesKey
 import com.quranapp.android.R
@@ -47,8 +49,56 @@ object ThemeUtils {
 
     const val DEFAULT_DYNAMIC_COLOR = false
 
+    private var persistedSplashTheme: Int? = null
+
     fun isDynamicColorSupported(): Boolean {
         return Build.VERSION.SDK_INT >= Build.VERSION_CODES.S
+    }
+
+    fun persistSplashScreenTheme(activity: Activity) {
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.S) return
+
+        val mode = getThemeMode()
+        val palette = getThemeColor()
+        val theme = when {
+            getDynamicColor() -> when (mode) {
+                THEME_MODE_LIGHT -> R.style.Theme_QuranApp_Splash_Dynamic_Light
+                THEME_MODE_DARK -> R.style.Theme_QuranApp_Splash_Dynamic_Dark
+                else -> R.style.Theme_QuranApp_Splash_Dynamic
+            }
+
+            mode == THEME_MODE_LIGHT -> if (palette == THEME_COLOR_YELLOW) {
+                R.style.Theme_QuranApp_Splash_Light_Yellow
+            } else {
+                R.style.Theme_QuranApp_Splash_Light
+            }
+
+            mode == THEME_MODE_DARK -> when (palette) {
+                THEME_COLOR_BLUE -> R.style.Theme_QuranApp_Splash_Dark_Blue
+                THEME_COLOR_RED -> R.style.Theme_QuranApp_Splash_Dark_Red
+                THEME_COLOR_PURPLE -> R.style.Theme_QuranApp_Splash_Dark_Purple
+                THEME_COLOR_VIOLET -> R.style.Theme_QuranApp_Splash_Dark_Violet
+                THEME_COLOR_YELLOW -> R.style.Theme_QuranApp_Splash_Dark_Yellow
+                THEME_COLOR_MONO -> R.style.Theme_QuranApp_Splash_Dark_Mono
+                THEME_COLOR_AMOLED -> R.style.Theme_QuranApp_Splash_Dark_Amoled
+                else -> R.style.Theme_QuranApp_Splash_Dark
+            }
+
+            else -> when (palette) {
+                THEME_COLOR_BLUE -> R.style.Theme_QuranApp_Splash_Blue
+                THEME_COLOR_RED -> R.style.Theme_QuranApp_Splash_Red
+                THEME_COLOR_PURPLE -> R.style.Theme_QuranApp_Splash_Purple
+                THEME_COLOR_VIOLET -> R.style.Theme_QuranApp_Splash_Violet
+                THEME_COLOR_YELLOW -> R.style.Theme_QuranApp_Splash_Yellow
+                THEME_COLOR_MONO -> R.style.Theme_QuranApp_Splash_Mono
+                THEME_COLOR_AMOLED -> R.style.Theme_QuranApp_Splash_Amoled
+                else -> R.style.Theme_QuranApp_Splash
+            }
+        }
+
+        if (persistedSplashTheme == theme) return
+        activity.splashScreen.setSplashScreenTheme(theme)
+        persistedSplashTheme = theme
     }
 
     fun resolveThemeModeLabel(themeMode: String): Int {
@@ -60,9 +110,7 @@ object ThemeUtils {
     }
 
     @Composable
-    fun observeDarkTheme(): Boolean {
-        val themeMode = observeThemeMode()
-
+    fun observeDarkTheme(themeMode: String = observeThemeMode()): Boolean {
         return when (themeMode) {
             THEME_MODE_LIGHT -> false
             THEME_MODE_DARK -> true
@@ -117,10 +165,10 @@ object ThemeUtils {
     @Composable
     fun observeColorScheme(
         context: Context,
-        isDarkTheme: Boolean = observeDarkTheme()
+        isDarkTheme: Boolean = observeDarkTheme(),
+        themeColor: String = observeThemeColor(),
+        isDynamicColor: Boolean = observeIsDynamicColor(),
     ): ColorScheme {
-        val themeColor = observeThemeColor()
-        val isDynamicColor = observeIsDynamicColor()
         return buildColorScheme(context, isDarkTheme, themeColor, isDynamicColor)
     }
 
@@ -151,9 +199,13 @@ object ThemeUtils {
     ): ColorScheme {
         // Dynamic color is available on Android 12+
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S && isDynamicColor) {
-            return if (isDarkTheme) dynamicDarkColorScheme(context) else dynamicLightColorScheme(
-                context,
-            )
+            val scheme = if (isDarkTheme) dynamicDarkColorScheme(context) else dynamicLightColorScheme(context)
+            // The system splash can only read resources. Older dynamic palettes compute this tone.
+            if (Build.VERSION.SDK_INT < Build.VERSION_CODES.UPSIDE_DOWN_CAKE) {
+                val background = if (isDarkTheme) R.color.splash_dynamic_dark else R.color.splash_dynamic_light
+                return scheme.copy(background = Color(context.getColor(background)))
+            }
+            return scheme
         }
 
         val preferredColor: BaseColors = when (themeColor) {

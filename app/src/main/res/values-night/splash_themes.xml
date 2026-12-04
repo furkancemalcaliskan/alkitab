@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <bool name="splash_light_bars">false</bool>
+    <color name="splash_default">@color/splash_dark_default</color>
+    <color name="splash_blue">@color/splash_dark_blue</color>
+    <color name="splash_red">@color/splash_dark_red</color>
+    <color name="splash_purple">@color/splash_dark_purple</color>
+    <color name="splash_violet">@color/splash_dark_violet</color>
+    <color name="splash_yellow">@color/splash_dark_yellow</color>
+    <color name="splash_mono">@color/splash_dark_mono</color>
+    <color name="splash_amoled">@color/splash_dark_amoled</color>
+</resources>

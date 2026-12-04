@@ -3,7 +3,8 @@
     <!-- Comfort white -->
     <color name="white">#FFD9D9D9</color>
 
-    <color name="colorBGPage">#151515</color>
+    <color name="colorBGPage">#131815</color>
+    <color name="colorAccent">#C9F2DC</color>
 
     <color name="colorText">@color/white</color>
     <color name="colorText2">#B0B0B0</color>

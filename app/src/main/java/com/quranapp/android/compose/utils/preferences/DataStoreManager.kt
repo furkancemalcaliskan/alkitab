@@ -6,6 +6,7 @@ import androidx.compose.runtime.remember
 import androidx.datastore.preferences.core.MutablePreferences
 import androidx.datastore.preferences.core.Preferences
 import androidx.datastore.preferences.core.edit
+import androidx.datastore.preferences.core.emptyPreferences
 import androidx.datastore.preferences.preferencesDataStore
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.quranapp.android.compose.utils.preferences.DataStoreManager.flowMultiple
@@ -17,12 +18,14 @@ import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
+import kotlinx.coroutines.flow.catch
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.filterNotNull
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.shareIn
 import kotlinx.coroutines.launch
+import java.io.IOException
 
 
 private const val DATASTORE_NAME = "app_preferences"
@@ -55,9 +58,18 @@ object DataStoreManager {
 
         if (cachedPreferences.value == null) {
             scope.launch {
-                appContext.dataStore.data.collect { cachedPreferences.value = it }
+                appContext.dataStore.data
+                    .catch { error ->
+                        if (error !is IOException) throw error
+                        emit(emptyPreferences())
+                    }
+                    .collect { cachedPreferences.value = it }
             }
         }
+    }
+
+    suspend fun awaitInitialPreferences() {
+        cachedPreferences.filterNotNull().first()
     }
 
     private val dataFlow by lazy {
@@ -176,6 +188,6 @@ object DataStoreManager {
                 .distinctUntilChanged()
         }
 
-        return flow.collectAsStateWithLifecycle(initialValue = defaultValue).value
+        return flow.collectAsStateWithLifecycle(initialValue = read(key, defaultValue)).value
     }
 }
