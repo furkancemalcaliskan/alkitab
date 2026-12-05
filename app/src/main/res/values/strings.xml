@@ -1,5 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <string name="verse_pins">Pins</string>
+    <string name="new_verse_pin">New pin</string>
+    <string name="add_verse_bookmark">Add bookmark</string>
+    <string name="verse_pin_title">Pin title</string>
+    <string name="no_verse_pins">Pin a verse from the reader to see it here.</string>
     <string name="settings_alkitab_section" translatable="false">Al-Kitab</string>
     <string name="about_source_code">Source code</string>
     <string name="strTitleAppVersion">App version</string>

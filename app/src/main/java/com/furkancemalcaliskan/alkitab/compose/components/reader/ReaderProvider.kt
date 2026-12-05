@@ -36,6 +36,7 @@ import com.furkancemalcaliskan.alkitab.utils.Log
 import com.furkancemalcaliskan.alkitab.utils.mediaplayer.RecitationController
 import com.furkancemalcaliskan.alkitab.utils.mediaplayer.WbwAudioPlayResult
 import com.furkancemalcaliskan.alkitab.utils.mediaplayer.WbwAudioPlayer
+import com.furkancemalcaliskan.alkitab.compose.utils.preferences.VersePinPreferences
 import com.furkancemalcaliskan.alkitab.utils.quran.QuranMeta
 import com.furkancemalcaliskan.alkitab.utils.reader.LocalVerseActions
 import com.furkancemalcaliskan.alkitab.utils.reader.VerseActions
@@ -180,7 +181,14 @@ fun ReaderProvider(
         }
     }
 
+    val pins by VersePinPreferences.pins.collectAsStateWithLifecycle(emptyList())
+    val pinsByAyah = remember(pins) {
+        pins.asReversed().associateBy { QuranMeta.getAyahId(it.chapterNo, it.verseNo) }
+    }
+
     CompositionLocalProvider(
+        LocalVersePins provides pins,
+        LocalVersePinsByAyah provides pinsByAyah,
         LocalReaderViewModel provides viewModel,
         LocalQuranAtlasBundle provides bundle,
         LocalVerseActions provides remember(onOpenTafsir) {

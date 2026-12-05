@@ -589,6 +589,17 @@ private fun ReadingFlowWordCell(
         }
     } else Modifier
 
+    if (word.isLastWordOfAyah) {
+        MushafVerseMarker(
+            word = word,
+            atlasPlacements = atlasPlacements,
+            style = style,
+            modifier = modifier.then(targetPositionModifier),
+            contentPadding = PaddingValues(horizontal = 3.dp, vertical = 1.5.dp),
+        )
+        return
+    }
+
     val wordContent: @Composable () -> Unit = {
         ReadingFlowWord(
             word = word,

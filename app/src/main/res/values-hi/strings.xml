@@ -2,6 +2,11 @@
 <!--
   ~ (c) Faisal Khan. Created on 24/10/2021.
   --><resources>
+    <string name="verse_pins">पिन की गई आयतें</string>
+    <string name="new_verse_pin">नया पिन</string>
+    <string name="add_verse_bookmark">बुकमार्क जोड़ें</string>
+    <string name="verse_pin_title">पिन का शीर्षक</string>
+    <string name="no_verse_pins">यहाँ देखने के लिए रीडर में कोई आयत पिन करें।</string>
     <string name="strTitleAppVersion">ऐप संस्करण</string>
     <string name="about_source_code">स्रोत कोड</string>
     <string name="strLabelClose">बंद करें</string>

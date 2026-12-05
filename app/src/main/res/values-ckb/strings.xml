@@ -1,5 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <string name="verse_pins">سنجاقەکان</string>
+    <string name="new_verse_pin">سنجاقێکی نوێ</string>
+    <string name="add_verse_bookmark">نیشانەی خوێندن زیاد بکە</string>
+    <string name="verse_pin_title">ناونیشانی سنجاق</string>
+    <string name="no_verse_pins">ئایەتێک لە خوێنەرەوە سنجاق بکە بۆ ئەوەی لێرە دەربکەوێت.</string>
     <string name="strTitleVerseRecitation">خوێندنەوەی ئایەت</string>
     <string name="strTitleSettings">ڕێکخستنەکان</string>
     <string name="strTitleReaderTextSizeTransl">قەبارەی نووسینی وەرگێڕان</string>

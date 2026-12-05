@@ -1,5 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <string name="verse_pins">Закреплённые аяты</string>
+    <string name="new_verse_pin">Новое закрепление</string>
+    <string name="add_verse_bookmark">Добавить закладку</string>
+    <string name="verse_pin_title">Название закрепления</string>
+    <string name="no_verse_pins">Закрепите аят в режиме чтения, чтобы он появился здесь.</string>
     <string name="strTitleAppVersion">Версия приложения</string>
     <string name="about_source_code">Исходный код</string>
     <string name="strLabelRemove">Убрать</string>

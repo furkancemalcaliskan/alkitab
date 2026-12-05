@@ -32,6 +32,7 @@ import com.furkancemalcaliskan.alkitab.compose.components.homepage.AutoBackupDel
 import com.furkancemalcaliskan.alkitab.compose.components.homepage.HomeResourceUpdatesBanner
 import com.furkancemalcaliskan.alkitab.compose.components.library.LibrarySectionBookmarks
 import com.furkancemalcaliskan.alkitab.compose.components.library.LibrarySectionCollections
+import com.furkancemalcaliskan.alkitab.compose.components.library.LibrarySectionPins
 import com.furkancemalcaliskan.alkitab.compose.components.library.LibrarySectionReadHistory
 
 @Composable
@@ -89,6 +90,7 @@ fun LibraryScreen() {
                 }
                 LibrarySectionReadHistory()
                 LibrarySectionBookmarks()
+                LibrarySectionPins()
                 LibrarySectionCollections()
             }
         }

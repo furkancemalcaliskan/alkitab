@@ -778,7 +778,14 @@ private fun MushafWordsRow(
             }
             val wordModifier = positionModifiers[index].then(targetWordModifier)
 
-            if (wbwState.activeTooltipWord == word && shouldShowTooltip) {
+            if (word.isLastWordOfAyah) {
+                MushafVerseMarker(
+                    word = word,
+                    atlasPlacements = textLine.atlasPlacements.getForWord(word),
+                    style = fittedStyle,
+                    modifier = wordModifier,
+                )
+            } else if (wbwState.activeTooltipWord == word && shouldShowTooltip) {
                 WbwTooltip(
                     word = word,
                     onDismiss = { wbwState.onDismissTooltip() },

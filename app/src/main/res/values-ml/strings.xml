@@ -1,5 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <string name="verse_pins">പിൻ ചെയ്ത ആയത്തുകൾ</string>
+    <string name="new_verse_pin">പുതിയ പിൻ</string>
+    <string name="add_verse_bookmark">ബുക്ക്മാർക്ക് ചേർക്കുക</string>
+    <string name="verse_pin_title">പിന്നിന്റെ പേര്</string>
+    <string name="no_verse_pins">ഇവിടെ കാണാൻ റീഡറിൽ നിന്ന് ഒരു ആയത്ത് പിൻ ചെയ്യുക.</string>
     <string name="strLabelTop">മുകളിൽ</string>
     <string name="strTitleAppVersion">അപ്ലിക്കേഷൻ പതിപ്പ്</string>
     <string name="about_source_code">സോഴ്‌സ് കോഡ്</string>
