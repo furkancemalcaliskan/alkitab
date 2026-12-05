@@ -49,13 +49,17 @@ fun MainBottomNavigationBar(navController: NavHostController) {
     val navBackStackEntry by navController.currentBackStackEntryAsState()
     val currentDestination = navBackStackEntry?.destination
 
-    val handleClick = { route: String ->
+    val handleClick = navigateToTab@{ route: String ->
+        val currentRoute = navController.currentDestination?.route
+        val isSettings = route == MainRoutes.SETTINGS
+        if (isSettings && currentRoute == route) return@navigateToTab
+
         navController.navigate(route) {
             popUpTo(navController.graph.findStartDestination().id) {
-                saveState = true
+                saveState = currentRoute != MainRoutes.SETTINGS
             }
             launchSingleTop = true
-            restoreState = true
+            restoreState = !isSettings
         }
     }
 
