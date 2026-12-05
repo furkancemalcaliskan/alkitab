@@ -1,5 +1,6 @@
 package com.furkancemalcaliskan.alkitab.compose.components.reader
 
+import android.view.View
 import android.widget.Toast
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -15,6 +16,7 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.compositionLocalOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -27,15 +29,19 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
+import androidx.core.text.layoutDirection
 import com.furkancemalcaliskan.alkitab.R
 import com.furkancemalcaliskan.alkitab.compose.components.collections.CollectionStyleBadge
 import com.furkancemalcaliskan.alkitab.compose.components.collections.CollectionStylePickers
 import com.furkancemalcaliskan.alkitab.compose.components.common.TextInput
 import com.furkancemalcaliskan.alkitab.compose.components.dialogs.BottomSheet
+import com.furkancemalcaliskan.alkitab.compose.utils.LocalAppLocale
 import com.furkancemalcaliskan.alkitab.compose.utils.preferences.VersePin
 import com.furkancemalcaliskan.alkitab.compose.utils.preferences.VersePinPreferences
 import com.furkancemalcaliskan.alkitab.utils.quran.QuranMeta
@@ -107,40 +113,49 @@ fun VersePinMenu(
         if (menuOpen) {
             val pins = LocalVersePins.current
             val bookmark = LocalVerseActions.current.onBookmarkRequest
-            DropdownMenu(expanded = true, onDismissRequest = { menuOpen = false }) {
-                if (includeBookmark && bookmark != null) {
+            val appLocale = LocalAppLocale.current.platformLocale
+            val menuDirection = if (appLocale.layoutDirection == View.LAYOUT_DIRECTION_RTL) {
+                LayoutDirection.Rtl
+            } else {
+                LayoutDirection.Ltr
+            }
+
+            CompositionLocalProvider(LocalLayoutDirection provides menuDirection) {
+                DropdownMenu(expanded = true, onDismissRequest = { menuOpen = false }) {
+                    if (includeBookmark && bookmark != null) {
+                        DropdownMenuItem(
+                            text = { Text(stringResource(R.string.add_verse_bookmark)) },
+                            leadingIcon = {
+                                Icon(painterResource(R.drawable.ic_bookmark), contentDescription = null)
+                            },
+                            onClick = {
+                                menuOpen = false
+                                bookmark(chapterNo, verseNo..verseNo)
+                            },
+                        )
+                    }
                     DropdownMenuItem(
-                        text = { Text(stringResource(R.string.add_verse_bookmark)) },
+                        text = { Text(stringResource(R.string.new_verse_pin)) },
                         leadingIcon = {
-                            Icon(painterResource(R.drawable.ic_bookmark), contentDescription = null)
+                            Icon(painterResource(R.drawable.ic_verse_pin), contentDescription = null)
                         },
                         onClick = {
                             menuOpen = false
-                            bookmark(chapterNo, verseNo..verseNo)
+                            createOpen = true
                         },
                     )
-                }
-                DropdownMenuItem(
-                    text = { Text(stringResource(R.string.new_verse_pin)) },
-                    leadingIcon = {
-                        Icon(painterResource(R.drawable.ic_verse_pin), contentDescription = null)
-                    },
-                    onClick = {
-                        menuOpen = false
-                        createOpen = true
-                    },
-                )
-                pins.forEach { pin ->
-                    DropdownMenuItem(
-                        text = { Text(pin.title, maxLines = 1, overflow = TextOverflow.Ellipsis) },
-                        leadingIcon = {
-                            CollectionStyleBadge(pin.color, pin.icon, R.drawable.ic_verse_pin, size = 24.dp)
-                        },
-                        onClick = {
-                            menuOpen = false
-                            save { VersePinPreferences.replaceVerse(pin.id, chapterNo, verseNo) }
-                        },
-                    )
+                    pins.forEach { pin ->
+                        DropdownMenuItem(
+                            text = { Text(pin.title, maxLines = 1, overflow = TextOverflow.Ellipsis) },
+                            leadingIcon = {
+                                CollectionStyleBadge(pin.color, pin.icon, R.drawable.ic_verse_pin, size = 24.dp)
+                            },
+                            onClick = {
+                                menuOpen = false
+                                save { VersePinPreferences.replaceVerse(pin.id, chapterNo, verseNo) }
+                            },
+                        )
+                    }
                 }
             }
         }
