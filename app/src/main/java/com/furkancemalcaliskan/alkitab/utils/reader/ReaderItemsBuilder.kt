@@ -14,7 +14,6 @@ import androidx.compose.foundation.text.appendInlineContent
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.withLink
 import androidx.compose.ui.text.withStyle
-import com.furkancemalcaliskan.alkitab.compose.theme.fontUrdu
 import com.furkancemalcaliskan.alkitab.R
 import com.furkancemalcaliskan.alkitab.api.models.translation.TranslationBookInfoModel
 import com.furkancemalcaliskan.alkitab.components.quran.subcomponents.Translation
@@ -71,21 +70,14 @@ private data class TranslationVerseDraft(
     val annotatedText: AnnotatedString
 )
 
-private fun mutedTranslatorLabelStyles(
+private fun mutedTranslatorLabelStyle(
     colors: ColorScheme,
-    type: Typography
-): Pair<SpanStyle, SpanStyle> {
-    val nonUrdu = SpanStyle(
-        color = colors.onBackground.alpha(0.6f),
-        fontSize = type.labelMedium.fontSize,
-    )
-    val urdu = SpanStyle(
-        color = colors.onBackground.alpha(0.6f),
-        fontSize = type.labelMedium.fontSize,
-        fontFamily = fontUrdu,
-    )
-    return urdu to nonUrdu
-}
+    type: Typography,
+): SpanStyle = SpanStyle(
+    color = colors.onBackground.alpha(0.6f),
+    fontSize = type.labelMedium.fontSize,
+    fontFamily = type.labelMedium.fontFamily,
+)
 
 private fun buildAnnotatedTranslationWithTranslatorLine(
     translation: Translation,
@@ -93,8 +85,7 @@ private fun buildAnnotatedTranslationWithTranslatorLine(
     colors: ColorScheme,
     paragraphStyle: ParagraphStyle,
     translationSpanStyle: SpanStyle,
-    labelMutedUrdu: SpanStyle,
-    labelMutedNonUrdu: SpanStyle,
+    translatorLabelStyle: SpanStyle,
     bookInfo: TranslationBookInfoModel,
     verseActions: VerseActions,
 ): AnnotatedString = buildAnnotatedString {
@@ -119,7 +110,7 @@ private fun buildAnnotatedTranslationWithTranslatorLine(
 
         append("\n")
 
-        withStyle(if (bookInfo.isUrdu) labelMutedUrdu else labelMutedNonUrdu) {
+        withStyle(translatorLabelStyle) {
             append(bookInfo.getDisplayName(false))
         }
     }
@@ -370,7 +361,7 @@ object ReaderItemsBuilder {
             ts.toParagraphStyle() to ts.toSpanStyle()
         }
 
-        val (labelMutedUrdu, labelMutedNonUrdu) = mutedTranslatorLabelStyles(
+        val translatorLabelStyle = mutedTranslatorLabelStyle(
             uiConfig.colors,
             uiConfig.type
         )
@@ -426,8 +417,7 @@ object ReaderItemsBuilder {
                         colors = uiConfig.colors,
                         paragraphStyle = paragraphStyle,
                         translationSpanStyle = translationSpanStyle,
-                        labelMutedUrdu = labelMutedUrdu,
-                        labelMutedNonUrdu = labelMutedNonUrdu,
+                        translatorLabelStyle = translatorLabelStyle,
                         bookInfo = bookInfo,
                         verseActions = params.verseActions,
                     ),
@@ -527,7 +517,7 @@ object ReaderItemsBuilder {
             ts.toParagraphStyle() to ts.toSpanStyle()
         }
 
-        val (labelMutedUrdu, labelMutedNonUrdu) = mutedTranslatorLabelStyles(
+        val translatorLabelStyle = mutedTranslatorLabelStyle(
             uiConfig.colors,
             uiConfig.type
         )
@@ -585,8 +575,7 @@ object ReaderItemsBuilder {
                         colors = uiConfig.colors,
                         paragraphStyle = paragraphStyle,
                         translationSpanStyle = translationSpanStyle,
-                        labelMutedUrdu = labelMutedUrdu,
-                        labelMutedNonUrdu = labelMutedNonUrdu,
+                        translatorLabelStyle = translatorLabelStyle,
                         bookInfo = bookInfo,
                         verseActions = params.verseActions,
                     ),

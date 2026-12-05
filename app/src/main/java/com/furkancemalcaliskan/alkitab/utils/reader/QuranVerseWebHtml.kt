@@ -100,6 +100,7 @@ suspend fun buildQuranVerseWebAssets(request: QuranVerseWebRequest): QuranVerseA
         
         val primaryTransl = translations.firstOrNull()
         val translationRaw = primaryTransl?.text.orEmpty()
+        val translationLanguage = if (primaryTransl?.isUrdu == true) " lang=\"ur\"" else ""
 
         val translationEscaped = escapePlainForHtml(plainTranslationForWeb(translationRaw))
 
@@ -132,7 +133,7 @@ suspend fun buildQuranVerseWebAssets(request: QuranVerseWebRequest): QuranVerseA
         cardByRef[key] =
             "<div class=\"verse-ref-card verse-ref-card--embedded\">" +
                 arabicHtml +
-                "<p class=\"translation\">" +
+                "<p class=\"translation\"$translationLanguage>" +
                 translationEscaped.ifEmpty { "\u00A0" } +
                 "</p>" +
                 authorAttributionHtml +

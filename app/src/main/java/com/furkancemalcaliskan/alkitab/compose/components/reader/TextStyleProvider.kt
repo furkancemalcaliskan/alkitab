@@ -13,7 +13,7 @@ import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.furkancemalcaliskan.alkitab.compose.theme.readerTextFontFamily
+import com.furkancemalcaliskan.alkitab.compose.theme.translationFontFamily
 import com.furkancemalcaliskan.alkitab.compose.theme.fontUrdu
 import com.furkancemalcaliskan.alkitab.api.models.wbw.WbwLanguageInfo
 import com.furkancemalcaliskan.alkitab.compose.theme.alpha
@@ -56,26 +56,26 @@ fun TextStyleProvider(
         color = colorScheme.onSurface
     )
 
-    val fontFamily =
-        if (wbwInfo?.langCode?.isUrduLanguageCode() == true) fontUrdu else readerTextFontFamily
+    val translationFamily =
+        if (wbwInfo?.langCode?.isUrduLanguageCode() == true) fontUrdu else translationFontFamily
 
-    val transliterationStyle = remember(translationBase, wbwMult, fontFamily) {
+    val transliterationStyle = remember(transliterationBase, wbwMult) {
         val fs = (transliterationBase.fontSize.value * wbwMult).sp
 
         transliterationBase.copy(
             fontSize = fs,
             lineHeight = fs * 1.35f,
-            fontFamily = fontFamily
+            fontFamily = translationFontFamily
         )
     }
 
-    val translationStyle = remember(translationBase, wbwMult, fontFamily) {
+    val translationStyle = remember(translationBase, wbwMult, translationFamily) {
         val fs = (translationBase.fontSize.value * wbwMult).sp
 
         translationBase.copy(
             fontSize = fs,
             lineHeight = fs * 1.35f,
-            fontFamily = fontFamily
+            fontFamily = translationFamily
         )
     }
 

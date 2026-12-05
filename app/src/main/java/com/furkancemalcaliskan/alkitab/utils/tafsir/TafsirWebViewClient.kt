@@ -147,6 +147,26 @@ class TafsirWebViewClient(
             }
 
             "assets-font" -> {
+                val bundledFont = when (uri.encodedPath) {
+                    "/google-sans-ui.ttf" -> R.font.google_sans_ui_regular
+                    "/nastaliq-urdu.ttf" -> R.font.noto_nastaliq_urdu_regular
+                    "/lora-regular.ttf" -> R.font.lora_regular
+                    "/lora-semibold.ttf" -> R.font.lora_semibold
+                    "/lora-italic.ttf" -> R.font.lora_italic
+                    "/lora-semibold-italic.ttf" -> R.font.lora_semibold_italic
+                    else -> null
+                }
+                if (bundledFont != null) {
+                    return WebResourceResponse(
+                        "font/ttf",
+                        null,
+                        200,
+                        "OK",
+                        mapOf("Access-Control-Allow-Origin" to "https://assets-file"),
+                        ctx.resources.openRawResource(bundledFont),
+                    )
+                }
+
                 if (uriStr.contains("quran-arabic")) {
                     val headers = request.requestHeaders.toMutableMap()
                     val pageNo = extractQuranArabicPageNo(uri)

@@ -2,6 +2,7 @@ package com.furkancemalcaliskan.alkitab.utils.share
 
 import android.app.ActivityManager
 import android.content.Context
+import android.os.Build
 import android.graphics.Bitmap
 import android.graphics.Canvas
 import android.graphics.Color
@@ -358,8 +359,14 @@ object VerseTemplateRenderer {
             StringUtils.isRtlLanguage(input.translationSlug) ||
                 BidiFormatter.getInstance().isRtl(trimmedTranslation)
             )
-        val translationTypeface = if (isUrduTranslation) {
-            appContext.getFont(R.font.noto_nastaliq_urdu_regular) ?: Typeface.DEFAULT
+        val translationTypeface = if (hasTranslation) {
+            val font = if (isUrduTranslation) R.font.noto_nastaliq_urdu_regular else R.font.lora_regular
+            appContext.getFont(font) ?: Typeface.DEFAULT
+        } else {
+            Typeface.DEFAULT
+        }
+        val referenceTypeface = if (hasReference && Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+            appContext.getFont(R.font.google_sans_ui_regular) ?: Typeface.DEFAULT
         } else {
             Typeface.DEFAULT
         }
@@ -368,9 +375,7 @@ object VerseTemplateRenderer {
 
         val arabicPaint = newTextPaint(arabicTypeface ?: Typeface.DEFAULT, layout.arabic.color)
         val translationPaint = newTextPaint(translationTypeface, layout.translation.color)
-        val referencePaint = newTextPaint(Typeface.DEFAULT, layout.reference.color).apply {
-            typeface = Typeface.create(Typeface.DEFAULT, Typeface.NORMAL)
-        }
+        val referencePaint = newTextPaint(referenceTypeface, layout.reference.color)
 
         val arabicStaticAlign = resolveStaticAlignment(layout.alignment, isRtlParagraph = true)
         val translationStaticAlign = resolveStaticAlignment(layout.alignment, isRtlParagraph = isRtlTranslation)
@@ -526,7 +531,7 @@ object VerseTemplateRenderer {
                 FlowBlockKind.REFERENCE -> {
                     val sl = buildStaticTextLayout(
                         text = trimmedReference,
-                        paint = newTextPaint(Typeface.DEFAULT, layout.reference.color),
+                        paint = newTextPaint(referenceTypeface, layout.reference.color),
                         fontSizePx = solved.fontSizePx,
                         lineHeightMultiplier = solved.lineHeightMultiplier,
                         widthPx = safeWidthInt,
@@ -549,7 +554,7 @@ object VerseTemplateRenderer {
         val preparedFreeRef = fitResult.freeReference?.let { free ->
             val sl = buildStaticTextLayout(
                 text = trimmedReference,
-                paint = newTextPaint(Typeface.DEFAULT, layout.reference.color),
+                paint = newTextPaint(referenceTypeface, layout.reference.color),
                 fontSizePx = free.fontSizePx,
                 lineHeightMultiplier = free.lineHeightMultiplier,
                 widthPx = free.boxWidthPx.roundToInt().coerceAtLeast(1),
