@@ -5,20 +5,17 @@ import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.MaterialTheme.colorScheme
 import androidx.compose.material3.MaterialTheme.shapes
 import androidx.compose.material3.MaterialTheme.typography
 import androidx.compose.material3.OutlinedButton
-import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -27,7 +24,6 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.pluralStringResource
@@ -39,8 +35,8 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.furkancemalcaliskan.alkitab.R
 import com.furkancemalcaliskan.alkitab.activities.ActivityCollections
+import com.furkancemalcaliskan.alkitab.compose.components.collections.CollectionStyleBadge
 import com.furkancemalcaliskan.alkitab.compose.components.collections.CreateUpdateCollectionSheet
-import com.furkancemalcaliskan.alkitab.compose.components.collections.collectionColor
 import com.furkancemalcaliskan.alkitab.compose.components.collections.collectionIcon
 import com.furkancemalcaliskan.alkitab.compose.theme.alpha
 import com.furkancemalcaliskan.alkitab.db.entities.user.CollectionWithCount
@@ -156,7 +152,7 @@ private fun CollectionCard(
             horizontalArrangement = Arrangement.spacedBy(16.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            LibraryCollectionBadge(collection.color, collection.icon_key, collectionIcon(null))
+            CollectionStyleBadge(collection.color, collection.icon_key, collectionIcon(null))
 
             Column(Modifier.weight(1f)) {
                 Text(
@@ -182,28 +178,6 @@ private fun CollectionCard(
                 contentDescription = null,
                 modifier = Modifier.size(18.dp),
                 tint = colorScheme.onSurfaceVariant.alpha(0.65f)
-            )
-        }
-    }
-}
-
-@Composable
-internal fun LibraryCollectionBadge(
-    color: String?,
-    icon: String?,
-    defaultIcon: Int = R.drawable.col_bookmark,
-) {
-    Surface(
-        modifier = Modifier.size(48.dp),
-        shape = RoundedCornerShape(12.dp),
-        color = collectionColor(color),
-    ) {
-        Box(contentAlignment = Alignment.Center) {
-            Icon(
-                painter = painterResource(icon?.let(::collectionIcon) ?: defaultIcon),
-                contentDescription = null,
-                tint = Color.White,
-                modifier = Modifier.size(24.dp),
             )
         }
     }

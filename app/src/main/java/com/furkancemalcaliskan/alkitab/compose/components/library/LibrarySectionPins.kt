@@ -30,6 +30,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.furkancemalcaliskan.alkitab.R
+import com.furkancemalcaliskan.alkitab.compose.components.collections.CollectionStyleBadge
 import com.furkancemalcaliskan.alkitab.compose.components.dialogs.ConfirmationDialog
 import com.furkancemalcaliskan.alkitab.compose.components.reader.PinEditorSheet
 import com.furkancemalcaliskan.alkitab.compose.utils.formattedStringResource
@@ -110,7 +111,7 @@ private fun LibraryPinCard(pin: VersePin) {
                 horizontalArrangement = Arrangement.spacedBy(10.dp),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
-                LibraryCollectionBadge(pin.color, pin.icon, defaultIcon = R.drawable.ic_verse_pin)
+                CollectionStyleBadge(pin.color, pin.icon, defaultIcon = R.drawable.ic_verse_pin)
                 Column {
                     Text(
                         text = pin.title,
