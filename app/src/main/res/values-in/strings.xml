@@ -1,5 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <string name="verse_pins">Ayat yang disematkan</string>
+    <string name="new_verse_pin">Sematan baru</string>
+    <string name="verse_pin_title">Judul sematan</string>
+    <string name="no_verse_pins">Sematkan ayat di pembaca untuk menampilkannya di sini.</string>
     <string name="strLabelThemeLight">Terang</string>
     <string name="strLabelNext">Berikutnya</string>
     <string name="strLabelGotIt">Mengerti</string>

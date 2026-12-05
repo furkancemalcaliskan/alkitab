@@ -1,5 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <string name="verse_pins">置顶经文</string>
+    <string name="new_verse_pin">新建置顶</string>
+    <string name="verse_pin_title">置顶标题</string>
+    <string name="no_verse_pins">在阅读器中置顶一节经文，即可在这里查看。</string>
     <string name="strTitleAppVersion">应用版本</string>
     <string name="about_source_code">源代码</string>
     <string name="strLabelClose">关闭</string>

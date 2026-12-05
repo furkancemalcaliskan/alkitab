@@ -1,5 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <string name="verse_pins">Angeheftete Verse</string>
+    <string name="new_verse_pin">Neuer Pin</string>
+    <string name="verse_pin_title">Titel des Pins</string>
+    <string name="no_verse_pins">Hefte im Lesemodus einen Vers an, damit er hier angezeigt wird.</string>
     <string name="strTitleAppVersion">App-Version</string>
     <string name="about_source_code">Quellcode</string>
     <string name="strLabelApply">Hinzufügen</string>

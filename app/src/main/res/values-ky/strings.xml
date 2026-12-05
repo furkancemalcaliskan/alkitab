@@ -1,5 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <string name="verse_pins">Кадалган аяттар</string>
+    <string name="new_verse_pin">Жаңы кадоо</string>
+    <string name="verse_pin_title">Кадоонун аталышы</string>
+    <string name="no_verse_pins">Бул жерден көрүү үчүн окугучтан аятты кадаңыз.</string>
     <string name="strLabelClose">Жабуу</string>
     <string name="strLabelGotIt">Түшүндүм</string>
     <string name="strLabelCancel">Баш тартуу</string>

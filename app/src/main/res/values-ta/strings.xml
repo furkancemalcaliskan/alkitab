@@ -1,5 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <string name="verse_pins">பின் செய்த வசனங்கள்</string>
+    <string name="new_verse_pin">புதிய பின்</string>
+    <string name="verse_pin_title">பின் தலைப்பு</string>
+    <string name="no_verse_pins">இங்கே பார்க்க வாசிப்பானில் ஓர் ஆயத்தைப் பின் செய்யுங்கள்.</string>
     <string name="labelPreviousTafsir">முந்தைய தஃப்சிர்</string>
     <string name="labelNextTafsir">அடுத்த தஃப்சிர்</string>
     <string name="strLabelSurah" formatted="false">சூரா %s</string>

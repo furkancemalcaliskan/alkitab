@@ -1,5 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <string name="verse_pins">Versets épinglés</string>
+    <string name="new_verse_pin">Nouvelle épingle</string>
+    <string name="verse_pin_title">Titre de l’épingle</string>
+    <string name="no_verse_pins">Épinglez un verset dans le lecteur pour le voir ici.</string>
     <string name="strTitleAppVersion">Version de l\'application</string>
     <string name="about_source_code">Code source</string>
     <string name="strLabelClose">Fermer</string>

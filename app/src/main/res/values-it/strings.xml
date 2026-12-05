@@ -1,5 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <string name="verse_pins">Versetti fissati</string>
+    <string name="new_verse_pin">Nuovo versetto fissato</string>
+    <string name="verse_pin_title">Titolo</string>
+    <string name="no_verse_pins">Fissa un versetto nel lettore per visualizzarlo qui.</string>
     <string name="strLabelClose">Chiudi</string>
     <string name="strLabelGotIt">Fatto</string>
     <string name="strLabelCancel">Annulla</string>

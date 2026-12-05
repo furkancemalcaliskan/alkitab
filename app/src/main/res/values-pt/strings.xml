@@ -1,5 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <string name="verse_pins">Versículos fixados</string>
+    <string name="new_verse_pin">Novo versículo fixado</string>
+    <string name="verse_pin_title">Título</string>
+    <string name="no_verse_pins">Fixe um versículo no leitor para o ver aqui.</string>
     <string name="strTitleAppVersion">Versão do aplicativo</string>
     <string name="about_source_code">Código-fonte</string>
     <string name="strLabelClose">Fechar</string>

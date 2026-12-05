@@ -182,6 +182,7 @@ private fun VerseActionBar(
                         verse.verseNo..verse.verseNo
                     )
                 }
+                VersePinButton(verse.chapterNo, verse.verseNo, iconTint)
             }
         }
         Spacer(modifier = Modifier.width(10.dp))

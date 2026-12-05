@@ -165,15 +165,11 @@ private fun ColumnScope.Content(
             label = stringResource(R.string.description),
             placeholder = stringResource(R.string.collection_description_hint),
         )
-        ColorSelector(
-            selectedColor = color,
-            onColorSelected = { color = it },
-            onReset = { color = null },
-        )
-        IconSelector(
-            selectedIcon = iconKey,
-            onIconSelected = { iconKey = it },
-            onReset = { iconKey = null },
+        CollectionStylePickers(
+            color = color,
+            iconKey = iconKey,
+            onColorChange = { color = it },
+            onIconChange = { iconKey = it },
         )
     }
 
@@ -233,6 +229,25 @@ private fun ColumnScope.Content(
             )
         }
     }
+}
+
+@Composable
+fun CollectionStylePickers(
+    color: String?,
+    iconKey: String?,
+    onColorChange: (String?) -> Unit,
+    onIconChange: (String?) -> Unit,
+) {
+    ColorSelector(
+        selectedColor = color,
+        onColorSelected = onColorChange,
+        onReset = { onColorChange(null) },
+    )
+    IconSelector(
+        selectedIcon = iconKey,
+        onIconSelected = onIconChange,
+        onReset = { onIconChange(null) },
+    )
 }
 
 @Composable
