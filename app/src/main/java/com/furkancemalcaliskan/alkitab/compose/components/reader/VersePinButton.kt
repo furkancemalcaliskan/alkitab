@@ -11,6 +11,7 @@ import androidx.compose.material3.Button
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -28,11 +29,13 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.furkancemalcaliskan.alkitab.R
+import com.furkancemalcaliskan.alkitab.components.reader.ChapterVersePair
 import com.furkancemalcaliskan.alkitab.compose.components.collections.CollectionStylePickers
 import com.furkancemalcaliskan.alkitab.compose.components.collections.collectionColor
 import com.furkancemalcaliskan.alkitab.compose.components.collections.collectionIcon
 import com.furkancemalcaliskan.alkitab.compose.components.common.TextInput
 import com.furkancemalcaliskan.alkitab.compose.components.dialogs.BottomSheet
+import com.furkancemalcaliskan.alkitab.compose.utils.formattedStringResource
 import com.furkancemalcaliskan.alkitab.compose.utils.preferences.VersePinPreferences
 import com.furkancemalcaliskan.alkitab.utils.univ.MessageUtils
 import java.io.IOException
@@ -40,9 +43,14 @@ import kotlinx.coroutines.launch
 import kotlinx.serialization.SerializationException
 
 @Composable
-fun VersePinButton(chapterNo: Int, verseNo: Int, tint: Color) {
-    var menuOpen by remember { mutableStateOf(false) }
-    var createOpen by rememberSaveable(chapterNo, verseNo) { mutableStateOf(false) }
+fun VersePinButton(
+    chapterNo: Int,
+    verseNo: Int,
+    tint: Color,
+    showVerseReference: Boolean = false,
+) {
+    var menuTarget by remember { mutableStateOf<ChapterVersePair?>(null) }
+    var createTarget by rememberSaveable { mutableStateOf<ChapterVersePair?>(null) }
     var saving by remember { mutableStateOf(false) }
     val scope = rememberCoroutineScope()
     val context = LocalContext.current
@@ -53,7 +61,7 @@ fun VersePinButton(chapterNo: Int, verseNo: Int, tint: Color) {
         scope.launch {
             try {
                 change()
-                createOpen = false
+                createTarget = null
             } catch (_: IOException) {
                 MessageUtils.showRemovableToast(context, R.string.strMsgSomethingWrong, Toast.LENGTH_SHORT)
             } catch (_: SerializationException) {
@@ -69,18 +77,30 @@ fun VersePinButton(chapterNo: Int, verseNo: Int, tint: Color) {
             painter = painterResource(R.drawable.ic_verse_pin),
             contentDescription = stringResource(R.string.verse_pins),
             tint = tint,
-            onClick = { if (!saving) menuOpen = true },
+            onClick = { if (!saving) menuTarget = ChapterVersePair(chapterNo, verseNo) },
         )
 
-        if (menuOpen) {
+        menuTarget?.let { target ->
             val pins by VersePinPreferences.pins.collectAsStateWithLifecycle(emptyList())
-            DropdownMenu(expanded = true, onDismissRequest = { menuOpen = false }) {
+            DropdownMenu(expanded = true, onDismissRequest = { menuTarget = null }) {
+                if (showVerseReference) {
+                    Text(
+                        text = formattedStringResource(
+                            R.string.strLabelVerseWithChapNo,
+                            target.chapterNo,
+                            target.verseNo,
+                        ),
+                        style = MaterialTheme.typography.labelMedium,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp),
+                    )
+                }
                 DropdownMenuItem(
                     text = { Text(stringResource(R.string.new_verse_pin)) },
                     leadingIcon = { Text("+") },
                     onClick = {
-                        menuOpen = false
-                        createOpen = true
+                        menuTarget = null
+                        createTarget = target
                     },
                 )
                 pins.forEach { pin ->
@@ -94,8 +114,8 @@ fun VersePinButton(chapterNo: Int, verseNo: Int, tint: Color) {
                             )
                         },
                         onClick = {
-                            menuOpen = false
-                            save { VersePinPreferences.replaceVerse(pin.id, chapterNo, verseNo) }
+                            menuTarget = null
+                            save { VersePinPreferences.replaceVerse(pin.id, target.chapterNo, target.verseNo) }
                         },
                     )
                 }
@@ -103,12 +123,14 @@ fun VersePinButton(chapterNo: Int, verseNo: Int, tint: Color) {
         }
     }
 
-    if (createOpen) {
+    createTarget?.let { target ->
         CreatePinSheet(
             saving = saving,
-            onClose = { createOpen = false },
+            onClose = { createTarget = null },
             onCreate = { title, color, icon ->
-                save { VersePinPreferences.create(title, chapterNo, verseNo, color, icon) }
+                save {
+                    VersePinPreferences.create(title, target.chapterNo, target.verseNo, color, icon)
+                }
             },
         )
     }
