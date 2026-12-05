@@ -159,7 +159,14 @@ private fun VerseActionBar(
                 painter = painterResource(R.drawable.ic_book_open_text),
                 contentDescription = stringResource(R.string.strTitleTafsir),
                 tint = iconTint,
-            ) { ReaderFactory.startTafsir(context, verse.chapterNo, verse.verseNo) }
+            ) {
+                val openTafsir = verseActions.onOpenTafsir
+                if (openTafsir != null) {
+                    openTafsir(verse.chapterNo, verse.verseNo)
+                } else {
+                    ReaderFactory.startTafsir(context, verse.chapterNo, verse.verseNo)
+                }
+            }
 
             if (actionBarMode == VerseActionBarMode.Full) {
                 VerseActionIconButton(

@@ -30,6 +30,7 @@ data class VerseActions(
     val onFootnoteClick: OnFootnoteClick? = null,
     val onVerseOption: OnVerseOption? = null,
     val onBookmarkRequest: OnBookmarkRequest? = null,
+    val onOpenTafsir: ((chapterNo: Int, verseNo: Int) -> Unit)? = null,
 )
 
 val LocalVerseActions = staticCompositionLocalOf<VerseActions> {

@@ -94,6 +94,7 @@ val LocalWbwState = staticCompositionLocalOf<LocalWbwStateData> {
 
 @Composable
 fun ReaderProvider(
+    onOpenTafsir: ((chapterNo: Int, verseNo: Int) -> Unit)? = null,
     content: @Composable () -> Unit
 ) {
     val viewModel = viewModel<ReaderProviderViewModel>()
@@ -182,8 +183,9 @@ fun ReaderProvider(
     CompositionLocalProvider(
         LocalReaderViewModel provides viewModel,
         LocalQuranAtlasBundle provides bundle,
-        LocalVerseActions provides remember {
+        LocalVerseActions provides remember(onOpenTafsir) {
             VerseActions(
+                onOpenTafsir = onOpenTafsir,
                 onReferenceClick = { slugs, chapterNo, verses ->
                     quickReferenceData = QuickReferenceData(slugs, chapterNo, verses)
                 },
