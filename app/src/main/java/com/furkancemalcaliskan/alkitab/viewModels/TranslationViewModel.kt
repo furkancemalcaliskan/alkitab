@@ -35,11 +35,13 @@ data class TranslationUiState(
     val error: DataLoadError? = null,
     val outdatedSlugs: Set<String> = emptySet(),
     val updatingSlugs: Set<String> = emptySet(),
+    val showSelectionLimit: Boolean = false,
 )
 
 sealed interface TranslationEvent {
     object Refresh : TranslationEvent
     object RefreshQuiet : TranslationEvent
+    object DismissSelectionLimit : TranslationEvent
     data class Initialize(
         val initialSlugs: Set<String>,
         val saveTranslationChanges: Boolean
@@ -120,6 +122,7 @@ class TranslationViewModel(application: Application) : AndroidViewModel(applicat
         when (event) {
             is TranslationEvent.Refresh -> loadTranslations()
             is TranslationEvent.RefreshQuiet -> loadTranslations(silent = true)
+            is TranslationEvent.DismissSelectionLimit -> _uiState.update { it.copy(showSelectionLimit = false) }
             is TranslationEvent.Initialize -> _uiState.update {
                 it.copy(
                     selectedSlugs = event.initialSlugs,
@@ -159,34 +162,36 @@ class TranslationViewModel(application: Application) : AndroidViewModel(applicat
         val state = _uiState.value
         val newSlugs = state.selectedSlugs.toMutableSet()
         val succeed = TranslUtils.resolveSelectionChange(
-            application,
             newSlugs,
             translation,
             isSelected,
         )
 
-        if (succeed && state.saveTranslationChanges) {
+        if (!succeed) {
+            _uiState.update { it.copy(showSelectionLimit = true) }
+            return
+        }
+
+        if (state.saveTranslationChanges) {
             viewModelScope.launch {
                 ReaderPreferences.setTranslations(newSlugs)
             }
         }
 
-        if (succeed) {
-            val selectedSlugs = newSlugs.toSet()
-            _uiState.update { current ->
-                current.copy(
-                    selectedSlugs = selectedSlugs,
-                    translationGroups = current.translationGroups.map { group ->
-                        group.copy(
-                            translations = ArrayList(
-                                group.translations.map { t ->
-                                    t.apply { isChecked = selectedSlugs.contains(t.bookInfo.slug) }
-                                }
-                            )
+        val selectedSlugs = newSlugs.toSet()
+        _uiState.update { current ->
+            current.copy(
+                selectedSlugs = selectedSlugs,
+                translationGroups = current.translationGroups.map { group ->
+                    group.copy(
+                        translations = ArrayList(
+                            group.translations.map { t ->
+                                t.apply { isChecked = selectedSlugs.contains(t.bookInfo.slug) }
+                            }
                         )
-                    }
-                )
-            }
+                    )
+                }
+            )
         }
     }
 

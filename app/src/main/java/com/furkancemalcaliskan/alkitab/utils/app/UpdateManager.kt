@@ -5,23 +5,11 @@
  */
 package com.furkancemalcaliskan.alkitab.utils.app
 
-import android.animation.Animator
-import android.animation.AnimatorListenerAdapter
-import android.animation.ObjectAnimator
-import android.animation.PropertyValuesHolder
-import android.animation.TimeInterpolator
 import android.content.Context
-import android.os.Handler
-import android.os.Looper
-import android.view.View
 import com.peacedesign.android.utils.AppBridge
-import com.peacedesign.android.utils.ColorUtils
-import com.peacedesign.android.widget.dialog.base.PeaceDialog
 import com.furkancemalcaliskan.alkitab.BuildConfig
-import com.furkancemalcaliskan.alkitab.R
 import com.furkancemalcaliskan.alkitab.api.JsonHelper
 import com.furkancemalcaliskan.alkitab.api.models.AppUpdate
-import com.furkancemalcaliskan.alkitab.databinding.LytUpdateAppDialogBinding
 import com.furkancemalcaliskan.alkitab.utils.Logger
 import com.furkancemalcaliskan.alkitab.utils.univ.FileUtils
 import kotlinx.coroutines.CoroutineScope
@@ -32,7 +20,6 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import kotlinx.serialization.encodeToString
-import kotlin.math.pow
 
 data class UpdateBannerDecision(
     val priority: Int,
@@ -61,8 +48,6 @@ class UpdateManager private constructor(private val ctx: Context) {
         }
     }
 
-    private val mIconAnimationHandler = Handler(Looper.getMainLooper())
-    private var mIconAnimators = ArrayList<ObjectAnimator>()
 
     private val _bannerDecision = MutableStateFlow(getBannerDecision())
     val bannerDecision: StateFlow<UpdateBannerDecision> = _bannerDecision.asStateFlow()
@@ -97,27 +82,6 @@ class UpdateManager private constructor(private val ctx: Context) {
         _bannerDecision.value = getBannerDecision()
 
         ResourceUpdateManager.getInstance(ctx).checkAndPerformUpdates()
-    }
-
-    fun check4CriticalUpdate(): Boolean {
-        val decision = getBannerDecision()
-
-        if (decision.showCriticalDialog) {
-            Logger.print("UpdateManager:", "Critical update available")
-            showUpdateAvailableDialog(true)
-            return true
-        }
-
-        return false
-    }
-
-    fun showUpdateDialogsIfNeeded() {
-        val decision = getBannerDecision()
-        Logger.print("Update priority = ${decision.priority}")
-        when {
-            decision.showCriticalDialog -> showUpdateAvailableDialog(true)
-            decision.showMajorDialog -> showUpdateAvailableDialog(false)
-        }
     }
 
     fun getBannerDecision(): UpdateBannerDecision {
@@ -158,68 +122,5 @@ class UpdateManager private constructor(private val ctx: Context) {
 
     fun openPlayStore() {
         AppBridge.newOpener(ctx).openPlayStore(null)
-    }
-
-    private fun showUpdateAvailableDialog(isCritical: Boolean) {
-        val binding = LytUpdateAppDialogBinding.inflate(android.view.LayoutInflater.from(ctx))
-        binding.txt.setText(
-            if (isCritical) R.string.strMsgUpdateAvailable2Continue else R.string.strMsgUpdateAvailable4Dialog
-        )
-        mIconAnimators.add(animateUpdateIcon(binding.icon))
-
-        val builder = PeaceDialog.newBuilder(ctx)
-        builder.setView(binding.root)
-        builder.setCancelable(false)
-        builder.setOnDismissListener {
-            mIconAnimators.forEach { it.cancel() }
-            mIconAnimationHandler.removeCallbacksAndMessages(null)
-        }
-        builder.setPositiveButton(R.string.strLabelUpdate, ColorUtils.DANGER) { _, _ ->
-            openPlayStore()
-        }
-        builder.setDismissOnPositive(!isCritical)
-
-        if (!isCritical) {
-            builder.setNeutralButton(R.string.strLabelLater, null)
-        }
-
-        builder.show()
-    }
-
-    private fun animateUpdateIcon(iconView: View): ObjectAnimator {
-        val pvhTransY = PropertyValuesHolder.ofFloat(
-            View.TRANSLATION_Y,
-            0f,
-            11f,
-            -20f,
-            10f,
-            -3f,
-            0f
-        )
-        val pvhScaleX = PropertyValuesHolder.ofFloat(View.SCALE_X, 1f, 1.1f, .8f, 1.3f, 1.03f, 1f)
-        val pvhScaleY = PropertyValuesHolder.ofFloat(View.SCALE_Y, 1f, .8f, 1.1f, 0.9f, 1f, 1f)
-        return ObjectAnimator.ofPropertyValuesHolder(iconView, pvhTransY, pvhScaleX, pvhScaleY)
-            .apply {
-                interpolator =
-                    TimeInterpolator { v -> (1.toFloat() - (1 - v).toDouble().pow(2.0)).toFloat() }
-                duration = 1000
-                addListener(object : AnimatorListenerAdapter() {
-                    override fun onAnimationEnd(animation: Animator) {
-                        if (iconView.isAttachedToWindow) {
-                            mIconAnimationHandler.postDelayed({ start() }, 1500)
-                        }
-                    }
-                })
-                start()
-            }
-    }
-
-    fun onPause() {
-        mIconAnimators.forEach { it.cancel() }
-        mIconAnimationHandler.removeCallbacksAndMessages(null)
-    }
-
-    fun onResume() {
-        mIconAnimators.forEach { it.start() }
     }
 }

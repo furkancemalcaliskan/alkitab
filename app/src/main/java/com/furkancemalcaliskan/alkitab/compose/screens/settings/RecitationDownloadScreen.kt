@@ -48,7 +48,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
@@ -68,13 +67,13 @@ import com.furkancemalcaliskan.alkitab.compose.components.common.Loader
 import com.furkancemalcaliskan.alkitab.compose.components.dialogs.AlertDialog
 import com.furkancemalcaliskan.alkitab.compose.components.dialogs.AlertDialogAction
 import com.furkancemalcaliskan.alkitab.compose.components.dialogs.AlertDialogActionStyle
+import com.furkancemalcaliskan.alkitab.compose.components.dialogs.ConfirmationDialog
 import com.furkancemalcaliskan.alkitab.compose.components.dialogs.BottomSheet
 import com.furkancemalcaliskan.alkitab.compose.components.reader.navigator.FilterField
 import com.furkancemalcaliskan.alkitab.compose.theme.alpha
 import com.furkancemalcaliskan.alkitab.db.DatabaseProvider
 import com.furkancemalcaliskan.alkitab.utils.mediaplayer.RecitationDownloadProgressBus
 import com.furkancemalcaliskan.alkitab.utils.quran.QuranMeta
-import com.furkancemalcaliskan.alkitab.utils.univ.MessageUtils
 import com.furkancemalcaliskan.alkitab.viewModels.RecitationBatchDownloadState
 import com.furkancemalcaliskan.alkitab.viewModels.RecitationDownloadEvent
 import com.furkancemalcaliskan.alkitab.viewModels.RecitationDownloadUiEvent
@@ -112,26 +111,27 @@ private sealed class RecitationPendingDialog {
 
 @Composable
 fun RecitationDownloadScreen() {
-    val context = LocalContext.current
-    val resources = LocalResources.current
     val viewModel = viewModel<RecitationDownloadViewModel>()
     val uiState by viewModel.uiState.collectAsState()
     var pendingDialog by remember { mutableStateOf<RecitationPendingDialog?>(null) }
 
-    LaunchedEffect(Unit) {
+    var pendingMessage by remember { mutableStateOf<RecitationDownloadUiEvent.ShowMessage?>(null) }
+    LaunchedEffect(viewModel) {
         viewModel.events.collect { event ->
             when (event) {
-                is RecitationDownloadUiEvent.ShowMessage -> {
-                    MessageUtils.popMessage(
-                        context,
-                        title = event.title,
-                        msg = event.message,
-                        resources.getString(R.string.strLabelClose),
-                        null,
-                    )
-                }
+                is RecitationDownloadUiEvent.ShowMessage -> pendingMessage = event
             }
         }
+    }
+
+    pendingMessage?.let { message ->
+        AlertDialog(
+            isOpen = true,
+            onClose = { pendingMessage = null },
+            title = message.title,
+            actions = listOf(AlertDialogAction(stringResource(R.string.strLabelClose))),
+            content = message.message?.let { { Text(it) } },
+        )
     }
 
     Scaffold(
@@ -306,30 +306,21 @@ fun RecitationDownloadScreen() {
         }
 
         is RecitationPendingDialog.ConfirmDeleteChapter -> {
-            AlertDialog(
+            ConfirmationDialog(
                 isOpen = true,
-                onClose = { pendingDialog = null },
+                onDismiss = { pendingDialog = null },
                 title = stringResource(R.string.titleRecitationCleanup),
-                actions = listOf(
-                    AlertDialogAction(
-                        text = stringResource(R.string.strLabelCancel),
-                        style = AlertDialogActionStyle.Default,
-                        onClick = {},
-                    ),
-                    AlertDialogAction(
-                        text = stringResource(R.string.strLabelDelete),
-                        style = AlertDialogActionStyle.Danger,
-                        onClick = {
-                            viewModel.onEvent(
-                                RecitationDownloadEvent.DeleteChapter(
-                                    dialog.kind,
-                                    dialog.reciterId,
-                                    dialog.chapterNo,
-                                ),
-                            )
-                        },
-                    ),
-                ),
+                confirmLabel = stringResource(R.string.strLabelDelete),
+                onConfirm = {
+                    viewModel.onEvent(
+                        RecitationDownloadEvent.DeleteChapter(
+                            dialog.kind,
+                            dialog.reciterId,
+                            dialog.chapterNo,
+                        ),
+                    )
+                },
+                destructive = true,
                 content = {
                     Text(
                         text = dialog.label,

@@ -52,7 +52,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.rotate
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
@@ -62,8 +61,6 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
-import com.peacedesign.android.utils.ColorUtils
-import com.peacedesign.android.widget.dialog.base.PeaceDialog
 import com.furkancemalcaliskan.alkitab.R
 import com.furkancemalcaliskan.alkitab.api.DocPage
 import com.furkancemalcaliskan.alkitab.api.models.tafsir.TafsirInfoModel
@@ -72,6 +69,7 @@ import com.furkancemalcaliskan.alkitab.compose.components.common.AppBar
 import com.furkancemalcaliskan.alkitab.compose.components.common.ErrorMessageCard
 import com.furkancemalcaliskan.alkitab.compose.components.common.IconButton
 import com.furkancemalcaliskan.alkitab.compose.components.dialogs.SimpleTooltip
+import com.furkancemalcaliskan.alkitab.compose.components.dialogs.ConfirmationDialog
 import com.furkancemalcaliskan.alkitab.compose.components.importing.ContentImportSheet
 import com.furkancemalcaliskan.alkitab.compose.components.importing.TafsirImportDetails
 import com.furkancemalcaliskan.alkitab.compose.components.importing.tafsirImportFields
@@ -82,7 +80,6 @@ import com.furkancemalcaliskan.alkitab.utils.reader.tafsir.CustomTafsirImporter
 import com.furkancemalcaliskan.alkitab.utils.reader.translation.toTranslationManifest
 import com.furkancemalcaliskan.alkitab.utils.reader.translation.translationSlug
 import com.furkancemalcaliskan.alkitab.utils.managers.ResourceDownloadStatus
-import com.furkancemalcaliskan.alkitab.utils.univ.MessageUtils
 import com.furkancemalcaliskan.alkitab.viewModels.TafsirEvent
 import com.furkancemalcaliskan.alkitab.viewModels.TafsirUiState
 import com.furkancemalcaliskan.alkitab.viewModels.TafsirViewModel
@@ -316,9 +313,10 @@ private fun TafsirPickerRow(
     uiState: TafsirUiState,
     onEvent: (TafsirEvent) -> Unit,
 ) {
-    val context = LocalContext.current
     val appLocale = LocalAppLocale.current
     val key = tafsir.key
+    var confirmDelete by remember(key) { mutableStateOf(false) }
+    var confirmCancelDownload by remember(key) { mutableStateOf(false) }
     val isDownloaded = key in uiState.downloadedTafsirKeys
     val isSelected = isDownloaded && key == uiState.selectedTafsirKey
     val canDownload = !uiState.isDownloading
@@ -461,19 +459,7 @@ private fun TafsirPickerRow(
                         )
 
                         IconButton(
-                            onClick = {
-                                PeaceDialog.newBuilder(context)
-                                    .setTitle(R.string.titleCancelDownload)
-                                    .setMessage("")
-                                    .setPositiveButton(
-                                        R.string.yesCancelDownload,
-                                        ColorUtils.DANGER
-                                    ) { _, _ ->
-                                        onEvent(TafsirEvent.CancelDownload(key))
-                                    }
-                                    .setNegativeButton(R.string.noContinueDownload, null)
-                                    .show()
-                            },
+                            onClick = { confirmCancelDownload = true },
                             modifier = Modifier.size(40.dp)
                         ) {
                             Icon(
@@ -506,19 +492,7 @@ private fun TafsirPickerRow(
                     if (isDownloaded) {
                         IconButton(
                             onClick = {
-                                MessageUtils.showConfirmationDialog(
-                                    context = context,
-                                    title = context.getString(R.string.strTitleDeleteTafsir),
-                                    msg = context.getString(
-                                        R.string.strMsgDeleteTafsir,
-                                        tafsir.name
-                                    ),
-                                    btn = context.getString(R.string.strLabelDelete),
-                                    btnColor = ColorUtils.DANGER,
-                                    action = {
-                                        onEvent(TafsirEvent.DeleteTafsir(key))
-                                    }
-                                )
+                                confirmDelete = true
                             },
                             modifier = Modifier.size(40.dp)
                         ) {
@@ -547,5 +521,26 @@ private fun TafsirPickerRow(
                 }
             }
         }
+    }
+
+    ConfirmationDialog(
+        isOpen = confirmCancelDownload,
+        onDismiss = { confirmCancelDownload = false },
+        title = stringResource(R.string.titleCancelDownload),
+        confirmLabel = stringResource(R.string.yesCancelDownload),
+        onConfirm = { onEvent(TafsirEvent.CancelDownload(key)) },
+        destructive = true,
+        dismissLabel = stringResource(R.string.noContinueDownload),
+    )
+
+    ConfirmationDialog(
+        isOpen = confirmDelete,
+        onDismiss = { confirmDelete = false },
+        title = stringResource(R.string.strTitleDeleteTafsir),
+        confirmLabel = stringResource(R.string.strLabelDelete),
+        onConfirm = { onEvent(TafsirEvent.DeleteTafsir(key)) },
+        destructive = true,
+    ) {
+        Text(stringResource(R.string.strMsgDeleteTafsir, tafsir.name))
     }
 }

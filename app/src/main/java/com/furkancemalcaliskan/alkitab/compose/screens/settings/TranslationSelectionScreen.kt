@@ -1,5 +1,8 @@
 package com.furkancemalcaliskan.alkitab.compose.screens.settings
 
+import com.furkancemalcaliskan.alkitab.utils.reader.TranslUtils.TRANSL_MAX_SELECTION_LIMIT
+import com.furkancemalcaliskan.alkitab.compose.components.dialogs.AlertDialog
+import com.furkancemalcaliskan.alkitab.compose.components.dialogs.AlertDialogAction
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Box
@@ -31,15 +34,12 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
-import com.peacedesign.android.utils.ColorUtils
 import com.furkancemalcaliskan.alkitab.R
 import com.furkancemalcaliskan.alkitab.api.DocPage
 import com.furkancemalcaliskan.alkitab.components.transls.TranslModel
@@ -48,6 +48,7 @@ import com.furkancemalcaliskan.alkitab.compose.components.common.AppBar
 import com.furkancemalcaliskan.alkitab.compose.components.common.ErrorMessageCard
 import com.furkancemalcaliskan.alkitab.compose.components.common.IconButton
 import com.furkancemalcaliskan.alkitab.compose.components.dialogs.SimpleTooltip
+import com.furkancemalcaliskan.alkitab.compose.components.dialogs.ConfirmationDialog
 import com.furkancemalcaliskan.alkitab.compose.components.importing.ContentImportSheet
 import com.furkancemalcaliskan.alkitab.compose.components.importing.TranslationImportDetails
 import com.furkancemalcaliskan.alkitab.compose.components.importing.translationImportFields
@@ -56,7 +57,6 @@ import com.furkancemalcaliskan.alkitab.utils.reader.importing.ImportFieldId
 import com.furkancemalcaliskan.alkitab.utils.reader.translation.CustomTranslationImporter
 import com.furkancemalcaliskan.alkitab.utils.reader.translation.toTranslationManifest
 import com.furkancemalcaliskan.alkitab.utils.reader.translation.translationSlug
-import com.furkancemalcaliskan.alkitab.utils.univ.MessageUtils
 import com.furkancemalcaliskan.alkitab.viewModels.TranslationEvent
 import com.furkancemalcaliskan.alkitab.viewModels.TranslationViewModel
 
@@ -142,21 +142,35 @@ internal fun TranslationPickerContent(
 ) {
     val selection by selectionVm.uiState.collectAsState()
     val download by downloadVm.uiState.collectAsState()
-    val context = LocalContext.current
-    val resources = LocalResources.current
     val expansion = remember { mutableStateMapOf<String, Boolean>() }
 
-    LaunchedEffect(downloadVm, context, resources) {
+    var pendingMessage by remember { mutableStateOf<TranslationDownloadUiEvent.ShowMessage?>(null) }
+    LaunchedEffect(downloadVm) {
         downloadVm.events.collect { event ->
             when (event) {
-                is TranslationDownloadUiEvent.ShowMessage -> MessageUtils.popMessage(
-                    context,
-                    title = event.title,
-                    msg = event.message,
-                    resources.getString(R.string.strLabelClose),
-                    null,
-                )
+                is TranslationDownloadUiEvent.ShowMessage -> pendingMessage = event
             }
+        }
+    }
+
+    pendingMessage?.let { message ->
+        AlertDialog(
+            isOpen = true,
+            onClose = { pendingMessage = null },
+            title = message.title,
+            actions = listOf(AlertDialogAction(stringResource(R.string.strLabelClose))),
+            content = message.message?.let { { Text(it) } },
+        )
+    }
+
+    if (selection.showSelectionLimit) {
+        AlertDialog(
+            isOpen = true,
+            onClose = { selectionVm.onEvent(TranslationEvent.DismissSelectionLimit) },
+            title = stringResource(R.string.strTitleInfo),
+            actions = listOf(AlertDialogAction(stringResource(R.string.strLabelGotIt))),
+        ) {
+            Text(stringResource(R.string.strMsgTranslSelectionLimit, TRANSL_MAX_SELECTION_LIMIT))
         }
     }
 
@@ -229,9 +243,8 @@ private fun TranslationRow(
     onDelete: () -> Unit,
     onUpdate: () -> Unit,
 ) {
-    val context = LocalContext.current
-    val resources = LocalResources.current
     val bookInfo = translation.bookInfo
+    var confirmDelete by remember(bookInfo.slug) { mutableStateOf(false) }
 
     Row(
         modifier = Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically
@@ -328,19 +341,7 @@ private fun TranslationRow(
             } else {
                 IconButton(
                     onClick = {
-                        MessageUtils.showConfirmationDialog(
-                            context = context,
-                            title = resources.getString(R.string.strTitleTranslDelete),
-                            msg = resources.getString(
-                                R.string.msgDeleteTranslation,
-                                bookInfo.bookName,
-                                bookInfo.authorName
-                            ),
-                            btn = resources.getString(R.string.strLabelDelete),
-                            btnColor = ColorUtils.DANGER,
-                            action = {
-                                onDelete()
-                            })
+                        confirmDelete = true
                     },
                     modifier = Modifier.size(40.dp),
                 ) {
@@ -353,5 +354,16 @@ private fun TranslationRow(
                 }
             }
         }
+    }
+
+    ConfirmationDialog(
+        isOpen = confirmDelete,
+        onDismiss = { confirmDelete = false },
+        title = stringResource(R.string.strTitleTranslDelete),
+        confirmLabel = stringResource(R.string.strLabelDelete),
+        onConfirm = onDelete,
+        destructive = true,
+    ) {
+        Text(stringResource(R.string.msgDeleteTranslation, bookInfo.bookName, bookInfo.authorName))
     }
 }

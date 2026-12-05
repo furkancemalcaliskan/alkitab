@@ -53,9 +53,7 @@ import androidx.paging.compose.collectAsLazyPagingItems
 import com.furkancemalcaliskan.alkitab.R
 import com.furkancemalcaliskan.alkitab.compose.components.common.AppBar
 import com.furkancemalcaliskan.alkitab.compose.components.common.MessageCard
-import com.furkancemalcaliskan.alkitab.compose.components.dialogs.AlertDialog
-import com.furkancemalcaliskan.alkitab.compose.components.dialogs.AlertDialogAction
-import com.furkancemalcaliskan.alkitab.compose.components.dialogs.AlertDialogActionStyle
+import com.furkancemalcaliskan.alkitab.compose.components.dialogs.ConfirmationDialog
 import com.furkancemalcaliskan.alkitab.compose.components.dialogs.SimpleTooltip
 import com.furkancemalcaliskan.alkitab.compose.components.reader.dialogs.BookmarkViewerData
 import com.furkancemalcaliskan.alkitab.compose.components.reader.dialogs.BookmarkViewerSheet
@@ -202,50 +200,35 @@ private fun BookmarkDeleteDialog(
     onDismiss: () -> Unit,
     onConfirm: (BookmarkDeleteTarget) -> Unit,
 ) {
-    AlertDialog(
-        isOpen = target != null, onClose = onDismiss, title = when (target) {
-            BookmarkDeleteTarget.All -> stringResource(R.string.strTitleBookmarkDeleteAll)
-            is BookmarkDeleteTarget.Selected -> stringResource(
-                R.string.strTitleBookmarkDeleteCount,
-                target.ids.size,
-            )
+    if (target == null) return
 
-            is BookmarkDeleteTarget.Single -> stringResource(R.string.strTitleBookmarkDeleteThis)
-            null -> ""
-        }, actions = listOf(
-            AlertDialogAction(
-                text = stringResource(R.string.strLabelCancel),
-                onClick = onDismiss,
-            ), AlertDialogAction(
-                text = when (target) {
-                    BookmarkDeleteTarget.All -> stringResource(R.string.strLabelRemoveAll)
-                    is BookmarkDeleteTarget.Selected, is BookmarkDeleteTarget.Single -> stringResource(
-                        R.string.strLabelRemove
-                    )
-
-                    null -> ""
-                },
-                style = AlertDialogActionStyle.Danger,
-                onClick = {
-                    target?.let { onConfirm(it) }
-                },
-            )
+    val title = when (target) {
+        BookmarkDeleteTarget.All -> stringResource(R.string.strTitleBookmarkDeleteAll)
+        is BookmarkDeleteTarget.Selected -> stringResource(
+            R.string.strTitleBookmarkDeleteCount,
+            target.ids.size,
         )
-    ) {
-        val message = when (target) {
-            BookmarkDeleteTarget.All -> stringResource(R.string.strMsgBookmarkDeleteAll)
-            is BookmarkDeleteTarget.Selected -> stringResource(R.string.strMsgBookmarkDeleteSelected)
-            else -> null
-        }
-
-        if (message != null) {
-            Text(
-                text = message,
-                style = MaterialTheme.typography.bodyMedium,
-                color = colorScheme.onSurfaceVariant,
-            )
-        }
+        is BookmarkDeleteTarget.Single -> stringResource(R.string.strTitleBookmarkDeleteThis)
     }
+    val message = when (target) {
+        BookmarkDeleteTarget.All -> stringResource(R.string.strMsgBookmarkDeleteAll)
+        is BookmarkDeleteTarget.Selected -> stringResource(R.string.strMsgBookmarkDeleteSelected)
+        is BookmarkDeleteTarget.Single -> null
+    }
+    val confirmLabel = stringResource(
+        if (target == BookmarkDeleteTarget.All) R.string.strLabelRemoveAll
+        else R.string.strLabelRemove
+    )
+
+    ConfirmationDialog(
+        isOpen = true,
+        onDismiss = onDismiss,
+        title = title,
+        confirmLabel = confirmLabel,
+        onConfirm = { onConfirm(target) },
+        destructive = true,
+        content = message?.let { { Text(it) } },
+    )
 }
 
 @Composable

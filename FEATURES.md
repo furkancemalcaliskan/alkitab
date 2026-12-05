@@ -6,7 +6,7 @@ An offline-first Quran reader for Android 7.0 and later.
 
 - Read the bundled Arabic Quran without an internet connection or an account.
 - Reading progress, bookmarks, and collections are stored on the device.
-- Download translations, tafsirs, recitations, and other optional resources for offline use.
+- Download translations, tafsirs, recitations, and other optional resources for offline use. Confirm before deleting downloaded resources.
 
 ## Translations
 
@@ -48,6 +48,7 @@ An offline-first Quran reader for Android 7.0 and later.
 ## Appearance and sharing
 
 - Choose light, dark, or system appearance, with eight built-in palettes including AMOLED. Dynamic color is available on supported Android versions.
+- App dialogs follow the selected color palette and interface typography.
 - Use the app interface in 23 languages.
 - Share verses as text or as images without an Al-Kitab logo.
 

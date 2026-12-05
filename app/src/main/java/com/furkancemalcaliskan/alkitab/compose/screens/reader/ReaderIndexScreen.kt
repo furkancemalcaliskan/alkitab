@@ -75,7 +75,6 @@ import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
-import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
@@ -87,13 +86,13 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.lerp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.furkancemalcaliskan.alkitab.compose.theme.tightTextStyle
-import com.peacedesign.android.utils.ColorUtils
 import com.furkancemalcaliskan.alkitab.R
 import com.furkancemalcaliskan.alkitab.activities.ActivitySearch
 import com.furkancemalcaliskan.alkitab.compose.components.common.CenteredSecondaryScrollableTabRow
 import com.furkancemalcaliskan.alkitab.compose.components.common.Chip
 import com.furkancemalcaliskan.alkitab.compose.components.common.Loader
 import com.furkancemalcaliskan.alkitab.compose.components.dialogs.BottomSheet
+import com.furkancemalcaliskan.alkitab.compose.components.dialogs.ConfirmationDialog
 import com.furkancemalcaliskan.alkitab.compose.components.reader.navigator.ChapterCard
 import com.furkancemalcaliskan.alkitab.compose.components.reader.navigator.FilterField
 import com.furkancemalcaliskan.alkitab.compose.components.reader.navigator.HizbCard
@@ -106,7 +105,6 @@ import com.furkancemalcaliskan.alkitab.utils.reader.ReaderChapterRevelationFilte
 import com.furkancemalcaliskan.alkitab.utils.reader.ReaderChapterSajdaFilter
 import com.furkancemalcaliskan.alkitab.utils.reader.factory.ReaderFactory
 import com.furkancemalcaliskan.alkitab.utils.reader.filteredByChapterIndex
-import com.furkancemalcaliskan.alkitab.utils.univ.MessageUtils
 import com.furkancemalcaliskan.alkitab.viewModels.ReaderIndexViewModel
 import kotlinx.coroutines.launch
 
@@ -856,9 +854,9 @@ private fun ReaderIndexFavChaptersList(
     modifier: Modifier = Modifier
 ) {
     val context = LocalContext.current
-    val resources = LocalResources.current
     val scope = rememberCoroutineScope()
     val favChapters = viewModel.getFavouriteChapters()
+    var pendingFavouriteRemoval by remember { mutableStateOf<SurahWithLocalizations?>(null) }
 
     val favSurahs = remember(surahs, favChapters) {
         favChapters.mapNotNull { chapterNo ->
@@ -918,28 +916,29 @@ private fun ReaderIndexFavChaptersList(
                                 ReaderFactory.startChapter(context, surah.surah.surahNo)
                             },
                             onToggleFavourite = {
-                                MessageUtils.showConfirmationDialog(
-                                    context,
-                                    title = resources.getString(R.string.titleRemoveFromFavourites),
-                                    msg = surah.getCurrentName(),
-                                    btn = resources.getString(R.string.strLabelRemove),
-                                    btnColor = ColorUtils.DANGER,
-                                    action = Runnable {
-                                        scope.launch {
-                                            viewModel.removeFromFavourites(
-                                                context,
-                                                surah.surah.surahNo,
-                                                favChapters
-                                            )
-                                        }
-                                    }
-                                )
+                                pendingFavouriteRemoval = surah
                             }
                         )
                     }
                 }
             }
         }
+    }
+
+    val target = pendingFavouriteRemoval ?: return
+    ConfirmationDialog(
+        isOpen = true,
+        onDismiss = { pendingFavouriteRemoval = null },
+        title = stringResource(R.string.titleRemoveFromFavourites),
+        confirmLabel = stringResource(R.string.strLabelRemove),
+        onConfirm = {
+            scope.launch {
+                viewModel.removeFromFavourites(context, target.surah.surahNo, favChapters)
+            }
+        },
+        destructive = true,
+    ) {
+        Text(target.getCurrentName())
     }
 }
 

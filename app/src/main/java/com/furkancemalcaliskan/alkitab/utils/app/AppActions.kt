@@ -3,12 +3,20 @@
  */
 package com.furkancemalcaliskan.alkitab.utils.app
 
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.res.stringResource
+import com.furkancemalcaliskan.alkitab.compose.components.dialogs.AlertDialog
+import com.furkancemalcaliskan.alkitab.compose.components.dialogs.AlertDialogAction
 import android.content.Context
 import android.content.ContextWrapper
 import android.widget.Toast
 import androidx.work.WorkManager
 import com.peacedesign.android.utils.AppBridge
-import com.peacedesign.android.widget.dialog.base.PeaceDialog
 import com.furkancemalcaliskan.alkitab.R
 import com.furkancemalcaliskan.alkitab.api.ApiConfig
 import com.furkancemalcaliskan.alkitab.backup.AutoBackup
@@ -60,31 +68,41 @@ object AppActions {
         }
     }
 
-    @JvmStatic
-    fun checkForCrashLogs(ctx: Context) {
-        var lastCrashLog = Log.getLastCrashLog(ctx)
-
-        if (lastCrashLog.isNullOrEmpty()) return
-
-        val length = lastCrashLog.length
-        if (length > 300) {
-            lastCrashLog = lastCrashLog.substring(0, 300) + "... ${length - 300} more chars"
+    @Composable
+    fun CrashLogDialog(ctx: Context) {
+        val log = remember(ctx) { Log.getLastCrashLog(ctx)?.takeIf { it.isNotEmpty() } } ?: return
+        var open by remember { mutableStateOf(true) }
+        val preview = if (log.length > 300) {
+            log.take(300) + "… ${log.length - 300} more chars"
+        } else {
+            log
         }
 
-        PeaceDialog.newBuilder(ctx)
-            .setTitle(R.string.lastCrashLog)
-            .setMessage(lastCrashLog)
-            .setNeutralButton(R.string.strLabelCopy) { _, _ ->
-                ctx.copyToClipboard(lastCrashLog)
-                Toast.makeText(ctx, R.string.copiedToClipboard, Toast.LENGTH_LONG).show()
-                SPLog.removeLastCrashLogFilename(ctx)
-            }
-            .setPositiveButton(R.string.createIssue) { _, _ ->
-                ctx.copyToClipboard(lastCrashLog)
-                SPLog.removeLastCrashLogFilename(ctx)
-                Toast.makeText(ctx, R.string.pasteCrashLogGithubIssue, Toast.LENGTH_LONG).show()
-                AppBridge.newOpener(ctx).browseLink(ApiConfig.GITHUB_ISSUES_BUG_REPORT_URL)
-            }
-            .show()
+        AlertDialog(
+            isOpen = open,
+            onClose = { open = false },
+            title = stringResource(R.string.lastCrashLog),
+            actions = listOf(
+                AlertDialogAction(
+                    text = stringResource(R.string.strLabelCopy),
+                    onClick = {
+                        ctx.copyToClipboard(preview)
+                        Toast.makeText(ctx, R.string.copiedToClipboard, Toast.LENGTH_LONG).show()
+                        SPLog.removeLastCrashLogFilename(ctx)
+                    },
+                ),
+                AlertDialogAction(
+                    text = stringResource(R.string.createIssue),
+                    onClick = {
+                        ctx.copyToClipboard(preview)
+                        SPLog.removeLastCrashLogFilename(ctx)
+                        Toast.makeText(ctx, R.string.pasteCrashLogGithubIssue, Toast.LENGTH_LONG).show()
+                        AppBridge.newOpener(ctx).browseLink(ApiConfig.GITHUB_ISSUES_BUG_REPORT_URL)
+                    },
+                ),
+            ),
+        ) {
+            Text(preview)
+        }
     }
 }

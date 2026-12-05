@@ -59,9 +59,7 @@ import com.furkancemalcaliskan.alkitab.R
 import com.furkancemalcaliskan.alkitab.activities.ActivityReader
 import com.furkancemalcaliskan.alkitab.compose.components.common.AppBar
 import com.furkancemalcaliskan.alkitab.compose.components.common.MessageCard
-import com.furkancemalcaliskan.alkitab.compose.components.dialogs.AlertDialog
-import com.furkancemalcaliskan.alkitab.compose.components.dialogs.AlertDialogAction
-import com.furkancemalcaliskan.alkitab.compose.components.dialogs.AlertDialogActionStyle
+import com.furkancemalcaliskan.alkitab.compose.components.dialogs.ConfirmationDialog
 import com.furkancemalcaliskan.alkitab.compose.components.dialogs.SimpleTooltip
 import com.furkancemalcaliskan.alkitab.compose.components.reader.ReaderMode
 import com.furkancemalcaliskan.alkitab.compose.theme.alpha
@@ -475,21 +473,13 @@ private fun ClearAllHistoryDialog(
     onDismiss: () -> Unit,
     onConfirm: () -> Unit,
 ) {
-    AlertDialog(
+    ConfirmationDialog(
         isOpen = isOpen,
-        onClose = onDismiss,
+        onDismiss = onDismiss,
         title = stringResource(R.string.msgClearReadHistory),
-        actions = listOf(
-            AlertDialogAction(
-                text = stringResource(R.string.strLabelCancel),
-                onClick = onDismiss,
-            ),
-            AlertDialogAction(
-                text = stringResource(R.string.strLabelRemoveAll),
-                style = AlertDialogActionStyle.Danger,
-                onClick = onConfirm,
-            ),
-        ),
+        confirmLabel = stringResource(R.string.strLabelRemoveAll),
+        onConfirm = onConfirm,
+        destructive = true,
     ) {
         Text(
             text = stringResource(R.string.strMsgReadHistoryDeleteAll),

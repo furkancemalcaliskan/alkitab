@@ -46,9 +46,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.furkancemalcaliskan.alkitab.R
 import com.furkancemalcaliskan.alkitab.components.reader.ChapterVersePair
-import com.furkancemalcaliskan.alkitab.compose.components.dialogs.AlertDialog
-import com.furkancemalcaliskan.alkitab.compose.components.dialogs.AlertDialogAction
-import com.furkancemalcaliskan.alkitab.compose.components.dialogs.AlertDialogActionStyle
+import com.furkancemalcaliskan.alkitab.compose.components.dialogs.ConfirmationDialog
 import com.furkancemalcaliskan.alkitab.compose.components.reader.LocalRecitation
 import com.furkancemalcaliskan.alkitab.compose.components.reader.ReaderLayoutItem
 import com.furkancemalcaliskan.alkitab.compose.components.reader.ReaderPreparedData
@@ -446,21 +444,12 @@ private fun ChapterOnlyDialog(
         }
     }
 
-    AlertDialog(
+    ConfirmationDialog(
         isOpen = true,
-        onClose = onClose,
+        onDismiss = onClose,
         title = stringResource(R.string.strLabelOpen),
-        actions = listOf(
-            AlertDialogAction(
-                text = stringResource(R.string.strLabelCancel),
-                onClick = onClose,
-            ),
-            AlertDialogAction(
-                text = stringResource(R.string.strLabelOpen),
-                style = AlertDialogActionStyle.Primary,
-                onClick = onOpen,
-            ),
-        ),
+        confirmLabel = stringResource(R.string.strLabelOpen),
+        onConfirm = onOpen,
     ) {
         Text(
             text = chapterName.ifEmpty { "Surah $chapterNo" },

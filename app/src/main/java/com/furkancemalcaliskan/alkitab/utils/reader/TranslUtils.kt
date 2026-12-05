@@ -1,15 +1,12 @@
 package com.furkancemalcaliskan.alkitab.utils.reader
 
-import android.content.Context
 import android.util.Pair
-import com.furkancemalcaliskan.alkitab.R
 import com.furkancemalcaliskan.alkitab.api.models.translation.TranslationBookInfoModel
 import com.furkancemalcaliskan.alkitab.components.transls.TranslModel
 import com.furkancemalcaliskan.alkitab.utils.Log
 import com.furkancemalcaliskan.alkitab.utils.Logger
 import com.furkancemalcaliskan.alkitab.utils.app.AppUtils
 import com.furkancemalcaliskan.alkitab.utils.univ.FileUtils
-import com.furkancemalcaliskan.alkitab.utils.univ.MessageUtils
 import com.furkancemalcaliskan.alkitab.utils.univ.StringUtils
 import org.json.JSONObject
 import java.io.File
@@ -155,20 +152,13 @@ object TranslUtils {
     }
 
     fun resolveSelectionChange(
-        ctx: Context,
         slugSet: MutableSet<String>,
         model: TranslModel,
         isSelected: Boolean,
     ): Boolean {
         val slug = model.bookInfo.slug
         if (isSelected) {
-            if (slugSet.size >= TRANSL_MAX_SELECTION_LIMIT) {
-                val msg =
-                    ctx.getString(R.string.strMsgTranslSelectionLimit, TRANSL_MAX_SELECTION_LIMIT)
-                val btn = ctx.getString(R.string.strLabelGotIt)
-                MessageUtils.popMessage(ctx, ctx.getString(R.string.strTitleInfo), msg, btn, null)
-                return false
-            }
+            if (slugSet.size >= TRANSL_MAX_SELECTION_LIMIT) return false
             slugSet.add(slug)
         } else {
             slugSet.remove(slug)

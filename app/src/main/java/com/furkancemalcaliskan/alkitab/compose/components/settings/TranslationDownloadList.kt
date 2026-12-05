@@ -1,5 +1,8 @@
 package com.furkancemalcaliskan.alkitab.compose.components.settings
 
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
+import com.furkancemalcaliskan.alkitab.compose.components.dialogs.ConfirmationDialog
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
@@ -41,15 +44,12 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.rotate
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import com.peacedesign.android.utils.ColorUtils
-import com.peacedesign.android.widget.dialog.base.PeaceDialog
 import com.furkancemalcaliskan.alkitab.R
 import com.furkancemalcaliskan.alkitab.components.transls.TranslModel
 import com.furkancemalcaliskan.alkitab.components.transls.TranslationGroupModel
@@ -132,7 +132,7 @@ private fun LanguageGroupCard(
     onToggleGroup: (TranslationGroupModel) -> Unit,
     installedRow: @Composable (TranslModel) -> Unit,
 ) {
-    val context = LocalContext.current
+    var pendingPrompt by remember { mutableStateOf<TranslationDownloadPrompt?>(null) }
     val isAnyDownloading = downloadStates.values.any {
         it is ResourceDownloadStatus.Started || it is ResourceDownloadStatus.InProgress
     }
@@ -231,29 +231,10 @@ private fun LanguageGroupCard(
                                 isAnyDownloading = isAnyDownloading,
                                 downloadState = downloadState,
                                 onDownload = {
-                                    if (!isAnyDownloading) {
-                                        PeaceDialog.newBuilder(context)
-                                            .setTitle(R.string.strTitleDownloadTranslations)
-                                            .setMessage("${bookInfo.bookName}\n${bookInfo.authorName}")
-                                            .setPositiveButton(R.string.labelDownload) { _, _ ->
-                                                onEvent(TranslationDownloadEvent.DownloadTranslation(slug))
-                                            }
-                                            .setNegativeButton(R.string.strLabelCancel, null)
-                                            .show()
-                                    }
+                                    if (!isAnyDownloading) pendingPrompt = TranslationDownloadPrompt(model, false)
                                 },
                                 onCancelDownload = {
-                                    PeaceDialog.newBuilder(context)
-                                        .setTitle(R.string.titleCancelDownload)
-                                        .setMessage("${bookInfo.bookName}\n${bookInfo.authorName}")
-                                        .setPositiveButton(
-                                            R.string.yesCancelDownload,
-                                            ColorUtils.DANGER
-                                        ) { _, _ ->
-                                            onEvent(TranslationDownloadEvent.CancelDownload(slug))
-                                        }
-                                        .setNegativeButton(R.string.noContinueDownload, null)
-                                        .show()
+                                    pendingPrompt = TranslationDownloadPrompt(model, true)
                                 },
                             )
                         }
@@ -270,7 +251,36 @@ private fun LanguageGroupCard(
             }
         }
     }
+    val prompt = pendingPrompt ?: return
+    val book = prompt.translation.bookInfo
+    ConfirmationDialog(
+        isOpen = true,
+        onDismiss = { pendingPrompt = null },
+        title = stringResource(
+            if (prompt.cancelDownload) R.string.titleCancelDownload
+            else R.string.strTitleDownloadTranslations
+        ),
+        confirmLabel = stringResource(
+            if (prompt.cancelDownload) R.string.yesCancelDownload else R.string.labelDownload
+        ),
+        onConfirm = {
+            if (prompt.cancelDownload) {
+                onEvent(TranslationDownloadEvent.CancelDownload(book.slug))
+            } else if (!isAnyDownloading) {
+                onEvent(TranslationDownloadEvent.DownloadTranslation(book.slug))
+            }
+        },
+        destructive = prompt.cancelDownload,
+        dismissLabel = if (prompt.cancelDownload) stringResource(R.string.noContinueDownload) else null,
+    ) {
+        Text("${book.bookName}\n${book.authorName}")
+    }
 }
+
+private data class TranslationDownloadPrompt(
+    val translation: TranslModel,
+    val cancelDownload: Boolean,
+)
 
 @Composable
 private fun ItemRow(

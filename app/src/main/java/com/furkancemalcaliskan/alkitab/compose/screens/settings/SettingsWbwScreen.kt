@@ -52,9 +52,7 @@ import com.furkancemalcaliskan.alkitab.compose.components.common.AppBar
 import com.furkancemalcaliskan.alkitab.compose.components.common.ErrorMessageCard
 import com.furkancemalcaliskan.alkitab.compose.components.common.Loader
 import com.furkancemalcaliskan.alkitab.compose.components.common.SwitchItem
-import com.furkancemalcaliskan.alkitab.compose.components.dialogs.AlertDialog
-import com.furkancemalcaliskan.alkitab.compose.components.dialogs.AlertDialogAction
-import com.furkancemalcaliskan.alkitab.compose.components.dialogs.AlertDialogActionStyle
+import com.furkancemalcaliskan.alkitab.compose.components.dialogs.ConfirmationDialog
 import com.furkancemalcaliskan.alkitab.compose.components.settings.ListItemCategoryLabel
 import com.furkancemalcaliskan.alkitab.compose.components.settings.WbwAudioDownloadSheet
 import com.furkancemalcaliskan.alkitab.compose.utils.LocalAppLocale
@@ -191,29 +189,16 @@ private fun WbwRows(
 
     }
 
-    AlertDialog(
-        isOpen = deleteDialogData != null,
-        onClose = { deleteDialogData = null },
+    val target = deleteDialogData ?: return
+    ConfirmationDialog(
+        isOpen = true,
+        onDismiss = { deleteDialogData = null },
         title = stringResource(R.string.deleteData),
-        actions = listOf(
-            AlertDialogAction(
-                text = stringResource(R.string.strLabelCancel)
-            ),
-            AlertDialogAction(
-                text = stringResource(R.string.strLabelDelete),
-                style = AlertDialogActionStyle.Danger,
-                dismissOnClick = false,
-                onClick = {
-                    if (deleteDialogData != null) {
-                        viewModel.deleteWbwData(deleteDialogData!!.info.id)
-                    }
-
-                    deleteDialogData = null
-                }
-            )
-        )
+        confirmLabel = stringResource(R.string.strLabelDelete),
+        onConfirm = { viewModel.deleteWbwData(target.info.id) },
+        destructive = true,
     ) {
-        Text(deleteDialogData?.info?.langName ?: "")
+        Text(target.info.langName)
     }
 }
 
