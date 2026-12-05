@@ -1,6 +1,5 @@
 package com.furkancemalcaliskan.alkitab.compose.components.library
 
-import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -9,7 +8,6 @@ import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.material3.ButtonDefaults
@@ -20,7 +18,7 @@ import androidx.compose.material3.MaterialTheme.colorScheme
 import androidx.compose.material3.MaterialTheme.shapes
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
+import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.adaptive.currentWindowAdaptiveInfoV2
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -166,72 +164,47 @@ fun SectionHeaderActionButton(
     icon: Int? = null,
     onClick: () -> Unit,
 ) {
-    TextButton(
-        onClick = onClick,
-        colors = ButtonDefaults.textButtonColors(
-            contentColor = colorScheme.onBackground.alpha(0.85f),
-        ),
-        border = BorderStroke(
-            width = 1.dp,
-            color = colorScheme.outline.alpha(0.25f),
-        ),
-        shape = shapes.small,
-        modifier = Modifier.height(28.dp),
-        contentPadding = PaddingValues(
-            start = if (icon != null) 6.dp else 10.dp,
-            end = 10.dp,
-            top = 0.dp,
-            bottom = 0.dp,
-        ),
-    ) {
-        if (icon != null) {
-            Icon(
-                painter = painterResource(icon),
-                contentDescription = null,
-                modifier = Modifier
-                    .padding(end = 4.dp)
-                    .size(16.dp),
-            )
-        }
-
-        Text(
-            text = text,
-            style = MaterialTheme.typography.labelMedium,
-        )
-    }
+    SectionHeaderButton(text = text, icon = icon, onClick = onClick)
 }
 
 @Composable
-fun SectionHeaderViewAll(
+fun SectionHeaderViewAll(onClick: () -> Unit) {
+    SectionHeaderButton(
+        text = stringResource(R.string.strLabelViewAll),
+        trailingIcon = R.drawable.dr_icon_chevron_right,
+        onClick = onClick,
+    )
+}
+
+@Composable
+private fun SectionHeaderButton(
+    text: String,
+    icon: Int? = null,
+    trailingIcon: Int? = null,
     onClick: () -> Unit,
 ) {
-    TextButton(
+    OutlinedButton(
         onClick = onClick,
-        colors = ButtonDefaults.textButtonColors(
-            contentColor = colorScheme.onBackground.alpha(0.85f),
-        ),
-        border = BorderStroke(
-            width = 1.dp,
-            color = colorScheme.outline.alpha(0.25f),
-        ),
+        colors = ButtonDefaults.outlinedButtonColors(contentColor = colorScheme.onSurface),
         shape = shapes.small,
-        modifier = Modifier.height(28.dp),
-        contentPadding = PaddingValues(
-            start = 10.dp,
-            end = 5.dp,
-            top = 0.dp,
-            bottom = 0.dp,
-        ),
+        contentPadding = PaddingValues(horizontal = 10.dp, vertical = 4.dp),
     ) {
-        Text(
-            text = stringResource(R.string.strLabelViewAll),
-            style = MaterialTheme.typography.labelMedium,
-        )
+        icon?.let {
+            Icon(
+                painter = painterResource(it),
+                contentDescription = null,
+                modifier = Modifier.padding(end = 4.dp).size(16.dp),
+            )
+        }
 
-        Icon(
-            painter = painterResource(R.drawable.dr_icon_chevron_right),
-            contentDescription = null,
-            modifier = Modifier.size(16.dp),
-        )
+        Text(text = text, style = MaterialTheme.typography.labelMedium)
+
+        trailingIcon?.let {
+            Icon(
+                painter = painterResource(it),
+                contentDescription = null,
+                modifier = Modifier.size(16.dp),
+            )
+        }
     }
 }

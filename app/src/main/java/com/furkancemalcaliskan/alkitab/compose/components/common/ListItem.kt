@@ -1,23 +1,20 @@
 package com.furkancemalcaliskan.alkitab.compose.components.common
 
-import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.ListItem as MaterialListItem
+import androidx.compose.material3.ListItemDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.MaterialTheme.colorScheme
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
-import androidx.compose.ui.draw.clip
-import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.LineHeightStyle
 import androidx.compose.ui.unit.dp
@@ -33,34 +30,30 @@ fun ListItem(
     enabled: Boolean = true,
     onClick: () -> Unit
 ) {
-    Box(
-        modifier = modifier
-            .fillMaxWidth()
-            .clip(MaterialTheme.shapes.medium)
-            .shadow(2.dp)
-            .background(colorScheme.surfaceContainerLow),
+    val supportingText = subtitleStr?.takeIf { it.isNotEmpty() }
+        ?: subtitle?.let { stringResource(it) }
+
+    Surface(
+        modifier = modifier.fillMaxWidth(),
+        shape = MaterialTheme.shapes.medium,
+        color = colorScheme.surfaceContainerLow,
+        shadowElevation = 2.dp,
     ) {
-        Row(
-            modifier = Modifier
-                .fillMaxWidth()
-                .clickable(enabled = enabled, onClick = onClick)
-                .padding(horizontal = 16.dp, vertical = 12.dp),
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(16.dp)
-        ) {
-            if (leading != null) leading()
-
-            ListItemContent(
-                title = title,
-                subtitle = subtitle,
-                subtitleStr = subtitleStr,
-                modifier = Modifier.weight(1f)
-            )
-
-            if (trailing != null) {
-                trailing()
-            }
-        }
+        MaterialListItem(
+            modifier = Modifier.clickable(enabled = enabled, role = Role.Button, onClick = onClick),
+            headlineContent = {
+                Text(
+                    text = stringResource(title),
+                    style = MaterialTheme.typography.labelLarge,
+                )
+            },
+            supportingContent = supportingText?.let { text ->
+                { Text(text, style = MaterialTheme.typography.labelMedium, fontWeight = FontWeight.Normal) }
+            },
+            leadingContent = leading,
+            trailingContent = trailing,
+            colors = ListItemDefaults.colors(containerColor = colorScheme.surfaceContainerLow),
+        )
     }
 }
 
