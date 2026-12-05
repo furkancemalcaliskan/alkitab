@@ -18,6 +18,13 @@ import com.furkancemalcaliskan.alkitab.R
 
 val readerTextFontFamily = FontFamily.Default
 
+val translationFontFamily = FontFamily(
+    Font(R.font.lora_regular, weight = FontWeight.Normal),
+    Font(R.font.lora_semibold, weight = FontWeight.SemiBold),
+    Font(R.font.lora_italic, weight = FontWeight.Normal, style = FontStyle.Italic),
+    Font(R.font.lora_semibold_italic, weight = FontWeight.SemiBold, style = FontStyle.Italic),
+)
+
 @OptIn(ExperimentalTextApi::class)
 private val appFontFamily = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
     val weights = listOf(FontWeight.Normal, FontWeight.Medium, FontWeight.SemiBold, FontWeight.Bold)

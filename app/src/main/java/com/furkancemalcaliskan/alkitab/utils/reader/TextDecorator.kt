@@ -11,7 +11,7 @@ import androidx.compose.ui.text.style.TextDirection
 import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.furkancemalcaliskan.alkitab.compose.theme.readerTextFontFamily
+import com.furkancemalcaliskan.alkitab.compose.theme.translationFontFamily
 import com.furkancemalcaliskan.alkitab.compose.theme.fontUrdu
 import com.furkancemalcaliskan.alkitab.utils.extensions.getDimension
 import com.furkancemalcaliskan.alkitab.utils.univ.StringUtils
@@ -93,7 +93,7 @@ fun getTranslationTextStyle(
 
     return TextStyle(
         textDirection = if (isRtl) TextDirection.Rtl else TextDirection.Ltr,
-        fontFamily = if (isUrdu) fontUrdu else readerTextFontFamily,
+        fontFamily = if (isUrdu) fontUrdu else translationFontFamily,
         platformStyle = PlatformTextStyle(
             includeFontPadding = true
         ),

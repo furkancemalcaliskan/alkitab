@@ -37,7 +37,7 @@ import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import androidx.paging.LoadState
 import androidx.paging.compose.LazyPagingItems
-import com.furkancemalcaliskan.alkitab.compose.theme.readerTextFontFamily
+import com.furkancemalcaliskan.alkitab.compose.theme.translationFontFamily
 import com.furkancemalcaliskan.alkitab.compose.theme.fontArabic
 import com.furkancemalcaliskan.alkitab.compose.theme.fontUrdu
 import com.furkancemalcaliskan.alkitab.R
@@ -188,7 +188,7 @@ private fun TextSearchResultCard(result: SearchResult, onClick: (SearchResult) -
                             ) LayoutDirection.Rtl else LayoutDirection.Ltr
                         ) {
                             val isUrdu = TranslUtils.isUrdu(match.slug)
-                            val fontFamily = if (isUrdu) fontUrdu else readerTextFontFamily
+                            val fontFamily = if (isUrdu) fontUrdu else translationFontFamily
                             val baseFontSize = typography.bodyMedium.fontSize
 
                             Column(
