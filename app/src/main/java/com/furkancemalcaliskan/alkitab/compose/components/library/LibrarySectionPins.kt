@@ -42,11 +42,8 @@ fun LibrarySectionPins() {
             headerRightContent = null,
         )
         if (pins.isEmpty()) {
-            Text(
-                text = stringResource(R.string.no_verse_pins),
-                style = MaterialTheme.typography.bodyMedium,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                modifier = Modifier.padding(horizontal = 16.dp),
+            SectionEmptyMessage(
+                message = stringResource(R.string.no_verse_pins),
             )
         } else {
             LazyRow(
