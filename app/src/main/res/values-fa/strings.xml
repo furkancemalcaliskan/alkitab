@@ -2,6 +2,7 @@
 <resources>
     <string name="verse_pins">سنجاق‌ها</string>
     <string name="new_verse_pin">سنجاق جدید</string>
+    <string name="add_verse_bookmark">افزودن نشانک</string>
     <string name="verse_pin_title">عنوان سنجاق</string>
     <string name="no_verse_pins">برای دیدن آیه در اینجا، آن را در قرآن‌خوان سنجاق کنید.</string>
     <string name="strTitleFootnotes">پانویسها و منابع</string>

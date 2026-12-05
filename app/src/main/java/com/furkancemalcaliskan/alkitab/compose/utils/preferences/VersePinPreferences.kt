@@ -43,6 +43,18 @@ object VersePinPreferences {
         }
     }
 
+    suspend fun edit(id: String, title: String, color: String?, icon: String?) {
+        update { pins ->
+            pins.map { pin ->
+                if (pin.id == id) pin.copy(title = title.trim(), color = color, icon = icon) else pin
+            }
+        }
+    }
+
+    suspend fun delete(id: String) {
+        update { pins -> pins.filterNot { it.id == id } }
+    }
+
     private suspend fun update(transform: (List<VersePin>) -> List<VersePin>) {
         DataStoreManager.edit {
             val current = json.decodeFromString<List<VersePin>>(this[key] ?: "[]")

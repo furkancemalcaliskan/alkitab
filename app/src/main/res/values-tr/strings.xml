@@ -2,6 +2,7 @@
 <resources>
     <string name="verse_pins">Sabitler</string>
     <string name="new_verse_pin">Yeni sabit</string>
+    <string name="add_verse_bookmark">Yer imi ekle</string>
     <string name="verse_pin_title">Sabit başlığı</string>
     <string name="no_verse_pins">Bir ayeti buraya eklemek için okuyucudan sabitle.</string>
     <string name="strLabelRemove">Kaldır</string>

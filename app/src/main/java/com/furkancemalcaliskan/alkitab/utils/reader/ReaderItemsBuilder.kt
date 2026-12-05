@@ -11,7 +11,6 @@ import androidx.compose.ui.text.TextLinkStyles
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.foundation.text.appendInlineContent
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.withLink
 import androidx.compose.ui.text.withStyle
 import com.furkancemalcaliskan.alkitab.R
@@ -1000,6 +999,8 @@ object ReaderItemsBuilder {
                         }
 
                         val annotated = buildAnnotatedString {
+                            appendInlineContent("ayah_circle_${ayah.ayahNo}", ayah.ayahNo.toString())
+                            append(" ")
                             withLink(
                                 LinkAnnotation.Clickable(
                                     tag = "${ayah.surahNo}:${ayah.ayahNo}",
@@ -1017,19 +1018,6 @@ object ReaderItemsBuilder {
                                     )
                                 }
                             ) {
-                                withStyle(
-                                    style = SpanStyle(
-                                        color = params.colors.onSurface.alpha(0.6f),
-                                        fontWeight = FontWeight.Bold
-                                    )
-                                ) {
-                                    appendInlineContent(
-                                        "ayah_circle_${ayah.ayahNo}",
-                                        ayah.ayahNo.toString(),
-                                    )
-                                    append(" ")
-                                }
-
                                 append(
                                     buildTranslationAnnotatedString(
                                         transl,

@@ -78,7 +78,6 @@ import com.furkancemalcaliskan.alkitab.compose.components.JuzIcon
 import com.furkancemalcaliskan.alkitab.compose.components.dialogs.SimpleTooltip
 import com.furkancemalcaliskan.alkitab.compose.components.reader.ReaderMode
 import com.furkancemalcaliskan.alkitab.compose.components.reader.ReadingLayout
-import com.furkancemalcaliskan.alkitab.compose.components.reader.VersePinButton
 import com.furkancemalcaliskan.alkitab.compose.navigation.SettingRoutes
 import com.furkancemalcaliskan.alkitab.compose.theme.alpha
 import com.furkancemalcaliskan.alkitab.compose.utils.formattedStringResource
@@ -195,15 +194,6 @@ fun ReaderAppBar(
                                     StickyHeaderModeVbV(readerVm, uiState, true) {}
                                 }
                             }
-                        }
-
-                        readerVm.lastKnownVerse?.takeIf { it.isValid }?.let { verse ->
-                            VersePinButton(
-                                chapterNo = verse.chapterNo,
-                                verseNo = verse.verseNo,
-                                tint = colorScheme.onSurface,
-                                showVerseReference = true,
-                            )
                         }
 
                         SimpleTooltip(text = stringResource(R.string.strTitleSettings)) {
@@ -372,7 +362,7 @@ private fun ModeTabs(
                                 }
                             },
                         )
-                        .padding(horizontal = 16.dp, vertical = 4.dp),
+                        .padding(horizontal = 20.dp, vertical = 4.dp),
                     contentAlignment = Alignment.Center,
                 ) {
                     Icon(

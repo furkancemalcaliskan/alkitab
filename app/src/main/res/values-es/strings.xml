@@ -2,6 +2,7 @@
 <resources>
     <string name="verse_pins">Aleyas fijadas</string>
     <string name="new_verse_pin">Nueva aleya fijada</string>
+    <string name="add_verse_bookmark">Añadir marcador</string>
     <string name="verse_pin_title">Título</string>
     <string name="no_verse_pins">Fija una aleya desde el lector para verla aquí.</string>
     <string name="strTitleChapInfoPages">Paginas</string>

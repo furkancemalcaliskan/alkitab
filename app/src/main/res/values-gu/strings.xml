@@ -2,6 +2,7 @@
 <resources>
     <string name="verse_pins">પિન</string>
     <string name="new_verse_pin">નવો પિન</string>
+    <string name="add_verse_bookmark">બુકમાર્ક ઉમેરો</string>
     <string name="verse_pin_title">પિનનું શીર્ષક</string>
     <string name="no_verse_pins">અહીં જોવા માટે વાચકમાં એક આયત પિન કરો.</string>
     <string name="strTitleAppVersion">એપ્લિકેશન સંસ્કરણ</string>

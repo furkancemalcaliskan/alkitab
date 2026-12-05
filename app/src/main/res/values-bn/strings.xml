@@ -2,6 +2,7 @@
 <resources>
     <string name="verse_pins">পিন</string>
     <string name="new_verse_pin">নতুন পিন</string>
+    <string name="add_verse_bookmark">বুকমার্ক যোগ করুন</string>
     <string name="verse_pin_title">পিনের শিরোনাম</string>
     <string name="no_verse_pins">এখানে দেখতে পাঠক থেকে একটি আয়াত পিন করুন।</string>
     <string name="strLabelSurah" formatted="false">সূরা %s দেখুন</string>

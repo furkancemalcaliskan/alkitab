@@ -2,6 +2,7 @@
 <resources>
     <string name="verse_pins">Mga naka-pin</string>
     <string name="new_verse_pin">Bagong pin</string>
+    <string name="add_verse_bookmark">Magdagdag ng bookmark</string>
     <string name="verse_pin_title">Pamagat ng pin</string>
     <string name="no_verse_pins">Mag-pin ng talata sa mambabasa para makita ito rito.</string>
     <string name="strTitleAppVersion">Bersyon ng App</string>

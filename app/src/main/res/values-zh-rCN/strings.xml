@@ -2,6 +2,7 @@
 <resources>
     <string name="verse_pins">置顶经文</string>
     <string name="new_verse_pin">新建置顶</string>
+    <string name="add_verse_bookmark">添加书签</string>
     <string name="verse_pin_title">置顶标题</string>
     <string name="no_verse_pins">在阅读器中置顶一节经文，即可在这里查看。</string>
     <string name="strTitleAppVersion">应用版本</string>

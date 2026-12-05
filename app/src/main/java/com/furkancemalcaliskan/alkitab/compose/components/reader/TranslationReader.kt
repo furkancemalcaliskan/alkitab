@@ -75,10 +75,12 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.res.painterResource
 import androidx.compose.foundation.Image
+import androidx.compose.foundation.clickable
 import androidx.compose.ui.graphics.ColorFilter
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.isSpecified
 import com.furkancemalcaliskan.alkitab.R
+import com.furkancemalcaliskan.alkitab.compose.components.collections.collectionColor
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.furkancemalcaliskan.alkitab.components.reader.ChapterVersePair
 import com.furkancemalcaliskan.alkitab.compose.theme.tightTextStyle
@@ -493,6 +495,7 @@ private fun TranslationModePage(
                         is TranslationPageSection.Bismillah -> Bismillah()
                         is TranslationPageSection.Text -> TranslationPageText(
                             section = it,
+                            translationSlug = item.translationSlug,
                             targetVerse = targetVerse,
                             playingVerse = playingVerseToHighlight,
                             verseAnchor = verseAnchor,
@@ -510,6 +513,7 @@ private fun TranslationModePage(
 @Composable
 private fun TranslationPageText(
     section: TranslationPageSection.Text,
+    translationSlug: String,
     targetVerse: ChapterVersePair?,
     playingVerse: ChapterVersePair?,
     verseAnchor: VerseScrollAnchor,
@@ -525,7 +529,8 @@ private fun TranslationPageText(
         ?: MaterialTheme.typography.bodySmall.fontSize
 
     val ayahCircleSize = translationFontSize * 2.2f
-    val ayahCircleContent = remember(section.verses, colorScheme.onSurface, ayahCircleSize) {
+    val verseActions = LocalVerseActions.current
+    val ayahCircleContent = remember(section.verses, ayahCircleSize, verseActions, translationSlug) {
         section.verses.associate { verse ->
             val verseNo = verse.verseNo
             "ayah_circle_$verseNo" to InlineTextContent(
@@ -535,16 +540,24 @@ private fun TranslationPageText(
                     placeholderVerticalAlign = PlaceholderVerticalAlign.Center,
                 ),
             ) {
-                Box(contentAlignment = Alignment.Center) {
+                val pin = LocalVersePinsByAyah.current[QuranMeta.getAyahId(verse.chapterNo, verseNo)]
+                val markerColor = pin?.let { collectionColor(it.color) }
+                    ?: colorScheme.onSurface.copy(alpha = 0.6f)
+                Box(
+                    modifier = Modifier.clickable {
+                        verseActions.onReferenceClick(setOf(translationSlug), verse.chapterNo, verseNo.toString())
+                    },
+                    contentAlignment = Alignment.Center,
+                ) {
                     Image(
                         painter = painterResource(R.drawable.ic_circle),
                         contentDescription = null,
-                        colorFilter = ColorFilter.tint(colorScheme.onSurface.copy(alpha = 0.6f)),
+                        colorFilter = ColorFilter.tint(markerColor),
                         modifier = Modifier.fillMaxSize(),
                     )
                     Text(
                         text = verseNo.toString(),
-                        color = colorScheme.onSurface.copy(alpha = 0.6f),
+                        color = markerColor,
                         fontSize = ayahCircleSize * when {
                             verseNo >= 100 -> 0.39f
                             verseNo >= 10 -> 0.48f

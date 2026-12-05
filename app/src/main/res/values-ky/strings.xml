@@ -2,6 +2,7 @@
 <resources>
     <string name="verse_pins">Кадалган аяттар</string>
     <string name="new_verse_pin">Жаңы кадоо</string>
+    <string name="add_verse_bookmark">Кыстарма кошуу</string>
     <string name="verse_pin_title">Кадоонун аталышы</string>
     <string name="no_verse_pins">Бул жерден көрүү үчүн окугучтан аятты кадаңыз.</string>
     <string name="strLabelClose">Жабуу</string>

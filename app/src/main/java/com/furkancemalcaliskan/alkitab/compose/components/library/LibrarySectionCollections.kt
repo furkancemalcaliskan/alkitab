@@ -146,8 +146,6 @@ private fun CollectionCard(
     onClick: () -> Unit,
 ) {
     val collection = item.collection
-    val color = collectionColor(collection.color)
-
     Column(
         modifier = Modifier
             .clickable(onClick = onClick)
@@ -158,22 +156,7 @@ private fun CollectionCard(
             horizontalArrangement = Arrangement.spacedBy(16.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            Surface(
-                modifier = Modifier.size(48.dp),
-                shape = RoundedCornerShape(12.dp),
-                color = color,
-            ) {
-                Box(contentAlignment = Alignment.Center) {
-                    Icon(
-                        painter = painterResource(
-                            collectionIcon(collection.icon_key)
-                        ),
-                        contentDescription = null,
-                        tint = Color.White,
-                        modifier = Modifier.size(24.dp),
-                    )
-                }
-            }
+            LibraryCollectionBadge(collection.color, collection.icon_key, collectionIcon(null))
 
             Column(Modifier.weight(1f)) {
                 Text(
@@ -199,6 +182,28 @@ private fun CollectionCard(
                 contentDescription = null,
                 modifier = Modifier.size(18.dp),
                 tint = colorScheme.onSurfaceVariant.alpha(0.65f)
+            )
+        }
+    }
+}
+
+@Composable
+internal fun LibraryCollectionBadge(
+    color: String?,
+    icon: String?,
+    defaultIcon: Int = R.drawable.col_bookmark,
+) {
+    Surface(
+        modifier = Modifier.size(48.dp),
+        shape = RoundedCornerShape(12.dp),
+        color = collectionColor(color),
+    ) {
+        Box(contentAlignment = Alignment.Center) {
+            Icon(
+                painter = painterResource(icon?.let(::collectionIcon) ?: defaultIcon),
+                contentDescription = null,
+                tint = Color.White,
+                modifier = Modifier.size(24.dp),
             )
         }
     }

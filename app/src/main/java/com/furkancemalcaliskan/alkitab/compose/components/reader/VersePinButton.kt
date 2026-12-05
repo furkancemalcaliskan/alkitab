@@ -11,9 +11,9 @@ import androidx.compose.material3.Button
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.Icon
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.compositionLocalOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -27,30 +27,46 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.furkancemalcaliskan.alkitab.R
-import com.furkancemalcaliskan.alkitab.components.reader.ChapterVersePair
 import com.furkancemalcaliskan.alkitab.compose.components.collections.CollectionStylePickers
 import com.furkancemalcaliskan.alkitab.compose.components.collections.collectionColor
 import com.furkancemalcaliskan.alkitab.compose.components.collections.collectionIcon
 import com.furkancemalcaliskan.alkitab.compose.components.common.TextInput
 import com.furkancemalcaliskan.alkitab.compose.components.dialogs.BottomSheet
-import com.furkancemalcaliskan.alkitab.compose.utils.formattedStringResource
+import com.furkancemalcaliskan.alkitab.compose.utils.preferences.VersePin
 import com.furkancemalcaliskan.alkitab.compose.utils.preferences.VersePinPreferences
+import com.furkancemalcaliskan.alkitab.utils.quran.QuranMeta
+import com.furkancemalcaliskan.alkitab.utils.reader.LocalVerseActions
 import com.furkancemalcaliskan.alkitab.utils.univ.MessageUtils
 import java.io.IOException
 import kotlinx.coroutines.launch
 import kotlinx.serialization.SerializationException
 
+val LocalVersePins = compositionLocalOf { emptyList<VersePin>() }
+val LocalVersePinsByAyah = compositionLocalOf { emptyMap<Int, VersePin>() }
+
 @Composable
-fun VersePinButton(
+fun VersePinButton(chapterNo: Int, verseNo: Int, tint: Color) {
+    val pin = LocalVersePinsByAyah.current[QuranMeta.getAyahId(chapterNo, verseNo)]
+    VersePinMenu(chapterNo, verseNo) { onClick ->
+        VerseActionIconButton(
+            painter = painterResource(pin?.icon?.let(::collectionIcon) ?: R.drawable.ic_verse_pin),
+            contentDescription = stringResource(R.string.verse_pins),
+            tint = pin?.let { collectionColor(it.color) } ?: tint,
+            onClick = onClick,
+        )
+    }
+}
+
+@Composable
+fun VersePinMenu(
     chapterNo: Int,
     verseNo: Int,
-    tint: Color,
-    showVerseReference: Boolean = false,
+    includeBookmark: Boolean = false,
+    anchor: @Composable (onClick: () -> Unit) -> Unit,
 ) {
-    var menuTarget by remember { mutableStateOf<ChapterVersePair?>(null) }
-    var createTarget by rememberSaveable { mutableStateOf<ChapterVersePair?>(null) }
+    var menuOpen by remember { mutableStateOf(false) }
+    var createOpen by rememberSaveable(chapterNo, verseNo) { mutableStateOf(false) }
     var saving by remember { mutableStateOf(false) }
     val scope = rememberCoroutineScope()
     val context = LocalContext.current
@@ -61,7 +77,7 @@ fun VersePinButton(
         scope.launch {
             try {
                 change()
-                createTarget = null
+                createOpen = false
             } catch (_: IOException) {
                 MessageUtils.showRemovableToast(context, R.string.strMsgSomethingWrong, Toast.LENGTH_SHORT)
             } catch (_: SerializationException) {
@@ -73,34 +89,27 @@ fun VersePinButton(
     }
 
     Box {
-        VerseActionIconButton(
-            painter = painterResource(R.drawable.ic_verse_pin),
-            contentDescription = stringResource(R.string.verse_pins),
-            tint = tint,
-            onClick = { if (!saving) menuTarget = ChapterVersePair(chapterNo, verseNo) },
-        )
+        anchor { if (!saving) menuOpen = true }
 
-        menuTarget?.let { target ->
-            val pins by VersePinPreferences.pins.collectAsStateWithLifecycle(emptyList())
-            DropdownMenu(expanded = true, onDismissRequest = { menuTarget = null }) {
-                if (showVerseReference) {
-                    Text(
-                        text = formattedStringResource(
-                            R.string.strLabelVerseWithChapNo,
-                            target.chapterNo,
-                            target.verseNo,
-                        ),
-                        style = MaterialTheme.typography.labelMedium,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp),
+        if (menuOpen) {
+            val pins = LocalVersePins.current
+            val bookmark = LocalVerseActions.current.onBookmarkRequest
+            DropdownMenu(expanded = true, onDismissRequest = { menuOpen = false }) {
+                if (includeBookmark && bookmark != null) {
+                    DropdownMenuItem(
+                        text = { Text(stringResource(R.string.add_verse_bookmark)) },
+                        onClick = {
+                            menuOpen = false
+                            bookmark(chapterNo, verseNo..verseNo)
+                        },
                     )
                 }
                 DropdownMenuItem(
                     text = { Text(stringResource(R.string.new_verse_pin)) },
                     leadingIcon = { Text("+") },
                     onClick = {
-                        menuTarget = null
-                        createTarget = target
+                        menuOpen = false
+                        createOpen = true
                     },
                 )
                 pins.forEach { pin ->
@@ -114,8 +123,8 @@ fun VersePinButton(
                             )
                         },
                         onClick = {
-                            menuTarget = null
-                            save { VersePinPreferences.replaceVerse(pin.id, target.chapterNo, target.verseNo) }
+                            menuOpen = false
+                            save { VersePinPreferences.replaceVerse(pin.id, chapterNo, verseNo) }
                         },
                     )
                 }
@@ -123,33 +132,32 @@ fun VersePinButton(
         }
     }
 
-    createTarget?.let { target ->
-        CreatePinSheet(
+    if (createOpen) {
+        PinEditorSheet(
             saving = saving,
-            onClose = { createTarget = null },
-            onCreate = { title, color, icon ->
-                save {
-                    VersePinPreferences.create(title, target.chapterNo, target.verseNo, color, icon)
-                }
+            onClose = { createOpen = false },
+            onSave = { title, color, icon ->
+                save { VersePinPreferences.create(title, chapterNo, verseNo, color, icon) }
             },
         )
     }
 }
 
 @Composable
-private fun CreatePinSheet(
+internal fun PinEditorSheet(
     saving: Boolean,
     onClose: () -> Unit,
-    onCreate: (title: String, color: String?, icon: String?) -> Unit,
+    pin: VersePin? = null,
+    onSave: (title: String, color: String?, icon: String?) -> Unit,
 ) {
-    var title by rememberSaveable { mutableStateOf("") }
-    var color by rememberSaveable { mutableStateOf<String?>(null) }
-    var icon by rememberSaveable { mutableStateOf<String?>(null) }
+    var title by rememberSaveable(pin?.id) { mutableStateOf(pin?.title.orEmpty()) }
+    var color by rememberSaveable(pin?.id) { mutableStateOf(pin?.color) }
+    var icon by rememberSaveable(pin?.id) { mutableStateOf(pin?.icon) }
 
     BottomSheet(
         isOpen = true,
         onDismiss = { if (!saving) onClose() },
-        title = stringResource(R.string.new_verse_pin),
+        title = stringResource(if (pin == null) R.string.new_verse_pin else R.string.strLabelEdit),
         sheetGesturesEnabled = false,
     ) {
         Column(
@@ -173,11 +181,11 @@ private fun CreatePinSheet(
             )
         }
         Button(
-            onClick = { onCreate(title, color, icon) },
+            onClick = { onSave(title, color, icon) },
             enabled = title.isNotBlank() && !saving,
             modifier = Modifier.fillMaxWidth().padding(16.dp),
         ) {
-            Text(stringResource(R.string.create))
+            Text(stringResource(if (pin == null) R.string.create else R.string.strLabelUpdate))
         }
     }
 }
