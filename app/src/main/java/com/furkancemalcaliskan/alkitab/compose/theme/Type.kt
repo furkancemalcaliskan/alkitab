@@ -16,8 +16,6 @@ import androidx.compose.ui.text.style.LineHeightStyle
 import androidx.compose.ui.unit.sp
 import com.furkancemalcaliskan.alkitab.R
 
-val readerTextFontFamily = FontFamily.Default
-
 val translationFontFamily = FontFamily(
     Font(R.font.lora_regular, weight = FontWeight.Normal),
     Font(R.font.lora_semibold, weight = FontWeight.SemiBold),
