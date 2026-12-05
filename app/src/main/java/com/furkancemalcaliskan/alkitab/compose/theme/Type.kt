@@ -82,7 +82,7 @@ val tightTextStyle = TextStyle(
     )
 )
 
-private val platformTextStyle = PlatformTextStyle(true)
+private val platformTextStyle = PlatformTextStyle(includeFontPadding = false)
 private val materialTypography = Typography()
 
 @Composable
