@@ -38,7 +38,6 @@ import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
-import com.furkancemalcaliskan.alkitab.compose.theme.fontUrdu
 import com.furkancemalcaliskan.alkitab.R
 import com.furkancemalcaliskan.alkitab.api.models.translation.TranslationBookInfoModel
 import com.furkancemalcaliskan.alkitab.components.quran.subcomponents.Footnote
@@ -255,8 +254,7 @@ fun AuthorChips(
                         },
                         label = {
                             Text(
-                                bookInfo.getDisplayName(true),
-                                fontFamily = if (bookInfo.isUrdu) fontUrdu else null
+                                text = bookInfo.getDisplayName(true),
                             )
                         },
                     )

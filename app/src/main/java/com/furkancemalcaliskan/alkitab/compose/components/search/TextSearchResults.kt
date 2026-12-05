@@ -199,7 +199,6 @@ private fun TextSearchResultCard(result: SearchResult, onClick: (SearchResult) -
                                     text = match.displayName,
                                     style = typography.labelMedium,
                                     color = colorScheme.primary,
-                                    fontFamily = fontFamily
                                 )
 
                                 Text(

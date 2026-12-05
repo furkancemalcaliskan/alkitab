@@ -43,7 +43,6 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
@@ -319,7 +318,6 @@ private fun AppLogItem(log: AppLogModel, isCrash: Boolean, handleDelete: (AppLog
                 color = if (isCrash) Color.Red else Color(0xFFB69200),
                 modifier = Modifier.padding(horizontal = 16.dp, vertical = 12.dp),
                 style = typography.bodyMedium,
-                fontFamily = FontFamily.Monospace,
             )
 
             HorizontalDivider(
