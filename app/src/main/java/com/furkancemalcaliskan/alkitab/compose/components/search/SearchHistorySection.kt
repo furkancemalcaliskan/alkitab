@@ -43,9 +43,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.furkancemalcaliskan.alkitab.R
-import com.furkancemalcaliskan.alkitab.compose.components.dialogs.AlertDialog
-import com.furkancemalcaliskan.alkitab.compose.components.dialogs.AlertDialogAction
-import com.furkancemalcaliskan.alkitab.compose.components.dialogs.AlertDialogActionStyle
+import com.furkancemalcaliskan.alkitab.compose.components.dialogs.ConfirmationDialog
 import com.furkancemalcaliskan.alkitab.compose.theme.alpha
 import com.furkancemalcaliskan.alkitab.db.search.SearchHistoryEntry
 import com.furkancemalcaliskan.alkitab.viewModels.QuranSearchViewModel
@@ -180,20 +178,13 @@ private fun ClearSearchHistoryDialog(
     onDismiss: () -> Unit,
     onConfirm: () -> Unit,
 ) {
-    AlertDialog(
+    ConfirmationDialog(
         isOpen = isOpen,
-        onClose = onDismiss,
+        onDismiss = onDismiss,
         title = stringResource(R.string.msgClearSearchHistory),
-        actions = listOf(
-            AlertDialogAction(
-                text = stringResource(R.string.strLabelCancel),
-            ),
-            AlertDialogAction(
-                text = stringResource(R.string.strLabelRemoveAll),
-                style = AlertDialogActionStyle.Danger,
-                onClick = onConfirm,
-            ),
-        ),
+        confirmLabel = stringResource(R.string.strLabelRemoveAll),
+        onConfirm = onConfirm,
+        destructive = true,
     ) {
         Text(
             text = stringResource(R.string.strMsgSearchHistoryDeleteAll),

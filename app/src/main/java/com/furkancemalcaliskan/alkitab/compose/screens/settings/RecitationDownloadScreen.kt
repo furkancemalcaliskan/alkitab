@@ -68,6 +68,7 @@ import com.furkancemalcaliskan.alkitab.compose.components.common.Loader
 import com.furkancemalcaliskan.alkitab.compose.components.dialogs.AlertDialog
 import com.furkancemalcaliskan.alkitab.compose.components.dialogs.AlertDialogAction
 import com.furkancemalcaliskan.alkitab.compose.components.dialogs.AlertDialogActionStyle
+import com.furkancemalcaliskan.alkitab.compose.components.dialogs.ConfirmationDialog
 import com.furkancemalcaliskan.alkitab.compose.components.dialogs.BottomSheet
 import com.furkancemalcaliskan.alkitab.compose.components.reader.navigator.FilterField
 import com.furkancemalcaliskan.alkitab.compose.theme.alpha
@@ -306,30 +307,21 @@ fun RecitationDownloadScreen() {
         }
 
         is RecitationPendingDialog.ConfirmDeleteChapter -> {
-            AlertDialog(
+            ConfirmationDialog(
                 isOpen = true,
-                onClose = { pendingDialog = null },
+                onDismiss = { pendingDialog = null },
                 title = stringResource(R.string.titleRecitationCleanup),
-                actions = listOf(
-                    AlertDialogAction(
-                        text = stringResource(R.string.strLabelCancel),
-                        style = AlertDialogActionStyle.Default,
-                        onClick = {},
-                    ),
-                    AlertDialogAction(
-                        text = stringResource(R.string.strLabelDelete),
-                        style = AlertDialogActionStyle.Danger,
-                        onClick = {
-                            viewModel.onEvent(
-                                RecitationDownloadEvent.DeleteChapter(
-                                    dialog.kind,
-                                    dialog.reciterId,
-                                    dialog.chapterNo,
-                                ),
-                            )
-                        },
-                    ),
-                ),
+                confirmLabel = stringResource(R.string.strLabelDelete),
+                onConfirm = {
+                    viewModel.onEvent(
+                        RecitationDownloadEvent.DeleteChapter(
+                            dialog.kind,
+                            dialog.reciterId,
+                            dialog.chapterNo,
+                        ),
+                    )
+                },
+                destructive = true,
                 content = {
                     Text(
                         text = dialog.label,

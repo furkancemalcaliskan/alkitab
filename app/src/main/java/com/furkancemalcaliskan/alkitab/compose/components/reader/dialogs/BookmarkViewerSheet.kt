@@ -55,9 +55,7 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.furkancemalcaliskan.alkitab.R
-import com.furkancemalcaliskan.alkitab.compose.components.dialogs.AlertDialog
-import com.furkancemalcaliskan.alkitab.compose.components.dialogs.AlertDialogAction
-import com.furkancemalcaliskan.alkitab.compose.components.dialogs.AlertDialogActionStyle
+import com.furkancemalcaliskan.alkitab.compose.components.dialogs.ConfirmationDialog
 import com.furkancemalcaliskan.alkitab.compose.components.reader.ReaderLayoutItem
 import com.furkancemalcaliskan.alkitab.compose.components.reader.ReaderPreparedData
 import com.furkancemalcaliskan.alkitab.compose.components.reader.ReaderProvider
@@ -203,25 +201,18 @@ private fun BookmarkViewerSheetContent(
         dragHandle = null,
         contentWindowInsets = { WindowInsets.safeDrawing.only(WindowInsetsSides.Bottom) },
     ) {
-        AlertDialog(
+        ConfirmationDialog(
             isOpen = showDeleteConfirm,
-            onClose = { showDeleteConfirm = false },
+            onDismiss = { showDeleteConfirm = false },
             title = stringResource(R.string.strTitleBookmarkDeleteThis),
-            actions = listOf(
-                AlertDialogAction(stringResource(R.string.strLabelCancel)) {
-                    showDeleteConfirm = false
-                },
-                AlertDialogAction(
-                    text = stringResource(R.string.strLabelRemove),
-                    style = AlertDialogActionStyle.Danger,
-                    onClick = {
-                        coroutineScope.launch {
-                            repo.removeFromBookmark(chapterNo, fromVerseNo, toVerseNo)
-                            onClose()
-                        }
-                    },
-                ),
-            ),
+            confirmLabel = stringResource(R.string.strLabelRemove),
+            onConfirm = {
+                coroutineScope.launch {
+                    repo.removeFromBookmark(chapterNo, fromVerseNo, toVerseNo)
+                    onClose()
+                }
+            },
+            destructive = true,
         )
 
         Column(

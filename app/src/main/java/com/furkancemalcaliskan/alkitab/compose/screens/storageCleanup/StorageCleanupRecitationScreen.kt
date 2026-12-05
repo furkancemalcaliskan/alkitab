@@ -32,9 +32,7 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import com.furkancemalcaliskan.alkitab.R
 import com.furkancemalcaliskan.alkitab.api.models.mediaplayer.RecitationAudioKind
 import com.furkancemalcaliskan.alkitab.compose.components.common.ErrorMessageCard
-import com.furkancemalcaliskan.alkitab.compose.components.dialogs.AlertDialog
-import com.furkancemalcaliskan.alkitab.compose.components.dialogs.AlertDialogAction
-import com.furkancemalcaliskan.alkitab.compose.components.dialogs.AlertDialogActionStyle
+import com.furkancemalcaliskan.alkitab.compose.components.dialogs.ConfirmationDialog
 import com.furkancemalcaliskan.alkitab.utils.mediaplayer.RecitationModelManager
 import com.furkancemalcaliskan.alkitab.viewModels.RecitationDownloadEvent
 import com.furkancemalcaliskan.alkitab.viewModels.RecitationDownloadViewModel
@@ -173,24 +171,18 @@ fun StorageCleanupRecitationScreen(
     }
 
     val toDelete = pendingDelete
-    AlertDialog(
+    ConfirmationDialog(
         isOpen = toDelete != null,
-        onClose = { pendingDelete = null },
+        onDismiss = { pendingDelete = null },
         title = stringResource(R.string.titleRecitationCleanup),
-        actions = listOf(
-            AlertDialogAction(text = stringResource(R.string.strLabelCancel)),
-            AlertDialogAction(
-                text = stringResource(R.string.strLabelDelete),
-                style = AlertDialogActionStyle.Danger,
-                onClick = {
-                    toDelete?.let { row ->
-                        modelManager.deleteReciterAudioDirectory(row.id)
-                        viewModel.onEvent(RecitationDownloadEvent.Refresh)
-                    }
-                    pendingDelete = null
-                },
-            ),
-        ),
+        confirmLabel = stringResource(R.string.strLabelDelete),
+        onConfirm = {
+            toDelete?.let { row ->
+                modelManager.deleteReciterAudioDirectory(row.id)
+                viewModel.onEvent(RecitationDownloadEvent.Refresh)
+            }
+        },
+        destructive = true,
     ) {
         if (toDelete != null) {
             Text(

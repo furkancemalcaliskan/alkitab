@@ -30,9 +30,7 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.furkancemalcaliskan.alkitab.R
-import com.furkancemalcaliskan.alkitab.compose.components.dialogs.AlertDialog
-import com.furkancemalcaliskan.alkitab.compose.components.dialogs.AlertDialogAction
-import com.furkancemalcaliskan.alkitab.compose.components.dialogs.AlertDialogActionStyle
+import com.furkancemalcaliskan.alkitab.compose.components.dialogs.ConfirmationDialog
 import com.furkancemalcaliskan.alkitab.compose.utils.preferences.ReaderPreferences
 import com.furkancemalcaliskan.alkitab.utils.reader.QuranScriptUtils
 import com.furkancemalcaliskan.alkitab.utils.reader.getQuranScriptName
@@ -148,35 +146,29 @@ fun StorageCleanupScriptsScreen(
     }
 
     val toDelete = pendingDelete
-    AlertDialog(
+    ConfirmationDialog(
         isOpen = toDelete != null,
-        onClose = { pendingDelete = null },
+        onDismiss = { pendingDelete = null },
         title = stringResource(R.string.titleScriptCleanup),
-        actions = listOf(
-            AlertDialogAction(text = stringResource(R.string.strLabelCancel)),
-            AlertDialogAction(
-                text = stringResource(R.string.strLabelDelete),
-                style = AlertDialogActionStyle.Danger,
-                onClick = {
-                    toDelete?.let { row ->
-                        scope.launch(Dispatchers.IO) {
-                            if (ReaderPreferences.getQuranScript() == row.scriptKey) {
-                                ReaderPreferences.setQuranScriptWithVariant(
-                                    QuranScriptUtils.SCRIPT_DEFAULT,
-                                    null,
-                                )
-                            }
-                            fileUtils.getScriptFile(row.scriptKey).delete()
-                            fileUtils.getKFQPCScriptFontDir(row.scriptKey).deleteRecursively()
-                            withContext(Dispatchers.Main) {
-                                rows.remove(row)
-                            }
-                        }
+        confirmLabel = stringResource(R.string.strLabelDelete),
+        onConfirm = {
+            toDelete?.let { row ->
+                scope.launch(Dispatchers.IO) {
+                    if (ReaderPreferences.getQuranScript() == row.scriptKey) {
+                        ReaderPreferences.setQuranScriptWithVariant(
+                            QuranScriptUtils.SCRIPT_DEFAULT,
+                            null,
+                        )
                     }
-                    pendingDelete = null
-                },
-            ),
-        ),
+                    fileUtils.getScriptFile(row.scriptKey).delete()
+                    fileUtils.getKFQPCScriptFontDir(row.scriptKey).deleteRecursively()
+                    withContext(Dispatchers.Main) {
+                        rows.remove(row)
+                    }
+                }
+            }
+        },
+        destructive = true,
     ) {
         if (toDelete != null) {
             Text(

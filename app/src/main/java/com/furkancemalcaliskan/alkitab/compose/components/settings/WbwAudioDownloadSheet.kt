@@ -49,6 +49,7 @@ import com.furkancemalcaliskan.alkitab.compose.components.common.IconButton
 import com.furkancemalcaliskan.alkitab.compose.components.dialogs.AlertDialog
 import com.furkancemalcaliskan.alkitab.compose.components.dialogs.AlertDialogAction
 import com.furkancemalcaliskan.alkitab.compose.components.dialogs.AlertDialogActionStyle
+import com.furkancemalcaliskan.alkitab.compose.components.dialogs.ConfirmationDialog
 import com.furkancemalcaliskan.alkitab.compose.components.dialogs.BottomSheet
 import com.furkancemalcaliskan.alkitab.compose.components.reader.navigator.FilterField
 import com.furkancemalcaliskan.alkitab.db.DatabaseProvider
@@ -363,22 +364,15 @@ fun WbwAudioDownloadSheet(
     val deletePair = pendingDelete
     if (deletePair != null) {
         val (chapterNo, label) = deletePair
-        AlertDialog(
+        ConfirmationDialog(
             isOpen = true,
-            onClose = { pendingDelete = null },
+            onDismiss = { pendingDelete = null },
             title = stringResource(R.string.deleteData),
-            actions = listOf(
-                AlertDialogAction(text = stringResource(R.string.strLabelCancel)),
-                AlertDialogAction(
-                    text = stringResource(R.string.strLabelDelete),
-                    style = AlertDialogActionStyle.Danger,
-                    dismissOnClick = false,
-                    onClick = {
-                        viewModel.deleteChapter(chapterNo)
-                        pendingDelete = null
-                    },
-                ),
-            ),
+            confirmLabel = stringResource(R.string.strLabelDelete),
+            onConfirm = {
+                viewModel.deleteChapter(chapterNo)
+            },
+            destructive = true,
         ) {
             Text(label)
         }

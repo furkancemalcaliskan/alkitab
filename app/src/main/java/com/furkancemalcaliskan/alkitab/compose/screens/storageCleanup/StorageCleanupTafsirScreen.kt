@@ -30,9 +30,7 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import com.furkancemalcaliskan.alkitab.R
 import com.furkancemalcaliskan.alkitab.api.models.tafsir.TafsirInfoModel
 import com.furkancemalcaliskan.alkitab.compose.components.common.ErrorMessageCard
-import com.furkancemalcaliskan.alkitab.compose.components.dialogs.AlertDialog
-import com.furkancemalcaliskan.alkitab.compose.components.dialogs.AlertDialogAction
-import com.furkancemalcaliskan.alkitab.compose.components.dialogs.AlertDialogActionStyle
+import com.furkancemalcaliskan.alkitab.compose.components.dialogs.ConfirmationDialog
 import com.furkancemalcaliskan.alkitab.viewModels.TafsirEvent
 import com.furkancemalcaliskan.alkitab.viewModels.TafsirViewModel
 
@@ -130,21 +128,15 @@ fun StorageCleanupTafsirScreen(
     }
 
     val toDelete = pendingDelete
-    AlertDialog(
+    ConfirmationDialog(
         isOpen = toDelete != null,
-        onClose = { pendingDelete = null },
+        onDismiss = { pendingDelete = null },
         title = stringResource(R.string.strTitleDeleteTafsir),
-        actions = listOf(
-            AlertDialogAction(text = stringResource(R.string.strLabelCancel)),
-            AlertDialogAction(
-                text = stringResource(R.string.strLabelDelete),
-                style = AlertDialogActionStyle.Danger,
-                onClick = {
-                    toDelete?.let { viewModel.onEvent(TafsirEvent.DeleteTafsir(it.key)) }
-                    pendingDelete = null
-                },
-            ),
-        ),
+        confirmLabel = stringResource(R.string.strLabelDelete),
+        onConfirm = {
+            toDelete?.let { viewModel.onEvent(TafsirEvent.DeleteTafsir(it.key)) }
+        },
+        destructive = true,
     ) {
         if (toDelete != null) {
             Text(

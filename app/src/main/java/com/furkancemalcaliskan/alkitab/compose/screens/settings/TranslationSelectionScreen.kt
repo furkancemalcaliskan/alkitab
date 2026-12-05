@@ -39,7 +39,6 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
-import com.peacedesign.android.utils.ColorUtils
 import com.furkancemalcaliskan.alkitab.R
 import com.furkancemalcaliskan.alkitab.api.DocPage
 import com.furkancemalcaliskan.alkitab.components.transls.TranslModel
@@ -48,6 +47,7 @@ import com.furkancemalcaliskan.alkitab.compose.components.common.AppBar
 import com.furkancemalcaliskan.alkitab.compose.components.common.ErrorMessageCard
 import com.furkancemalcaliskan.alkitab.compose.components.common.IconButton
 import com.furkancemalcaliskan.alkitab.compose.components.dialogs.SimpleTooltip
+import com.furkancemalcaliskan.alkitab.compose.components.dialogs.ConfirmationDialog
 import com.furkancemalcaliskan.alkitab.compose.components.importing.ContentImportSheet
 import com.furkancemalcaliskan.alkitab.compose.components.importing.TranslationImportDetails
 import com.furkancemalcaliskan.alkitab.compose.components.importing.translationImportFields
@@ -229,9 +229,8 @@ private fun TranslationRow(
     onDelete: () -> Unit,
     onUpdate: () -> Unit,
 ) {
-    val context = LocalContext.current
-    val resources = LocalResources.current
     val bookInfo = translation.bookInfo
+    var confirmDelete by remember(bookInfo.slug) { mutableStateOf(false) }
 
     Row(
         modifier = Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically
@@ -328,19 +327,7 @@ private fun TranslationRow(
             } else {
                 IconButton(
                     onClick = {
-                        MessageUtils.showConfirmationDialog(
-                            context = context,
-                            title = resources.getString(R.string.strTitleTranslDelete),
-                            msg = resources.getString(
-                                R.string.msgDeleteTranslation,
-                                bookInfo.bookName,
-                                bookInfo.authorName
-                            ),
-                            btn = resources.getString(R.string.strLabelDelete),
-                            btnColor = ColorUtils.DANGER,
-                            action = {
-                                onDelete()
-                            })
+                        confirmDelete = true
                     },
                     modifier = Modifier.size(40.dp),
                 ) {
@@ -353,5 +340,16 @@ private fun TranslationRow(
                 }
             }
         }
+    }
+
+    ConfirmationDialog(
+        isOpen = confirmDelete,
+        onDismiss = { confirmDelete = false },
+        title = stringResource(R.string.strTitleTranslDelete),
+        confirmLabel = stringResource(R.string.strLabelDelete),
+        onConfirm = onDelete,
+        destructive = true,
+    ) {
+        Text(stringResource(R.string.msgDeleteTranslation, bookInfo.bookName, bookInfo.authorName))
     }
 }

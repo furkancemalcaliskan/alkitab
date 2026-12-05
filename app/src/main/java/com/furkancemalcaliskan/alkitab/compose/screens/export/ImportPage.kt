@@ -40,9 +40,7 @@ import com.furkancemalcaliskan.alkitab.backup.readImportFileName
 import com.furkancemalcaliskan.alkitab.backup.ExportKeys
 import com.furkancemalcaliskan.alkitab.compose.components.common.AlertCard
 import com.furkancemalcaliskan.alkitab.compose.components.common.AlertType
-import com.furkancemalcaliskan.alkitab.compose.components.dialogs.AlertDialog
-import com.furkancemalcaliskan.alkitab.compose.components.dialogs.AlertDialogAction
-import com.furkancemalcaliskan.alkitab.compose.components.dialogs.AlertDialogActionStyle
+import com.furkancemalcaliskan.alkitab.compose.components.dialogs.ConfirmationDialog
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 
@@ -145,26 +143,19 @@ fun ImportPage() {
     }
 
     if (confirmImport) {
-        AlertDialog(
+        ConfirmationDialog(
             isOpen = true,
-            onClose = { confirmImport = false },
+            onDismiss = { confirmImport = false },
             title = stringResource(R.string.titleConfirmImport),
-            actions = listOf(
-                AlertDialogAction(text = stringResource(R.string.strLabelCancel)),
-                AlertDialogAction(
-                    text = stringResource(R.string.labelImport),
-                    style = AlertDialogActionStyle.Primary,
-                    onClick = {
-                        val uri = importUri
-                        if (uri != null) {
-                            confirmImport = false
-                            scope.launch(Dispatchers.IO) {
-                                importBackup(context, uri, selectedScopes(selectedItems))
-                            }
-                        }
-                    },
-                ),
-            ),
+            confirmLabel = stringResource(R.string.labelImport),
+            onConfirm = {
+                val uri = importUri
+                if (uri != null) {
+                    scope.launch(Dispatchers.IO) {
+                        importBackup(context, uri, selectedScopes(selectedItems))
+                    }
+                }
+            },
         ) {
             if (ExportKeys.SETTINGS in selectedItems) {
                 Text(

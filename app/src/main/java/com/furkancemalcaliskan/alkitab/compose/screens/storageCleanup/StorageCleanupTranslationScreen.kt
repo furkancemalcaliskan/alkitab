@@ -33,9 +33,7 @@ import com.furkancemalcaliskan.alkitab.R
 import com.furkancemalcaliskan.alkitab.components.transls.TranslModel
 import com.furkancemalcaliskan.alkitab.components.transls.TranslationGroupModel
 import com.furkancemalcaliskan.alkitab.compose.components.common.ErrorMessageCard
-import com.furkancemalcaliskan.alkitab.compose.components.dialogs.AlertDialog
-import com.furkancemalcaliskan.alkitab.compose.components.dialogs.AlertDialogAction
-import com.furkancemalcaliskan.alkitab.compose.components.dialogs.AlertDialogActionStyle
+import com.furkancemalcaliskan.alkitab.compose.components.dialogs.ConfirmationDialog
 import com.furkancemalcaliskan.alkitab.db.DatabaseProvider
 import com.furkancemalcaliskan.alkitab.viewModels.TranslationEvent
 import com.furkancemalcaliskan.alkitab.viewModels.TranslationViewModel
@@ -128,23 +126,17 @@ fun StorageCleanupTranslationScreen(
     }
 
     val toDelete = pendingDelete
-    AlertDialog(
+    ConfirmationDialog(
         isOpen = toDelete != null,
-        onClose = { pendingDelete = null },
+        onDismiss = { pendingDelete = null },
         title = stringResource(R.string.strTitleTranslDelete),
-        actions = listOf(
-            AlertDialogAction(text = stringResource(R.string.strLabelCancel)),
-            AlertDialogAction(
-                text = stringResource(R.string.strLabelDelete),
-                style = AlertDialogActionStyle.Danger,
-                onClick = {
-                    toDelete?.let {
-                        viewModel.onEvent(TranslationEvent.DeleteTranslation(it.bookInfo.slug))
-                    }
-                    pendingDelete = null
-                },
-            ),
-        ),
+        confirmLabel = stringResource(R.string.strLabelDelete),
+        onConfirm = {
+            toDelete?.let {
+                viewModel.onEvent(TranslationEvent.DeleteTranslation(it.bookInfo.slug))
+            }
+        },
+        destructive = true,
     ) {
         if (toDelete != null) {
             Text(

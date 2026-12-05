@@ -69,9 +69,7 @@ import com.furkancemalcaliskan.alkitab.compose.components.common.AppBar
 import com.furkancemalcaliskan.alkitab.compose.components.common.BottomSheetMenu
 import com.furkancemalcaliskan.alkitab.compose.components.common.BottomSheetMenuItem
 import com.furkancemalcaliskan.alkitab.compose.components.common.Loader
-import com.furkancemalcaliskan.alkitab.compose.components.dialogs.AlertDialog
-import com.furkancemalcaliskan.alkitab.compose.components.dialogs.AlertDialogAction
-import com.furkancemalcaliskan.alkitab.compose.components.dialogs.AlertDialogActionStyle
+import com.furkancemalcaliskan.alkitab.compose.components.dialogs.ConfirmationDialog
 import com.furkancemalcaliskan.alkitab.compose.components.player.MiniPlayerVisibility
 import com.furkancemalcaliskan.alkitab.compose.components.player.RecitationPlayerSheet
 import com.furkancemalcaliskan.alkitab.compose.components.player.rememberMiniPlayerVisibilityState
@@ -389,30 +387,25 @@ private fun CollectionDetailContent(
         collectionToUpdate = collectionToUpdate
     )
 
-    AlertDialog(
+    ConfirmationDialog(
         isOpen = showDeleteAlert,
-        onClose = { showDeleteAlert = false },
+        onDismiss = { showDeleteAlert = false },
         title = stringResource(R.string.delete_collection),
-        actions = listOf(
-            AlertDialogAction(text = stringResource(R.string.strLabelCancel)),
-            AlertDialogAction(
-                text = stringResource(R.string.strLabelDelete),
-                style = AlertDialogActionStyle.Danger,
-                onClick = {
-                    scope.launch {
-                        vm.deleteCollection(collectionId)
+        confirmLabel = stringResource(R.string.strLabelDelete),
+        onConfirm = {
+            scope.launch {
+                vm.deleteCollection(collectionId)
 
-                        MessageUtils.showRemovableToast(
-                            context,
-                            R.string.msg_collection_deleted,
-                            Toast.LENGTH_SHORT,
-                        )
+                MessageUtils.showRemovableToast(
+                    context,
+                    R.string.msg_collection_deleted,
+                    Toast.LENGTH_SHORT,
+                )
 
-                        onBackPressedDispatcher?.onBackPressed()
-                    }
-                },
-            ),
-        ),
+                onBackPressedDispatcher?.onBackPressed()
+            }
+        },
+        destructive = true,
     ) {
         Text(
             text = stringResource(
@@ -661,18 +654,13 @@ private fun CollectionVerseActionBar(
     }
 
 
-    AlertDialog(
+    ConfirmationDialog(
         isOpen = showDeleteAlert,
-        onClose = { showDeleteAlert = false },
+        onDismiss = { showDeleteAlert = false },
         title = stringResource(R.string.remove_from_collection),
-        actions = listOf(
-            AlertDialogAction(text = stringResource(R.string.strLabelCancel)),
-            AlertDialogAction(
-                text = stringResource(R.string.strLabelRemove),
-                style = AlertDialogActionStyle.Danger,
-                onClick = onRemove,
-            ),
-        ),
+        confirmLabel = stringResource(R.string.strLabelRemove),
+        onConfirm = onRemove,
+        destructive = true,
     ) {
         Text(
             text = stringResource(

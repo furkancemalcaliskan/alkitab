@@ -72,6 +72,7 @@ import com.furkancemalcaliskan.alkitab.compose.components.common.AppBar
 import com.furkancemalcaliskan.alkitab.compose.components.common.ErrorMessageCard
 import com.furkancemalcaliskan.alkitab.compose.components.common.IconButton
 import com.furkancemalcaliskan.alkitab.compose.components.dialogs.SimpleTooltip
+import com.furkancemalcaliskan.alkitab.compose.components.dialogs.ConfirmationDialog
 import com.furkancemalcaliskan.alkitab.compose.components.importing.ContentImportSheet
 import com.furkancemalcaliskan.alkitab.compose.components.importing.TafsirImportDetails
 import com.furkancemalcaliskan.alkitab.compose.components.importing.tafsirImportFields
@@ -82,7 +83,6 @@ import com.furkancemalcaliskan.alkitab.utils.reader.tafsir.CustomTafsirImporter
 import com.furkancemalcaliskan.alkitab.utils.reader.translation.toTranslationManifest
 import com.furkancemalcaliskan.alkitab.utils.reader.translation.translationSlug
 import com.furkancemalcaliskan.alkitab.utils.managers.ResourceDownloadStatus
-import com.furkancemalcaliskan.alkitab.utils.univ.MessageUtils
 import com.furkancemalcaliskan.alkitab.viewModels.TafsirEvent
 import com.furkancemalcaliskan.alkitab.viewModels.TafsirUiState
 import com.furkancemalcaliskan.alkitab.viewModels.TafsirViewModel
@@ -319,6 +319,7 @@ private fun TafsirPickerRow(
     val context = LocalContext.current
     val appLocale = LocalAppLocale.current
     val key = tafsir.key
+    var confirmDelete by remember(key) { mutableStateOf(false) }
     val isDownloaded = key in uiState.downloadedTafsirKeys
     val isSelected = isDownloaded && key == uiState.selectedTafsirKey
     val canDownload = !uiState.isDownloading
@@ -506,19 +507,7 @@ private fun TafsirPickerRow(
                     if (isDownloaded) {
                         IconButton(
                             onClick = {
-                                MessageUtils.showConfirmationDialog(
-                                    context = context,
-                                    title = context.getString(R.string.strTitleDeleteTafsir),
-                                    msg = context.getString(
-                                        R.string.strMsgDeleteTafsir,
-                                        tafsir.name
-                                    ),
-                                    btn = context.getString(R.string.strLabelDelete),
-                                    btnColor = ColorUtils.DANGER,
-                                    action = {
-                                        onEvent(TafsirEvent.DeleteTafsir(key))
-                                    }
-                                )
+                                confirmDelete = true
                             },
                             modifier = Modifier.size(40.dp)
                         ) {
@@ -547,5 +536,16 @@ private fun TafsirPickerRow(
                 }
             }
         }
+    }
+
+    ConfirmationDialog(
+        isOpen = confirmDelete,
+        onDismiss = { confirmDelete = false },
+        title = stringResource(R.string.strTitleDeleteTafsir),
+        confirmLabel = stringResource(R.string.strLabelDelete),
+        onConfirm = { onEvent(TafsirEvent.DeleteTafsir(key)) },
+        destructive = true,
+    ) {
+        Text(stringResource(R.string.strMsgDeleteTafsir, tafsir.name))
     }
 }
