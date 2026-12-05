@@ -14,6 +14,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.DialogProperties
 
 enum class AlertDialogActionStyle {
@@ -53,6 +54,8 @@ fun AlertDialog(
 
     MaterialAlertDialog(
         onDismissRequest = onClose,
+        containerColor = MaterialTheme.colorScheme.surface,
+        tonalElevation = 0.dp,
         title = { Text(title) },
         text = content?.let { body ->
             {
