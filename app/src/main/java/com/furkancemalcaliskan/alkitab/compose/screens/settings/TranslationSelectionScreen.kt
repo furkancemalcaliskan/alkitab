@@ -1,5 +1,8 @@
 package com.furkancemalcaliskan.alkitab.compose.screens.settings
 
+import com.furkancemalcaliskan.alkitab.utils.reader.TranslUtils.TRANSL_MAX_SELECTION_LIMIT
+import com.furkancemalcaliskan.alkitab.compose.components.dialogs.AlertDialog
+import com.furkancemalcaliskan.alkitab.compose.components.dialogs.AlertDialogAction
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Box
@@ -31,8 +34,6 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
@@ -56,7 +57,6 @@ import com.furkancemalcaliskan.alkitab.utils.reader.importing.ImportFieldId
 import com.furkancemalcaliskan.alkitab.utils.reader.translation.CustomTranslationImporter
 import com.furkancemalcaliskan.alkitab.utils.reader.translation.toTranslationManifest
 import com.furkancemalcaliskan.alkitab.utils.reader.translation.translationSlug
-import com.furkancemalcaliskan.alkitab.utils.univ.MessageUtils
 import com.furkancemalcaliskan.alkitab.viewModels.TranslationEvent
 import com.furkancemalcaliskan.alkitab.viewModels.TranslationViewModel
 
@@ -142,21 +142,35 @@ internal fun TranslationPickerContent(
 ) {
     val selection by selectionVm.uiState.collectAsState()
     val download by downloadVm.uiState.collectAsState()
-    val context = LocalContext.current
-    val resources = LocalResources.current
     val expansion = remember { mutableStateMapOf<String, Boolean>() }
 
-    LaunchedEffect(downloadVm, context, resources) {
+    var pendingMessage by remember { mutableStateOf<TranslationDownloadUiEvent.ShowMessage?>(null) }
+    LaunchedEffect(downloadVm) {
         downloadVm.events.collect { event ->
             when (event) {
-                is TranslationDownloadUiEvent.ShowMessage -> MessageUtils.popMessage(
-                    context,
-                    title = event.title,
-                    msg = event.message,
-                    resources.getString(R.string.strLabelClose),
-                    null,
-                )
+                is TranslationDownloadUiEvent.ShowMessage -> pendingMessage = event
             }
+        }
+    }
+
+    pendingMessage?.let { message ->
+        AlertDialog(
+            isOpen = true,
+            onClose = { pendingMessage = null },
+            title = message.title,
+            actions = listOf(AlertDialogAction(stringResource(R.string.strLabelClose))),
+            content = message.message?.let { { Text(it) } },
+        )
+    }
+
+    if (selection.showSelectionLimit) {
+        AlertDialog(
+            isOpen = true,
+            onClose = { selectionVm.onEvent(TranslationEvent.DismissSelectionLimit) },
+            title = stringResource(R.string.strTitleInfo),
+            actions = listOf(AlertDialogAction(stringResource(R.string.strLabelGotIt))),
+        ) {
+            Text(stringResource(R.string.strMsgTranslSelectionLimit, TRANSL_MAX_SELECTION_LIMIT))
         }
     }
 

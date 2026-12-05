@@ -1,5 +1,13 @@
 package com.furkancemalcaliskan.alkitab.activities
 
+import androidx.compose.ui.window.DialogProperties
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.material3.Surface
+import androidx.compose.material3.Text
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
+import com.furkancemalcaliskan.alkitab.compose.components.dialogs.AlertDialog
+import com.furkancemalcaliskan.alkitab.compose.components.dialogs.AlertDialogAction
 import android.content.Intent
 import android.graphics.drawable.ColorDrawable
 import android.graphics.drawable.LayerDrawable
@@ -18,17 +26,39 @@ import com.furkancemalcaliskan.alkitab.compose.screens.main.MainScreen
 import com.furkancemalcaliskan.alkitab.compose.theme.AlKitabTheme
 import com.furkancemalcaliskan.alkitab.compose.utils.ThemeUtils
 import com.furkancemalcaliskan.alkitab.compose.utils.preferences.DataStoreManager
-import com.furkancemalcaliskan.alkitab.utils.app.AppActions.checkForCrashLogs
+import com.furkancemalcaliskan.alkitab.utils.app.AppActions.CrashLogDialog
 import com.furkancemalcaliskan.alkitab.utils.app.AppActions.scheduleActions
 import com.furkancemalcaliskan.alkitab.utils.app.UpdateManager
 import com.furkancemalcaliskan.alkitab.utils.sharedPrefs.SPAppActions
 import kotlinx.coroutines.launch
 
 class MainActivity : BaseActivity() {
-    private var mUpdateManager: UpdateManager? = null
-
     override fun initCreate(savedInstanceState: Bundle?) {
-        if (UpdateManager.getInstance(this).check4CriticalUpdate()) {
+        val updateManager = UpdateManager.getInstance(this)
+        if (updateManager.getBannerDecision().showCriticalDialog) {
+            setContent {
+                AlKitabTheme {
+                    Surface(modifier = Modifier.fillMaxSize()) {}
+                    AlertDialog(
+                        isOpen = true,
+                        onClose = {},
+                        title = stringResource(R.string.strLabelUpdate),
+                        properties = DialogProperties(
+                            dismissOnBackPress = false,
+                            dismissOnClickOutside = false,
+                        ),
+                        actions = listOf(
+                            AlertDialogAction(
+                                text = stringResource(R.string.strLabelUpdate),
+                                dismissOnClick = false,
+                                onClick = updateManager::openPlayStore,
+                            )
+                        ),
+                    ) {
+                        Text(stringResource(R.string.strMsgUpdateAvailable2Continue))
+                    }
+                }
+            }
             return
         }
 
@@ -93,13 +123,13 @@ class MainActivity : BaseActivity() {
         setContent {
             AlKitabTheme {
                 MainScreen()
+                CrashLogDialog(this@MainActivity)
             }
         }
     }
 
     private fun initActions() {
         scheduleActions(this)
-        checkForCrashLogs(this)
     }
 
 

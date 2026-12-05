@@ -46,9 +46,6 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.furkancemalcaliskan.alkitab.R
 import com.furkancemalcaliskan.alkitab.compose.components.common.IconButton
-import com.furkancemalcaliskan.alkitab.compose.components.dialogs.AlertDialog
-import com.furkancemalcaliskan.alkitab.compose.components.dialogs.AlertDialogAction
-import com.furkancemalcaliskan.alkitab.compose.components.dialogs.AlertDialogActionStyle
 import com.furkancemalcaliskan.alkitab.compose.components.dialogs.ConfirmationDialog
 import com.furkancemalcaliskan.alkitab.compose.components.dialogs.BottomSheet
 import com.furkancemalcaliskan.alkitab.compose.components.reader.navigator.FilterField
@@ -340,22 +337,12 @@ fun WbwAudioDownloadSheet(
     }
 
     if (confirmBulkOpen) {
-        AlertDialog(
+        ConfirmationDialog(
             isOpen = true,
-            onClose = { confirmBulkOpen = false },
+            onDismiss = { confirmBulkOpen = false },
             title = stringResource(R.string.wbwAudioDownloadAll),
-            actions = listOf(
-                AlertDialogAction(text = stringResource(R.string.strLabelCancel)),
-                AlertDialogAction(
-                    text = stringResource(R.string.labelDownload),
-                    style = AlertDialogActionStyle.Primary,
-                    dismissOnClick = false,
-                    onClick = {
-                        viewModel.startBulkDownload(WbwAudioRepository.AUDIO_ID)
-                        confirmBulkOpen = false
-                    },
-                ),
-            ),
+            confirmLabel = stringResource(R.string.labelDownload),
+            onConfirm = { viewModel.startBulkDownload(WbwAudioRepository.AUDIO_ID) },
         ) {
             Text(stringResource(R.string.wbwAudioDownloadAllConfirm))
         }

@@ -27,7 +27,6 @@ fun WaitingDialog(
         properties = DialogProperties(
             dismissOnBackPress = false,
             dismissOnClickOutside = false,
-            usePlatformDefaultWidth = false
         ),
     ) {
         Row(

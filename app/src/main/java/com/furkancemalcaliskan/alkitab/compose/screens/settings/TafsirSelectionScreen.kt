@@ -52,7 +52,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.rotate
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
@@ -62,8 +61,6 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
-import com.peacedesign.android.utils.ColorUtils
-import com.peacedesign.android.widget.dialog.base.PeaceDialog
 import com.furkancemalcaliskan.alkitab.R
 import com.furkancemalcaliskan.alkitab.api.DocPage
 import com.furkancemalcaliskan.alkitab.api.models.tafsir.TafsirInfoModel
@@ -316,10 +313,10 @@ private fun TafsirPickerRow(
     uiState: TafsirUiState,
     onEvent: (TafsirEvent) -> Unit,
 ) {
-    val context = LocalContext.current
     val appLocale = LocalAppLocale.current
     val key = tafsir.key
     var confirmDelete by remember(key) { mutableStateOf(false) }
+    var confirmCancelDownload by remember(key) { mutableStateOf(false) }
     val isDownloaded = key in uiState.downloadedTafsirKeys
     val isSelected = isDownloaded && key == uiState.selectedTafsirKey
     val canDownload = !uiState.isDownloading
@@ -462,19 +459,7 @@ private fun TafsirPickerRow(
                         )
 
                         IconButton(
-                            onClick = {
-                                PeaceDialog.newBuilder(context)
-                                    .setTitle(R.string.titleCancelDownload)
-                                    .setMessage("")
-                                    .setPositiveButton(
-                                        R.string.yesCancelDownload,
-                                        ColorUtils.DANGER
-                                    ) { _, _ ->
-                                        onEvent(TafsirEvent.CancelDownload(key))
-                                    }
-                                    .setNegativeButton(R.string.noContinueDownload, null)
-                                    .show()
-                            },
+                            onClick = { confirmCancelDownload = true },
                             modifier = Modifier.size(40.dp)
                         ) {
                             Icon(
@@ -537,6 +522,16 @@ private fun TafsirPickerRow(
             }
         }
     }
+
+    ConfirmationDialog(
+        isOpen = confirmCancelDownload,
+        onDismiss = { confirmCancelDownload = false },
+        title = stringResource(R.string.titleCancelDownload),
+        confirmLabel = stringResource(R.string.yesCancelDownload),
+        onConfirm = { onEvent(TafsirEvent.CancelDownload(key)) },
+        destructive = true,
+        dismissLabel = stringResource(R.string.noContinueDownload),
+    )
 
     ConfirmationDialog(
         isOpen = confirmDelete,

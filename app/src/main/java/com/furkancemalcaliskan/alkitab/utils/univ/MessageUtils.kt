@@ -2,10 +2,7 @@ package com.furkancemalcaliskan.alkitab.utils.univ
 
 import android.content.Context
 import android.os.Build
-import android.view.View
 import android.widget.Toast
-import com.peacedesign.android.widget.dialog.base.PeaceDialog
-import com.peacedesign.android.widget.dialog.base.PeaceDialog.DialogGravity
 import com.furkancemalcaliskan.alkitab.R
 import java.lang.ref.WeakReference
 
@@ -26,73 +23,6 @@ object MessageUtils {
 
     fun popNoInternetToast(ctx: Context) {
         showRemovableToast(ctx, R.string.strMsgNoInternetLong, Toast.LENGTH_LONG)
-    }
-
-    fun popNoInternetMessage(ctx: Context, cancelable: Boolean, runOnDismiss: Runnable? = null) {
-        PeaceDialog.newBuilder(ctx).apply {
-            setTitle(R.string.strTitleNoInternet)
-            setMessage(R.string.strMsgNoInternetLong)
-            setNeutralButton(R.string.strLabelClose, null)
-            if (runOnDismiss != null) {
-                setOnDismissListener { runOnDismiss.run() }
-            }
-            setCancelable(cancelable)
-            setFocusOnNeutral(true)
-            show()
-        }
-    }
-
-    @JvmStatic
-    fun popMessage(context: Context, title: String, msg: String?, btn: String, action: Runnable?) {
-        val builder = PeaceDialog.newBuilder(context)
-        builder.setTitle(title)
-        if (msg != null) builder.setMessage(msg)
-        builder.setNeutralButton(btn) { _, _ -> action?.run() }
-        builder.setFocusOnNeutral(true)
-        builder.show()
-    }
-
-    @JvmStatic
-    @JvmOverloads
-    fun showConfirmationDialog(
-        context: Context,
-        title: Int,
-        msg: Int? = null,
-        btn: Int,
-        btnColor: Int? = null,
-        @DialogGravity gravity: Int = PeaceDialog.GRAVITY_CENTER,
-        action: Runnable?
-    ) {
-        showConfirmationDialog(
-            context,
-            context.getString(title),
-            msg?.let { context.getString(it) },
-            context.getString(btn),
-            btnColor,
-            gravity,
-            action
-        )
-    }
-
-    @JvmStatic
-    fun showConfirmationDialog(
-        context: Context,
-        title: CharSequence,
-        msg: CharSequence? = null,
-        btn: String,
-        btnColor: Int? = null,
-        @DialogGravity gravity: Int = PeaceDialog.GRAVITY_CENTER,
-        action: Runnable?
-    ) {
-        PeaceDialog.newBuilder(context).apply {
-            setTitle(title)
-            setTitleTextAlignment(View.TEXT_ALIGNMENT_CENTER)
-            setMessage(msg ?: "\n")
-            setMessageTextAlignment(View.TEXT_ALIGNMENT_CENTER)
-            setDialogGravity(gravity)
-            setNeutralButton(R.string.strLabelCancel, null)
-            setNegativeButton(btn, btnColor ?: 0) { _, _ -> action?.run() }
-        }.show()
     }
 
     fun showClipboardMessage(context: Context, text: String) {
