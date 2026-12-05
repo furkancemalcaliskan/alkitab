@@ -39,6 +39,7 @@ import com.furkancemalcaliskan.alkitab.compose.utils.ThemeUtils
 import com.furkancemalcaliskan.alkitab.compose.utils.preferences.ReaderPreferences
 import com.furkancemalcaliskan.alkitab.db.DatabaseProvider
 import com.furkancemalcaliskan.alkitab.db.entities.quran.AyahWordEntity
+import com.furkancemalcaliskan.alkitab.compose.theme.readerTextFontFamily
 import com.furkancemalcaliskan.alkitab.utils.reader.FontResolver
 import com.furkancemalcaliskan.alkitab.utils.reader.QuranTextStyleParams
 import com.furkancemalcaliskan.alkitab.utils.reader.ReaderTextSizeUtils
@@ -303,6 +304,7 @@ private fun TranslationTextPreview(textSizeMult: Float) {
 
     Text(
         stringResource(R.string.strPreviewTextTransl),
+        fontFamily = readerTextFontFamily,
         fontSize = fontSize,
         lineHeight = fontSize * 1.5,
     )
