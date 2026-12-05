@@ -90,6 +90,9 @@
             </intent-filter>
         </activity>
         <activity
+                android:name="com.furkancemalcaliskan.alkitab.activities.ActivityTafsirForReader"
+                android:exported="false" />
+        <activity
                 android:name="com.furkancemalcaliskan.alkitab.activities.ActivitySettings"
                 android:launchMode="singleTask" />
 

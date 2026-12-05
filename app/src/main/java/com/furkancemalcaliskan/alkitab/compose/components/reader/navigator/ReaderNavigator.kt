@@ -20,7 +20,6 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.furkancemalcaliskan.alkitab.R
 import com.furkancemalcaliskan.alkitab.components.reader.ChapterVersePair
-import com.furkancemalcaliskan.alkitab.compose.components.reader.ReaderLayoutItem
 import com.furkancemalcaliskan.alkitab.compose.components.reader.ReaderMode
 import com.furkancemalcaliskan.alkitab.utils.reader.ReaderIntentData
 import com.furkancemalcaliskan.alkitab.utils.reader.ReaderLaunchParams
@@ -72,33 +71,7 @@ fun ReaderNavigator(
 
     fun navigateVerse(chapterNo: Int, verseNo: Int) {
         scope.launch {
-            when (readerMode) {
-                ReaderMode.Reading, ReaderMode.Translation -> {
-                    readerVm.requestVerseNavigation(chapterNo, verseNo)
-                }
-
-                else -> {
-                    val isInCurrentView = readerVm.verseByVersePrepared.value.items.any { item ->
-                        item is ReaderLayoutItem.VerseUI &&
-                                item.verse.chapterNo == chapterNo &&
-                                item.verse.verseNo == verseNo
-                    }
-
-                    if (isInCurrentView) {
-                        readerVm.requestVerseNavigation(chapterNo, verseNo)
-                    } else {
-                        readerVm.initReader(
-                            ReaderLaunchParams(
-                                ReaderIntentData.FullChapter(
-                                    chapterNo,
-                                    ChapterVersePair(chapterNo, verseNo)
-                                )
-                            )
-                        )
-                    }
-                }
-            }
-
+            readerVm.navigateToVerse(ChapterVersePair(chapterNo, verseNo))
             onClose()
         }
     }

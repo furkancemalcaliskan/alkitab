@@ -720,6 +720,19 @@ class ReaderViewModel(application: Application) : ReaderProviderViewModel(applic
         }
     }
 
+    suspend fun navigateToVerse(verse: ChapterVersePair) {
+        val mode = readerMode.value
+        val canScrollInPlace = mode == ReaderMode.Reading || mode == ReaderMode.Translation ||
+            verseByVersePrepared.value.items.any { item ->
+                item is ReaderLayoutItem.VerseUI && verse.doesEqual(item.verse)
+            }
+        if (canScrollInPlace) {
+            requestVerseNavigation(verse.chapterNo, verse.verseNo)
+        } else {
+            initReader(ReaderLaunchParams(ReaderIntentData.FullChapter(verse.chapterNo, verse)))
+        }
+    }
+
     fun requestVerseNavigation(
         chapterNo: Int,
         verseNo: Int,

@@ -1,6 +1,9 @@
 package com.furkancemalcaliskan.alkitab.compose.screens.reader
 
+import android.app.Activity
 import androidx.activity.compose.BackHandler
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
@@ -49,6 +52,7 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
@@ -71,6 +75,8 @@ import androidx.lifecycle.repeatOnLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.window.core.layout.WindowSizeClass
 import com.furkancemalcaliskan.alkitab.R
+import com.furkancemalcaliskan.alkitab.activities.ActivityTafsirForReader
+import com.furkancemalcaliskan.alkitab.components.reader.ChapterVersePair
 import com.furkancemalcaliskan.alkitab.compose.components.dialogs.SimpleTooltip
 import com.furkancemalcaliskan.alkitab.compose.components.dialogs.SimpleTooltipPosition
 import com.furkancemalcaliskan.alkitab.compose.components.player.MINI_PLAYER_HEIGHT
@@ -94,7 +100,10 @@ import com.furkancemalcaliskan.alkitab.utils.reader.ComposeUiConfig
 import com.furkancemalcaliskan.alkitab.utils.reader.LocalVerseActions
 import com.furkancemalcaliskan.alkitab.utils.reader.QuranScriptUtils
 import com.furkancemalcaliskan.alkitab.utils.reader.ReaderLaunchParams
+import com.furkancemalcaliskan.alkitab.utils.reader.factory.ReaderFactory
+import com.furkancemalcaliskan.alkitab.utils.univ.Keys
 import com.furkancemalcaliskan.alkitab.viewModels.ReaderViewModel
+import kotlinx.coroutines.flow.filterNotNull
 import kotlinx.coroutines.launch
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -149,12 +158,35 @@ fun ReaderScreen(
         isFullscreen = false
     }
 
+    var tafsirReturnVerse by rememberSaveable { mutableStateOf<ChapterVersePair?>(null) }
+    val tafsirLauncher = rememberLauncherForActivityResult(
+        ActivityResultContracts.StartActivityForResult(),
+    ) { result ->
+        val data = result.data
+        if (result.resultCode == Activity.RESULT_OK && data != null) {
+            val chapterNo = data.getIntExtra(Keys.READER_KEY_CHAPTER_NO, -1)
+            val verseNo = data.getIntExtra(Keys.READER_KEY_VERSE_NO, -1)
+            tafsirReturnVerse = ChapterVersePair(chapterNo, verseNo).takeIf { it.isValid }
+        }
+    }
+
     LaunchedEffect(launchRequestKey) {
         isSyncing = false
         readerVm.initReaderIfNeeded(params)
+        snapshotFlow { tafsirReturnVerse }.filterNotNull().collect { verse ->
+            readerVm.navigateToVerse(verse)
+            if (tafsirReturnVerse == verse) tafsirReturnVerse = null
+        }
     }
 
-    ReaderProvider {
+    ReaderProvider(
+        onOpenTafsir = { chapterNo, verseNo ->
+            tafsirLauncher.launch(
+                ReaderFactory.prepareTafsirIntent(chapterNo, verseNo)
+                    .setClass(context, ActivityTafsirForReader::class.java)
+            )
+        },
+    ) {
         val verseActions = LocalVerseActions.current
 
         LaunchedEffect(lifecycleOwner, colors, type, density) {
