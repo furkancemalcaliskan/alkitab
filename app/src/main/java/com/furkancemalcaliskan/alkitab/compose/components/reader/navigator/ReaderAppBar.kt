@@ -531,9 +531,7 @@ private fun StickyHeaderModeMushaf(
 
             if (hizbNos.isNotEmpty()) {
                 if (isNotEmpty()) append(" \u2022 ")
-                append(resources.getString(R.string.strTitleReaderHizb))
-                append(" ")
-                append(hizbNos.joinToString(" / "))
+                append(hizbNos.joinToString(" / ") { resources.getString(R.string.labelHizbNo, it) })
             }
         }
     }
@@ -787,9 +785,7 @@ fun FullscreenReaderHeader(
 
             if (hizbNos.isNotEmpty()) {
                 if (isNotEmpty()) append(" • ")
-                append(resources.getString(R.string.strTitleReaderHizb))
-                append(" ")
-                append(hizbNos.joinToString(" / "))
+                append(hizbNos.joinToString(" / ") { resources.getString(R.string.labelHizbNo, it) })
             }
         }
     }

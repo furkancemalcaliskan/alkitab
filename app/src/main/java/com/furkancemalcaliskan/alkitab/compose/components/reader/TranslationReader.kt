@@ -86,7 +86,6 @@ import com.furkancemalcaliskan.alkitab.components.reader.ChapterVersePair
 import com.furkancemalcaliskan.alkitab.compose.theme.tightTextStyle
 import com.furkancemalcaliskan.alkitab.compose.components.ChapterIcon
 import com.furkancemalcaliskan.alkitab.compose.theme.alpha
-import com.furkancemalcaliskan.alkitab.compose.utils.LocalAppLocale
 import com.furkancemalcaliskan.alkitab.compose.utils.formattedStringResource
 import com.furkancemalcaliskan.alkitab.compose.utils.preferences.ReaderPreferences
 import com.furkancemalcaliskan.alkitab.db.relations.SurahWithLocalizations
@@ -709,7 +708,6 @@ internal fun TranslationBookPageHeader(
     juzNo: Int,
     hizbNos: List<Int>,
 ) {
-    val appLocale = LocalAppLocale.current
     val typography = MaterialTheme.typography
     val scheme = colorScheme
     val juzLabel =
@@ -719,15 +717,8 @@ internal fun TranslationBookPageHeader(
             .filter { it > 0 }
             .distinct()
             .sorted()
-            .let { hizbs ->
-                when (hizbs.size) {
-                    0 -> ""
-                    else -> "${stringResource(R.string.strTitleReaderHizb)} ${
-                        hizbs.map { String.format(appLocale.platformLocale, "%d", it) }
-                            .joinToString(" / ")
-                    }"
-                }
-            }
+            .map { formattedStringResource(R.string.labelHizbNo, it) }
+            .joinToString(" / ")
     val rightLabel = listOf(juzLabel, hizbLabel).filter { it.isNotBlank() }.joinToString(", ")
 
     Surface(

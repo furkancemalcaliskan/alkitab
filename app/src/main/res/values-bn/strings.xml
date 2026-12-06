@@ -262,7 +262,7 @@
     <string name="endOfRubNo">আপনি %d নং রুবের শেষে এসেছেন</string>
     <string name="endOfManzilNo">আপনি %d নং মঞ্জিলের শেষে এসেছেন</string>
     <string name="strTitleReaderHizb">হিযবগুলো দেখুন</string>
-    <string name="labelHizbNo">%d নং হিযবে যান</string>
+    <string name="labelHizbNo">%d নং হিযব</string>
     <string name="tafsirForVerse">%1$d:%2$d আয়াতের তাফসির দেখুন</string>
     <string name="textSizes">লেখার আকার পরিবর্তন করুন</string>
     <string name="sajda">সিজদাহর আয়াতগুলো দেখুন</string>
