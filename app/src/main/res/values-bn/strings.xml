@@ -1,5 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <string name="verse_pins">পিন</string>
+    <string name="new_verse_pin">নতুন পিন</string>
+    <string name="add_verse_bookmark">বুকমার্ক যোগ করুন</string>
+    <string name="verse_pin_title">পিনের শিরোনাম</string>
+    <string name="no_verse_pins">এখানে দেখতে পাঠক থেকে একটি আয়াত পিন করুন।</string>
     <string name="strLabelSurah" formatted="false">সূরা %s দেখুন</string>
     <string name="strLabelGotIt">বুঝেছি</string>
     <string name="strLabelEdit">এডিট করুন</string>
@@ -95,7 +100,6 @@
     <string name="strTitleInfo">তথ্য!</string>
     <string name="strMsgSearchNoResultsFoundAbsolute">কিছু পাওয়া যায়নি। দয়া করে সার্চ ফিল্টারগুলো দেখুন।</string>
     <string name="library">লাইব্রেরি</string>
-    <string name="strTitleVOTD">আজকের আয়াত</string>
     <string name="strTitleFailed">ব্যর্থ হয়েছে</string>
     <string name="strTitleSuccess">সফল হয়েছে</string>
     <string name="strTitleChapInfoChapterNo">সূরার নম্বর</string>
@@ -107,7 +111,6 @@
     <string name="strTitleReaderSettings">আপনার পড়ার সেটিংস</string>
     <string name="strTitleAppLanguage">অ্যাপের ভাষা</string>
     <string name="strTitleTheme">অ্যাপের রঙ</string>
-    <string name="strTitleNoInternet">ইন্টারনেট সংযোগ নেই</string>
     <string name="strLabelPlay">তিলাওয়াত শ্রবণ করুন</string>
     <string name="strLabelPause">থামান</string>
     <string name="strLabelShare">শেয়ার করুন</string>
@@ -119,7 +122,6 @@
     <string name="strLabelVerseRange">কত থেকে কত আয়াত</string>
     <string name="strLabelWhatsappStyling">হোয়াটসঅ্যাপের মতো সাজানো</string>
     <string name="strLabelIncludeArabic">আরবিসহ দেখান</string>
-    <string name="strLabelLater">পরে</string>
     <string name="strHintSearch">অনুসন্ধান করুন</string>
     <string name="strHintSearchQuran">একটি শব্দ লিখুন যেমন, \"জীবন\"</string>
     <string name="strHintSearchChapter">সূরা খুঁজুন</string>
@@ -139,7 +141,6 @@
     <string name="strDescVerseNoWithChapter" formatted="false">সূরা %1$s, আয়াত নম্বর %2$d।</string>
     <string name="strMsgSomethingWrong">কিছু একটা সমস্যা হয়েছে!</string>
     <string name="strMsgTryLater">অনুগ্রহ করে একটু পরে আবার চেষ্টা করুন।</string>
-    <string name="strMsgUpdateAvailable4Dialog">নতুন আপডেট এসেছে!\nঅ্যাপটা আপডেট করে নিন।</string>
     <string name="strMsgUpdateAvailable2Continue">আপডেট করা জরুরি!\nচালিয়ে যেতে অ্যাপটা আপডেট করে নিন।</string>
     <string name="strMsgReadShowupHere">আপনি যা পড়েছেন, তা এখানে দেখা যাবে।</string>
     <string name="inPlaces">%s-এর মধ্যে</string>
@@ -261,7 +262,7 @@
     <string name="endOfRubNo">আপনি %d নং রুবের শেষে এসেছেন</string>
     <string name="endOfManzilNo">আপনি %d নং মঞ্জিলের শেষে এসেছেন</string>
     <string name="strTitleReaderHizb">হিযবগুলো দেখুন</string>
-    <string name="labelHizbNo">%d নং হিযবে যান</string>
+    <string name="labelHizbNo">%d নং হিযব</string>
     <string name="tafsirForVerse">%1$d:%2$d আয়াতের তাফসির দেখুন</string>
     <string name="textSizes">লেখার আকার পরিবর্তন করুন</string>
     <string name="sajda">সিজদাহর আয়াতগুলো দেখুন</string>
@@ -325,12 +326,21 @@
     <string name="theme_mono">একরঙা</string>
     <string name="theme_amoled">অ্যামোলেড</string>
     <string name="theme_colors">পছন্দের রঙ বেছে নিন</string>
+    <string name="reader_theme">পাঠকের থিম</string>
+    <string name="reader_palette_default">ডিফল্ট থিম</string>
+    <string name="reader_palette_soft_light">কোমল আলো</string>
+    <string name="reader_palette_pure_light">বিশুদ্ধ সাদা</string>
+    <string name="reader_palette_sepia">সেপিয়া</string>
+    <string name="reader_palette_sage_green">সেজ সবুজ</string>
+    <string name="reader_palette_dark">গাঢ়</string>
+    <string name="reader_palette_galaxy">ছায়াপথ</string>
+    <string name="reader_palette_sunset">সূর্যাস্ত</string>
+    <string name="reader_palette_amber_night">অ্যাম্বার রাত</string>
+    <string name="reader_palette_reverse_sepia">বিপরীত সেপিয়া</string>
+    <string name="reader_palette_amoled_black">AMOLED কালো</string>
     <string name="theme_mode">স্ক্রিনের আবহ বদলান</string>
     <string name="dynamic_color">স্বয়ংক্রিয় রঙ পরিবর্তন</string>
     <string name="dynamic_color_description">ফোনের সিস্টেম কালার অনুযায়ী অ্যাপের রঙ বদলে নিন</string>
-    <string name="textSizeVerseByVerseOnly">এই সেটিংসটি মুসহাফ মোডে কার্যকর হবে না।</string>
-    <string name="translationHelp">আপনার কাঙ্ক্ষিত ভাষাটি খুঁজে পাচ্ছেন না? অনুবাদ করতে বা মান উন্নত করতে সাহায্য করুন এবং এটি আরও বেশি মানুষের কাছে পৌঁছে দিন!</string>
-    <string name="learnMore">আরও জানুন</string>
     <string name="wordByWord">শব্দে শব্দে (অর্থসহ) পড়ার ব্যবস্থা</string>
     <string name="selectWbwLanguage">ভাষা নির্বাচন করুন</string>
     <string name="wbwShowTranslation">অনুবাদ প্রদর্শন করুন</string>

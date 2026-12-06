@@ -1,5 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <string name="verse_pins">Ayat yang disematkan</string>
+    <string name="new_verse_pin">Sematan baru</string>
+    <string name="add_verse_bookmark">Tambahkan penanda</string>
+    <string name="verse_pin_title">Judul sematan</string>
+    <string name="no_verse_pins">Sematkan ayat di pembaca untuk menampilkannya di sini.</string>
     <string name="strLabelThemeLight">Terang</string>
     <string name="strLabelNext">Berikutnya</string>
     <string name="strLabelGotIt">Mengerti</string>
@@ -64,7 +69,6 @@
     <string name="strLabelVerseNoWithColon" formatted="false">Ayat : %d</string>
     <string name="strTitleFootnotes">Catatan Kaki</string>
     <string name="strTitleTranslDelete">Hapus terjemahan\?</string>
-    <string name="strTitleVOTD">Ayat Hari Ini</string>
     <string name="strTitleFailed">Gagal</string>
     <string name="strTitleSuccess">Berhasil</string>
     <string name="verses">Ayat</string>
@@ -73,7 +77,6 @@
     <string name="strTitleReaderSettings">Pengaturan Pembaca</string>
     <string name="strTitleAppLanguage">Bahasa</string>
     <string name="strTitleTheme">Tema</string>
-    <string name="strTitleNoInternet">Tidak ada internet</string>
     <string name="strLabelPlay">Putar</string>
     <string name="strLabelShare">Bagikan</string>
     <string name="strLabelReport">Laporkan</string>
@@ -85,7 +88,6 @@
     <string name="strLabelIncludeArabic">Sertakan Bahasa Arab</string>
     <string name="strLabelIncludeFootnotes">Sertakan catatan kaki</string>
     <string name="includeBookmarkNote">Sertakan catatan bookmark (jika ada)</string>
-    <string name="strLabelLater">Nanti</string>
     <string name="strHintSearchQuran">Ketik kata kunci (contoh: \"Kehidupan\")</string>
     <string name="strHintSearch">Pencarian</string>
     <string name="strHintSearchChapter">Cari surah</string>
@@ -138,7 +140,6 @@
     <string name="library">Pustaka</string>
     <string name="strTitleInfo">Informasi!</string>
     <string name="strMsgUpdateAvailable">PEMBARUAN TERSEDIA! Tolong perbarui aplikasi untuk mendapatkan fitur terbaru.</string>
-    <string name="strMsgUpdateAvailable4Dialog">PEMBARUAN TERSEDIA!\nTolong perbarui aplikasi.</string>
     <string name="strMsgUpdateAvailable2Continue">PEMBARUAN DIPERLUKAN!\nTolong perbarui aplikasi untuk melanjutkan.</string>
     <string name="strMsgReadHistoryNoItems">Tidak ada histori bacaan</string>
     <string name="strMsgBookmarkDeleteAll">Semua bookmark akan dihapus.</string>
@@ -265,6 +266,18 @@
     <string name="theme_violet">Ungu violet</string>
     <string name="theme_yellow">Kuning</string>
     <string name="theme_colors">Warna Tema</string>
+    <string name="reader_theme">Tema pembaca</string>
+    <string name="reader_palette_default">Tema bawaan</string>
+    <string name="reader_palette_soft_light">Terang lembut</string>
+    <string name="reader_palette_pure_light">Putih murni</string>
+    <string name="reader_palette_sepia">Sepia</string>
+    <string name="reader_palette_sage_green">Hijau sage</string>
+    <string name="reader_palette_dark">Gelap</string>
+    <string name="reader_palette_galaxy">Galaksi</string>
+    <string name="reader_palette_sunset">Matahari terbenam</string>
+    <string name="reader_palette_amber_night">Malam ambar</string>
+    <string name="reader_palette_reverse_sepia">Sepia terbalik</string>
+    <string name="reader_palette_amoled_black">Hitam AMOLED</string>
     <string name="theme_mode">Mode Tema</string>
     <string name="dynamic_color_description">Ubah warna tema berdasarkan warna sistem</string>
     <string name="stopAutoScroll">Hentikan gulir otomatis</string>
@@ -282,18 +295,15 @@
     <string name="labelHizbNo" formatted="false">Hizb %d</string>
     <string name="theme_mono">Monokrom</string>
     <string name="theme_amoled">Amoled</string>
-    <string name="learnMore">Pelajari selengkapnya</string>
     <string name="strHintSearchHizb">Cari hizb atau surah</string>
     <string name="strMsgNoVerseTiming">Memutar seluruh audio surah tanpa sinkronisasi ayat</string>
     <string name="msgRecitationGroupSize">Pilih jumlah ayat Al Quran yang diputar sebelum terjemahan dimulai. Contoh: jika Anda memilih 3, maka 3 ayat Al Quran akan diputar kemudian dilanjut oleh terjemahannya.</string>
     <string name="onboardDescTafsir">Pilih komentar untuk dibaca bersamaan dengan ayat. Anda dapat mengunduh dan mengelola tafsir di dalam pengaturan.</string>
     <string name="theme_default">Standar</string>
-    <string name="translationHelp">Bahasa Anda tidak ada? Bantu terjemahkan atau kembangkan dan buat aplikasi ini mudah diakses untuk lebih banyak orang!</string>
     <string name="playbackCount">Jumlah pemutaran</string>
     <string name="recitationDownloadWaitForOtherReciter">Sedang mengunduh murattal Qari lain. Tunggu hingga selesai atau batalkan sebelum memulai unduhan baru</string>
     <string name="modeVerseByVerse">Mode ayat per ayat</string>
     <string name="msgRepeat">Atur berapa kali setiap ayat harus diputar sebelum beralih ke ayat berikutnya. Tersedia hanya jika \"Putar hanya Al-Qur\'an\" diaktifkan di Opsi Audio.</string>
-    <string name="textSizeVerseByVerseOnly">Pengaturan ini tidak diterapkan pada mode mushaf.</string>
     <string name="clear">Bersihkan</string>
     <string name="strLabelPrevious">Sebelumnya</string>
     <string name="nextChapter">Surah berikutnya</string>

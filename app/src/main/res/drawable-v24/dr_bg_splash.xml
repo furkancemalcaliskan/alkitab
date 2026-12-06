@@ -7,5 +7,8 @@
         android:id="@+id/splash_background"
         android:drawable="?attr/startupBackground"
         android:gravity="fill" />
-    <item android:drawable="@drawable/dr_logo_splash" android:gravity="center" />
+    <item
+        android:id="@+id/splash_icon"
+        android:drawable="@drawable/dr_logo_splash"
+        android:gravity="center" />
 </layer-list>

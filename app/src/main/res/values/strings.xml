@@ -1,5 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <string name="verse_pins">Pins</string>
+    <string name="new_verse_pin">New pin</string>
+    <string name="add_verse_bookmark">Add bookmark</string>
+    <string name="verse_pin_title">Pin title</string>
+    <string name="no_verse_pins">Pin a verse from the reader to see it here.</string>
     <string name="settings_alkitab_section" translatable="false">Al-Kitab</string>
     <string name="about_source_code">Source code</string>
     <string name="strTitleAppVersion">App version</string>
@@ -140,7 +145,6 @@
     <string name="translation_only">Translation only</string>
     <string name="arabic_and_translation">Arabic and translation</string>
     <string name="shareImageFitRejected">This verse is too long for the selected template. Show less content or choose another template.</string>
-    <string name="strTitleVOTD">Verse of The Day</string>
     <string name="strTitleFailed">Failed</string>
     <string name="strTitleSuccess">Success</string>
     <string name="strTitleChapInfoChapterNo">Chapter Number</string>
@@ -153,7 +157,6 @@
     <string name="titleOtherSettings">Other Settings</string>
     <string name="strTitleAppLanguage">App Language</string>
     <string name="strTitleTheme">Theme</string>
-    <string name="strTitleNoInternet">No Internet</string>
     <string name="strLabelPlay">Play</string>
     <string name="strLabelPause">Pause</string>
     <string name="strLabelBookmark">Bookmark</string>
@@ -175,7 +178,6 @@
     <string name="strLabelIncludeArabic">Include arabic</string>
     <string name="strLabelIncludeFootnotes">Include footnotes</string>
     <string name="includeBookmarkNote">Include bookmark note (if any)</string>
-    <string name="strLabelLater">Later</string>
     <string name="titleGlobalSearch">Global Search</string>
     <string name="searchIndexingInProgress">Preparing search. Results may be incomplete until indexing finishes.</string>
     <string name="search_match">Match</string>
@@ -231,7 +233,6 @@
     <string name="strTextPleaseWait">Please wait…</string>
     <string name="strTitleInfo">Info!</string>
     <string name="strMsgUpdateAvailable">UPDATE AVAILABLE! Please update the app to get the latest features.</string>
-    <string name="strMsgUpdateAvailable4Dialog">UPDATE AVAILABLE!\nPlease update the app.</string>
     <string name="strMsgUpdateAvailable2Continue">UPDATE REQUIRED!\nPlease update the app to continue.</string>
     <string name="titleDownloadScriptResources">Download resources for this script\?</string>
     <string name="msgDownloadKFQPCResources">Following resources need downloading before you can use this script:</string>
@@ -352,16 +353,21 @@
     <string name="theme_mono">Mono</string>
     <string name="theme_amoled">Amoled</string>
     <string name="theme_colors">Theme Colors</string>
+    <string name="reader_theme">Reader theme</string>
+    <string name="reader_palette_default">Theme default</string>
+    <string name="reader_palette_soft_light">Soft Light</string>
+    <string name="reader_palette_pure_light">Pure Light</string>
+    <string name="reader_palette_sepia">Sepia</string>
+    <string name="reader_palette_sage_green">Sage Green</string>
+    <string name="reader_palette_dark">Dark</string>
+    <string name="reader_palette_galaxy">Galaxy</string>
+    <string name="reader_palette_sunset">Sunset</string>
+    <string name="reader_palette_amber_night">Amber Night</string>
+    <string name="reader_palette_reverse_sepia">Reverse Sepia</string>
+    <string name="reader_palette_amoled_black">AMOLED Black</string>
     <string name="theme_mode">Theme Mode</string>
     <string name="dynamic_color">Dynamic Color</string>
     <string name="dynamic_color_description">Change theme color based on the system colors</string>
-    <string name="textSizeVerseByVerseOnly">This setting is not applied in mushaf mode.</string>
-    <string name="translationHelp">
-        Don’t see your language? Help translate or improve it and make it accessible to more people!
-    </string>
-    <string name="learnMore">
-        Learn more
-    </string>
     <string name="wordByWord">
         Word by Word
     </string>

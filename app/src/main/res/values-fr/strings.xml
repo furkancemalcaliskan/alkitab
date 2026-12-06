@@ -1,5 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <string name="verse_pins">Versets épinglés</string>
+    <string name="new_verse_pin">Nouvelle épingle</string>
+    <string name="add_verse_bookmark">Ajouter un marque-page</string>
+    <string name="verse_pin_title">Titre de l’épingle</string>
+    <string name="no_verse_pins">Épinglez un verset dans le lecteur pour le voir ici.</string>
     <string name="strTitleAppVersion">Version de l\'application</string>
     <string name="about_source_code">Code source</string>
     <string name="strLabelClose">Fermer</string>
@@ -70,7 +75,6 @@
     <string name="strTitleReaderSettings">Paramètres du lecteur</string>
     <string name="strTitleAppLanguage">Langue de l\'application</string>
     <string name="strTitleTheme">Thème</string>
-    <string name="strTitleNoInternet">Pas d\'Internet</string>
     <string name="strLabelPlay">Jouer</string>
     <string name="strLabelPause">Pause</string>
     <string name="strLabelBookmark">Marque-page</string>
@@ -113,14 +117,10 @@
     <string name="strLabelNavSearch">Recherche</string>
     <string name="strTitleInfo">Info !</string>
     <string name="strMsgUpdateAvailable">MISE À JOUR DISPONIBLE ! Veuillez mettre à jour l\'application pour obtenir les dernières fonctionnalités.</string>
-    <string name="strMsgUpdateAvailable4Dialog">MISE A JOUR DISPONIBLE !
-\nVeuillez mettre à jour l\'application.</string>
     <string name="strTitleBookmarkDeleteCount" formatted="false">Supprimer %d marques-pages \?</string>
-    <string name="strTitleVOTD">Verset du jour</string>
     <string name="strLabelSelectTranslations">Sélectionner des traductions</string>
     <string name="strHintBookmarkViewerNote">Écrivez ici une note supplémentaire sur le marque-page…</string>
     <string name="strLabelVerseRange">Plage de versets</string>
-    <string name="strLabelLater">Plus tard</string>
     <string name="strMsgInvalidChapterNo" formatted="false">%d n\'est pas un numéro de sourate valide.</string>
     <string name="strMsgBookmarkAdded">Verset ajouté avec succès aux marques-pages</string>
     <string name="strMsgBookmarkAddFailed">Le verset n\'a pas pu être ajouté aux marques-pages</string>
@@ -333,12 +333,21 @@
     <string name="theme_mono">Monochrome</string>
     <string name="theme_amoled">Amoled</string>
     <string name="theme_colors">Couleurs du thème</string>
+    <string name="reader_theme">Thème de lecture</string>
+    <string name="reader_palette_default">Thème par défaut</string>
+    <string name="reader_palette_soft_light">Clair doux</string>
+    <string name="reader_palette_pure_light">Blanc pur</string>
+    <string name="reader_palette_sepia">Sépia</string>
+    <string name="reader_palette_sage_green">Vert sauge</string>
+    <string name="reader_palette_dark">Sombre</string>
+    <string name="reader_palette_galaxy">Galaxie</string>
+    <string name="reader_palette_sunset">Coucher de soleil</string>
+    <string name="reader_palette_amber_night">Nuit ambrée</string>
+    <string name="reader_palette_reverse_sepia">Sépia inversé</string>
+    <string name="reader_palette_amoled_black">Noir AMOLED</string>
     <string name="theme_mode">Mode thème</string>
     <string name="dynamic_color">Couleur dynamique</string>
     <string name="dynamic_color_description">Change la couleur du thème en fonction des couleurs du système</string>
-    <string name="textSizeVerseByVerseOnly">Ce paramètre n\'est pas appliqué en mode mushaf.</string>
-    <string name="translationHelp">Vous ne voyez pas votre langue ? Aidez à traduire ou à améliorer l\'appli pour la rendre accessible à plus de personnes !</string>
-    <string name="learnMore">En savoir plus</string>
     <string name="wordByWord">Mot à mot</string>
     <string name="selectWbwLanguage">Sélectionner la langue</string>
     <string name="wbwShowTranslation">Afficher la traduction</string>

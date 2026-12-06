@@ -1,5 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <string name="verse_pins">سنجاق‌ها</string>
+    <string name="new_verse_pin">سنجاق جدید</string>
+    <string name="add_verse_bookmark">افزودن نشانک</string>
+    <string name="verse_pin_title">عنوان سنجاق</string>
+    <string name="no_verse_pins">برای دیدن آیه در اینجا، آن را در قرآن‌خوان سنجاق کنید.</string>
     <string name="strTitleFootnotes">پانویسها و منابع</string>
     <string name="strTitleAppVersion">نسخهٔ برنامه</string>
     <string name="about_source_code">کد منبع</string>
@@ -67,7 +72,6 @@
     <string name="strTitleBookmarkDeleteAll">همه نشانک ها حذف شوند؟</string>
     <string name="strTitleBookmarkDeleteCount" formatted="false">%d نشانک حذف شود؟</string>
     <string name="strTitleTranslDelete">ترجمه حذف شود؟</string>
-    <string name="strTitleVOTD">آیه روز</string>
     <string name="strTitleSuccess">موفق</string>
     <string name="strTitleChapInfoChapterNo">شماره فصل</string>
     <string name="verses">آیات</string>
@@ -76,7 +80,6 @@
     <string name="strTitleAppSettings">تنظیمات برنامه</string>
     <string name="strTitleReaderSettings">تنظیمات خواندن</string>
     <string name="strTitleAppLanguage">زبان برنامه</string>
-    <string name="strTitleNoInternet">اینترنت وصل نیست</string>
     <string name="strLabelPlay">پخش</string>
     <string name="strLabelPause">مکث</string>
     <string name="strLabelBookmark">نشانک</string>
@@ -84,7 +87,6 @@
     <string name="strLabelReport">گزارش کردن</string>
     <string name="strLabelOrder">سفارش</string>
     <string name="strHintSearch">جستجو</string>
-    <string name="strLabelLater">بعدا</string>
     <string name="strHintSearchQuran">عبارتی را تایپ کنید، مثلاً «زندگی»</string>
     <string name="strHintSearchChapter">جستجو سوره</string>
     <string name="strHintFromVerse">از آیه</string>
@@ -138,8 +140,6 @@
     <string name="strLabelNavSearch">جستجو</string>
     <string name="library">کتابخانه</string>
     <string name="strTextPleaseWait">لطفا صبر کنید…</string>
-    <string name="strMsgUpdateAvailable4Dialog">به روز رسانی در دسترس است!
-\nلطفا برنامه را به روز کنید.</string>
     <string name="strMsgUpdateAvailable2Continue">به روزرسانی نیاز است!
 \nبرای ادامه، لطفاً برنامه را به‌روزرسانی کنید.</string>
     <string name="strDescGoBack">برگرد</string>
@@ -333,12 +333,21 @@
     <string name="theme_mono">تک رنگ</string>
     <string name="theme_amoled">آمولد</string>
     <string name="theme_colors">رنگ‌های تم</string>
+    <string name="reader_theme">تم مطالعه</string>
+    <string name="reader_palette_default">تم پیش‌فرض</string>
+    <string name="reader_palette_soft_light">روشن ملایم</string>
+    <string name="reader_palette_pure_light">سفید خالص</string>
+    <string name="reader_palette_sepia">سپیا</string>
+    <string name="reader_palette_sage_green">سبز مریم‌گلی</string>
+    <string name="reader_palette_dark">تیره</string>
+    <string name="reader_palette_galaxy">کهکشان</string>
+    <string name="reader_palette_sunset">غروب</string>
+    <string name="reader_palette_amber_night">شب کهربایی</string>
+    <string name="reader_palette_reverse_sepia">سپیای معکوس</string>
+    <string name="reader_palette_amoled_black">مشکی AMOLED</string>
     <string name="theme_mode">حالت تم</string>
     <string name="dynamic_color">رنگ پویا</string>
     <string name="dynamic_color_description">تغییر رنگ تم بر اساس رنگ‌های سیستم</string>
-    <string name="textSizeVerseByVerseOnly">این تنظیم در حالت مصحف اعمال نمی‌شود.</string>
-    <string name="translationHelp">زبان خود را نمی‌بینید؟ در ترجمه یا بهبود آن به ما کمک کنید تا برای افراد بیشتری قابل دسترس باشد!</string>
-    <string name="learnMore">اطلاعات بیشتر</string>
     <string name="wordByWord">کلمه به کلمه</string>
     <string name="selectWbwLanguage">انتخاب زبان</string>
     <string name="wbwShowTranslation">نمایش ترجمه</string>

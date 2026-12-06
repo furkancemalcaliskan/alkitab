@@ -2,4 +2,6 @@
 <resources>
     <color name="splash_dynamic_light">@android:color/system_background_light</color>
     <color name="splash_dynamic_dark">@android:color/system_background_dark</color>
+    <color name="splash_dynamic_primary_light">@android:color/system_primary_light</color>
+    <color name="splash_dynamic_primary_dark">@android:color/system_primary_dark</color>
 </resources>

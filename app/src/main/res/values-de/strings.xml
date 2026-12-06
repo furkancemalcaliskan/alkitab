@@ -1,5 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <string name="verse_pins">Angeheftete Verse</string>
+    <string name="new_verse_pin">Neuer Pin</string>
+    <string name="add_verse_bookmark">Lesezeichen hinzufügen</string>
+    <string name="verse_pin_title">Titel des Pins</string>
+    <string name="no_verse_pins">Hefte im Lesemodus einen Vers an, damit er hier angezeigt wird.</string>
     <string name="strTitleAppVersion">App-Version</string>
     <string name="about_source_code">Quellcode</string>
     <string name="strLabelApply">Hinzufügen</string>
@@ -65,7 +70,6 @@
     <string name="strTitleBookmarkDeleteThis">Lesezeichen entfernen\?</string>
     <string name="strTitleBookmarkDeleteCount" formatted="false">Lesezeichen %d entfernen\?</string>
     <string name="strTitleTranslDelete">Übersetzung löschen\?</string>
-    <string name="strTitleVOTD">Vers des Tages</string>
     <string name="strTitleFailed">Fehlgeschlagen</string>
     <string name="strTitleChapInfoChapterNo">Kapitelnummer</string>
     <string name="verses">Verse</string>
@@ -75,7 +79,6 @@
     <string name="strTitleReaderSettings">Reader-Einstellungen</string>
     <string name="strTitleAppLanguage">App-Sprache</string>
     <string name="strTitleTheme">Design</string>
-    <string name="strTitleNoInternet">Kein Internet</string>
     <string name="strLabelPlay">Wiedergabe</string>
     <string name="strLabelPause">Pause</string>
     <string name="strLabelBookmark">Lesezeichen</string>
@@ -93,7 +96,6 @@
     <string name="strLabelIncludeArabic">Arabisch einschließen</string>
     <string name="strLabelIncludeFootnotes">Fußnoten einschließen</string>
     <string name="includeBookmarkNote">Lesezeichennotiz einschließen (falls vorhanden)</string>
-    <string name="strLabelLater">Später</string>
     <string name="strHintSearch">Suche</string>
     <string name="strHintSearchQuran">Gib einen Begriff ein, z. B. \"Leben\"</string>
     <string name="strHintSearchChapter">Sure suchen</string>
@@ -164,8 +166,6 @@
     <string name="strMsgShareRange" formatted="false">Bereich eingeben zwischen %1$d–%2$d</string>
     <string name="strMsgTranslSelectionLimit" formatted="false">Maximal %d Übersetzungen können auf einmal ausgewählt werden. Bitte heben Sie eine Auswahl auf, bevor Sie eine andere auswählen. Dies vermeidet Leistungsverluste.</string>
     <string name="strMsgUpdateAvailable">UPDATE VERFÜGBAR! Bitte aktualisieren Sie die App, um die neuesten Funktionen zu erhalten.</string>
-    <string name="strMsgUpdateAvailable4Dialog">UPDATE VERFÜGBAR!
-\nBitte aktualisieren Sie die App.</string>
     <string name="strMsgNoInternetLong">Keine Internetverbindung. Vergewissern Sie sich, dass WLAN oder mobile Daten aktiviert sind und versuchen Sie es erneut.</string>
     <string name="strTextPleaseWait">Bitte warten…</string>
     <string name="github">GitHub</string>
@@ -296,12 +296,21 @@
     <string name="theme_mono">Monochrom</string>
     <string name="theme_amoled">Amoled</string>
     <string name="theme_colors">Design Farben</string>
+    <string name="reader_theme">Lesedesign</string>
+    <string name="reader_palette_default">Standarddesign</string>
+    <string name="reader_palette_soft_light">Sanftes Hell</string>
+    <string name="reader_palette_pure_light">Reines Weiß</string>
+    <string name="reader_palette_sepia">Sepia</string>
+    <string name="reader_palette_sage_green">Salbeigrün</string>
+    <string name="reader_palette_dark">Dunkel</string>
+    <string name="reader_palette_galaxy">Galaxie</string>
+    <string name="reader_palette_sunset">Sonnenuntergang</string>
+    <string name="reader_palette_amber_night">Bernsteinnacht</string>
+    <string name="reader_palette_reverse_sepia">Umgekehrtes Sepia</string>
+    <string name="reader_palette_amoled_black">AMOLED-Schwarz</string>
     <string name="theme_mode">Design Modus</string>
     <string name="dynamic_color">Dynamische Farbe</string>
     <string name="dynamic_color_description">Die Farbe des Designs an die Systemfarben anpassen</string>
-    <string name="textSizeVerseByVerseOnly">Diese Einstellung wird nicht im Kodex-Modus angewendet.</string>
-    <string name="translationHelp">Ist deine Sprache nicht dabei? Hilf mit, den Text zu übersetzen oder zu verbessern, damit er für mehr Menschen zugänglich wird!</string>
-    <string name="learnMore">Mehr erfahren</string>
     <string name="playbackCount">Anzahl der Wiedergabe</string>
     <string name="clear">löschen</string>
     <string name="strLabelPrevious">Vorherige</string>

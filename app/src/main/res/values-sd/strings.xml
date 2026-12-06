@@ -1,5 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <string name="verse_pins">پن ڪيل آيتون</string>
+    <string name="new_verse_pin">نئون پن</string>
+    <string name="add_verse_bookmark">بڪ مارڪ شامل ڪريو</string>
+    <string name="verse_pin_title">پن جو عنوان</string>
+    <string name="no_verse_pins">هتي ڏسڻ لاءِ پڙهندڙ مان ڪا آيت پن ڪريو.</string>
     <string name="labelPreviousTafsir">پوئين تفسير</string>
     <string name="strLabelVerseSerial" formatted="false">%1$d:%2$d</string>
     <string name="appLogs">ايپ لاگ</string>
@@ -77,7 +82,6 @@
     <string name="strTitleBookmarkDeleteAll">سڀ بُڪ مارڪ ڊاهيون؟</string>
     <string name="strTitleBookmarkDeleteCount" formatted="false">%d بُڪ مارڪَ هٽايون؟</string>
     <string name="strTitleShareVerse">آيت ورڇ ڪريو</string>
-    <string name="strTitleVOTD">اڄ جي آيت</string>
     <string name="strTitleFailed">ناڪام</string>
     <string name="strTitleSuccess">سوڀ</string>
     <string name="strTitleChapInfoChapterNo">سورت نمبر</string>
@@ -87,7 +91,6 @@
     <string name="strTitleReaderSettings">پڙهندڙ جي ترتيب</string>
     <string name="strTitleAppLanguage">ايپ جي ٻولي</string>
     <string name="strTitleTheme">ٿيم</string>
-    <string name="strTitleNoInternet">انٽرنيٽ ناهي</string>
     <string name="strLabelPlay">پلي</string>
     <string name="strLabelPause">وقفو</string>
     <string name="strLabelBookmark">بُڪ مارڪ</string>
@@ -102,7 +105,6 @@
     <string name="strLabelWhatsappStyling">واٽس ايپ وانگر وضع</string>
     <string name="strLabelIncludeFootnotes">حاشيا شامل ڪريو</string>
     <string name="includeBookmarkNote">بڪ مارڪ نوٽ شامل ڪريو (جيڪڏهن هجي)</string>
-    <string name="strLabelLater">پوءِ</string>
     <string name="strHintSearch">کوجنا</string>
     <string name="strHintSearchQuran">هڪ اصطلاح لکو مثال طور، \"Life\"</string>
     <string name="strHintSearchChapter">سورة ڳوليو</string>
@@ -237,7 +239,6 @@
     <string name="audioOnlyTranslation">صرف ترجمو هلايو</string>
     <string name="strLabelSelectVerse">آيَتُون چونڊيو</string>
     <string name="strHintFromVerse">آيت منجهان</string>
-    <string name="strMsgUpdateAvailable4Dialog">اپڊيٽ موجود آهي!\nمھرباني ڪري ايپ کي اپڊيٽ ڪريو.</string>
     <string name="strMsgInvalidChapterNo" formatted="false">%d سورت جو درست نمبر نه آهي.</string>
     <string name="strMsgBookmarkAdded">آيت ڪاميابي سان بُڪ مارڪ ۾ شامل ڪئي وئي</string>
     <string name="strTextPleaseWait">مهرباني ڪري انتظار ڪريو…</string>
@@ -262,7 +263,6 @@
     <string name="favourites">وڻندڙ</string>
     <string name="filterSectionLength">سورت جي ڊيگهه</string>
     <string name="labelHizbNo">حزب %d</string>
-    <string name="learnMore">وڌيڪ ڄاڻو</string>
     <string name="missingTimingData">%s لاءِ ٽائيمنگ ڊيٽا موجود ناهي – هلائي نٿو سگهجي.</string>
     <string name="modeMushaf">مصحف موڊ</string>
     <string name="readingLayoutFlow">اسڪرول</string>
@@ -323,10 +323,21 @@
     <string name="strTitleReaderHizb">حزب</string>
     <string name="tafsirForVerse">آيت %1$d:%2$d لاءِ تفسير</string>
     <string name="textPreparingAudio">آڊيو تيار ڪري رهيا آهيون…</string>
-    <string name="textSizeVerseByVerseOnly">هي سيٽنگ مصحف موڊ ۾ لاڳو ناهي.</string>
     <string name="textSizes">متن جون سائيزون</string>
     <string name="theme_blue">نيرو</string>
     <string name="theme_colors">ٿيم جا رنگ</string>
+    <string name="reader_theme">پڙهڻ جي ٿيم</string>
+    <string name="reader_palette_default">ڊفالٽ ٿيم</string>
+    <string name="reader_palette_soft_light">نرم روشني</string>
+    <string name="reader_palette_pure_light">خالص اڇو</string>
+    <string name="reader_palette_sepia">سيپيا</string>
+    <string name="reader_palette_sage_green">سيج سائو</string>
+    <string name="reader_palette_dark">اونداهو</string>
+    <string name="reader_palette_galaxy">ڪهڪشان</string>
+    <string name="reader_palette_sunset">سج لهڻ</string>
+    <string name="reader_palette_amber_night">عنبر رات</string>
+    <string name="reader_palette_reverse_sepia">ابتو سيپيا</string>
+    <string name="reader_palette_amoled_black">AMOLED ڪارو</string>
     <string name="theme_default">ڊيفالٽ</string>
     <string name="theme_mode">ٿيم موڊ</string>
     <string name="theme_mono">مونو</string>
@@ -347,7 +358,6 @@
     <string name="search_match_exact_phrase_desc">لفظن کي ساڳئي ترتيب ۾ ڳوليو، مثال طور ”قيامت جو ڏينهن“.</string>
     <string name="titleRecentSearches">تازيون ڳولائون</string>
     <string name="titleRecitationGroupSize">قرآني آيتن جي گروپ جي سائيز</string>
-    <string name="translationHelp">توهان کي پنهنجي ٻولي نظر نه ٿي اچي؟ ان کي ترجمو ڪرڻ يا بهتر ڪرڻ ۾ مدد ڪريو ۽ ان کي وڌيڪ ماڻهن تائين پهچائڻ لائق بڻايو!</string>
     <string name="twice">ٻه ڀيرا</string>
     <string name="wbwRecitation">تلاوت</string>
     <string name="wbwRecitationMsg">جڏهن ڪنهن لفظ تي ڪلڪ ڪيو وڃي ته آڊيو هلايو</string>

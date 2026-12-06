@@ -6,7 +6,7 @@ An offline-first Quran reader for Android 7.0 and later.
 
 - Read the bundled Arabic Quran without an internet connection or an account.
 - Reading progress, bookmarks, and collections are stored on the device.
-- Download translations, tafsirs, recitations, and other optional resources for offline use.
+- Download translations, tafsirs, recitations, and other optional resources for offline use. Confirm before deleting downloaded resources.
 
 ## Translations
 
@@ -35,6 +35,7 @@ An offline-first Quran reader for Android 7.0 and later.
 ## Reading and navigation
 
 - Open the Quran index from the first tab and access Library and Settings alongside it.
+- Arabic artwork in the Quran index's Surahs, Juz, and Favorites lists follows the active palette.
 - Read verse by verse or in Mushaf view. Navigate by surah, ayah, juz, hizb, or page.
 - Choose Uthmani Hafs, IndoPak with 15- or 16-line pages, or King Fahd Complex scripts (v1, v2, and v4 with tajweed colors).
 - Adjust the Arabic and translation text sizes.
@@ -43,11 +44,15 @@ An offline-first Quran reader for Android 7.0 and later.
 
 - Search the Arabic Quran or downloaded translations, use matching filters, and revisit previous searches. Voice search is available on devices with a compatible speech recognizer.
 - Resume reading, bookmark a verse or verse range, and organize verses and notes in collections.
-- Export and import bookmarks, collections, and settings. Schedule automatic backups to a file you choose.
+- Save named pins in Library. Long-press a pin to edit or delete it. In the reader, pinned verses show their selected icon in verse-by-verse view and their selected color on verse numbers in Mushaf and translation views.
+- Export and import bookmarks, verse pins, collections, and settings. Schedule automatic backups to a file you choose.
 
 ## Appearance and sharing
 
 - Choose light, dark, or system appearance, with eight built-in palettes including AMOLED. Dynamic color is available on supported Android versions.
+- The monochrome splash icon uses the active app palette's primary color.
+- Choose a separate reader palette or let the reader follow the app theme. Preview the choice with the Bismillah.
+- App dialogs follow the selected color palette and interface typography.
 - Use the app interface in 23 languages.
 - Share verses as text or as images without an Al-Kitab logo.
 

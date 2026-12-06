@@ -1,5 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <string name="verse_pins">پن کی گئی آیات</string>
+    <string name="new_verse_pin">نیا پن</string>
+    <string name="add_verse_bookmark">بک مارک شامل کریں</string>
+    <string name="verse_pin_title">پن کا عنوان</string>
+    <string name="no_verse_pins">یہاں دیکھنے کے لیے قاری میں کوئی آیت پن کریں۔</string>
     <string name="strTitleAppVersion">ایپ ورژن</string>
     <string name="about_source_code">سورس کوڈ</string>
     <string name="strLabelClose">بند کریں</string>
@@ -67,7 +72,6 @@
     <string name="strTitleBookmarkDeleteCount" formatted="false">%d بک مارکس ہٹائیں؟</string>
     <string name="strTitleTranslDelete">ترجمہ حذف کریں؟</string>
     <string name="strTitleShareVerse">آیت شیئر کریں</string>
-    <string name="strTitleVOTD">دن کی آیت</string>
     <string name="strTitleFailed">ناکام</string>
     <string name="strTitleSuccess">کامیاب</string>
     <string name="strTitleChapInfoChapterNo">سورہ نمبر</string>
@@ -79,7 +83,6 @@
     <string name="strTitleReaderSettings">ریڈر کی ترتیبات</string>
     <string name="strTitleAppLanguage">ایپ کی زبان</string>
     <string name="strTitleTheme">تھیم</string>
-    <string name="strTitleNoInternet">انٹرنیٹ نہیں ہے</string>
     <string name="strLabelPlay">چلائیں</string>
     <string name="strLabelPause">روکیں</string>
     <string name="strLabelBookmark">بک مارک کریں</string>
@@ -132,11 +135,8 @@
     <string name="strTextPleaseWait">انتظار کریں…</string>
     <string name="strTitleInfo">معلومات!</string>
     <string name="strMsgUpdateAvailable">اپ ڈیٹ دستیاب ہے! تازہ ترین خصوصیات حاصل کرنے کے لیے براہ کرم ایپ کو اپ ڈیٹ کریں۔</string>
-    <string name="strMsgUpdateAvailable4Dialog">اپ ڈیٹ دستیاب ہے!
-\nبراہ کرم ایپ کو اپ ڈیٹ کریں۔</string>
     <string name="strMsgUpdateAvailable2Continue">اپ ڈیٹ کی ضرورت ہے!
 \nجاری رکھنے کے لیے براہ کرم ایپ کو اپ ڈیٹ کریں۔</string>
-    <string name="strLabelLater">بعد میں</string>
     <string name="strMsgTranslSelectionLimit" formatted="false">ایک ساتھ زیادہ سے زیادہ %d ترجمے منتخب کیے جا سکتے ہیں۔ براہ کرم دوسرے کو منتخب کرنے سے پہلے ایک کو غیر منتخب کریں۔ یہ کارکردگی میں کمی سے بچنے کے لئے ہے۔</string>
     <string name="strTitleAddNote">نوٹ شامل کریں</string>
     <string name="strTitleBookmarkDeleteThis">اس بک مارک کو ہٹائیں؟</string>
@@ -297,16 +297,21 @@
     <string name="theme_mono">ایک رنگ</string>
     <string name="theme_amoled">ایمولیڈ</string>
     <string name="theme_colors">تھیم کے رنگ</string>
+    <string name="reader_theme">مطالعے کی تھیم</string>
+    <string name="reader_palette_default">پہلے سے طے شدہ تھیم</string>
+    <string name="reader_palette_soft_light">نرم روشنی</string>
+    <string name="reader_palette_pure_light">خالص سفید</string>
+    <string name="reader_palette_sepia">سیپیا</string>
+    <string name="reader_palette_sage_green">سیج سبز</string>
+    <string name="reader_palette_dark">گہرا</string>
+    <string name="reader_palette_galaxy">کہکشاں</string>
+    <string name="reader_palette_sunset">غروب آفتاب</string>
+    <string name="reader_palette_amber_night">کہربائی رات</string>
+    <string name="reader_palette_reverse_sepia">الٹا سیپیا</string>
+    <string name="reader_palette_amoled_black">AMOLED سیاہ</string>
     <string name="theme_mode">تھیم موڈ</string>
     <string name="dynamic_color">متحرک رنگ</string>
     <string name="dynamic_color_description">سسٹم کے رنگوں کی بنیاد پر تھیم کا رنگ تبدیل کریں</string>
-    <string name="textSizeVerseByVerseOnly">یہ ترتیب صفحہ موڈ میں لاگو نہیں ہوتی۔</string>
-    <string name="translationHelp">
-        آپ کی زبان نظر نہیں آتی؟ ترجمہ کرنے یا اسے بہتر بنانے میں مدد کریں اور اسے مزید لوگوں تک قابل رسائی بنائیں!
-    </string>
-    <string name="learnMore">
-        مزید جانیں
-    </string>
     <string name="clear">صاف کریں</string>
     <string name="strLabelPrevious">پچھلا</string>
     <string name="nextChapter">اگلی سورہ</string>

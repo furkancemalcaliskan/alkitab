@@ -1,5 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <string name="verse_pins">પિન</string>
+    <string name="new_verse_pin">નવો પિન</string>
+    <string name="add_verse_bookmark">બુકમાર્ક ઉમેરો</string>
+    <string name="verse_pin_title">પિનનું શીર્ષક</string>
+    <string name="no_verse_pins">અહીં જોવા માટે વાચકમાં એક આયત પિન કરો.</string>
     <string name="strTitleAppVersion">એપ્લિકેશન સંસ્કરણ</string>
     <string name="about_source_code">સ્રોત કોડ</string>
     <string name="strLabelClose">બંધ</string>
@@ -62,7 +67,6 @@
     <string name="strLabelCurrentVerse">વર્તમાન આયત</string>
     <string name="strLabelWhatsappStyling">વોટ્સેપ સ્ટાઇલ</string>
     <string name="strLabelIncludeArabic">અરબી શામેલ કરો</string>
-    <string name="strLabelLater">બાદમાં</string>
     <string name="strHintSearch">શોધો</string>
     <string name="strHintSearchQuran">એક શબ્દ લખો દા.ત., \"જીવન\"</string>
     <string name="strHintSearchChapter">સૂરા શોધો</string>
@@ -117,7 +121,6 @@
     <string name="strTitleFailed">નિષ્ફળ</string>
     <string name="strTitleChapInfoRukus">રુકૂઅ</string>
     <string name="strTitleAppLanguage">એપ્લિકેશન ભાષા</string>
-    <string name="strTitleNoInternet">ઇન્ટરનેટ નથી</string>
     <string name="strMsgTranslDownloaded" formatted="false">ડાઉનલોડ કરેલ: \"%s\".</string>
     <string name="strLabelShare">શેર કરો</string>
     <string name="strLabelBookmark">બુકમાર્ક</string>
@@ -163,7 +166,6 @@
     <string name="strTitleBookmarkDeleteThis">આ બુકમાર્ક દૂર કરીએ\?</string>
     <string name="strTitleTranslDelete">અનુવાદ કાઢી નાખીએ\?</string>
     <string name="strTitleShareVerse">આયત શેર કરો</string>
-    <string name="strTitleVOTD">દિવસનો આયત</string>
     <string name="strTitleSuccess">સફળતા</string>
     <string name="strTitleChapInfoChapterNo">પ્રકરણ નંબર</string>
     <string name="verses">આયત</string>
@@ -185,8 +187,6 @@
     <string name="strTextPleaseWait">મહેરબાની કરી રાહ જુવો…</string>
     <string name="strTitleInfo">માહિતી!</string>
     <string name="strMsgUpdateAvailable">અપડેટ ઉપલબ્ધ! નવીનતમ સુવિધાઓ મેળવવા માટે કૃપા કરીને એપ્લિકેશનને અપડેટ કરો.</string>
-    <string name="strMsgUpdateAvailable4Dialog">અપડેટ ઉપલબ્ધ!
-\nકૃપા કરીને એપ્લિકેશન અપડેટ કરો.</string>
     <string name="strMsgUpdateAvailable2Continue">અપડેટ જરૂરી!
 \nચાલુ રાખવા માટે કૃપા કરીને એપ્લિકેશન અપડેટ કરો.</string>
     <string name="titleDownloadScriptResources">આ સ્ક્રિપ્ટ માટે સંસાધનો ડાઉનલોડ કરીએ\?</string>
@@ -334,12 +334,21 @@
     <string name="theme_mono">મોનો</string>
     <string name="theme_amoled">એમોલેડ</string>
     <string name="theme_colors">થીમ રંગો</string>
+    <string name="reader_theme">વાંચન થીમ</string>
+    <string name="reader_palette_default">ડિફૉલ્ટ થીમ</string>
+    <string name="reader_palette_soft_light">મૃદુ પ્રકાશ</string>
+    <string name="reader_palette_pure_light">શુદ્ધ સફેદ</string>
+    <string name="reader_palette_sepia">સેપિયા</string>
+    <string name="reader_palette_sage_green">સેજ લીલો</string>
+    <string name="reader_palette_dark">ઘેરો</string>
+    <string name="reader_palette_galaxy">આકાશગંગા</string>
+    <string name="reader_palette_sunset">સૂર્યાસ્ત</string>
+    <string name="reader_palette_amber_night">અંબર રાત</string>
+    <string name="reader_palette_reverse_sepia">ઊલટો સેપિયા</string>
+    <string name="reader_palette_amoled_black">AMOLED કાળો</string>
     <string name="theme_mode">થીમ મોડ</string>
     <string name="dynamic_color">ગતિશીલ રંગ</string>
     <string name="dynamic_color_description">સિસ્ટમ રંગોના આધારે થીમ રંગ બદલો</string>
-    <string name="textSizeVerseByVerseOnly">આ સેટિંગ મુસહફ મોડમાં લાગુ પડતું નથી.</string>
-    <string name="translationHelp">તમારી ભાષા દેખાતી નથી? અનુવાદ કરવામાં અથવા તેને સુધારવામાં મદદ કરો!</string>
-    <string name="learnMore">વધુ જાણો</string>
     <string name="wordByWord">શબ્દ-દર-શબ્દ</string>
     <string name="selectWbwLanguage">ભાષા પસંદ કરો</string>
     <string name="wbwShowTranslation">અનુવાદ બતાવો</string>

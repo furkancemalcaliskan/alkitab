@@ -1,5 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <string name="verse_pins">Versículos fixados</string>
+    <string name="new_verse_pin">Novo versículo fixado</string>
+    <string name="add_verse_bookmark">Adicionar marcador</string>
+    <string name="verse_pin_title">Título</string>
+    <string name="no_verse_pins">Fixe um versículo no leitor para o ver aqui.</string>
     <string name="strTitleAppVersion">Versão do aplicativo</string>
     <string name="about_source_code">Código-fonte</string>
     <string name="strLabelClose">Fechar</string>
@@ -41,7 +46,6 @@
     <string name="strTitleTranslDelete">Apagar tradução\?</string>
     <string name="strTitleSuccess">Sucesso</string>
     <string name="strTitleFailed">Falhou</string>
-    <string name="strTitleNoInternet">Sem Internet</string>
     <string name="strLabelPlay">Tocar</string>
     <string name="strLabelPause">Pausar</string>
     <string name="strTitleSettings">Configurações</string>
@@ -56,7 +60,6 @@
     <string name="strHintFromVerse">Do versículo</string>
     <string name="strHintToVerse">Para o versículo</string>
     <string name="strMsgBookmarkNoItems">Sem favoritos</string>
-    <string name="strTitleVOTD">Versículo do dia</string>
     <string name="verses">Versículos</string>
     <string name="strTitleTranslations">Traduções</string>
     <string name="continue_reading_2">Continuar Lendo »</string>
@@ -89,7 +92,6 @@
     <string name="strMsgBookmarkAddedAlready">O versículo já foi adicionado aos favoritos</string>
     <string name="strMsgBookmarkRemoved">Versículo removido dos favoritos com sucesso</string>
     <string name="strTitleFootnote">Nota de rodapé</string>
-    <string name="strLabelLater">Mais tarde</string>
     <string name="strDescGoBack">Voltar</string>
     <string name="strMsgTryLater">Por favor, tente novamentes mais tarde.</string>
     <string name="strTextPleaseWait">Por favor, aguarde…</string>
@@ -131,8 +133,6 @@
     <string name="strLabelSurah" formatted="false">Capítulo %s</string>
     <string name="strTitleReaderVerseInformation" formatted="false">Capítulo %1$s : %2$d</string>
     <string name="strMsgUpdateAvailable">ATUALIZAÇÃO DISPONÍVEL! Atualize o aplicativo para obter os recursos mais recentes.</string>
-    <string name="strMsgUpdateAvailable4Dialog">ATUALIZAÇÃO DISPONÍVEL
-\nPor favor, atualize o aplicativo.</string>
     <string name="strDescVerseNoWithChapter" formatted="false">Capítulo %1$s, versículo núm. %2$d.</string>
     <string name="strMsgBookmarkDate" formatted="false">%1$s à %2$s</string>
     <string name="strTitleChapInfoRukus">Secções (rukūʿ)</string>
@@ -333,12 +333,21 @@
     <string name="theme_mono">Monocromático</string>
     <string name="theme_amoled">Amoled</string>
     <string name="theme_colors">Cores do Tema</string>
+    <string name="reader_theme">Tema de leitura</string>
+    <string name="reader_palette_default">Tema predefinido</string>
+    <string name="reader_palette_soft_light">Claro suave</string>
+    <string name="reader_palette_pure_light">Branco puro</string>
+    <string name="reader_palette_sepia">Sépia</string>
+    <string name="reader_palette_sage_green">Verde sálvia</string>
+    <string name="reader_palette_dark">Escuro</string>
+    <string name="reader_palette_galaxy">Galáxia</string>
+    <string name="reader_palette_sunset">Pôr do sol</string>
+    <string name="reader_palette_amber_night">Noite âmbar</string>
+    <string name="reader_palette_reverse_sepia">Sépia invertido</string>
+    <string name="reader_palette_amoled_black">Preto AMOLED</string>
     <string name="theme_mode">Modo do Tema</string>
     <string name="dynamic_color">Cor Dinâmica</string>
     <string name="dynamic_color_description">Altera a cor do tema com base nas cores do sistema</string>
-    <string name="textSizeVerseByVerseOnly">Esta definição não é aplicada no modo mushaf.</string>
-    <string name="translationHelp">Não vê o seu idioma? Ajude a traduzir ou a melhorar e torne-o acessível a mais pessoas!</string>
-    <string name="learnMore">Saiba mais</string>
     <string name="wordByWord">Palavra por Palavra</string>
     <string name="selectWbwLanguage">Selecionar idioma</string>
     <string name="wbwShowTranslation">Mostrar tradução</string>

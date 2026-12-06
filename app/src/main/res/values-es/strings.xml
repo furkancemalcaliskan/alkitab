@@ -1,10 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <string name="verse_pins">Aleyas fijadas</string>
+    <string name="new_verse_pin">Nueva aleya fijada</string>
+    <string name="add_verse_bookmark">Añadir marcador</string>
+    <string name="verse_pin_title">Título</string>
+    <string name="no_verse_pins">Fija una aleya desde el lector para verla aquí.</string>
     <string name="strTitleChapInfoPages">Paginas</string>
     <string name="strTitleTheme">Tema</string>
     <string name="strLabelPlay">Comenzar</string>
     <string name="strLabelOrder">Orden</string>
-    <string name="strLabelLater">Más tarde</string>
     <string name="strHintSearch">Buscar</string>
     <string name="strLabelNavSearch">Buscar</string>
     <string name="library">Biblioteca</string>
@@ -68,8 +72,6 @@
     <string name="strMsgReadHistoryDeleteAll">Se elimino todo el historial de lectura.</string>
     <string name="strMsgNoInternetLong">Sin conexion a internet. Asegurece de tener conexion a Wi-Fi o datos moviles e intentarlo nuevamente.</string>
     <string name="strMsgUpdateAvailable">¡ACTUALIZACIÓN DISPONIBLE! Actualice la aplicación para obtener las funciones más recientes.</string>
-    <string name="strMsgUpdateAvailable4Dialog">¡ACTUALIZACIÓN DISPONIBLE!
-\nActualice la aplicación.</string>
     <string name="strMsgUpdateAvailable2Continue">¡ACTUALIZACIÓN REQUERIDA!
 \nActualice la aplicación para continuar.</string>
     <string name="strHintSearchQuran">Escriba un termino, ejemplo: \"Vida\"</string>
@@ -77,7 +79,7 @@
     <string name="strMsgInvalidChapterNo" formatted="false">%d es un Nro. de capitulo no valido.</string>
     <string name="strMsgReadShowupHere">Su historial de lectura aparecerá aquí.</string>
     <string name="verses">Versos</string>
-    <string name="strTitleChapInfoRukus">Reverencia (Rukūʿs)</string>
+    <string name="strTitleChapInfoRukus">Secciones (rukūʿ)</string>
     <string name="strTitleBookmarkDeleteThis">¿Quitar este marcador\?</string>
     <string name="strTitleBookmarkDeleteCount" formatted="false">¿Quitar %d marcadores\?</string>
     <string name="strTitleHolyQuran">El sagrado Corán</string>
@@ -121,8 +123,6 @@
     <string name="strTitleAddNote">Añadir notas</string>
     <string name="strTitleBookmarks">Marcadores</string>
     <string name="strTitleNote">Nota</string>
-    <string name="strTitleVOTD">Verso del día</string>
-    <string name="strTitleNoInternet">Sin internet</string>
     <string name="strLabelCurrentVerse">Verso real</string>
     <string name="strDescVerseNoWithChapter" formatted="false">Capitulo %1$s, verso número %2$d.</string>
     <string name="strMsgSomethingWrong">¡Algo salió mal!</string>
@@ -333,12 +333,21 @@
     <string name="theme_mono">Monocromo</string>
     <string name="theme_amoled">Amoled</string>
     <string name="theme_colors">Colores de tema</string>
+    <string name="reader_theme">Tema del lector</string>
+    <string name="reader_palette_default">Tema predeterminado</string>
+    <string name="reader_palette_soft_light">Claro suave</string>
+    <string name="reader_palette_pure_light">Blanco puro</string>
+    <string name="reader_palette_sepia">Sepia</string>
+    <string name="reader_palette_sage_green">Verde salvia</string>
+    <string name="reader_palette_dark">Oscuro</string>
+    <string name="reader_palette_galaxy">Galaxia</string>
+    <string name="reader_palette_sunset">Atardecer</string>
+    <string name="reader_palette_amber_night">Noche ámbar</string>
+    <string name="reader_palette_reverse_sepia">Sepia invertido</string>
+    <string name="reader_palette_amoled_black">Negro AMOLED</string>
     <string name="theme_mode">Modo de tema</string>
     <string name="dynamic_color">Color dinámico</string>
     <string name="dynamic_color_description">Cambia el color del tema según los colores del sistema</string>
-    <string name="textSizeVerseByVerseOnly">Este ajuste no se aplica en el modo Mushaf.</string>
-    <string name="translationHelp">¿No ves tu idioma? ¡Ayuda a traducir o mejorarlo y hazlo accesible a más personas!</string>
-    <string name="learnMore">Saber más</string>
     <string name="wordByWord">Palabra por palabra</string>
     <string name="selectWbwLanguage">Seleccionar idioma</string>
     <string name="wbwShowTranslation">Mostrar traducción</string>

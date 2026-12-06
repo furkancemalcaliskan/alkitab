@@ -10,18 +10,18 @@ plugins {
 }
 
 android {
-    namespace = "com.furkancemalcaliskan.alkitab"
+    namespace = "com.alkitab.android"
     compileSdk = 37
 
     defaultConfig {
-        applicationId = "com.furkancemalcaliskan.alkitab"
+        applicationId = "com.alkitab.android"
         minSdk = 24
         targetSdk = 36
 
-        versionCode = 231_111_148
-        versionName = "1.0.0"
+        versionCode = 231_111_149
+        versionName = "1.1.0"
 
-        resValue("string", "app_name", "Al-Kitab: Quran & Tafsir")
+        resValue("string", "app_name", "Al-Kitab")
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
 

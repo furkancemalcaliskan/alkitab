@@ -1,5 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <string name="verse_pins">പിൻ ചെയ്ത ആയത്തുകൾ</string>
+    <string name="new_verse_pin">പുതിയ പിൻ</string>
+    <string name="add_verse_bookmark">ബുക്ക്മാർക്ക് ചേർക്കുക</string>
+    <string name="verse_pin_title">പിന്നിന്റെ പേര്</string>
+    <string name="no_verse_pins">ഇവിടെ കാണാൻ റീഡറിൽ നിന്ന് ഒരു ആയത്ത് പിൻ ചെയ്യുക.</string>
     <string name="strLabelTop">മുകളിൽ</string>
     <string name="strTitleAppVersion">അപ്ലിക്കേഷൻ പതിപ്പ്</string>
     <string name="about_source_code">സോഴ്‌സ് കോഡ്</string>
@@ -76,11 +81,9 @@
     <string name="strTitleChapInfoRukus">റുകൂഉകൾ</string>
     <string name="strTitleChapInfoPages">പേജുകൾ</string>
     <string name="strTitleChapInfoRevType">വെളിപാട് തരം</string>
-    <string name="strTitleVOTD">ഇന്നത്തെ വാക്യം</string>
     <string name="strTitleAppSettings">ആപ്പ് ക്രമീകരണങ്ങൾ</string>
     <string name="strTitleReaderSettings">റീഡർ ക്രമീകരണങ്ങൾ</string>
     <string name="strTitleTheme">തീം</string>
-    <string name="strTitleNoInternet">ഇന്റർനെറ്റ് ഇല്ല</string>
     <string name="strTitleAppLanguage">അപ്ലിക്കേഷൻ ഭാഷ</string>
     <string name="strLabelPlay">പ്ലേ ചെയ്യുക</string>
     <string name="strLabelPause">പോസ് ചെയ്യുക</string>
@@ -92,7 +95,6 @@
     <string name="library">ലൈബ്രറി</string>
     <string name="strTextPleaseWait">കാത്തിരിക്കൂ…</string>
     <string name="strLabelOrder">ക്രമം</string>
-    <string name="strLabelLater">പിന്നീട്</string>
     <string name="strHintSearch">തിരയുക</string>
     <string name="strHintSearchQuran">ഒരു പദം ടൈപ്പ് ചെയ്യുക ഉദാ., \"ജീവിതം\"</string>
     <string name="strHintSearchChapter">സൂറത്ത് തിരയുക</string>
@@ -139,7 +141,6 @@
     <string name="strMsgBookmarkDeleteSelected">തിരഞ്ഞെടുത്ത ബുക്ക്മാർക്കുകൾ നീക്കം ചെയ്യപ്പെടും.</string>
     <string name="strMsgBookmarkRemoved">ബുക്ക്‌മാർക്കുകളിൽ നിന്ന് വാക്യം നീക്കം ചെയ്തു</string>
     <string name="strMsgBookmarkDeleteAll">എല്ലാ ബുക്ക്മാർക്കുകളും നീക്കം ചെയ്യപ്പെടും.</string>
-    <string name="strMsgUpdateAvailable4Dialog">അപ്ഡേറ്റ് ലഭ്യമാണ്! \nആപ്പ് അപ്ഡേറ്റ് ചെയ്യുക.</string>
     <string name="strMsgUpdateAvailable2Continue">അപ്ഡേറ്റ് ആവശ്യമാണ്! \nതുടരാൻ ആപ്പ് അപ്ഡേറ്റ് ചെയ്യുക.</string>
     <string name="strMsgUpdateAvailable">അപ്ഡേറ്റ് ലഭ്യമാണ്! ഏറ്റവും പുതിയ ഫീച്ചറുകൾ ലഭിക്കാൻ ആപ്പ് അപ്ഡേറ്റ് ചെയ്യുക.</string>
     <string name="labelDownload">ഡൗൺലോഡ് ചെയ്യുക</string>
@@ -331,12 +332,21 @@
     <string name="theme_mono">മോണോ</string>
     <string name="theme_amoled">അമോലെഡ്</string>
     <string name="theme_colors">നിറങ്ങൾ</string>
+    <string name="reader_theme">വായനാ തീം</string>
+    <string name="reader_palette_default">സ്ഥിരസ്ഥിതി തീം</string>
+    <string name="reader_palette_soft_light">മൃദു വെളിച്ചം</string>
+    <string name="reader_palette_pure_light">ശുദ്ധ വെള്ള</string>
+    <string name="reader_palette_sepia">സെപിയ</string>
+    <string name="reader_palette_sage_green">സേജ് പച്ച</string>
+    <string name="reader_palette_dark">ഇരുണ്ടത്</string>
+    <string name="reader_palette_galaxy">ഗാലക്സി</string>
+    <string name="reader_palette_sunset">സൂര്യാസ്തമയം</string>
+    <string name="reader_palette_amber_night">ആംബർ രാത്രി</string>
+    <string name="reader_palette_reverse_sepia">വിപരീത സെപിയ</string>
+    <string name="reader_palette_amoled_black">AMOLED കറുപ്പ്</string>
     <string name="theme_mode">ദൃശ്യ രീതി</string>
     <string name="dynamic_color">ഡൈനാമിക് കളർ</string>
     <string name="dynamic_color_description">സിസ്റ്റം നിറങ്ങൾക്ക് അനുസരിച്ച് ആപ്പ് നിറം മാറ്റുക</string>
-    <string name="textSizeVerseByVerseOnly">മുസ്ഹഫ് രീതിയിൽ ഈ ഓപ്ഷൻ ലഭ്യമല്ല.</string>
-    <string name="translationHelp">നിങ്ങളുടെ ഭാഷ കാണുന്നില്ലേ? പരിഭാഷപ്പെടുത്താൻ സഹായിക്കൂ!</string>
-    <string name="learnMore">കൂടുതൽ അറിയുക</string>
     <string name="wordByWord">ഓരോ വാക്കായി</string>
     <string name="selectWbwLanguage">ഭാഷ തിരഞ്ഞെടുക്കുക</string>
     <string name="wbwShowTranslation">പരിഭാഷ കാണിക്കുക</string>

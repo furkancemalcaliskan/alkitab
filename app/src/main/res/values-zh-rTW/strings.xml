@@ -1,5 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <string name="verse_pins">置頂經文</string>
+    <string name="new_verse_pin">新增置頂</string>
+    <string name="add_verse_bookmark">新增書籤</string>
+    <string name="verse_pin_title">置頂標題</string>
+    <string name="no_verse_pins">在閱讀器中置頂一節經文，即可在這裡查看。</string>
     <string name="strTitleAppVersion">應用版本</string>
     <string name="about_source_code">原始碼</string>
     <string name="strLabelClose">關閉</string>
@@ -83,7 +88,6 @@
     <string name="strTitleBookmarkDeleteCount" formatted="false">刪除 %d 個書籤？</string>
     <string name="strTitleTranslDelete">刪除翻譯？</string>
     <string name="strTitleShareVerse">分享節</string>
-    <string name="strTitleVOTD">每日經文</string>
     <string name="strTitleFailed">失敗</string>
     <string name="strTitleSuccess">成功</string>
     <string name="strTitleChapInfoChapterNo">章節號</string>
@@ -96,7 +100,6 @@
     <string name="titleOtherSettings">其他設定</string>
     <string name="strTitleAppLanguage">應用語言</string>
     <string name="strTitleTheme">主題</string>
-    <string name="strTitleNoInternet">無網路</string>
     <string name="strLabelPlay">播放</string>
     <string name="strLabelPause">暫停</string>
     <string name="strLabelBookmark">書籤</string>
@@ -113,7 +116,6 @@
     <string name="strLabelIncludeArabic">包括阿拉伯語</string>
     <string name="strLabelIncludeFootnotes">包括腳註</string>
     <string name="includeBookmarkNote">包含書籤備註（如有）</string>
-    <string name="strLabelLater">稍後</string>
     <string name="strHintSearch">搜尋</string>
     <string name="strHintSearchQuran">輸入關鍵詞，如「生命」</string>
     <string name="strHintSearchChapter">搜尋章</string>
@@ -155,7 +157,6 @@
     <string name="strTextPleaseWait">請稍候……</string>
     <string name="strTitleInfo">資訊！</string>
     <string name="strMsgUpdateAvailable">可更新！請更新應用以獲得最新功能。</string>
-    <string name="strMsgUpdateAvailable4Dialog">可更新！\n請更新應用。</string>
     <string name="strMsgUpdateAvailable2Continue">需要更新！\n請更新應用以繼續。</string>
     <string name="titleDownloadScriptResources">下載該版本的資源？</string>
     <string name="msgDownloadKFQPCResources">在使用此版本前需下載以下資源：</string>
@@ -326,12 +327,21 @@
     <string name="theme_mono">單色</string>
     <string name="theme_amoled">AMOLED</string>
     <string name="theme_colors">主題顏色</string>
+    <string name="reader_theme">閱讀主題</string>
+    <string name="reader_palette_default">主題預設</string>
+    <string name="reader_palette_soft_light">柔和淺色</string>
+    <string name="reader_palette_pure_light">純白</string>
+    <string name="reader_palette_sepia">棕褐色</string>
+    <string name="reader_palette_sage_green">鼠尾草綠</string>
+    <string name="reader_palette_dark">深色</string>
+    <string name="reader_palette_galaxy">星河</string>
+    <string name="reader_palette_sunset">日落</string>
+    <string name="reader_palette_amber_night">琥珀之夜</string>
+    <string name="reader_palette_reverse_sepia">反轉棕褐色</string>
+    <string name="reader_palette_amoled_black">AMOLED 純黑</string>
     <string name="theme_mode">主題模式</string>
     <string name="dynamic_color">動態顏色</string>
     <string name="dynamic_color_description">根據系統顏色更改主題顏色</string>
-    <string name="textSizeVerseByVerseOnly">此設置不適用於穆斯哈夫模式。</string>
-    <string name="translationHelp">沒看到您的語言？幫助翻譯或改進它，讓更多人可以使用！</string>
-    <string name="learnMore">了解更多</string>
     <string name="wordByWord">逐字閱讀</string>
     <string name="selectWbwLanguage">選擇語言</string>
     <string name="wbwShowTranslation">顯示翻譯</string>

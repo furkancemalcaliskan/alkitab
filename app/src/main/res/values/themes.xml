@@ -31,6 +31,7 @@
 
     <style name="Theme.AlKitab.Splash">
         <item name="startupBackground">@color/splash_default</item>
+        <item name="startupIconTint">@color/splash_primary_default</item>
         <item name="startupLightBars">@bool/splash_light_bars</item>
         <item name="android:windowBackground">@drawable/dr_bg_splash</item>
         <item name="android:windowSplashScreenBackground" tools:targetApi="s">?attr/startupBackground</item>

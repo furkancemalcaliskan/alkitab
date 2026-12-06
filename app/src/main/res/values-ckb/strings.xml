@@ -1,5 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <string name="verse_pins">سنجاقەکان</string>
+    <string name="new_verse_pin">سنجاقێکی نوێ</string>
+    <string name="add_verse_bookmark">نیشانەی خوێندن زیاد بکە</string>
+    <string name="verse_pin_title">ناونیشانی سنجاق</string>
+    <string name="no_verse_pins">ئایەتێک لە خوێنەرەوە سنجاق بکە بۆ ئەوەی لێرە دەربکەوێت.</string>
     <string name="strTitleVerseRecitation">خوێندنەوەی ئایەت</string>
     <string name="strTitleSettings">ڕێکخستنەکان</string>
     <string name="strTitleReaderTextSizeTransl">قەبارەی نووسینی وەرگێڕان</string>
@@ -23,7 +28,6 @@
     <string name="strLabelShare">بڵاوکردنەوە</string>
     <string name="strLabelSelectedCount" formatted="false">%d دیاریکراوە</string>
     <string name="strLabelVerseRange">مەودای ئایەت</string>
-    <string name="strLabelLater">دواتر</string>
     <string name="strLabelIncludeFootnotes">زانیاری سورەت</string>
     <string name="includeBookmarkNote">تێبینی دڵخوازکراوەکە بخەرە ناوەوە (ئەگەر هەبوو)</string>
     <string name="strMsgInvalidChapterNo" formatted="false">%d ژمارەیەکی دروستی سورەت نییە.</string>
@@ -50,14 +54,12 @@
     <string name="strTitleBookmarkDeleteCount" formatted="false">لابردنی نیشانەکراوەکانی %d؟</string>
     <string name="strTitleTranslDelete">سڕینەوەی وەرگێڕان؟</string>
     <string name="strTitleShareVerse">بڵاوکردنەوەی ئایەت</string>
-    <string name="strTitleVOTD">ئایەتی ڕۆژانە</string>
     <string name="strTitleFailed">سەرکەوتوو نەبوو</string>
     <string name="strTitleChapInfoChapterNo">ژمارەی سورەت</string>
     <string name="strTitleChapInfoPages">لاپەڕەکان</string>
     <string name="strTitleChapInfoRevType">شوێنی وەحی</string>
     <string name="strTitleAppSettings">ڕێکخستنەکانی بەرنامەکە</string>
     <string name="strTitleAppLanguage">زمان</string>
-    <string name="strTitleNoInternet">ئینتەرنێت نییە</string>
     <string name="strLabelPlay">لێدان</string>
     <string name="strLabelPause">ڕاگرتن</string>
     <string name="strLabelReport">ڕاستکردنەوە</string>
@@ -157,8 +159,6 @@
     <string name="strMsgNoInternetLong">ئینتەرنێت بەردەست نییە، دڵنیابەرەوە لەوەی هێڵی ئینتەرنێتەکەت چالاککراوە لەڕێی وایفای یان داتای مۆبایل، پاشان دووبارە هەوڵبدەرەوە.</string>
     <string name="strTextPleaseWait">تکایە چاوەڕوانبە…</string>
     <string name="strMsgUpdateAvailable">وەشانی نوێ بەردەستە! تکایە بەرنامەکە تازە بکەرەوە بۆ بینینی تایبەتمەندیە نوێیەکان.</string>
-    <string name="strMsgUpdateAvailable4Dialog">نوێکردنەوە بەردەستە!
-\nتکایە بەرنامەکە تازە بکەرەوە.</string>
     <string name="strMsgUpdateAvailable2Continue">نوێکردنەوە پێویستە!
 \nتکایە بەرنامەکە تازە بکەرەوە بۆ بەردەوامبوون.</string>
     <string name="titleDownloadScriptResources">داگرتنی سەرچاوەکان بۆ ئەم سکریپتە؟</string>
@@ -333,12 +333,21 @@
     <string name="theme_mono">یەک ڕەنگ</string>
     <string name="theme_amoled">ئەمۆلێد</string>
     <string name="theme_colors">ڕەنگەکانی ڕووکار</string>
+    <string name="reader_theme">ڕووکاری خوێنەر</string>
+    <string name="reader_palette_default">ڕووکاری بنەڕەتی</string>
+    <string name="reader_palette_soft_light">ڕووناکی نەرم</string>
+    <string name="reader_palette_pure_light">سپیی پاک</string>
+    <string name="reader_palette_sepia">سێپیا</string>
+    <string name="reader_palette_sage_green">سەوزی مریم‌گۆڵی</string>
+    <string name="reader_palette_dark">تاریک</string>
+    <string name="reader_palette_galaxy">گەلەئەستێرە</string>
+    <string name="reader_palette_sunset">ئاوابوونی خۆر</string>
+    <string name="reader_palette_amber_night">شەوی کەهرەبا</string>
+    <string name="reader_palette_reverse_sepia">سێپیای پێچەوانە</string>
+    <string name="reader_palette_amoled_black">ڕەشی AMOLED</string>
     <string name="theme_mode">شێوازی ڕووکار</string>
     <string name="dynamic_color">ڕەنگی دینامیکی</string>
     <string name="dynamic_color_description">گۆڕینی ڕەنگی ڕووکار لەسەر بنەمای ڕەنگەکانی سیستم</string>
-    <string name="textSizeVerseByVerseOnly">ئەم ڕێکخستنە لە شێوازی مۆسحەفدا کارناکات.</string>
-    <string name="translationHelp">زمانەکەت نابینیت؟ یارمەتیمان بدە لە وەرگێڕان یان باشترکردنی و وای لێبکە بۆ خەڵکی زیاتر بەردەست بێت!</string>
-    <string name="learnMore">زیاتر بزانە</string>
     <string name="wordByWord">وشە بە وشە</string>
     <string name="selectWbwLanguage">هەڵبژاردنی زمان</string>
     <string name="wbwShowTranslation">پیشاندانی وەرگێڕان</string>

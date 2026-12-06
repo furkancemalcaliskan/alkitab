@@ -9,8 +9,53 @@
    src: url('https://assets-font/content') format("truetype");
 }
 
+@font-face {
+   font-family: Lora;
+   src: url('https://assets-font/lora-regular.ttf') format("truetype");
+   font-weight: 400;
+   font-style: normal;
+   font-display: swap;
+}
+
+@font-face {
+   font-family: Lora;
+   src: url('https://assets-font/lora-semibold.ttf') format("truetype");
+   font-weight: 600;
+   font-style: normal;
+   font-display: swap;
+}
+
+@font-face {
+   font-family: Lora;
+   src: url('https://assets-font/lora-italic.ttf') format("truetype");
+   font-weight: 400;
+   font-style: italic;
+   font-display: swap;
+}
+
+@font-face {
+   font-family: Lora;
+   src: url('https://assets-font/lora-semibold-italic.ttf') format("truetype");
+   font-weight: 600;
+   font-style: italic;
+   font-display: swap;
+}
+
+@font-face {
+   font-family: "Google Sans";
+   src: url('https://assets-font/google-sans-ui.ttf') format("truetype");
+   font-display: swap;
+}
+
+@font-face {
+   font-family: "Nastaliq Urdu";
+   src: url('https://assets-font/nastaliq-urdu.ttf') format("truetype");
+   font-display: swap;
+}
+
 body {
-   font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+   --ui-font: "Google Sans", sans-serif;
+   font-family: var(--ui-font);
    line-height: 1.5;
    margin: 0;
    padding: 20px;
@@ -135,10 +180,16 @@ hr {
 }
 
 .content {
+   font-family: Lora, 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.content:lang(ar),
+.content:lang(ur) {
    font-family: content-font, 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
 }
 
 .multiple-verse-alert {
+   font-family: var(--ui-font);
    background-color: var(--secondary-container);
    padding: 12px 16px;
    border-radius: 10px;

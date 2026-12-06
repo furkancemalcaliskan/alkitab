@@ -2,6 +2,11 @@
 <!--
   ~ (c) Faisal Khan. Created on 24/10/2021.
   --><resources>
+    <string name="verse_pins">पिन की गई आयतें</string>
+    <string name="new_verse_pin">नया पिन</string>
+    <string name="add_verse_bookmark">बुकमार्क जोड़ें</string>
+    <string name="verse_pin_title">पिन का शीर्षक</string>
+    <string name="no_verse_pins">यहाँ देखने के लिए रीडर में कोई आयत पिन करें।</string>
     <string name="strTitleAppVersion">ऐप संस्करण</string>
     <string name="about_source_code">स्रोत कोड</string>
     <string name="strLabelClose">बंद करें</string>
@@ -70,7 +75,6 @@
     <string name="strTitleBookmarkDeleteCount" formatted="false">%d बुकमार्क्स हटायें?</string>
     <string name="strTitleTranslDelete">अनुवाद डिलीट करें?</string>
     <string name="strTitleShareVerse">आयत साझा करें</string>
-    <string name="strTitleVOTD">आज की आयत</string>
     <string name="strTitleFailed">असफल हुआ</string>
     <string name="strTitleSuccess">सफल हुआ</string>
     <string name="strTitleChapInfoChapterNo">सूरह संख्या</string>
@@ -82,7 +86,6 @@
     <string name="strTitleReaderSettings">रीडर सेटिंग्स</string>
     <string name="strTitleAppLanguage">एप्प भाषा</string>
     <string name="strTitleTheme">थीम</string>
-    <string name="strTitleNoInternet">इंटरनेट नहीं है</string>
     <string name="strLabelPlay">प्ले</string>
     <string name="strLabelPause">पाऊस</string>
     <string name="strLabelBookmark">बुकमार्क करें</string>
@@ -135,9 +138,7 @@
     <string name="strTextPleaseWait">कृपया प्रतीक्षा करें…</string>
     <string name="strTitleInfo">सूचना!</string>
     <string name="strMsgUpdateAvailable">अपडेट उपलब्ध! नवीनतम सुविधाओं को प्राप्त करने के लिए कृपया ऐप को अपडेट करें।</string>
-    <string name="strMsgUpdateAvailable4Dialog">अपडेट उपलब्ध!\nकृपया ऐप को अपडेट करें।</string>
     <string name="strMsgUpdateAvailable2Continue">अपडेट आवश्यक है!\nजारी रखने के लिए कृपया ऐप को अपडेट करें।</string>
-    <string name="strLabelLater">बाद में</string>
     <string name="strMsgTranslSelectionLimit" formatted="false">एक बार में अधिकतम %d अनुवादों का चयन किया जा सकता है। कृपया दूसरे को चुनने से पहले एक को अचयनित करें। यह प्रदर्शन में कमी से बचने के लिए है।।</string>
     <string name="strTitleBookmarkDeleteThis">यह बुकमार्क हटाएं?</string>
     <string name="strTitleReadHistory">हाल ही में पढ़ा</string>
@@ -297,16 +298,21 @@
     <string name="theme_mono">मोनो</string>
     <string name="theme_amoled">एमोलड</string>
     <string name="theme_colors">थीम के रंग</string>
+    <string name="reader_theme">पठन थीम</string>
+    <string name="reader_palette_default">डिफ़ॉल्ट थीम</string>
+    <string name="reader_palette_soft_light">मृदु प्रकाश</string>
+    <string name="reader_palette_pure_light">शुद्ध सफ़ेद</string>
+    <string name="reader_palette_sepia">सेपिया</string>
+    <string name="reader_palette_sage_green">सेज हरा</string>
+    <string name="reader_palette_dark">गहरा</string>
+    <string name="reader_palette_galaxy">आकाशगंगा</string>
+    <string name="reader_palette_sunset">सूर्यास्त</string>
+    <string name="reader_palette_amber_night">ऐंबर रात</string>
+    <string name="reader_palette_reverse_sepia">उलटा सेपिया</string>
+    <string name="reader_palette_amoled_black">AMOLED काला</string>
     <string name="theme_mode">थीम मोड</string>
     <string name="dynamic_color">गतिशील रंग</string>
     <string name="dynamic_color_description">सिस्टम के रंगों के आधार पर थीम का रंग बदलें</string>
-    <string name="textSizeVerseByVerseOnly">यह सेटिंग पेज मोड में लागू नहीं होती।</string>
-    <string name="translationHelp">
-        क्या आपको अपनी भाषा नहीं दिख रही? इसे अनुवाद करने या बेहतर बनाने में मदद करें, और इसे ज़्यादा लोगों तक पहुँचाएँ!
-    </string>
-    <string name="learnMore">
-        और अधिक जानें
-    </string>
     <string name="clear">साफ़ करें</string>
     <string name="strLabelPrevious">पिछला</string>
     <string name="nextChapter">अगली सूरह</string>

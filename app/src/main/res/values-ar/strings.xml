@@ -1,5 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <string name="verse_pins">المثبّتات</string>
+    <string name="new_verse_pin">تثبيت جديد</string>
+    <string name="add_verse_bookmark">إضافة علامة مرجعية</string>
+    <string name="verse_pin_title">عنوان التثبيت</string>
+    <string name="no_verse_pins">ثبّت آية من القارئ لتظهر هنا.</string>
     <string name="strTitleHolyQuran">القرآن الكريم</string>
     <string name="strTitleQuran">القرآن</string>
     <string name="strTitleMadani">مدنية</string>
@@ -72,7 +77,6 @@
     <string name="strTitleBookmarkDeleteAll">إزالة جميع الإشارات المرجعية؟</string>
     <string name="strTitleChapInfoChapterNo">ترتيبها المصحفي</string>
     <string name="strTitleTheme">السمة</string>
-    <string name="strTitleNoInternet">لا يوجد إتصال بالانترنت</string>
     <string name="strLabelPlay">تشغيل</string>
     <string name="strTitleAppLanguage">لغة التطبيق</string>
     <string name="strLabelPause">توقف</string>
@@ -82,7 +86,6 @@
     <string name="continue_reading_2">متابعة القراءة »</string>
     <string name="strTitleFailed">فشل</string>
     <string name="strTitleShareVerse">شارك الآية</string>
-    <string name="strTitleVOTD">آية اليوم</string>
     <string name="strTitleSuccess">نجح</string>
     <string name="verses">الآيات</string>
     <string name="strTitleChapInfoRukus">الركوعات</string>
@@ -92,7 +95,6 @@
     <string name="strTitleReaderSettings">إعدادات المصحف</string>
     <string name="strLabelIncludeFootnotes">تضمين الهواميش</string>
     <string name="includeBookmarkNote">تضمين ملاحظة الإشارة المرجعية (إن وجدت)</string>
-    <string name="strLabelLater">لاحقًا</string>
     <string name="strHintSearch">بحث</string>
     <string name="strHintSearchChapter">البحث عن سورة</string>
     <string name="strHintFromVerse">من الآية</string>
@@ -140,8 +142,6 @@
     <string name="strMsgNoInternetLong">لا يوجد اتصال بالإنترنت. تأكد من تشغيل Wi-Fi أو البيانات الخلوية، ثم حاول مرة أخرى.</string>
     <string name="strMsgSomethingWrong">حدث خطأ ما!</string>
     <string name="strTextPleaseWait">الرجاء الإنتظار…</string>
-    <string name="strMsgUpdateAvailable4Dialog">تحديث متاح!
-\nيرجى تحديث التطبيق.</string>
     <string name="strMsgUpdateAvailable2Continue">مطلوب التحديث!
 \nيرجى تحديث التطبيق للإستمرار.</string>
     <string name="strTitleReadHistory">سجل القراءة</string>
@@ -333,12 +333,21 @@
     <string name="theme_mono">أحادي</string>
     <string name="theme_amoled">أموليد</string>
     <string name="theme_colors">ألوان السمة</string>
+    <string name="reader_theme">سمة القارئ</string>
+    <string name="reader_palette_default">السمة الافتراضية</string>
+    <string name="reader_palette_soft_light">فاتح ناعم</string>
+    <string name="reader_palette_pure_light">أبيض نقي</string>
+    <string name="reader_palette_sepia">بني عتيق</string>
+    <string name="reader_palette_sage_green">أخضر المريمية</string>
+    <string name="reader_palette_dark">داكن</string>
+    <string name="reader_palette_galaxy">مجرة</string>
+    <string name="reader_palette_sunset">غروب الشمس</string>
+    <string name="reader_palette_amber_night">ليل كهرماني</string>
+    <string name="reader_palette_reverse_sepia">بني عتيق معكوس</string>
+    <string name="reader_palette_amoled_black">أسود AMOLED</string>
     <string name="theme_mode">وضع السمة</string>
     <string name="dynamic_color">لون ديناميكي</string>
     <string name="dynamic_color_description">تغيير لون السمة بناءً على ألوان النظام</string>
-    <string name="textSizeVerseByVerseOnly">لا يتم تطبيق هذا الإعداد في وضع المصحف.</string>
-    <string name="translationHelp">لا ترى لغتك؟ ساعد في ترجمتها أو تحسينها وجعلها متاحة لمزيد من الناس!</string>
-    <string name="learnMore">معرفة المزيد</string>
     <string name="wordByWord">كلمة بكلمة</string>
     <string name="selectWbwLanguage">اختر اللغة</string>
     <string name="wbwShowTranslation">إظهار الترجمة</string>

@@ -1,5 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <string name="verse_pins">Sabitler</string>
+    <string name="new_verse_pin">Yeni sabit</string>
+    <string name="add_verse_bookmark">Yer imi ekle</string>
+    <string name="verse_pin_title">Sabit başlığı</string>
+    <string name="no_verse_pins">Bir ayeti buraya eklemek için okuyucudan sabitle.</string>
     <string name="strLabelRemove">Kaldır</string>
     <string name="strLabelGotIt">Anladım</string>
     <string name="strLabelDelete">Sil</string>
@@ -31,7 +36,7 @@
     <string name="strLabelThemeDark">Karanlık</string>
     <string name="strLabelSurah" formatted="false">%s suresi</string>
     <string name="strLabelPageNo" formatted="false">%d. sayfa</string>
-    <string name="strLabelJuzNo" formatted="false">%d. cüz</string>
+    <string name="strLabelJuzNo" formatted="false">%d. Cüz</string>
     <string name="strLabelVerseNo" formatted="false">%d. ayet</string>
     <string name="strLabelVerseNoWithColon" formatted="false">Ayet : %d</string>
     <string name="strLabelVersesWithColon" formatted="false">Ayetler : %1$d–%2$d</string>
@@ -65,7 +70,7 @@
     <string name="strLabelVerseSerial" formatted="false">%1$d:%2$d</string>
     <string name="strTitleReaderChapters">Sureler</string>
     <string name="strTitleFootnotes">Dipnotlar</string>
-    <string name="strTitleReaderJuz">Cüz (Bölümler)</string>
+    <string name="strTitleReaderJuz">Cüzler</string>
     <string name="strLabelVerseWithChapNameAndNo" formatted="false">(%2$d) %1$s suresi: %3$d. ayet</string>
     <string name="strTitleReaderVerseInformation" formatted="false">%1$s Suresi : %2$d</string>
     <string name="strTitleBookmarkDeleteThis">Bu yer imi kaldırılsın mı\?</string>
@@ -73,18 +78,16 @@
     <string name="strTitleBookmarkDeleteCount" formatted="false">%d yer imi kaldırılsın mı\?</string>
     <string name="strTitleTranslDelete">Meal silinsin mi\?</string>
     <string name="strTitleShareVerse">Ayeti paylaş</string>
-    <string name="strTitleVOTD">Günün ayeti</string>
     <string name="strTitleFailed">Başarısız</string>
-    <string name="strTitleChapInfoRukus">Bölümler</string>
+    <string name="strTitleChapInfoRukus">Rükûlar</string>
     <string name="strTitleChapInfoPages">Sayfalar</string>
     <string name="strTitleSuccess">Başarılı</string>
-    <string name="strTitleChapInfoChapterNo">Bölüm numarası</string>
+    <string name="strTitleChapInfoChapterNo">Sure numarası</string>
     <string name="verses">Ayet</string>
     <string name="strTitleChapInfoRevType">Vahiy türü</string>
     <string name="strTitleAppSettings">Uygulama ayarları</string>
     <string name="strTitleAppLanguage">Uygulama dili</string>
     <string name="strTitleTheme">Tema</string>
-    <string name="strTitleNoInternet">İnternet yok</string>
     <string name="strLabelPause">Duraklat</string>
     <string name="strLabelBookmark">Yer imi</string>
     <string name="strLabelReport">Bildir</string>
@@ -97,7 +100,6 @@
     <string name="strLabelIncludeArabic">Arapça dahil</string>
     <string name="strLabelIncludeFootnotes">Dipnotlar dahil</string>
     <string name="includeBookmarkNote">Yer imi notunu ekle (varsa)</string>
-    <string name="strLabelLater">Daha sonra</string>
     <string name="strHintSearch">Ara</string>
     <string name="strHintSearchQuran">Bir terim yaz, örn. \"Hayat\"</string>
     <string name="strHintFromVerse">Ayetten</string>
@@ -123,8 +125,6 @@
     <string name="library">Kütüphane</string>
     <string name="strTextPleaseWait">Lütfen bekleyin…</string>
     <string name="strMsgUpdateAvailable">GÜNCELLEME MEVCUT! Lütfen en son özellikleri görmek için uygulamayı güncelleyin.</string>
-    <string name="strMsgUpdateAvailable4Dialog">GÜNCELLEME MEVCUT!
-\nLütfen uygulamayı güncelleyin.</string>
     <string name="strMsgUpdateAvailable2Continue">GÜNCELLEME GEREKLİ!
 \nDevam etmek için lütfen uygulamayı güncelleyin.</string>
     <string name="titleDownloadScriptResources">Bu hat için gerekli kaynaklar indirilsin mi\?</string>
@@ -188,7 +188,7 @@
     <string name="onboardDescTranslations">Bunu daha sonra istediğiniz zaman değiştirebilirsiniz. Ayarlardan daha fazla meal indirebilirsiniz.</string>
     <string name="msgChapterAddedToFavourites">Sure favorilere eklendi.</string>
     <string name="titleRemoveFromFavourites">Favorilerden Kaldır</string>
-    <string name="msgNoFavouriteChapters">Burada gözükmesi için bir bölümü favorilere ekleyin.</string>
+    <string name="msgNoFavouriteChapters">Burada görünmesi için bir sureyi favorilere ekleyin.</string>
     <string name="msgChapterRemovedFromFavourites">Sure favorilerden kaldırıldı.</string>
     <string name="appLogs">Uygulama Günlükleri</string>
     <string name="crashLogs">Çökme Günlükleri</string>
@@ -262,15 +262,15 @@
     <string name="strLabelPrevious">Önceki</string>
     <string name="nextChapter">Sonraki sure</string>
     <string name="previousChapter">Önceki sure</string>
-    <string name="nextJuz">Sonraki cüz</string>
-    <string name="previousJuz">Önceki cüz</string>
-    <string name="nextHizb">Sonraki hizb</string>
-    <string name="previousHizb">Önceki hizb</string>
+    <string name="nextJuz">Sonraki Cüz</string>
+    <string name="previousJuz">Önceki Cüz</string>
+    <string name="nextHizb">Sonraki hizip</string>
+    <string name="previousHizb">Önceki hizip</string>
     <string name="endOfPageNo">Sayfa %d Sonu</string>
     <string name="endOfRukuNo">Rükû %d Sonu</string>
     <string name="endOfRubNo">Rub %d Sonu</string>
     <string name="endOfManzilNo">Menzil %d Sonu</string>
-    <string name="strTitleReaderHizb">Hizip</string>
+    <string name="strTitleReaderHizb">Hizipler</string>
     <string name="labelHizbNo">Hizip %d</string>
     <string name="tafsirForVerse">%1$d:%2$d ayetinin tefsiri</string>
     <string name="textSizes">Metin boyutları</string>
@@ -307,7 +307,7 @@
     <string name="search_match_exact_phrase">Tam ifade</string>
     <string name="search_match_exact_phrase_desc">“Diriliş günü” gibi kelimeleri aynı sırayla içeren sonuçları bulun.</string>
     <string name="strHintSearchBy">Cüz veya sure ara</string>
-    <string name="strHintSearchHizb">Hizb veya sure ara</string>
+    <string name="strHintSearchHizb">Hizip veya sure ara</string>
     <string name="strHintSearchPage">Sayfa ara</string>
     <string name="noNoteProvided">Not girilmedi…</string>
     <string name="strMsgNoVerseTiming">Ayet senkronizasyonu olmadan tam sure sesi oynatılıyor</string>
@@ -333,12 +333,21 @@
     <string name="theme_mono">Tek renk</string>
     <string name="theme_amoled">Amoled</string>
     <string name="theme_colors">Tema Renkleri</string>
+    <string name="reader_theme">Okuyucu Teması</string>
+    <string name="reader_palette_default">Tema varsayılanı</string>
+    <string name="reader_palette_soft_light">Yumuşak Açık</string>
+    <string name="reader_palette_pure_light">Saf Beyaz</string>
+    <string name="reader_palette_sepia">Sepya</string>
+    <string name="reader_palette_sage_green">Adaçayı Yeşili</string>
+    <string name="reader_palette_dark">Koyu</string>
+    <string name="reader_palette_galaxy">Galaksi</string>
+    <string name="reader_palette_sunset">Gün Batımı</string>
+    <string name="reader_palette_amber_night">Kehribar Gece</string>
+    <string name="reader_palette_reverse_sepia">Ters Sepya</string>
+    <string name="reader_palette_amoled_black">AMOLED Siyah</string>
     <string name="theme_mode">Tema Modu</string>
     <string name="dynamic_color">Dinamik Renk</string>
     <string name="dynamic_color_description">Tema rengini sistem renklerine göre değiştirin</string>
-    <string name="textSizeVerseByVerseOnly">Bu ayar mushaf modunda uygulanmaz.</string>
-    <string name="translationHelp">Dilinizi görmüyor musunuz? Çeviriye veya geliştirmeye yardımcı olun ve daha fazla insanın erişebilmesini sağlayın!</string>
-    <string name="learnMore">Daha fazlasını öğrenin</string>
     <string name="wordByWord">Kelime kelime</string>
     <string name="selectWbwLanguage">Dil seçin</string>
     <string name="wbwShowTranslation">Çeviriyi göster</string>
@@ -360,7 +369,7 @@
     <string name="searchTipsTitle">Arama ipuçları</string>
     <string name="searchTipDirectVerse">Bir ayeti veya tefsiri doğrudan okuyun</string>
     <string name="searchTipChapter">Surelerde ara</string>
-    <string name="searchTipDirectJuz">“Sure 30”, “Cüz 30” veya “Hizb 30”a atlayın</string>
+    <string name="searchTipDirectJuz">“Sure 30”, “Cüz 30” veya “Hizip 30”a atla</string>
     <string name="searchTipTranslation">Çevirilerde ara</string>
     <string name="searchTipArabic">Kur\'an metninde ara</string>
     <string name="enterFullscreen">Tam ekran</string>

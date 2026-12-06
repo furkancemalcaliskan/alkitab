@@ -1,5 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <string name="verse_pins">Закреплённые аяты</string>
+    <string name="new_verse_pin">Новое закрепление</string>
+    <string name="add_verse_bookmark">Добавить закладку</string>
+    <string name="verse_pin_title">Название закрепления</string>
+    <string name="no_verse_pins">Закрепите аят в режиме чтения, чтобы он появился здесь.</string>
     <string name="strTitleAppVersion">Версия приложения</string>
     <string name="about_source_code">Исходный код</string>
     <string name="strLabelRemove">Убрать</string>
@@ -109,7 +114,6 @@
     <string name="strLabelReport">Пожаловаться</string>
     <string name="continue_reading_2">Продолжить читать »</string>
     <string name="strTitleShareVerse">Поделиться аятом</string>
-    <string name="strTitleVOTD">Аят Дня</string>
     <string name="strTitleChapInfoRukus">Руку</string>
     <string name="strTitleChapInfoPages">Страниц</string>
     <string name="strTitleFailed">Ошибка</string>
@@ -121,7 +125,6 @@
     <string name="strTitleReaderSettings">Настройки ридера</string>
     <string name="titleOtherSettings">Другие настройки</string>
     <string name="strTitleAppLanguage">Язык приложения</string>
-    <string name="strTitleNoInternet">Нет подключения</string>
     <string name="strLabelPlay">Воспроизвести</string>
     <string name="strLabelPause">Пауза</string>
     <string name="strLabelBookmark">В закладки</string>
@@ -135,7 +138,6 @@
     <string name="strLabelCurrentVerse">Текущий аят</string>
     <string name="strLabelIncludeFootnotes">Включая примечания</string>
     <string name="includeBookmarkNote">Включить заметку закладки (если есть)</string>
-    <string name="strLabelLater">Позже</string>
     <string name="strHintSearch">Поиск</string>
     <string name="strHintSearchQuran">Введите запрос, например: \"Жизнь\"</string>
     <string name="strHintSearchChapter">Искать суру</string>
@@ -168,8 +170,6 @@
     <string name="strTextPleaseWait">Пожалуйста, подождите…</string>
     <string name="strTitleInfo">Информация!</string>
     <string name="strMsgUpdateAvailable">ДОСТУПНО ОБНОВЛЕНИЕ! Пожалуйста, обновите приложение для доступа к новейшим функциям.</string>
-    <string name="strMsgUpdateAvailable4Dialog">ДОСТУПНО ОБНОВЛЕНИЕ!
-\nПожалуйста, обновите приложение.</string>
     <string name="strMsgUpdateAvailable2Continue">ТРЕБУЕТСЯ ОБНОВЛЕНИЕ!
 \nПожалуста, обновите приложение, чтобы продолжить.</string>
     <string name="titleDownloadScriptResources">Загрузить ресурсы для этого шрифта?</string>
@@ -339,14 +339,21 @@
     <string name="theme_mono">Монохромная</string>
     <string name="theme_amoled">Амолед</string>
     <string name="theme_colors">Цвета темы</string>
+    <string name="reader_theme">Тема чтения</string>
+    <string name="reader_palette_default">Тема по умолчанию</string>
+    <string name="reader_palette_soft_light">Мягкая светлая</string>
+    <string name="reader_palette_pure_light">Чистый белый</string>
+    <string name="reader_palette_sepia">Сепия</string>
+    <string name="reader_palette_sage_green">Шалфейный зелёный</string>
+    <string name="reader_palette_dark">Тёмная</string>
+    <string name="reader_palette_galaxy">Галактика</string>
+    <string name="reader_palette_sunset">Закат</string>
+    <string name="reader_palette_amber_night">Янтарная ночь</string>
+    <string name="reader_palette_reverse_sepia">Обратная сепия</string>
+    <string name="reader_palette_amoled_black">Чёрный AMOLED</string>
     <string name="theme_mode">Режим темы</string>
     <string name="dynamic_color">Динамический цвет</string>
     <string name="dynamic_color_description">Изменять цвет темы в зависимости от системных цветов</string>
-    <string name="textSizeVerseByVerseOnly">Эта настройка не применяется в режиме Мусхафа.</string>
-    <string name="translationHelp">
-        Не видите своего языка? Помогите перевести или улучшить его, чтобы сделать Коран доступным для большего числа людей!
-    </string>
-    <string name="learnMore">Узнать больше</string>
     <string name="wordByWord">Пословно</string>
     <string name="selectWbwLanguage">Выберите язык</string>
     <string name="wbwShowTranslation">Показать перевод</string>

@@ -1,5 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <string name="verse_pins">Кадалган аяттар</string>
+    <string name="new_verse_pin">Жаңы кадоо</string>
+    <string name="add_verse_bookmark">Кыстарма кошуу</string>
+    <string name="verse_pin_title">Кадоонун аталышы</string>
+    <string name="no_verse_pins">Бул жерден көрүү үчүн окугучтан аятты кадаңыз.</string>
     <string name="strLabelClose">Жабуу</string>
     <string name="strLabelGotIt">Түшүндүм</string>
     <string name="strLabelCancel">Баш тартуу</string>
@@ -68,7 +73,6 @@
     <string name="strTitleScripts">Шрифттер</string>
     <string name="strTitleBookmarkDeleteThis">Кыстырманы өчүрөсүзбү?</string>
     <string name="strTitleBookmarkDeleteCount" formatted="false">%d кыстарма өчүрүлсүнбү?</string>
-    <string name="strTitleVOTD">Күндүн аяты</string>
     <string name="strTitleFailed">Ката кетти</string>
     <string name="strTitleSuccess">Ийгиликтүү болду</string>
     <string name="verses">Аяттар</string>
@@ -80,7 +84,6 @@
     <string name="titleOtherSettings">Башка орнотуулар</string>
     <string name="strTitleAppLanguage">Тиркеме тили</string>
     <string name="strTitleTheme">Тема</string>
-    <string name="strTitleNoInternet">Интернет жок</string>
     <string name="strLabelPlay">Ойнотуу</string>
     <string name="strLabelPause">Пауза</string>
     <string name="strLabelShare">Бөлүшүү</string>
@@ -189,7 +192,6 @@
     <string name="strTitleInfo">Маалымат!</string>
     <string name="strMsgNoInternetLong">Интернет жок. Wi-Fi же мобилдик дайындарды күйгүзүңүз жана кайра аракет кылыңыз.</string>
     <string name="msgDownloadKFQPCResources">Бул шрифтти колдоуу үчүн ага керектүү ресурстарды жүктөшүңуз керек:</string>
-    <string name="strMsgUpdateAvailable4Dialog">ЖАҢЫРТУУ ЖЕТКИЛИКТҮҮ!\nТиркемени жаңыртыңыз.</string>
     <string name="strMsgTranslSelectionLimit" formatted="false">Эң көп %d котормо тандала алат. Өндүрүмдүүлүктү сактоо үчүн мурунку котормону өчүрүңүз.</string>
     <string name="logRemoved">Журнал өчүрүлдү</string>
     <string name="textDownloading">Жүктөлүүдө…</string>
@@ -215,7 +217,6 @@
     <string name="strLabelIncludeArabic">Арабча текстти кошуу</string>
     <string name="strLabelIncludeFootnotes">Шилтемелерди камтуу</string>
     <string name="includeBookmarkNote">Кыстарма эскертүүсүн кошуу (эгер бар болсо)</string>
-    <string name="strLabelLater">Кийинчерээк</string>
     <string name="strHintSearch">Издөө</string>
     <string name="strHintSearchQuran">Издөө, мисалы: «Орозо»</string>
     <string name="strMsgInvalidChapterNo" formatted="false">%d туура эмес сүрө номери.</string>
@@ -283,10 +284,21 @@
     <string name="theme_mono">Моно (бир түстүү)</string>
     <string name="theme_amoled">Амолед</string>
     <string name="theme_colors">Теманын түстөрү</string>
+    <string name="reader_theme">Окуу темасы</string>
+    <string name="reader_palette_default">Баштапкы тема</string>
+    <string name="reader_palette_soft_light">Жумшак жарык</string>
+    <string name="reader_palette_pure_light">Таза ак</string>
+    <string name="reader_palette_sepia">Сепия</string>
+    <string name="reader_palette_sage_green">Шалфей жашыл</string>
+    <string name="reader_palette_dark">Караңгы</string>
+    <string name="reader_palette_galaxy">Галактика</string>
+    <string name="reader_palette_sunset">Күн батышы</string>
+    <string name="reader_palette_amber_night">Кехрибар түн</string>
+    <string name="reader_palette_reverse_sepia">Тескери сепия</string>
+    <string name="reader_palette_amoled_black">AMOLED кара</string>
     <string name="theme_mode">Теманын режими</string>
     <string name="dynamic_color">Динамикалык түс</string>
     <string name="dynamic_color_description">Теманын түсүн системанын түстөрүнө жараша өзгөртүү</string>
-    <string name="textSizeVerseByVerseOnly">Бул жөндөө мусхаф режимине таасир этпейт.</string>
     <string name="expandedPlayerModeSpotlight">Ээрчүү</string>
     <string name="theme_default">Демейки</string>
     <string name="theme_blue">Көк</string>
@@ -294,12 +306,6 @@
     <string name="theme_purple">Саргылт</string>
     <string name="theme_violet">Кочкул кызыл</string>
     <string name="theme_yellow">Сары</string>
-    <string name="translationHelp">
-        Тилиңизди көрбөй жатасызбы? Аны которууга же жакшыртууга жардам бериңиз жана аны көбүрөөк адамдар үчүн жеткиликтүү кылыңыз!
-    </string>
-    <string name="learnMore">
-        Көбүрөөк билүү
-    </string>
     <string name="strMsgReciterDownloadHint">Оффлайн угуу жана үзгүлтүксүз ойнотуу үчүн кыраат аудиосун жүктөп алыңыз.</string>
     <string name="previousHizb">Мурунку хизб</string>
     <string name="strMsgSearchHistoryDeleteAll">Издөө тарыхынын баары өчүрүлөт.</string>
