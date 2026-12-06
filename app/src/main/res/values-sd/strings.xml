@@ -267,7 +267,6 @@
     <string name="favourites">وڻندڙ</string>
     <string name="filterSectionLength">سورت جي ڊيگهه</string>
     <string name="labelHizbNo">حزب %d</string>
-    <string name="learnMore">وڌيڪ ڄاڻو</string>
     <string name="missingTimingData">%s لاءِ ٽائيمنگ ڊيٽا موجود ناهي – هلائي نٿو سگهجي.</string>
     <string name="modeMushaf">مصحف موڊ</string>
     <string name="readingLayoutFlow">اسڪرول</string>
@@ -351,7 +350,6 @@
     <string name="search_match_exact_phrase_desc">لفظن کي ساڳئي ترتيب ۾ ڳوليو، مثال طور ”قيامت جو ڏينهن“.</string>
     <string name="titleRecentSearches">تازيون ڳولائون</string>
     <string name="titleRecitationGroupSize">قرآني آيتن جي گروپ جي سائيز</string>
-    <string name="translationHelp">توهان کي پنهنجي ٻولي نظر نه ٿي اچي؟ ان کي ترجمو ڪرڻ يا بهتر ڪرڻ ۾ مدد ڪريو ۽ ان کي وڌيڪ ماڻهن تائين پهچائڻ لائق بڻايو!</string>
     <string name="twice">ٻه ڀيرا</string>
     <string name="wbwRecitation">تلاوت</string>
     <string name="wbwRecitationMsg">جڏهن ڪنهن لفظ تي ڪلڪ ڪيو وڃي ته آڊيو هلايو</string>

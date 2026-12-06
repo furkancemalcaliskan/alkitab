@@ -334,8 +334,6 @@
     <string name="theme_mode">主题模式</string>
     <string name="dynamic_color">动态颜色</string>
     <string name="dynamic_color_description">根据系统颜色更改主题颜色</string>
-    <string name="translationHelp">没看到您的语言？帮助翻译或改进它，让更多人可以使用！</string>
-    <string name="learnMore">了解更多</string>
     <string name="wordByWord">逐字阅读</string>
     <string name="selectWbwLanguage">选择语言</string>
     <string name="wbwShowTranslation">显示翻译</string>

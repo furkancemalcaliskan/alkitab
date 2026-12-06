@@ -32,10 +32,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import com.peacedesign.android.utils.AppBridge
 import com.furkancemalcaliskan.alkitab.R
-import com.furkancemalcaliskan.alkitab.api.ApiConfig
-import com.furkancemalcaliskan.alkitab.compose.components.common.AlertCard
 import com.furkancemalcaliskan.alkitab.compose.components.common.AppBar
 import com.furkancemalcaliskan.alkitab.compose.components.common.Chip
 import com.furkancemalcaliskan.alkitab.compose.theme.alpha
@@ -139,37 +136,11 @@ fun LanguageSelectionScreen() {
                 .fillMaxSize()
                 .padding(it),
             contentPadding = PaddingValues(
-                bottom = 96.dp
+                top = 8.dp,
+                bottom = 96.dp,
             ),
             verticalArrangement = Arrangement.spacedBy(4.dp)
         ) {
-            item {
-                AlertCard(
-                    modifier = Modifier.padding(16.dp),
-                ) {
-                    Column(
-                        verticalArrangement = Arrangement.spacedBy(10.dp)
-                    ) {
-                        Text(
-                            text = stringResource(R.string.translationHelp),
-                            style = typography.bodyMedium
-                        )
-
-                        Text(
-                            stringResource(R.string.learnMore),
-                            modifier = Modifier.clickable {
-                                AppBridge.newOpener(context)
-                                    .browseLink(ApiConfig.GITHUB_REPOSITORY_URL)
-                            },
-                            style = typography.bodyMedium.copy(
-                                fontWeight = FontWeight.Medium
-                            ),
-                            color = colorScheme.primary
-                        )
-                    }
-                }
-            }
-
             if (filteredLanguages.isNotEmpty()) {
                 items(filteredLanguages, key = { it.rawLanguageTag }) { model ->
                     val isSelected = model.rawLanguageTag == selectedTag
