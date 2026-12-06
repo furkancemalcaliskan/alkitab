@@ -10,7 +10,7 @@ plugins {
 }
 
 android {
-    namespace = "com.furkancemalcaliskan.alkitab"
+    namespace = "com.alkitab.android"
     compileSdk = 37
 
     defaultConfig {
