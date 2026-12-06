@@ -21,7 +21,7 @@ android {
         versionCode = 231_111_148
         versionName = "1.0.0"
 
-        resValue("string", "app_name", "Al-Kitab: Quran & Tafsir")
+        resValue("string", "app_name", "Al-Kitab")
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
 
