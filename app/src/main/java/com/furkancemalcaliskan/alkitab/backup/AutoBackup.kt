@@ -21,6 +21,7 @@ object AutoBackup {
 
     private val scopes = mapOf(
         ExportKeys.BOOKMARKS to true,
+        ExportKeys.PINS to true,
         ExportKeys.COLLECTIONS to true,
         ExportKeys.SETTINGS to true,
     )
