@@ -9,12 +9,11 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme.colorScheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Brush
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.dimensionResource
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
@@ -29,9 +28,7 @@ fun IsVotd() {
             .fillMaxWidth()
             .padding(start = 12.dp, end = 12.dp, top = 12.dp)
             .background(
-                brush = Brush.sweepGradient(
-                    colors = listOf(Color.Black, Color(0xFF300505), Color.Black)
-                ),
+                color = colorScheme.secondaryContainer,
                 shape = RoundedCornerShape(10.dp)
             )
     ) {
@@ -45,14 +42,14 @@ fun IsVotd() {
             Icon(
                 painter = painterResource(R.drawable.dr_icon_heart_filled),
                 contentDescription = null,
-                tint = Color.White,
+                tint = colorScheme.onSecondaryContainer,
                 modifier = Modifier
                     .size(dimensionResource(R.dimen.dmnActionButtonTiny))
                     .padding(2.dp),
             )
             Text(
                 text = stringResource(R.string.strTitleVOTD),
-                color = Color.White,
+                color = colorScheme.onSecondaryContainer,
                 fontWeight = FontWeight.Bold,
                 modifier = Modifier.padding(horizontal = 10.dp),
             )

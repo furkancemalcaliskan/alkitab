@@ -447,6 +447,9 @@ object ReaderPreferences {
         return DataStoreManager.observe(KEY_READER_MODE).let { ReaderMode.fromValue(it) }
     }
 
+    internal fun readerPaletteFlow(): Flow<ReaderPalette> =
+        DataStoreManager.flow(readerPaletteKey).map(ReaderPalette::fromId)
+
     @Composable
     fun observeReaderPalette(): ReaderPalette = ReaderPalette.fromId(DataStoreManager.observe(readerPaletteKey))
 

@@ -26,7 +26,6 @@ import com.furkancemalcaliskan.alkitab.compose.components.reader.TranslationPage
 import com.furkancemalcaliskan.alkitab.compose.components.reader.TranslationPageSection
 import com.furkancemalcaliskan.alkitab.compose.components.reader.TranslationPageVerse
 import com.furkancemalcaliskan.alkitab.compose.theme.alpha
-import com.furkancemalcaliskan.alkitab.compose.utils.ThemeUtils
 import com.furkancemalcaliskan.alkitab.compose.utils.preferences.ReaderPreferences
 import com.furkancemalcaliskan.alkitab.db.ChapterVerseBatch
 import com.furkancemalcaliskan.alkitab.db.DatabaseProvider
@@ -260,7 +259,6 @@ object ReaderItemsBuilder {
         val wbwTranslationEnabled = ReaderPreferences.getWbwShowTranslation()
         val wbwTransliterationEnabled = ReaderPreferences.getWbwShowTransliteration()
         val wbwId = ReaderPreferences.getWbwId()
-        val isDarkThem = ThemeUtils.isDarkTheme(uiConfig.context)
 
         val scriptCode = ReaderPreferences.getQuranScript()
         val mushafId = scriptCode.toQuranMushafId(ReaderPreferences.getQuranScriptVariant())
@@ -343,7 +341,7 @@ object ReaderItemsBuilder {
                         script = params.script,
                         pageNo = pageNo,
                         sizeMultiplier = params.arabicSizeMultiplier,
-                        isDark = isDarkThem
+                        isDark = uiConfig.isDark
                     )
                 )
             }
@@ -458,7 +456,6 @@ object ReaderItemsBuilder {
         val wbwTransliterationEnabled = ReaderPreferences.getWbwShowTransliteration()
         val wbwId = ReaderPreferences.getWbwId()
         val scriptCode = ReaderPreferences.getQuranScript()
-        val isDarkThem = ThemeUtils.isDarkTheme(uiConfig.context)
 
         val repository = DatabaseProvider.getQuranRepository(context)
 
@@ -499,7 +496,7 @@ object ReaderItemsBuilder {
                         script = params.script,
                         pageNo = pageNo,
                         sizeMultiplier = params.arabicSizeMultiplier,
-                        isDark = isDarkThem
+                        isDark = uiConfig.isDark
                     )
                 )
             }

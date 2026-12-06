@@ -15,6 +15,7 @@ import com.furkancemalcaliskan.alkitab.utils.quran.QuranMeta
 import com.furkancemalcaliskan.alkitab.utils.reader.QuranVerseWebItem
 import com.furkancemalcaliskan.alkitab.utils.reader.QuranVerseWebRequest
 import com.furkancemalcaliskan.alkitab.utils.reader.buildQuranVerseWebAssets
+import com.furkancemalcaliskan.alkitab.utils.reader.isQuranAtlasScript
 import com.furkancemalcaliskan.alkitab.utils.reader.tafsir.TafsirManager
 import com.furkancemalcaliskan.alkitab.utils.reader.translation.isCustomImportSlug
 import com.furkancemalcaliskan.alkitab.utils.receivers.NetworkStateReceiver
@@ -28,6 +29,7 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.drop
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -82,6 +84,13 @@ class TafsirReaderViewModel(application: Application) : AndroidViewModel(applica
             ReaderPreferences.tafsirIdFlow()
                 .distinctUntilChanged()
                 .collectLatest { onEvent(TafsirReaderEvent.ChangeTafsir(it)) }
+        }
+        viewModelScope.launch {
+            ReaderPreferences.readerPaletteFlow().distinctUntilChanged().drop(1).collectLatest {
+                if (_uiState.value.chapterNo > 0 && ReaderPreferences.getQuranScript().isQuranAtlasScript()) {
+                    loadTafsirContent()
+                }
+            }
         }
     }
 
