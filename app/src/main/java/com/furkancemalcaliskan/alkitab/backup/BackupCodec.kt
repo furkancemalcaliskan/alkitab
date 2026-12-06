@@ -6,6 +6,7 @@ import com.github.erosb.jsonsKema.Validator
 import com.github.erosb.jsonsKema.ValidatorConfig
 import com.furkancemalcaliskan.alkitab.components.bookmark.BookmarkModel
 import com.furkancemalcaliskan.alkitab.components.bookmark.CollectionExportModel
+import com.furkancemalcaliskan.alkitab.compose.utils.preferences.VersePin
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.JsonArray
 import kotlinx.serialization.json.JsonElement
@@ -13,6 +14,8 @@ import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.JsonPrimitive
 import kotlinx.serialization.json.buildJsonArray
 import kotlinx.serialization.json.buildJsonObject
+import kotlinx.serialization.json.decodeFromJsonElement
+import kotlinx.serialization.json.encodeToJsonElement
 import kotlinx.serialization.json.intOrNull
 import kotlinx.serialization.json.jsonArray
 import kotlinx.serialization.json.jsonObject
@@ -29,6 +32,7 @@ import java.time.OffsetDateTime
 import java.time.format.DateTimeFormatter
 import java.time.temporal.ChronoUnit
 import java.util.Date
+import java.util.UUID
 import java.util.zip.GZIPInputStream
 import java.util.zip.GZIPOutputStream
 
@@ -137,6 +141,7 @@ object BackupCodec {
         settings: JsonObject?,
         collections: List<BackupCollection>?,
         schema: String,
+        pins: List<VersePin>? = null,
     ): String {
         val document = buildJsonObject {
             put($$"$schema", BACKUP_SCHEMA)
@@ -144,6 +149,7 @@ object BackupCodec {
             put("exportedAt", formatInstant(exportedAt))
             put("data", buildJsonObject {
                 if (bookmarks != null) put("bookmarks", bookmarks.toBookmarkArray())
+                if (pins != null) put("pins", json.encodeToJsonElement(pins))
                 if (settings != null) put("settings", settings)
                 if (collections != null) put("collections", collections.toCollectionArray())
             })
@@ -188,6 +194,7 @@ object BackupCodec {
             bookmarks = parseItems(data["bookmarks"], ::parseBookmark),
             settings = data["settings"] as? JsonObject,
             collections = parseItems(data["collections"], ::parseCollection),
+            pins = parseItems(data["pins"], ::parsePin),
         )
     }
 
@@ -245,6 +252,12 @@ private fun <T> parseItems(element: JsonElement?, parse: (JsonObject) -> T?): Li
             null
         }
     }
+}
+
+private fun parsePin(node: JsonObject): VersePin? {
+    val pin = json.decodeFromJsonElement<VersePin>(node)
+    if (!UUID.fromString(pin.id).toString().equals(pin.id, ignoreCase = true)) return null
+    return pin.takeIf { it.title.isNotBlank() && it.chapterNo > 0 && it.verseNo > 0 }
 }
 
 private fun parseBookmark(node: JsonObject): BackupBookmark? {

@@ -74,7 +74,7 @@ import androidx.core.net.toUri
 internal data class ExportOption(
     val key: String,
     val title: Int,
-    val description: Int,
+    val description: Int?,
     val icon: Int,
 )
 
@@ -90,6 +90,12 @@ internal fun dataOptions(forExport: Boolean) = listOf(
         R.string.strTitleBookmarks,
         if (forExport) R.string.msgExportBookmarks else R.string.msgImportBookmarks,
         R.drawable.ic_bookmark,
+    ),
+    ExportOption(
+        ExportKeys.PINS,
+        R.string.verse_pins,
+        null,
+        R.drawable.ic_verse_pin,
     ),
     ExportOption(
         ExportKeys.COLLECTIONS,

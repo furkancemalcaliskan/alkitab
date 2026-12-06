@@ -24,6 +24,10 @@
           "maxItems": 20000,
           "items": { "$ref": "#/$defs/bookmark" }
         },
+        "pins": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/pin" }
+        },
         "settings": { "$ref": "#/$defs/settings" },
         "collections": {
           "type": "array",
@@ -56,6 +60,19 @@
         "createdAt": { "$ref": "#/$defs/dateTime" },
         "updatedAt": { "$ref": "#/$defs/dateTime" },
         "legacyCreatedAtText": { "type": "string", "maxLength": 100 }
+      }
+    },
+    "pin": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "title", "chapterNo", "verseNo"],
+      "properties": {
+        "id": { "$ref": "#/$defs/uuid" },
+        "title": { "type": "string", "minLength": 1 },
+        "chapterNo": { "type": "integer", "minimum": 1 },
+        "verseNo": { "type": "integer", "minimum": 1 },
+        "color": { "type": "string" },
+        "icon": { "type": "string" }
       }
     },
     "collection": {

@@ -9,6 +9,7 @@ import com.furkancemalcaliskan.alkitab.compose.utils.ThemeUtils
 import com.furkancemalcaliskan.alkitab.compose.utils.preferences.AppPreferences
 import com.furkancemalcaliskan.alkitab.compose.utils.preferences.ReaderPreferences
 import com.furkancemalcaliskan.alkitab.compose.utils.preferences.RecitationPreferences
+import com.furkancemalcaliskan.alkitab.compose.utils.preferences.VersePinPreferences
 import com.furkancemalcaliskan.alkitab.db.DatabaseProvider
 import com.furkancemalcaliskan.alkitab.db.entities.user.BookmarkEntity
 import com.furkancemalcaliskan.alkitab.utils.reader.QuranScriptVariant
@@ -18,10 +19,12 @@ import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.JsonPrimitive
 import kotlinx.serialization.json.buildJsonArray
 import java.time.Instant
+import kotlinx.coroutines.flow.first
 
 class ExportKeys {
     companion object {
         const val BOOKMARKS = "bookmarks"
+        const val PINS = "pins"
         const val COLLECTIONS = "collections"
         const val SETTINGS = "settings"
     }
@@ -54,7 +57,8 @@ class BackupImportService(private val context: Context) {
         }
 
         val settings = if (scopes[ExportKeys.SETTINGS] == true) exportSettings() else null
-        val text = BackupCodec.write(Instant.now(), bookmarks, settings, collections, schema)
+        val pins = if (scopes[ExportKeys.PINS] == true) VersePinPreferences.pins.first() else null
+        val text = BackupCodec.write(Instant.now(), bookmarks, settings, collections, schema, pins = pins)
 
         return BackupFiles.gzip(text)
     }
@@ -63,6 +67,9 @@ class BackupImportService(private val context: Context) {
         val document = BackupCodec.read(BackupFiles.decode(bytes), schema)
         val bookmarks = if (scopes[ExportKeys.BOOKMARKS] == true) document.bookmarks else null
         val collections = if (scopes[ExportKeys.COLLECTIONS] == true) document.collections else null
+
+        val pins = if (scopes[ExportKeys.PINS] == true) document.pins.orEmpty() else emptyList()
+        val validPins = pins.filter { quran.isVerseValid4Chapter(it.chapterNo, it.verseNo) }
 
         val filteredBookmarks = bookmarks?.filter { bookmark ->
             quran.isVerseValid4Chapter(bookmark.chapterNumber, bookmark.startVerseNumber) &&
@@ -82,7 +89,8 @@ class BackupImportService(private val context: Context) {
                 (filteredCollections?.sumOf { it.items.size } ?: 0)
 
         val counts = repository.applyBackup(filteredBookmarks, filteredCollections) +
-                MergeCounts(skipped = skipped)
+                VersePinPreferences.mergeBackup(validPins) +
+                MergeCounts(skipped = skipped + pins.size - validPins.size)
 
         val issues = document.settingIssues.toMutableList()
 

@@ -2,6 +2,8 @@ package com.furkancemalcaliskan.alkitab.compose.utils.preferences
 
 import androidx.datastore.preferences.core.stringPreferencesKey
 import com.furkancemalcaliskan.alkitab.api.JsonHelper
+import com.furkancemalcaliskan.alkitab.backup.MergeCounts
+import com.furkancemalcaliskan.alkitab.backup.mergeBackupPins
 import java.util.UUID
 import kotlinx.coroutines.flow.map
 import kotlinx.serialization.Serializable
@@ -53,6 +55,18 @@ object VersePinPreferences {
 
     suspend fun delete(id: String) {
         update { pins -> pins.filterNot { it.id == id } }
+    }
+
+    internal suspend fun mergeBackup(incoming: List<VersePin>): MergeCounts {
+        if (incoming.isEmpty()) return MergeCounts()
+
+        var counts = MergeCounts()
+        update { current ->
+            val (merged, result) = mergeBackupPins(current, incoming)
+            counts = result
+            merged
+        }
+        return counts
     }
 
     private suspend fun update(transform: (List<VersePin>) -> List<VersePin>) {

@@ -1,5 +1,6 @@
 package com.furkancemalcaliskan.alkitab.backup
 
+import com.furkancemalcaliskan.alkitab.compose.utils.preferences.VersePin
 import kotlinx.serialization.json.JsonObject
 import java.time.Instant
 
@@ -52,6 +53,7 @@ data class BackupDocument(
     val settings: JsonObject?,
     val collections: List<BackupCollection>?,
     val settingIssues: List<String> = emptyList(),
+    val pins: List<VersePin>? = null,
 )
 
 data class MergeCounts(
@@ -68,6 +70,26 @@ data class MergeCounts(
         skipped + other.skipped,
         conflicts + other.conflicts,
     )
+}
+
+internal fun mergeBackupPins(local: List<VersePin>, incoming: List<VersePin>): Pair<List<VersePin>, MergeCounts> {
+    val known = local.associateByTo(mutableMapOf()) { it.id.lowercase() }
+    val added = mutableListOf<VersePin>()
+    var unchanged = 0
+    var conflicts = 0
+    for (pin in incoming) {
+        val id = pin.id.lowercase()
+        val existing = known[id]
+        when {
+            existing == null -> {
+                known[id] = pin
+                added += pin
+            }
+            existing == pin.copy(id = existing.id) -> unchanged++
+            else -> conflicts++
+        }
+    }
+    return (local + added) to MergeCounts(inserted = added.size, unchanged = unchanged, conflicts = conflicts)
 }
 
 enum class BookmarkChange { UPDATE, UNCHANGED, CONFLICT }

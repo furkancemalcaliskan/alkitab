@@ -1,5 +1,6 @@
 package com.furkancemalcaliskan.alkitab.backup
 
+import com.furkancemalcaliskan.alkitab.compose.utils.preferences.VersePin
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.JsonPrimitive
 import kotlinx.serialization.json.buildJsonArray
@@ -107,6 +108,21 @@ class BackupContractTest {
         assertEquals(Instant.parse("2026-11-02T18:10:00Z"), imported.updatedAt)
         val again = BackupCodec.read(BackupFiles.decode(BackupFiles.gzip(text)), schema)
         assertEquals(imported, again.bookmarks!!.single())
+    }
+
+    @Test
+    fun pinsRoundTripAndRepeatedImportKeepsLocalChanges() {
+        val pin = VersePin("b9b9b5e7-8758-4f7b-a9b1-7c8f8a09d3d1", "Reading", 1, 7, "blue", "book")
+        val backup = BackupCodec.write(Instant.EPOCH, null, null, null, schema, pins = listOf(pin))
+        val restored = BackupCodec.read(BackupFiles.decode(BackupFiles.gzip(backup)), schema).pins!!
+        assertEquals(listOf(pin), restored)
+        assertEquals(listOf(pin) to MergeCounts(inserted = 1), mergeBackupPins(emptyList(), restored))
+        assertEquals(listOf(pin) to MergeCounts(unchanged = 1), mergeBackupPins(restored, restored))
+
+        val editedPin = pin.copy(verseNo = 3)
+        assertEquals(listOf(editedPin) to MergeCounts(conflicts = 1), mergeBackupPins(listOf(editedPin), restored))
+        assertNull(BackupCodec.read(envelope(2, """{"bookmarks":[]}"""), schema).pins)
+        assertNull(BackupCodec.read(v1Sample().readText(), schema).pins)
     }
 
     @Test
