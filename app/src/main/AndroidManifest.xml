@@ -21,7 +21,7 @@
     </queries>
 
     <application
-            android:name="com.furkancemalcaliskan.alkitab.AlKitabApplication"
+            android:name="com.alkitab.android.AlKitabApplication"
             android:allowBackup="true"
             android:dataExtractionRules="@xml/data_extraction_rules"
             android:enableOnBackInvokedCallback="true"
@@ -40,7 +40,7 @@
                 android:resource="@xml/automotive_app_desc" />
 
         <receiver
-                android:name="com.furkancemalcaliskan.alkitab.views.player.RecitationPlayerWidgetReceiver"
+                android:name="com.alkitab.android.views.player.RecitationPlayerWidgetReceiver"
                 android:description="@string/desc_recitation_player_widget"
                 android:exported="true"
                 android:label="@string/recitationPlayer">
@@ -54,7 +54,7 @@
         </receiver>
 
         <activity
-                android:name="com.furkancemalcaliskan.alkitab.activities.MainActivity"
+                android:name="com.alkitab.android.activities.MainActivity"
                 android:exported="true"
                 android:theme="@style/Theme.AlKitab.Splash.Launcher">
             <intent-filter>
@@ -65,39 +65,39 @@
         </activity>
 
         <activity
-                android:name="com.furkancemalcaliskan.alkitab.activities.popup.PopupQuranActivity"
+                android:name="com.alkitab.android.activities.popup.PopupQuranActivity"
                 android:excludeFromRecents="true"
                 android:exported="true"
                 android:theme="@style/Theme.QuranPopup">
             <intent-filter>
-                <action android:name="com.furkancemalcaliskan.alkitab.action.SHOW_POPUP" />
+                <action android:name="com.alkitab.android.action.SHOW_POPUP" />
 
                 <category android:name="android.intent.category.DEFAULT" />
             </intent-filter>
         </activity>
 
-        <activity android:name="com.furkancemalcaliskan.alkitab.activities.ActivityBookmark" />
-        <activity android:name="com.furkancemalcaliskan.alkitab.activities.ActivityCollections" />
-        <activity android:name="com.furkancemalcaliskan.alkitab.activities.ActivityReadHistory" />
+        <activity android:name="com.alkitab.android.activities.ActivityBookmark" />
+        <activity android:name="com.alkitab.android.activities.ActivityCollections" />
+        <activity android:name="com.alkitab.android.activities.ActivityReadHistory" />
         <activity
-                android:name="com.furkancemalcaliskan.alkitab.activities.ActivityTafsir"
+                android:name="com.alkitab.android.activities.ActivityTafsir"
                 android:exported="true"
                 android:launchMode="singleTask">
             <intent-filter>
-                <action android:name="com.furkancemalcaliskan.alkitab.action.OPEN_TAFSIR" />
+                <action android:name="com.alkitab.android.action.OPEN_TAFSIR" />
 
                 <category android:name="android.intent.category.DEFAULT" />
             </intent-filter>
         </activity>
         <activity
-                android:name="com.furkancemalcaliskan.alkitab.activities.ActivityTafsirForReader"
+                android:name="com.alkitab.android.activities.ActivityTafsirForReader"
                 android:exported="false" />
         <activity
-                android:name="com.furkancemalcaliskan.alkitab.activities.ActivitySettings"
+                android:name="com.alkitab.android.activities.ActivitySettings"
                 android:launchMode="singleTask" />
 
         <activity
-                android:name="com.furkancemalcaliskan.alkitab.activities.ActivitySearch"
+                android:name="com.alkitab.android.activities.ActivitySearch"
                 android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.SEARCH" />
@@ -109,11 +109,11 @@
         </activity>
 
         <activity
-                android:name="com.furkancemalcaliskan.alkitab.activities.ActivityReader"
+                android:name="com.alkitab.android.activities.ActivityReader"
                 android:exported="true"
                 android:launchMode="singleTask">
             <intent-filter>
-                <action android:name="com.furkancemalcaliskan.alkitab.action.OPEN_READER" />
+                <action android:name="com.alkitab.android.action.OPEN_READER" />
 
                 <category android:name="android.intent.category.DEFAULT" />
             </intent-filter>
@@ -135,11 +135,11 @@
                 <data android:pathPattern="/\\d+:\\d+-\\d+" />
             </intent-filter>
         </activity>
-        <activity android:name="com.furkancemalcaliskan.alkitab.activities.ActivityOnboarding" />
-        <activity android:name="com.furkancemalcaliskan.alkitab.activities.ActivityAbout" />
-        <activity android:name="com.furkancemalcaliskan.alkitab.activities.ActivityStorageCleanup" />
-        <activity android:name="com.furkancemalcaliskan.alkitab.activities.ActivityExportImport" />
-        <activity android:name="com.furkancemalcaliskan.alkitab.activities.ActivityShareAsImage" />
+        <activity android:name="com.alkitab.android.activities.ActivityOnboarding" />
+        <activity android:name="com.alkitab.android.activities.ActivityAbout" />
+        <activity android:name="com.alkitab.android.activities.ActivityStorageCleanup" />
+        <activity android:name="com.alkitab.android.activities.ActivityExportImport" />
+        <activity android:name="com.alkitab.android.activities.ActivityShareAsImage" />
 
 
         <provider
@@ -153,7 +153,7 @@
         </provider>
 
         <receiver
-                android:name="com.furkancemalcaliskan.alkitab.utils.receivers.CrashReceiver"
+                android:name="com.alkitab.android.utils.receivers.CrashReceiver"
                 android:enabled="true" />
 
         <service
@@ -162,7 +162,7 @@
                 android:foregroundServiceType="dataSync" />
 
         <service
-                android:name="com.furkancemalcaliskan.alkitab.utils.mediaplayer.RecitationService"
+                android:name="com.alkitab.android.utils.mediaplayer.RecitationService"
                 android:exported="true"
                 android:foregroundServiceType="mediaPlayback">
             <intent-filter>
