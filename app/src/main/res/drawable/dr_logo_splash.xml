@@ -1,7 +1,7 @@
 <layer-list xmlns:android="http://schemas.android.com/apk/res/android">
     <item
-        android:width="125dp"
-        android:height="125dp"
+        android:width="144dp"
+        android:height="144dp"
         android:gravity="center"
         android:drawable="@drawable/dr_splash_glyph" />
 </layer-list>
