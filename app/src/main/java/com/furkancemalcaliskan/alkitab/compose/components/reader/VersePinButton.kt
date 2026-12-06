@@ -90,6 +90,13 @@ fun VersePinMenu(
     val scope = rememberCoroutineScope()
     val context = LocalContext.current
 
+    val appLocale = LocalAppLocale.current.platformLocale
+    val menuDirection = if (appLocale.layoutDirection == View.LAYOUT_DIRECTION_RTL) {
+        LayoutDirection.Rtl
+    } else {
+        LayoutDirection.Ltr
+    }
+
     fun save(change: suspend () -> Unit) {
         if (saving) return
         saving = true
@@ -113,12 +120,6 @@ fun VersePinMenu(
         if (menuOpen) {
             val pins = LocalVersePins.current
             val bookmark = LocalVerseActions.current.onBookmarkRequest
-            val appLocale = LocalAppLocale.current.platformLocale
-            val menuDirection = if (appLocale.layoutDirection == View.LAYOUT_DIRECTION_RTL) {
-                LayoutDirection.Rtl
-            } else {
-                LayoutDirection.Ltr
-            }
 
             CompositionLocalProvider(LocalLayoutDirection provides menuDirection) {
                 DropdownMenu(expanded = true, onDismissRequest = { menuOpen = false }) {
@@ -162,13 +163,15 @@ fun VersePinMenu(
     }
 
     if (createOpen) {
-        PinEditorSheet(
-            saving = saving,
-            onClose = { createOpen = false },
-            onSave = { title, color, icon ->
-                save { VersePinPreferences.create(title, chapterNo, verseNo, color, icon) }
-            },
-        )
+        CompositionLocalProvider(LocalLayoutDirection provides menuDirection) {
+            PinEditorSheet(
+                saving = saving,
+                onClose = { createOpen = false },
+                onSave = { title, color, icon ->
+                    save { VersePinPreferences.create(title, chapterNo, verseNo, color, icon) }
+                },
+            )
+        }
     }
 }
 
