@@ -136,7 +136,8 @@ fun LanguageSelectionScreen() {
                 .fillMaxSize()
                 .padding(it),
             contentPadding = PaddingValues(
-                bottom = 96.dp
+                top = 8.dp,
+                bottom = 96.dp,
             ),
             verticalArrangement = Arrangement.spacedBy(4.dp)
         ) {
