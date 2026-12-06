@@ -22,6 +22,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
@@ -41,6 +42,7 @@ fun ChapterCard(
     iconWithPrefix: Boolean = true,
     isFavourite: Boolean = false,
     onToggleFavourite: (() -> Unit)? = null,
+    artworkColor: Color = colorScheme.onSurface,
 ) {
     val showFavouriteIcon = onToggleFavourite != null
     val appLocale = LocalAppLocale.current
@@ -113,6 +115,7 @@ fun ChapterCard(
 
             ChapterIcon(
                 chapterNo = surah.surah.surahNo,
+                color = artworkColor,
                 withPrefix = iconWithPrefix
             )
 
