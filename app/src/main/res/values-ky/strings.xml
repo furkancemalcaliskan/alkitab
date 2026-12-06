@@ -73,7 +73,6 @@
     <string name="strTitleScripts">Шрифттер</string>
     <string name="strTitleBookmarkDeleteThis">Кыстырманы өчүрөсүзбү?</string>
     <string name="strTitleBookmarkDeleteCount" formatted="false">%d кыстарма өчүрүлсүнбү?</string>
-    <string name="strTitleVOTD">Күндүн аяты</string>
     <string name="strTitleFailed">Ката кетти</string>
     <string name="strTitleSuccess">Ийгиликтүү болду</string>
     <string name="verses">Аяттар</string>

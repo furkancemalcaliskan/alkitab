@@ -40,7 +40,6 @@
     <string name="strTitleBookmarkDeleteAll">Rimuovere tutti i segnalibri\?</string>
     <string name="strTitleBookmarkDeleteCount" formatted="false">Rimuovere %d segnalibri\?</string>
     <string name="strTitleShareVerse">Condividi Versetto</string>
-    <string name="strTitleVOTD">Versetto del giorno</string>
     <string name="strTitleFailed">Fallito</string>
     <string name="strLabelPlay">Suonare</string>
     <string name="strLabelBookmark">Segnalibro</string>

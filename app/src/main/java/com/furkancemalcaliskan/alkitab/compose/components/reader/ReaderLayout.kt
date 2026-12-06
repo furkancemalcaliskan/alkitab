@@ -97,7 +97,6 @@ sealed class ReaderLayoutItem() {
 
     data class ChapterInfo(val chapterNo: Int, override val key: String) : ReaderLayoutItem()
     data class Bismillah(override val key: String) : ReaderLayoutItem()
-    data class IsVotd(override val key: String) : ReaderLayoutItem()
     data class ChapterTitle(val chapterNo: Int, override val key: String) : ReaderLayoutItem()
 
     data class VerseUI(
@@ -385,7 +384,6 @@ private fun TranslationRow(
 ) {
     when (item) {
         is ReaderLayoutItem.Bismillah -> Bismillah()
-        is ReaderLayoutItem.IsVotd -> IsVotd()
         is ReaderLayoutItem.ChapterInfo -> ChapterInfoCard(item.chapterNo)
         is ReaderLayoutItem.ChapterTitle -> ChapterTitle(item.chapterNo)
         is ReaderLayoutItem.SectionMarker -> SectionMarkerRow(item)
@@ -455,7 +453,6 @@ private fun List<ReaderLayoutItem>.findOptimalScrollIndex(targetIndex: Int): Int
         when (this[i]) {
             is ReaderLayoutItem.ChapterInfo,
             is ReaderLayoutItem.Bismillah,
-            is ReaderLayoutItem.IsVotd,
             is ReaderLayoutItem.ChapterTitle -> {
                 optimalIndex = i
                 i--

@@ -70,7 +70,6 @@
     <string name="strTitleBookmarkDeleteThis">Lesezeichen entfernen\?</string>
     <string name="strTitleBookmarkDeleteCount" formatted="false">Lesezeichen %d entfernen\?</string>
     <string name="strTitleTranslDelete">Übersetzung löschen\?</string>
-    <string name="strTitleVOTD">Vers des Tages</string>
     <string name="strTitleFailed">Fehlgeschlagen</string>
     <string name="strTitleChapInfoChapterNo">Kapitelnummer</string>
     <string name="verses">Verse</string>

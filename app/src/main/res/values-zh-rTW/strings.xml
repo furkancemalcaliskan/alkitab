@@ -88,7 +88,6 @@
     <string name="strTitleBookmarkDeleteCount" formatted="false">刪除 %d 個書籤？</string>
     <string name="strTitleTranslDelete">刪除翻譯？</string>
     <string name="strTitleShareVerse">分享節</string>
-    <string name="strTitleVOTD">每日經文</string>
     <string name="strTitleFailed">失敗</string>
     <string name="strTitleSuccess">成功</string>
     <string name="strTitleChapInfoChapterNo">章節號</string>

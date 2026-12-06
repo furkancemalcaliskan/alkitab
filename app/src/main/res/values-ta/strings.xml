@@ -100,7 +100,6 @@
     <string name="strTitleBookmarkDeleteCount" formatted="false">%d புக்மார்க்குகளை அகற்றவா?</string>
     <string name="strTitleTranslDelete">மொழிபெயர்ப்பை நீக்கவா?</string>
     <string name="strTitleShareVerse">வசனத்தைப் பகிரவும்</string>
-    <string name="strTitleVOTD">அன்றைய உரையாடல்</string>
     <string name="strTitleFailed">தோல்வியுற்றது</string>
     <string name="strTitleSuccess">செய்</string>
     <string name="strTitleChapInfoChapterNo">அத்தியாயம் எண்</string>

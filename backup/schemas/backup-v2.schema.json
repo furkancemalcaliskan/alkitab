@@ -138,19 +138,6 @@
             "dynamicColor": { "type": "boolean" }
           }
         },
-        "reminders": {
-          "type": "object",
-          "additionalProperties": true,
-          "properties": {
-            "dailyVerse": {
-              "type": "object",
-              "additionalProperties": true,
-              "properties": {
-                "enabled": { "type": "boolean" }
-              }
-            }
-          }
-        },
         "reader": { "$ref": "#/$defs/readerSettings" },
         "audio": { "$ref": "#/$defs/audioSettings" }
       }

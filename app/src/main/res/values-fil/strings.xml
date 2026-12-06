@@ -54,7 +54,6 @@
     <string name="strTitleBookmarkDeleteCount" formatted="false">Aalisin ang %d na mga bookmarks\?</string>
     <string name="strTitleTranslDelete">Tatanggalin ang translation\?</string>
     <string name="strTitleShareVerse">I-share ang taludtod</string>
-    <string name="strTitleVOTD">Taludtod ng Araw</string>
     <string name="strTitleFailed">Nabigo</string>
     <string name="strTitleSuccess">Tagumpay</string>
     <string name="strTitleChapInfoPages">Mga Pahina</string>

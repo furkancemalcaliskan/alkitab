@@ -69,7 +69,6 @@
     <string name="strLabelVerseNoWithColon" formatted="false">Ayat : %d</string>
     <string name="strTitleFootnotes">Catatan Kaki</string>
     <string name="strTitleTranslDelete">Hapus terjemahan\?</string>
-    <string name="strTitleVOTD">Ayat Hari Ini</string>
     <string name="strTitleFailed">Gagal</string>
     <string name="strTitleSuccess">Berhasil</string>
     <string name="verses">Ayat</string>

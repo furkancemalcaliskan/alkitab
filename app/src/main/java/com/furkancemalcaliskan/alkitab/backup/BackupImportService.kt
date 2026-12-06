@@ -195,8 +195,6 @@ class BackupImportService(private val context: Context) {
                 SPAppConfigs.setNumeralSystem(context, (setting.value as SettingValue.Text).value)
             }
 
-            SettingsContract.DAILY_REMINDER -> Unit // Accepted for older backups.
-
             SettingsContract.THEME -> {
                 ThemeUtils.setThemeMode((setting.value as SettingValue.Text).value)
             }

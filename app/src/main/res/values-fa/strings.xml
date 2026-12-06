@@ -72,7 +72,6 @@
     <string name="strTitleBookmarkDeleteAll">همه نشانک ها حذف شوند؟</string>
     <string name="strTitleBookmarkDeleteCount" formatted="false">%d نشانک حذف شود؟</string>
     <string name="strTitleTranslDelete">ترجمه حذف شود؟</string>
-    <string name="strTitleVOTD">آیه روز</string>
     <string name="strTitleSuccess">موفق</string>
     <string name="strTitleChapInfoChapterNo">شماره فصل</string>
     <string name="verses">آیات</string>

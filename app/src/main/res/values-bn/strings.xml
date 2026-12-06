@@ -100,7 +100,6 @@
     <string name="strTitleInfo">তথ্য!</string>
     <string name="strMsgSearchNoResultsFoundAbsolute">কিছু পাওয়া যায়নি। দয়া করে সার্চ ফিল্টারগুলো দেখুন।</string>
     <string name="library">লাইব্রেরি</string>
-    <string name="strTitleVOTD">আজকের আয়াত</string>
     <string name="strTitleFailed">ব্যর্থ হয়েছে</string>
     <string name="strTitleSuccess">সফল হয়েছে</string>
     <string name="strTitleChapInfoChapterNo">সূরার নম্বর</string>

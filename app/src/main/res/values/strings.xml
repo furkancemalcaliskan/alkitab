@@ -145,7 +145,6 @@
     <string name="translation_only">Translation only</string>
     <string name="arabic_and_translation">Arabic and translation</string>
     <string name="shareImageFitRejected">This verse is too long for the selected template. Show less content or choose another template.</string>
-    <string name="strTitleVOTD">Verse of The Day</string>
     <string name="strTitleFailed">Failed</string>
     <string name="strTitleSuccess">Success</string>
     <string name="strTitleChapInfoChapterNo">Chapter Number</string>

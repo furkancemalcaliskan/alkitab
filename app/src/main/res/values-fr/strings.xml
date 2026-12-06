@@ -118,7 +118,6 @@
     <string name="strTitleInfo">Info !</string>
     <string name="strMsgUpdateAvailable">MISE À JOUR DISPONIBLE ! Veuillez mettre à jour l\'application pour obtenir les dernières fonctionnalités.</string>
     <string name="strTitleBookmarkDeleteCount" formatted="false">Supprimer %d marques-pages \?</string>
-    <string name="strTitleVOTD">Verset du jour</string>
     <string name="strLabelSelectTranslations">Sélectionner des traductions</string>
     <string name="strHintBookmarkViewerNote">Écrivez ici une note supplémentaire sur le marque-page…</string>
     <string name="strLabelVerseRange">Plage de versets</string>

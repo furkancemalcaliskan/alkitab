@@ -396,10 +396,6 @@ object ReaderItemsBuilder {
                 this.translations = translations
             }
 
-            if (verse.isVOTD(uiConfig.context)) {
-                out.add(ReaderLayoutItem.IsVotd(key = "isVotd-$chapterNo:$verseNo"))
-            }
-
             val parsedTranslationTexts = translations.mapNotNull { translation ->
                 val bookInfo = booksInfo[translation.bookSlug] ?: return@mapNotNull null
 

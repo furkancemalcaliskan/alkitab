@@ -123,7 +123,6 @@
     <string name="strTitleAddNote">Añadir notas</string>
     <string name="strTitleBookmarks">Marcadores</string>
     <string name="strTitleNote">Nota</string>
-    <string name="strTitleVOTD">Verso del día</string>
     <string name="strLabelCurrentVerse">Verso real</string>
     <string name="strDescVerseNoWithChapter" formatted="false">Capitulo %1$s, verso número %2$d.</string>
     <string name="strMsgSomethingWrong">¡Algo salió mal!</string>

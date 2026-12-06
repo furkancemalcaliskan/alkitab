@@ -50,7 +50,6 @@ object SettingsContract {
     const val THEME = "appearance.themeId"
     const val THEME_COLOR = "appearance.colorId"
     const val DYNAMIC_COLOR = "appearance.dynamicColor"
-    const val DAILY_REMINDER = "reminders.dailyVerse.enabled"
     const val AUTO_SCROLL_SPEED = "reader.autoScroll.speed"
     const val ARABIC_ENABLED = "reader.text.arabic.enabled"
     const val STYLE = "reader.display.styleId"
@@ -91,7 +90,6 @@ object SettingsContract {
             allowed = NumeralSystem.entries.map { it.storageKey }.toSet(),
         ),
         SettingSpec(DEVELOPER_MODE, SettingKind.BOOLEAN, true),
-        SettingSpec(DAILY_REMINDER, SettingKind.BOOLEAN, true),
         SettingSpec(
             THEME,
             SettingKind.TEXT,

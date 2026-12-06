@@ -75,7 +75,6 @@
     <string name="strTitleBookmarkDeleteCount" formatted="false">%d बुकमार्क्स हटायें?</string>
     <string name="strTitleTranslDelete">अनुवाद डिलीट करें?</string>
     <string name="strTitleShareVerse">आयत साझा करें</string>
-    <string name="strTitleVOTD">आज की आयत</string>
     <string name="strTitleFailed">असफल हुआ</string>
     <string name="strTitleSuccess">सफल हुआ</string>
     <string name="strTitleChapInfoChapterNo">सूरह संख्या</string>
