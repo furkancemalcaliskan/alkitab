@@ -81,7 +81,6 @@
     <string name="strTitleAppSettings">تنظیمات برنامه</string>
     <string name="strTitleReaderSettings">تنظیمات خواندن</string>
     <string name="strTitleAppLanguage">زبان برنامه</string>
-    <string name="strTitleNoInternet">اینترنت وصل نیست</string>
     <string name="strLabelPlay">پخش</string>
     <string name="strLabelPause">مکث</string>
     <string name="strLabelBookmark">نشانک</string>
@@ -89,7 +88,6 @@
     <string name="strLabelReport">گزارش کردن</string>
     <string name="strLabelOrder">سفارش</string>
     <string name="strHintSearch">جستجو</string>
-    <string name="strLabelLater">بعدا</string>
     <string name="strHintSearchQuran">عبارتی را تایپ کنید، مثلاً «زندگی»</string>
     <string name="strHintSearchChapter">جستجو سوره</string>
     <string name="strHintFromVerse">از آیه</string>
@@ -143,8 +141,6 @@
     <string name="strLabelNavSearch">جستجو</string>
     <string name="library">کتابخانه</string>
     <string name="strTextPleaseWait">لطفا صبر کنید…</string>
-    <string name="strMsgUpdateAvailable4Dialog">به روز رسانی در دسترس است!
-\nلطفا برنامه را به روز کنید.</string>
     <string name="strMsgUpdateAvailable2Continue">به روزرسانی نیاز است!
 \nبرای ادامه، لطفاً برنامه را به‌روزرسانی کنید.</string>
     <string name="strDescGoBack">برگرد</string>

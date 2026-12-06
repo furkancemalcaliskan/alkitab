@@ -77,7 +77,6 @@
     <string name="strTitleBookmarkDeleteAll">إزالة جميع الإشارات المرجعية؟</string>
     <string name="strTitleChapInfoChapterNo">ترتيبها المصحفي</string>
     <string name="strTitleTheme">السمة</string>
-    <string name="strTitleNoInternet">لا يوجد إتصال بالانترنت</string>
     <string name="strLabelPlay">تشغيل</string>
     <string name="strTitleAppLanguage">لغة التطبيق</string>
     <string name="strLabelPause">توقف</string>
@@ -97,7 +96,6 @@
     <string name="strTitleReaderSettings">إعدادات المصحف</string>
     <string name="strLabelIncludeFootnotes">تضمين الهواميش</string>
     <string name="includeBookmarkNote">تضمين ملاحظة الإشارة المرجعية (إن وجدت)</string>
-    <string name="strLabelLater">لاحقًا</string>
     <string name="strHintSearch">بحث</string>
     <string name="strHintSearchChapter">البحث عن سورة</string>
     <string name="strHintFromVerse">من الآية</string>
@@ -145,8 +143,6 @@
     <string name="strMsgNoInternetLong">لا يوجد اتصال بالإنترنت. تأكد من تشغيل Wi-Fi أو البيانات الخلوية، ثم حاول مرة أخرى.</string>
     <string name="strMsgSomethingWrong">حدث خطأ ما!</string>
     <string name="strTextPleaseWait">الرجاء الإنتظار…</string>
-    <string name="strMsgUpdateAvailable4Dialog">تحديث متاح!
-\nيرجى تحديث التطبيق.</string>
     <string name="strMsgUpdateAvailable2Continue">مطلوب التحديث!
 \nيرجى تحديث التطبيق للإستمرار.</string>
     <string name="strTitleReadHistory">سجل القراءة</string>

@@ -101,7 +101,6 @@
     <string name="titleOtherSettings">其他设置</string>
     <string name="strTitleAppLanguage">应用语言</string>
     <string name="strTitleTheme">主题</string>
-    <string name="strTitleNoInternet">无网络</string>
     <string name="strLabelPlay">播放</string>
     <string name="strLabelPause">暂停</string>
     <string name="strLabelBookmark">书签</string>
@@ -118,7 +117,6 @@
     <string name="strLabelIncludeArabic">包括阿拉伯语</string>
     <string name="strLabelIncludeFootnotes">包括脚注</string>
     <string name="includeBookmarkNote">包含书签备注（如有）</string>
-    <string name="strLabelLater">稍后</string>
     <string name="strHintSearch">搜索</string>
     <string name="strHintSearchQuran">输入关键词，如“生命”</string>
     <string name="strHintSearchChapter">搜索章</string>
@@ -160,7 +158,6 @@
     <string name="strTextPleaseWait">请稍候……</string>
     <string name="strTitleInfo">信息！</string>
     <string name="strMsgUpdateAvailable">可更新！请更新应用以获得最新功能。</string>
-    <string name="strMsgUpdateAvailable4Dialog">可更新！\n请更新应用。</string>
     <string name="strMsgUpdateAvailable2Continue">需要更新！\n请更新应用以继续。</string>
     <string name="titleDownloadScriptResources">下载该版本的资源？</string>
     <string name="msgDownloadKFQPCResources">在使用此版本前需下载以下资源：</string>

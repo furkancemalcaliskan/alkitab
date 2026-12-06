@@ -92,7 +92,6 @@
     <string name="strTitleReaderSettings">پڙهندڙ جي ترتيب</string>
     <string name="strTitleAppLanguage">ايپ جي ٻولي</string>
     <string name="strTitleTheme">ٿيم</string>
-    <string name="strTitleNoInternet">انٽرنيٽ ناهي</string>
     <string name="strLabelPlay">پلي</string>
     <string name="strLabelPause">وقفو</string>
     <string name="strLabelBookmark">بُڪ مارڪ</string>
@@ -107,7 +106,6 @@
     <string name="strLabelWhatsappStyling">واٽس ايپ وانگر وضع</string>
     <string name="strLabelIncludeFootnotes">حاشيا شامل ڪريو</string>
     <string name="includeBookmarkNote">بڪ مارڪ نوٽ شامل ڪريو (جيڪڏهن هجي)</string>
-    <string name="strLabelLater">پوءِ</string>
     <string name="strHintSearch">کوجنا</string>
     <string name="strHintSearchQuran">هڪ اصطلاح لکو مثال طور، \"Life\"</string>
     <string name="strHintSearchChapter">سورة ڳوليو</string>
@@ -242,7 +240,6 @@
     <string name="audioOnlyTranslation">صرف ترجمو هلايو</string>
     <string name="strLabelSelectVerse">آيَتُون چونڊيو</string>
     <string name="strHintFromVerse">آيت منجهان</string>
-    <string name="strMsgUpdateAvailable4Dialog">اپڊيٽ موجود آهي!\nمھرباني ڪري ايپ کي اپڊيٽ ڪريو.</string>
     <string name="strMsgInvalidChapterNo" formatted="false">%d سورت جو درست نمبر نه آهي.</string>
     <string name="strMsgBookmarkAdded">آيت ڪاميابي سان بُڪ مارڪ ۾ شامل ڪئي وئي</string>
     <string name="strTextPleaseWait">مهرباني ڪري انتظار ڪريو…</string>

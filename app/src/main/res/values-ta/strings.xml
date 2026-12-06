@@ -113,7 +113,6 @@
     <string name="titleOtherSettings">பிற அமைப்புகள்</string>
     <string name="strTitleAppLanguage">பயன்பாட்டு மொழி</string>
     <string name="strTitleTheme">கருப்பொருள்</string>
-    <string name="strTitleNoInternet">இணையம் இல்லை</string>
     <string name="strLabelPlay">விளையாடுங்கள்</string>
     <string name="strLabelPause">இடைநிறுத்தம்</string>
     <string name="strLabelBookmark">புத்தககுறி</string>
@@ -128,7 +127,6 @@
     <string name="strLabelSelectTranslations">மொழிபெயர்ப்புகளைத் தேர்ந்தெடுக்கவும்</string>
     <string name="strLabelIncludeFootnotes">அடிக்குறிப்புகளைச் சேர்க்கவும்</string>
     <string name="includeBookmarkNote">புத்தகக்குறி குறிப்பை சேர்க்கவும் (இருந்தால்)</string>
-    <string name="strLabelLater">பின்னர்</string>
     <string name="strHintSearch">தேடல்</string>
     <string name="strHintSearchQuran">எ.கா., \"வாழ்க்கை\" என்ற வார்த்தையைத் தட்டச்சு செய்க</string>
     <string name="strHintSearchChapter">சூராவைத் தேடுங்கள்</string>
@@ -161,7 +159,6 @@
     <string name="library">நூலகம்</string>
     <string name="strTextPleaseWait">தயவுசெய்து காத்திருங்கள்…</string>
     <string name="strTitleInfo">தகவல்!</string>
-    <string name="strMsgUpdateAvailable4Dialog">புதுப்பிப்பு கிடைக்கிறது!\n பயன்பாட்டைப் புதுப்பிக்கவும்.</string>
     <string name="strMsgUpdateAvailable2Continue">புதுப்பிப்பு தேவை!\n தொடர பயன்பாட்டைப் புதுப்பிக்கவும்.</string>
     <string name="titleDownloadScriptResources">இந்த ச்கிரிப்டுக்கான ஆதாரங்களைப் பதிவிறக்கவா?</string>
     <string name="msgDownloadKFQPCResources">இந்த ச்கிரிப்டைப் பயன்படுத்துவதற்கு முன்பு பின்வரும் ஆதாரங்கள் பதிவிறக்க வேண்டும்:</string>

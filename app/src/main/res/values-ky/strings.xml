@@ -85,7 +85,6 @@
     <string name="titleOtherSettings">Башка орнотуулар</string>
     <string name="strTitleAppLanguage">Тиркеме тили</string>
     <string name="strTitleTheme">Тема</string>
-    <string name="strTitleNoInternet">Интернет жок</string>
     <string name="strLabelPlay">Ойнотуу</string>
     <string name="strLabelPause">Пауза</string>
     <string name="strLabelShare">Бөлүшүү</string>
@@ -194,7 +193,6 @@
     <string name="strTitleInfo">Маалымат!</string>
     <string name="strMsgNoInternetLong">Интернет жок. Wi-Fi же мобилдик дайындарды күйгүзүңүз жана кайра аракет кылыңыз.</string>
     <string name="msgDownloadKFQPCResources">Бул шрифтти колдоуу үчүн ага керектүү ресурстарды жүктөшүңуз керек:</string>
-    <string name="strMsgUpdateAvailable4Dialog">ЖАҢЫРТУУ ЖЕТКИЛИКТҮҮ!\nТиркемени жаңыртыңыз.</string>
     <string name="strMsgTranslSelectionLimit" formatted="false">Эң көп %d котормо тандала алат. Өндүрүмдүүлүктү сактоо үчүн мурунку котормону өчүрүңүз.</string>
     <string name="logRemoved">Журнал өчүрүлдү</string>
     <string name="textDownloading">Жүктөлүүдө…</string>
@@ -220,7 +218,6 @@
     <string name="strLabelIncludeArabic">Арабча текстти кошуу</string>
     <string name="strLabelIncludeFootnotes">Шилтемелерди камтуу</string>
     <string name="includeBookmarkNote">Кыстарма эскертүүсүн кошуу (эгер бар болсо)</string>
-    <string name="strLabelLater">Кийинчерээк</string>
     <string name="strHintSearch">Издөө</string>
     <string name="strHintSearchQuran">Издөө, мисалы: «Орозо»</string>
     <string name="strMsgInvalidChapterNo" formatted="false">%d туура эмес сүрө номери.</string>

@@ -158,7 +158,6 @@
     <string name="titleOtherSettings">Other Settings</string>
     <string name="strTitleAppLanguage">App Language</string>
     <string name="strTitleTheme">Theme</string>
-    <string name="strTitleNoInternet">No Internet</string>
     <string name="strLabelPlay">Play</string>
     <string name="strLabelPause">Pause</string>
     <string name="strLabelBookmark">Bookmark</string>
@@ -180,7 +179,6 @@
     <string name="strLabelIncludeArabic">Include arabic</string>
     <string name="strLabelIncludeFootnotes">Include footnotes</string>
     <string name="includeBookmarkNote">Include bookmark note (if any)</string>
-    <string name="strLabelLater">Later</string>
     <string name="titleGlobalSearch">Global Search</string>
     <string name="searchIndexingInProgress">Preparing search. Results may be incomplete until indexing finishes.</string>
     <string name="search_match">Match</string>
@@ -236,7 +234,6 @@
     <string name="strTextPleaseWait">Please wait…</string>
     <string name="strTitleInfo">Info!</string>
     <string name="strMsgUpdateAvailable">UPDATE AVAILABLE! Please update the app to get the latest features.</string>
-    <string name="strMsgUpdateAvailable4Dialog">UPDATE AVAILABLE!\nPlease update the app.</string>
     <string name="strMsgUpdateAvailable2Continue">UPDATE REQUIRED!\nPlease update the app to continue.</string>
     <string name="titleDownloadScriptResources">Download resources for this script\?</string>
     <string name="msgDownloadKFQPCResources">Following resources need downloading before you can use this script:</string>

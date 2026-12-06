@@ -112,7 +112,6 @@
     <string name="strTitleReaderSettings">আপনার পড়ার সেটিংস</string>
     <string name="strTitleAppLanguage">অ্যাপের ভাষা</string>
     <string name="strTitleTheme">অ্যাপের রঙ</string>
-    <string name="strTitleNoInternet">ইন্টারনেট সংযোগ নেই</string>
     <string name="strLabelPlay">তিলাওয়াত শ্রবণ করুন</string>
     <string name="strLabelPause">থামান</string>
     <string name="strLabelShare">শেয়ার করুন</string>
@@ -124,7 +123,6 @@
     <string name="strLabelVerseRange">কত থেকে কত আয়াত</string>
     <string name="strLabelWhatsappStyling">হোয়াটসঅ্যাপের মতো সাজানো</string>
     <string name="strLabelIncludeArabic">আরবিসহ দেখান</string>
-    <string name="strLabelLater">পরে</string>
     <string name="strHintSearch">অনুসন্ধান করুন</string>
     <string name="strHintSearchQuran">একটি শব্দ লিখুন যেমন, \"জীবন\"</string>
     <string name="strHintSearchChapter">সূরা খুঁজুন</string>
@@ -144,7 +142,6 @@
     <string name="strDescVerseNoWithChapter" formatted="false">সূরা %1$s, আয়াত নম্বর %2$d।</string>
     <string name="strMsgSomethingWrong">কিছু একটা সমস্যা হয়েছে!</string>
     <string name="strMsgTryLater">অনুগ্রহ করে একটু পরে আবার চেষ্টা করুন।</string>
-    <string name="strMsgUpdateAvailable4Dialog">নতুন আপডেট এসেছে!\nঅ্যাপটা আপডেট করে নিন।</string>
     <string name="strMsgUpdateAvailable2Continue">আপডেট করা জরুরি!\nচালিয়ে যেতে অ্যাপটা আপডেট করে নিন।</string>
     <string name="strMsgReadShowupHere">আপনি যা পড়েছেন, তা এখানে দেখা যাবে।</string>
     <string name="inPlaces">%s-এর মধ্যে</string>

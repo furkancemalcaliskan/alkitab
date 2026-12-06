@@ -67,7 +67,6 @@
     <string name="strLabelCurrentVerse">વર્તમાન આયત</string>
     <string name="strLabelWhatsappStyling">વોટ્સેપ સ્ટાઇલ</string>
     <string name="strLabelIncludeArabic">અરબી શામેલ કરો</string>
-    <string name="strLabelLater">બાદમાં</string>
     <string name="strHintSearch">શોધો</string>
     <string name="strHintSearchQuran">એક શબ્દ લખો દા.ત., \"જીવન\"</string>
     <string name="strHintSearchChapter">સૂરા શોધો</string>
@@ -122,7 +121,6 @@
     <string name="strTitleFailed">નિષ્ફળ</string>
     <string name="strTitleChapInfoRukus">રુકૂઅ</string>
     <string name="strTitleAppLanguage">એપ્લિકેશન ભાષા</string>
-    <string name="strTitleNoInternet">ઇન્ટરનેટ નથી</string>
     <string name="strMsgTranslDownloaded" formatted="false">ડાઉનલોડ કરેલ: \"%s\".</string>
     <string name="strLabelShare">શેર કરો</string>
     <string name="strLabelBookmark">બુકમાર્ક</string>
@@ -190,8 +188,6 @@
     <string name="strTextPleaseWait">મહેરબાની કરી રાહ જુવો…</string>
     <string name="strTitleInfo">માહિતી!</string>
     <string name="strMsgUpdateAvailable">અપડેટ ઉપલબ્ધ! નવીનતમ સુવિધાઓ મેળવવા માટે કૃપા કરીને એપ્લિકેશનને અપડેટ કરો.</string>
-    <string name="strMsgUpdateAvailable4Dialog">અપડેટ ઉપલબ્ધ!
-\nકૃપા કરીને એપ્લિકેશન અપડેટ કરો.</string>
     <string name="strMsgUpdateAvailable2Continue">અપડેટ જરૂરી!
 \nચાલુ રાખવા માટે કૃપા કરીને એપ્લિકેશન અપડેટ કરો.</string>
     <string name="titleDownloadScriptResources">આ સ્ક્રિપ્ટ માટે સંસાધનો ડાઉનલોડ કરીએ\?</string>

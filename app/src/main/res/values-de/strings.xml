@@ -80,7 +80,6 @@
     <string name="strTitleReaderSettings">Reader-Einstellungen</string>
     <string name="strTitleAppLanguage">App-Sprache</string>
     <string name="strTitleTheme">Design</string>
-    <string name="strTitleNoInternet">Kein Internet</string>
     <string name="strLabelPlay">Wiedergabe</string>
     <string name="strLabelPause">Pause</string>
     <string name="strLabelBookmark">Lesezeichen</string>
@@ -98,7 +97,6 @@
     <string name="strLabelIncludeArabic">Arabisch einschließen</string>
     <string name="strLabelIncludeFootnotes">Fußnoten einschließen</string>
     <string name="includeBookmarkNote">Lesezeichennotiz einschließen (falls vorhanden)</string>
-    <string name="strLabelLater">Später</string>
     <string name="strHintSearch">Suche</string>
     <string name="strHintSearchQuran">Gib einen Begriff ein, z. B. \"Leben\"</string>
     <string name="strHintSearchChapter">Sure suchen</string>
@@ -169,8 +167,6 @@
     <string name="strMsgShareRange" formatted="false">Bereich eingeben zwischen %1$d–%2$d</string>
     <string name="strMsgTranslSelectionLimit" formatted="false">Maximal %d Übersetzungen können auf einmal ausgewählt werden. Bitte heben Sie eine Auswahl auf, bevor Sie eine andere auswählen. Dies vermeidet Leistungsverluste.</string>
     <string name="strMsgUpdateAvailable">UPDATE VERFÜGBAR! Bitte aktualisieren Sie die App, um die neuesten Funktionen zu erhalten.</string>
-    <string name="strMsgUpdateAvailable4Dialog">UPDATE VERFÜGBAR!
-\nBitte aktualisieren Sie die App.</string>
     <string name="strMsgNoInternetLong">Keine Internetverbindung. Vergewissern Sie sich, dass WLAN oder mobile Daten aktiviert sind und versuchen Sie es erneut.</string>
     <string name="strTextPleaseWait">Bitte warten…</string>
     <string name="github">GitHub</string>

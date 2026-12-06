@@ -84,7 +84,6 @@
     <string name="strTitleReaderSettings">ریڈر کی ترتیبات</string>
     <string name="strTitleAppLanguage">ایپ کی زبان</string>
     <string name="strTitleTheme">تھیم</string>
-    <string name="strTitleNoInternet">انٹرنیٹ نہیں ہے</string>
     <string name="strLabelPlay">چلائیں</string>
     <string name="strLabelPause">روکیں</string>
     <string name="strLabelBookmark">بک مارک کریں</string>
@@ -137,11 +136,8 @@
     <string name="strTextPleaseWait">انتظار کریں…</string>
     <string name="strTitleInfo">معلومات!</string>
     <string name="strMsgUpdateAvailable">اپ ڈیٹ دستیاب ہے! تازہ ترین خصوصیات حاصل کرنے کے لیے براہ کرم ایپ کو اپ ڈیٹ کریں۔</string>
-    <string name="strMsgUpdateAvailable4Dialog">اپ ڈیٹ دستیاب ہے!
-\nبراہ کرم ایپ کو اپ ڈیٹ کریں۔</string>
     <string name="strMsgUpdateAvailable2Continue">اپ ڈیٹ کی ضرورت ہے!
 \nجاری رکھنے کے لیے براہ کرم ایپ کو اپ ڈیٹ کریں۔</string>
-    <string name="strLabelLater">بعد میں</string>
     <string name="strMsgTranslSelectionLimit" formatted="false">ایک ساتھ زیادہ سے زیادہ %d ترجمے منتخب کیے جا سکتے ہیں۔ براہ کرم دوسرے کو منتخب کرنے سے پہلے ایک کو غیر منتخب کریں۔ یہ کارکردگی میں کمی سے بچنے کے لئے ہے۔</string>
     <string name="strTitleAddNote">نوٹ شامل کریں</string>
     <string name="strTitleBookmarkDeleteThis">اس بک مارک کو ہٹائیں؟</string>

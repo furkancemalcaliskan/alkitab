@@ -87,7 +87,6 @@
     <string name="strTitleReaderSettings">रीडर सेटिंग्स</string>
     <string name="strTitleAppLanguage">एप्प भाषा</string>
     <string name="strTitleTheme">थीम</string>
-    <string name="strTitleNoInternet">इंटरनेट नहीं है</string>
     <string name="strLabelPlay">प्ले</string>
     <string name="strLabelPause">पाऊस</string>
     <string name="strLabelBookmark">बुकमार्क करें</string>
@@ -140,9 +139,7 @@
     <string name="strTextPleaseWait">कृपया प्रतीक्षा करें…</string>
     <string name="strTitleInfo">सूचना!</string>
     <string name="strMsgUpdateAvailable">अपडेट उपलब्ध! नवीनतम सुविधाओं को प्राप्त करने के लिए कृपया ऐप को अपडेट करें।</string>
-    <string name="strMsgUpdateAvailable4Dialog">अपडेट उपलब्ध!\nकृपया ऐप को अपडेट करें।</string>
     <string name="strMsgUpdateAvailable2Continue">अपडेट आवश्यक है!\nजारी रखने के लिए कृपया ऐप को अपडेट करें।</string>
-    <string name="strLabelLater">बाद में</string>
     <string name="strMsgTranslSelectionLimit" formatted="false">एक बार में अधिकतम %d अनुवादों का चयन किया जा सकता है। कृपया दूसरे को चुनने से पहले एक को अचयनित करें। यह प्रदर्शन में कमी से बचने के लिए है।।</string>
     <string name="strTitleBookmarkDeleteThis">यह बुकमार्क हटाएं?</string>
     <string name="strTitleReadHistory">हाल ही में पढ़ा</string>

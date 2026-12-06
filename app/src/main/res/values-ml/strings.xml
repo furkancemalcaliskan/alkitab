@@ -85,7 +85,6 @@
     <string name="strTitleAppSettings">ആപ്പ് ക്രമീകരണങ്ങൾ</string>
     <string name="strTitleReaderSettings">റീഡർ ക്രമീകരണങ്ങൾ</string>
     <string name="strTitleTheme">തീം</string>
-    <string name="strTitleNoInternet">ഇന്റർനെറ്റ് ഇല്ല</string>
     <string name="strTitleAppLanguage">അപ്ലിക്കേഷൻ ഭാഷ</string>
     <string name="strLabelPlay">പ്ലേ ചെയ്യുക</string>
     <string name="strLabelPause">പോസ് ചെയ്യുക</string>
@@ -97,7 +96,6 @@
     <string name="library">ലൈബ്രറി</string>
     <string name="strTextPleaseWait">കാത്തിരിക്കൂ…</string>
     <string name="strLabelOrder">ക്രമം</string>
-    <string name="strLabelLater">പിന്നീട്</string>
     <string name="strHintSearch">തിരയുക</string>
     <string name="strHintSearchQuran">ഒരു പദം ടൈപ്പ് ചെയ്യുക ഉദാ., \"ജീവിതം\"</string>
     <string name="strHintSearchChapter">സൂറത്ത് തിരയുക</string>
@@ -144,7 +142,6 @@
     <string name="strMsgBookmarkDeleteSelected">തിരഞ്ഞെടുത്ത ബുക്ക്മാർക്കുകൾ നീക്കം ചെയ്യപ്പെടും.</string>
     <string name="strMsgBookmarkRemoved">ബുക്ക്‌മാർക്കുകളിൽ നിന്ന് വാക്യം നീക്കം ചെയ്തു</string>
     <string name="strMsgBookmarkDeleteAll">എല്ലാ ബുക്ക്മാർക്കുകളും നീക്കം ചെയ്യപ്പെടും.</string>
-    <string name="strMsgUpdateAvailable4Dialog">അപ്ഡേറ്റ് ലഭ്യമാണ്! \nആപ്പ് അപ്ഡേറ്റ് ചെയ്യുക.</string>
     <string name="strMsgUpdateAvailable2Continue">അപ്ഡേറ്റ് ആവശ്യമാണ്! \nതുടരാൻ ആപ്പ് അപ്ഡേറ്റ് ചെയ്യുക.</string>
     <string name="strMsgUpdateAvailable">അപ്ഡേറ്റ് ലഭ്യമാണ്! ഏറ്റവും പുതിയ ഫീച്ചറുകൾ ലഭിക്കാൻ ആപ്പ് അപ്ഡേറ്റ് ചെയ്യുക.</string>
     <string name="labelDownload">ഡൗൺലോഡ് ചെയ്യുക</string>

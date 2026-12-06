@@ -28,7 +28,6 @@
     <string name="strLabelShare">بڵاوکردنەوە</string>
     <string name="strLabelSelectedCount" formatted="false">%d دیاریکراوە</string>
     <string name="strLabelVerseRange">مەودای ئایەت</string>
-    <string name="strLabelLater">دواتر</string>
     <string name="strLabelIncludeFootnotes">زانیاری سورەت</string>
     <string name="includeBookmarkNote">تێبینی دڵخوازکراوەکە بخەرە ناوەوە (ئەگەر هەبوو)</string>
     <string name="strMsgInvalidChapterNo" formatted="false">%d ژمارەیەکی دروستی سورەت نییە.</string>
@@ -62,7 +61,6 @@
     <string name="strTitleChapInfoRevType">شوێنی وەحی</string>
     <string name="strTitleAppSettings">ڕێکخستنەکانی بەرنامەکە</string>
     <string name="strTitleAppLanguage">زمان</string>
-    <string name="strTitleNoInternet">ئینتەرنێت نییە</string>
     <string name="strLabelPlay">لێدان</string>
     <string name="strLabelPause">ڕاگرتن</string>
     <string name="strLabelReport">ڕاستکردنەوە</string>
@@ -162,8 +160,6 @@
     <string name="strMsgNoInternetLong">ئینتەرنێت بەردەست نییە، دڵنیابەرەوە لەوەی هێڵی ئینتەرنێتەکەت چالاککراوە لەڕێی وایفای یان داتای مۆبایل، پاشان دووبارە هەوڵبدەرەوە.</string>
     <string name="strTextPleaseWait">تکایە چاوەڕوانبە…</string>
     <string name="strMsgUpdateAvailable">وەشانی نوێ بەردەستە! تکایە بەرنامەکە تازە بکەرەوە بۆ بینینی تایبەتمەندیە نوێیەکان.</string>
-    <string name="strMsgUpdateAvailable4Dialog">نوێکردنەوە بەردەستە!
-\nتکایە بەرنامەکە تازە بکەرەوە.</string>
     <string name="strMsgUpdateAvailable2Continue">نوێکردنەوە پێویستە!
 \nتکایە بەرنامەکە تازە بکەرەوە بۆ بەردەوامبوون.</string>
     <string name="titleDownloadScriptResources">داگرتنی سەرچاوەکان بۆ ئەم سکریپتە؟</string>
