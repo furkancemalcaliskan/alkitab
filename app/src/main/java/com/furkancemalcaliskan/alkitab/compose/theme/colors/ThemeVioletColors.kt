@@ -1,14 +1,16 @@
 package com.furkancemalcaliskan.alkitab.compose.theme.colors
 
+import android.content.Context
 import androidx.compose.material3.ColorScheme
 import androidx.compose.material3.darkColorScheme
 import androidx.compose.material3.lightColorScheme
 import androidx.compose.ui.graphics.Color
+import com.furkancemalcaliskan.alkitab.R
 
-class ThemeVioletColors : BaseColors() {
+class ThemeVioletColors(private val context: Context) : BaseColors() {
     override fun lightColors(): ColorScheme {
         return lightColorScheme(
-            primary = Color(0xFF714AAA),
+            primary = Color(context.getColor(R.color.theme_primary_violet_light)),
             onPrimary = Color(0xFFFFFFFF),
             primaryContainer = Color(0xFFEDDCFF),
             onPrimaryContainer = Color(0xFF290055),
@@ -40,7 +42,7 @@ class ThemeVioletColors : BaseColors() {
 
     override fun darkColors(): ColorScheme {
         return darkColorScheme(
-            primary = Color(0xFFD7BAFF),
+            primary = Color(context.getColor(R.color.theme_primary_violet_dark)),
             onPrimary = Color(0xFF411478),
             primaryContainer = Color(0xFF593090),
             onPrimaryContainer = Color(0xFFEDDCFF),

@@ -9,4 +9,11 @@
     <color name="splash_yellow">@color/splash_dark_yellow</color>
     <color name="splash_mono">@color/splash_dark_mono</color>
     <color name="splash_amoled">@color/splash_dark_amoled</color>
+    <color name="splash_primary_default">@color/theme_primary_default_dark</color>
+    <color name="splash_primary_blue">@color/theme_primary_blue_dark</color>
+    <color name="splash_primary_red">@color/theme_primary_red_dark</color>
+    <color name="splash_primary_purple">@color/theme_primary_purple_dark</color>
+    <color name="splash_primary_violet">@color/theme_primary_violet_dark</color>
+    <color name="splash_primary_yellow">@color/theme_primary_yellow_dark</color>
+    <color name="splash_primary_mono">@color/theme_primary_mono_dark</color>
 </resources>

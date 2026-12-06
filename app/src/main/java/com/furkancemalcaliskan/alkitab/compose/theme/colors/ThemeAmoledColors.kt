@@ -1,13 +1,16 @@
 package com.furkancemalcaliskan.alkitab.compose.theme.colors
 
+import android.content.Context
 import androidx.compose.material3.ColorScheme
 import androidx.compose.ui.graphics.Color
 
-class ThemeAmoledColors : BaseColors() {
-    override fun lightColors(): ColorScheme = ThemeDefaultColors().lightColors()
+class ThemeAmoledColors(context: Context) : BaseColors() {
+    private val defaultColors = ThemeDefaultColors(context)
+
+    override fun lightColors(): ColorScheme = defaultColors.lightColors()
 
     override fun darkColors(): ColorScheme {
-        return ThemeDefaultColors().darkColors().copy(
+        return defaultColors.darkColors().copy(
             background = Color.Black,
             surface = Color.Black,
             surfaceDim = Color.Black,

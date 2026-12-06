@@ -85,12 +85,13 @@ class MainActivity : BaseActivity() {
         lifecycleScope.launch {
             try {
                 DataStoreManager.awaitInitialPreferences()
-                val background = ThemeUtils.colorSchemeFromPreferences(this@MainActivity).background
-                val windowBackground = ColorDrawable(background.toArgb())
+                val colorScheme = ThemeUtils.colorSchemeFromPreferences(this@MainActivity)
+                val backgroundColor = colorScheme.background.toArgb()
+                val windowBackground = ColorDrawable(backgroundColor)
                 window.setBackgroundDrawable(windowBackground)
 
                 if (Build.VERSION.SDK_INT < Build.VERSION_CODES.S && savedInstanceState == null) {
-                    showLegacySplash(background.toArgb())
+                    showLegacySplash(backgroundColor, colorScheme.primary.toArgb())
                 } else {
                     showMainContent()
                 }
@@ -100,10 +101,11 @@ class MainActivity : BaseActivity() {
         }
     }
 
-    private fun showLegacySplash(backgroundColor: Int) {
+    private fun showLegacySplash(backgroundColor: Int, iconColor: Int) {
         val splash = View(this).apply {
             val drawable = getDrawable(R.drawable.dr_bg_splash)?.mutate() as? LayerDrawable
             drawable?.setDrawableByLayerId(R.id.splash_background, ColorDrawable(backgroundColor))
+            drawable?.findDrawableByLayerId(R.id.splash_icon)?.setTint(iconColor)
             background = drawable ?: ColorDrawable(backgroundColor)
         }
         val isLight = !ThemeUtils.isDarkTheme(this)

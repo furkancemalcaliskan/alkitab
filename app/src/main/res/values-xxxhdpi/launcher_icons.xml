@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <item type="mipmap" name="icon_launcher_monochrome">@mipmap/alkitab_monochrome</item>
+</resources>

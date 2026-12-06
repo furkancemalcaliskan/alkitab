@@ -4,14 +4,20 @@
     <color name="splash_dynamic_light">@android:color/system_neutral2_10</color>
     <color name="splash_dynamic_dark">@android:color/system_neutral2_900</color>
     <color name="splash_dynamic">@color/splash_dynamic_light</color>
+    <color name="splash_dynamic_primary_light">@android:color/system_accent1_600</color>
+    <color name="splash_dynamic_primary_dark">@android:color/system_accent1_200</color>
+    <color name="splash_dynamic_primary">@color/splash_dynamic_primary_light</color>
 
     <style name="Theme.AlKitab.Splash.Dynamic" parent="Theme.AlKitab.Splash">
         <item name="startupBackground">@color/splash_dynamic</item>
+        <item name="startupIconTint">@color/splash_dynamic_primary</item>
     </style>
     <style name="Theme.AlKitab.Splash.Dynamic.Light" parent="Theme.AlKitab.Splash.Light">
         <item name="startupBackground">@color/splash_dynamic_light</item>
+        <item name="startupIconTint">@color/splash_dynamic_primary_light</item>
     </style>
     <style name="Theme.AlKitab.Splash.Dynamic.Dark" parent="Theme.AlKitab.Splash.Dark">
         <item name="startupBackground">@color/splash_dynamic_dark</item>
+        <item name="startupIconTint">@color/splash_dynamic_primary_dark</item>
     </style>
 </resources>
