@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="app/src/main/res/drawable-nodpi/alkitab_transparent.png" alt="Al-Kitab icon" width="96" />
+<img src="repo_assets/alkitab_transparent.png" alt="Al-Kitab icon" width="256" />
 
 # Al-Kitab: Quran & Tafsir
 
