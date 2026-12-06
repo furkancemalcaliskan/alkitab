@@ -42,10 +42,9 @@ fun buildTranslationAnnotatedString(
     colorScheme: ColorScheme,
     actions: VerseActions?,
 ): AnnotatedString {
-    // early check for potential clickables
     if (actions == null) {
         val raw = translation.text
-        if ('<' !in raw) {
+        if ('<' !in raw && '&' !in raw) {
             return AnnotatedString(raw)
         }
     }

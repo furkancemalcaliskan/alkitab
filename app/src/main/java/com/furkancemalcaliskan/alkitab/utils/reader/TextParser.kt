@@ -131,16 +131,32 @@ fun parseTranslationText(html: String, slug: String): List<RichTextPart> {
 }
 
 private val htmlTagRegex = Regex("<[^>]+>")
-private val danglingAmpRegex = Regex("&(?!#\\d+;|#x[0-9a-fA-F]+;|[a-zA-Z]+;)")
+private val htmlEntityRegex = Regex("&(#(?:[0-9]+|[xX][0-9a-fA-F]+)|[a-zA-Z]+);")
 
 private fun stripTagsAndDecodeEntities(raw: String): String {
-    return raw
-        .replace(htmlTagRegex, "")
-        .replace("&nbsp;", "\u00A0")
-        .replace("&amp;", "&")
-        .replace("&lt;", "<")
-        .replace("&gt;", ">")
-        .replace("&quot;", "\"")
-        .replace("&#39;", "'")
-        .replace(danglingAmpRegex, "&amp;")
+    return htmlEntityRegex.replace(raw.replace(htmlTagRegex, "")) { match ->
+        val entity = match.groupValues[1]
+        when (entity) {
+            "nbsp" -> "\u00A0"
+            "amp" -> "&"
+            "lt" -> "<"
+            "gt" -> ">"
+            "quot" -> "\""
+            "apos" -> "'"
+            else -> {
+                val codePoint = when {
+                    entity.startsWith("#x", ignoreCase = true) -> entity.substring(2).toIntOrNull(16)
+                    entity.startsWith("#") -> entity.substring(1).toIntOrNull()
+                    else -> null
+                }
+                if (codePoint != null && Character.isValidCodePoint(codePoint) &&
+                    codePoint !in 0xD800..0xDFFF
+                ) {
+                    String(Character.toChars(codePoint))
+                } else {
+                    match.value
+                }
+            }
+        }
+    }
 }
