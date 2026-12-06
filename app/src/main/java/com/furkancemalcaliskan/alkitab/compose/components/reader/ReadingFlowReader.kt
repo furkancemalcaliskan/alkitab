@@ -311,7 +311,7 @@ fun ReaderLayoutReadingFlow(
         ) {
             items(
                 count = pageCount,
-                key = { index -> sessionLayout to index },
+                key = { index -> "${sessionLayout.scriptCode}:${sessionLayout.variant?.value.orEmpty()}:$index" },
             ) { pageIndex ->
                 val pageNo = pageIndex + 1
                 val item = readingFlowPageItems[pageNo]

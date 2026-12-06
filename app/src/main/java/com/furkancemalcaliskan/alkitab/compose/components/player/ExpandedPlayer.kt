@@ -5,7 +5,6 @@ import android.app.Activity
 import android.os.SystemClock
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
-import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -38,7 +37,6 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.MaterialTheme.colorScheme
-import androidx.compose.material3.MenuDefaults
 import androidx.compose.material3.Slider
 import androidx.compose.material3.SliderDefaults
 import androidx.compose.material3.Text
@@ -67,7 +65,6 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.Dp
-import androidx.compose.ui.unit.DpOffset
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.util.fastCoerceIn
 import androidx.core.view.WindowCompat
@@ -590,23 +587,12 @@ private fun PlayerConfigurations(
                 DropdownMenu(
                     expanded = showMoreMenu.value,
                     onDismissRequest = { showMoreMenu.value = false },
-                    shape = RoundedCornerShape(12.dp),
-                    offset = DpOffset(0.dp, 6.dp),
-                    containerColor = PlayerBgColor.alpha(0.8f),
-                    tonalElevation = 0.dp,
-                    shadowElevation = 0.dp,
-                    border = BorderStroke(
-                        width = 1.dp,
-                        color = Color.White.copy(alpha = 0.25f),
-                    ),
                 ) {
                     DropdownMenuItem(
                         leadingIcon = {
                             Icon(
                                 painterResource(R.drawable.icon_playback_speed),
-                                contentDescription = stringResource(R.string.playbackSpeed),
-                                tint = Color.White,
-                                modifier = Modifier.size(18.dp)
+                                contentDescription = null
                             )
                         },
                         text = {
@@ -615,22 +601,16 @@ private fun PlayerConfigurations(
                             ) {
                                 Text(
                                     text = stringResource(R.string.playbackSpeed),
-                                    color = PlayerContentColor,
-                                    style = MaterialTheme.typography.labelMedium,
-                                    fontWeight = FontWeight.SemiBold,
                                     maxLines = 1,
                                 )
                                 Text(
                                     text = speedSubtext,
-                                    color = PlayerContentColor.alpha(0.70f),
+                                    color = colorScheme.onSurfaceVariant,
                                     style = MaterialTheme.typography.bodySmall,
                                     maxLines = 1,
                                 )
                             }
                         },
-                        colors = MenuDefaults.itemColors(
-                            textColor = PlayerContentColor,
-                        ),
                         onClick = {
                             showMoreMenu.value = false
                             showPlaybackSpeedOptions.value = true
@@ -640,9 +620,7 @@ private fun PlayerConfigurations(
                         leadingIcon = {
                             Icon(
                                 painterResource(R.drawable.dr_icon_settings),
-                                contentDescription = stringResource(R.string.whenChapterEnds),
-                                tint = Color.White,
-                                modifier = Modifier.size(18.dp)
+                                contentDescription = null
                             )
                         }, text = {
                             Column(
@@ -650,21 +628,16 @@ private fun PlayerConfigurations(
                             ) {
                                 Text(
                                     text = stringResource(R.string.whenChapterEnds),
-                                    color = PlayerContentColor,
-                                    style = MaterialTheme.typography.labelMedium,
-                                    fontWeight = FontWeight.SemiBold,
                                     maxLines = 1,
                                 )
                                 Text(
                                     text = stringResource(audioEndBehaviourSubtextId),
-                                    color = PlayerContentColor.alpha(0.70f),
+                                    color = colorScheme.onSurfaceVariant,
                                     style = MaterialTheme.typography.bodySmall,
                                     maxLines = 1,
                                 )
                             }
-                        }, colors = MenuDefaults.itemColors(
-                            textColor = PlayerContentColor,
-                        ), onClick = {
+                        }, onClick = {
                             showMoreMenu.value = false
                             showEndBehaviorOptions.value = true
                         })

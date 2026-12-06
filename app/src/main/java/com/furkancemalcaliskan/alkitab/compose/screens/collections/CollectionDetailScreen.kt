@@ -2,7 +2,6 @@ package com.furkancemalcaliskan.alkitab.compose.screens.collections
 
 import android.widget.Toast
 import androidx.activity.compose.LocalOnBackPressedDispatcherOwner
-import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
@@ -273,53 +272,53 @@ private fun CollectionDetailContent(
                 actions = {
                     if (collection == null) return@AppBar
 
-                    IconButton(
-                        modifier = Modifier.size(40.dp),
-                        onClick = {
-                            showMoreMenu = !showMoreMenu
+                    Box {
+                        IconButton(
+                            modifier = Modifier.size(40.dp),
+                            onClick = {
+                                showMoreMenu = !showMoreMenu
+                            }
+                        ) {
+                            Icon(
+                                painter = painterResource(
+                                    R.drawable.dr_icon_menu
+                                ),
+                                contentDescription = stringResource(R.string.moreOptions),
+                            )
                         }
-                    ) {
-                        Icon(
-                            painter = painterResource(
-                                R.drawable.dr_icon_menu
-                            ),
-                            contentDescription = stringResource(R.string.moreOptions),
-                        )
-                    }
 
-                    DropdownMenu(
-                        expanded = showMoreMenu,
-                        onDismissRequest = { showMoreMenu = false },
-                        border = BorderStroke(1.dp, colorScheme.outline.alpha(0.35f)),
-                        shape = shapes.medium,
-                    ) {
-                        DropdownMenuItem(
-                            text = { Text(stringResource(R.string.strLabelEdit)) },
-                            leadingIcon = {
-                                Icon(
-                                    painterResource(R.drawable.dr_icon_edit),
-                                    contentDescription = null
-                                )
-                            },
-                            onClick = {
-                                collectionToUpdate = collection.collection
-                                showMoreMenu = false
-                            }
-                        )
+                        DropdownMenu(
+                            expanded = showMoreMenu,
+                            onDismissRequest = { showMoreMenu = false },
+                        ) {
+                            DropdownMenuItem(
+                                text = { Text(stringResource(R.string.strLabelEdit)) },
+                                leadingIcon = {
+                                    Icon(
+                                        painterResource(R.drawable.dr_icon_edit),
+                                        contentDescription = null
+                                    )
+                                },
+                                onClick = {
+                                    collectionToUpdate = collection.collection
+                                    showMoreMenu = false
+                                }
+                            )
 
-                        DropdownMenuItem(
-                            text = { Text(stringResource(R.string.delete_collection)) },
-                            leadingIcon = {
-                                Icon(
-                                    painterResource(R.drawable.dr_icon_delete),
-                                    contentDescription = null
-                                )
-                            },
-                            onClick = {
-                                showDeleteAlert = true
-                                showMoreMenu = false
-                            }
-                        )
+                            DropdownMenuItem(
+                                text = { Text(stringResource(R.string.delete_collection)) },
+                                leadingIcon = {
+                                    Icon(
+                                        painterResource(R.drawable.dr_icon_delete),
+                                        contentDescription = null
+                                    )
+                                },
+                                onClick = {
+                                    showDeleteAlert = true
+                                    showMoreMenu = false
+                                }
+                            )
+                        }
                     }
                 }
             )
