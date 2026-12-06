@@ -6,6 +6,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.graphics.Color
 import androidx.lifecycle.application
 import androidx.lifecycle.viewModelScope
 import com.furkancemalcaliskan.alkitab.R
@@ -163,6 +164,7 @@ class ReaderViewModel(application: Application) : ReaderProviderViewModel(applic
     val readingFlowPageItems = _readingFlowPageItems.asStateFlow()
 
     private var lastTranslationReaderContentKey: String? = null
+    private var translationPageColors: Pair<Color, Color>? = null
     private var lastPersistedReadHistory: ReadHistoryEntity? = null
     @Volatile
     private var activeMainHistoryId: Long? = null
@@ -911,10 +913,14 @@ class ReaderViewModel(application: Application) : ReaderProviderViewModel(applic
         val targets = mushafPrefetchTargets(anchorPages, totalPages)
         if (targets.isEmpty()) return
 
+        // Links and footnote markers store their colors in the built text.
+        val linkColors = buildParams.colors.primary to buildParams.colors.secondary
         val missing = pagesLoadingMutex.withLock {
-            targets.filter { page ->
-                !_translationPageItems.value.containsKey(page)
+            if (translationPageColors != linkColors) {
+                translationPageColors = linkColors
+                _translationPageItems.value = emptyMap()
             }
+            targets.filterNot(_translationPageItems.value::containsKey)
         }
 
         if (missing.isEmpty()) return
@@ -933,7 +939,7 @@ class ReaderViewModel(application: Application) : ReaderProviderViewModel(applic
 
         withContext(Dispatchers.Main.immediate) {
             // Same race as mushaf/reading-flow: a script switch clears pages mid-build.
-            if (_mushafSession.value.version == session.version) {
+            if (_mushafSession.value.version == session.version && translationPageColors == linkColors) {
                 _translationPageItems.update { old -> old + built }
             }
         }

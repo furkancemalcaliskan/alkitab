@@ -85,6 +85,7 @@ import com.furkancemalcaliskan.alkitab.utils.univ.StringUtils.isRtlLanguage
 import com.furkancemalcaliskan.alkitab.viewModels.TafsirContentState
 import com.furkancemalcaliskan.alkitab.viewModels.TafsirReaderEvent
 import com.furkancemalcaliskan.alkitab.viewModels.TafsirReaderUiState
+import com.furkancemalcaliskan.alkitab.compose.theme.ReaderContentTheme
 import com.furkancemalcaliskan.alkitab.viewModels.TafsirReaderViewModel
 import java.util.Locale
 
@@ -103,6 +104,7 @@ fun TafsirReaderScreen(
     val context = LocalContext.current
     var quickRefData by remember { mutableStateOf<QuickReferenceData?>(null) }
     val translationSlugs = ReaderPreferences.observeTranslations()
+    val readerPalette = ReaderPreferences.observeReaderPalette()
 
     Scaffold(
         modifier = modifier,
@@ -169,42 +171,45 @@ fun TafsirReaderScreen(
             }
         }
     ) { paddingValues ->
-        Box(
-            modifier = Modifier
-                .fillMaxSize()
-                .padding(paddingValues)
-        ) {
-            when (val contentState = uiState.contentState) {
-                is TafsirContentState.Loading -> LoadingContent()
+        ReaderContentTheme(readerPalette) {
+            Box(
+                modifier = Modifier
+                    .fillMaxSize()
+                    .padding(paddingValues)
+                    .background(colorScheme.background)
+            ) {
+                when (val contentState = uiState.contentState) {
+                    is TafsirContentState.Loading -> LoadingContent()
 
-                is TafsirContentState.Success -> {
-                    TafsirWebViewContent(
-                        contentState = contentState,
-                        uiState = uiState,
-                        onWebViewCreated = { webViewRef = it },
-                        onScrollChanged = { scrollY -> webViewScrollY = scrollY },
-                        onOpenReference = { chapterNo, verses ->
-                            quickRefData = QuickReferenceData(
-                                slugs = translationSlugs,
-                                chapterNo = chapterNo,
-                                verses = verses,
-                            )
-                        },
-                    )
-                }
+                    is TafsirContentState.Success -> {
+                        TafsirWebViewContent(
+                            contentState = contentState,
+                            uiState = uiState,
+                            onWebViewCreated = { webViewRef = it },
+                            onScrollChanged = { scrollY -> webViewScrollY = scrollY },
+                            onOpenReference = { chapterNo, verses ->
+                                quickRefData = QuickReferenceData(
+                                    slugs = translationSlugs,
+                                    chapterNo = chapterNo,
+                                    verses = verses,
+                                )
+                            },
+                        )
+                    }
 
-                is TafsirContentState.Error -> {
-                    ErrorContent(
-                        message = contentState.message,
-                        canRetry = contentState.canRetry,
-                        onRetry = { onEvent(TafsirReaderEvent.Retry) }
-                    )
-                }
+                    is TafsirContentState.Error -> {
+                        ErrorContent(
+                            message = contentState.message,
+                            canRetry = contentState.canRetry,
+                            onRetry = { onEvent(TafsirReaderEvent.Retry) }
+                        )
+                    }
 
-                is TafsirContentState.NoInternet -> {
-                    NoInternetContent(
-                        onRetry = { onEvent(TafsirReaderEvent.Retry) }
-                    )
+                    is TafsirContentState.NoInternet -> {
+                        NoInternetContent(
+                            onRetry = { onEvent(TafsirReaderEvent.Retry) }
+                        )
+                    }
                 }
             }
         }

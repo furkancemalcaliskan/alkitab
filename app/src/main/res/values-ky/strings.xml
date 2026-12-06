@@ -73,7 +73,6 @@
     <string name="strTitleScripts">Шрифттер</string>
     <string name="strTitleBookmarkDeleteThis">Кыстырманы өчүрөсүзбү?</string>
     <string name="strTitleBookmarkDeleteCount" formatted="false">%d кыстарма өчүрүлсүнбү?</string>
-    <string name="strTitleVOTD">Күндүн аяты</string>
     <string name="strTitleFailed">Ката кетти</string>
     <string name="strTitleSuccess">Ийгиликтүү болду</string>
     <string name="verses">Аяттар</string>
@@ -285,6 +284,18 @@
     <string name="theme_mono">Моно (бир түстүү)</string>
     <string name="theme_amoled">Амолед</string>
     <string name="theme_colors">Теманын түстөрү</string>
+    <string name="reader_theme">Окуу темасы</string>
+    <string name="reader_palette_default">Баштапкы тема</string>
+    <string name="reader_palette_soft_light">Жумшак жарык</string>
+    <string name="reader_palette_pure_light">Таза ак</string>
+    <string name="reader_palette_sepia">Сепия</string>
+    <string name="reader_palette_sage_green">Шалфей жашыл</string>
+    <string name="reader_palette_dark">Караңгы</string>
+    <string name="reader_palette_galaxy">Галактика</string>
+    <string name="reader_palette_sunset">Күн батышы</string>
+    <string name="reader_palette_amber_night">Кехрибар түн</string>
+    <string name="reader_palette_reverse_sepia">Тескери сепия</string>
+    <string name="reader_palette_amoled_black">AMOLED кара</string>
     <string name="theme_mode">Теманын режими</string>
     <string name="dynamic_color">Динамикалык түс</string>
     <string name="dynamic_color_description">Теманын түсүн системанын түстөрүнө жараша өзгөртүү</string>

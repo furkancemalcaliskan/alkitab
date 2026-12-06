@@ -15,6 +15,7 @@ import com.furkancemalcaliskan.alkitab.compose.components.dialogs.AlertDialogAct
 import android.content.Context
 import android.content.ContextWrapper
 import android.widget.Toast
+import androidx.core.content.pm.ShortcutManagerCompat
 import androidx.work.WorkManager
 import com.peacedesign.android.utils.AppBridge
 import com.furkancemalcaliskan.alkitab.R
@@ -61,6 +62,8 @@ object AppActions {
         }
 
         CoroutineScope(Dispatchers.IO).launch {
+            runCatching { ShortcutManagerCompat.disableShortcuts(ctx, listOf("votd"), null) }
+                .onFailure { Log.saveError(it, "removeRetiredShortcut") }
             if (!BackupPreferences.isEnabled()) return@launch
             
             AutoBackup.ensureAvailable(ctx)

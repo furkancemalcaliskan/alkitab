@@ -26,8 +26,6 @@ object NotificationUtils {
     private const val CHANNEL_NAME_DEFAULT = "Default Channel"
     private const val CHANNEL_DESC_DEFAULT = "Miscellaneous notifications"
 
-    const val CHANNEL_ID_VOTD = "votd"
-
     const val CHANNEL_ID_RECITATION_PLAYER = "recitation_player"
     private const val CHANNEL_NAME_RECITATION_PLAYER = "Recitation Player"
     private const val CHANNEL_DESC_RECITATION_PLAYER = "Recitation Player notifications"
@@ -41,7 +39,7 @@ object NotificationUtils {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
             ctx.getSystemService(NotificationManager::class.java).apply {
                 createNotificationChannel(createDefaultChannel())
-                deleteNotificationChannel(CHANNEL_ID_VOTD)
+                deleteNotificationChannel("votd")
                 deleteNotificationChannel("recommended_reminder")
                 createNotificationChannel(createDownloadsChannel())
                 createNotificationChannel(createRecitationChannel())

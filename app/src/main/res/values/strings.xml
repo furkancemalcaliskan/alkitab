@@ -145,7 +145,6 @@
     <string name="translation_only">Translation only</string>
     <string name="arabic_and_translation">Arabic and translation</string>
     <string name="shareImageFitRejected">This verse is too long for the selected template. Show less content or choose another template.</string>
-    <string name="strTitleVOTD">Verse of The Day</string>
     <string name="strTitleFailed">Failed</string>
     <string name="strTitleSuccess">Success</string>
     <string name="strTitleChapInfoChapterNo">Chapter Number</string>
@@ -354,6 +353,18 @@
     <string name="theme_mono">Mono</string>
     <string name="theme_amoled">Amoled</string>
     <string name="theme_colors">Theme Colors</string>
+    <string name="reader_theme">Reader theme</string>
+    <string name="reader_palette_default">Theme default</string>
+    <string name="reader_palette_soft_light">Soft Light</string>
+    <string name="reader_palette_pure_light">Pure Light</string>
+    <string name="reader_palette_sepia">Sepia</string>
+    <string name="reader_palette_sage_green">Sage Green</string>
+    <string name="reader_palette_dark">Dark</string>
+    <string name="reader_palette_galaxy">Galaxy</string>
+    <string name="reader_palette_sunset">Sunset</string>
+    <string name="reader_palette_amber_night">Amber Night</string>
+    <string name="reader_palette_reverse_sepia">Reverse Sepia</string>
+    <string name="reader_palette_amoled_black">AMOLED Black</string>
     <string name="theme_mode">Theme Mode</string>
     <string name="dynamic_color">Dynamic Color</string>
     <string name="dynamic_color_description">Change theme color based on the system colors</string>

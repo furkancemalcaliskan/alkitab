@@ -3,6 +3,7 @@ package com.furkancemalcaliskan.alkitab.utils.reader
 import android.content.Context
 import androidx.compose.material3.ColorScheme
 import androidx.compose.material3.Typography
+import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.text.PlatformTextStyle
 import androidx.compose.ui.text.TextMeasurer
 import androidx.compose.ui.text.TextStyle
@@ -22,7 +23,9 @@ data class ComposeUiConfig(
     val density: Density,
     val colors: ColorScheme,
     val type: Typography,
-)
+) {
+    val isDark: Boolean = colors.background.luminance() < 0.179f
+}
 
 data class TextBuilderParams(
     val uiConfig: ComposeUiConfig,

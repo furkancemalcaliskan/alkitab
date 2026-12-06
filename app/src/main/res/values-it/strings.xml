@@ -40,7 +40,6 @@
     <string name="strTitleBookmarkDeleteAll">Rimuovere tutti i segnalibri\?</string>
     <string name="strTitleBookmarkDeleteCount" formatted="false">Rimuovere %d segnalibri\?</string>
     <string name="strTitleShareVerse">Condividi Versetto</string>
-    <string name="strTitleVOTD">Versetto del giorno</string>
     <string name="strTitleFailed">Fallito</string>
     <string name="strLabelPlay">Suonare</string>
     <string name="strLabelBookmark">Segnalibro</string>
@@ -328,6 +327,18 @@
     <string name="theme_mono">Monocromatico</string>
     <string name="theme_amoled">Amoled</string>
     <string name="theme_colors">Colori del tema</string>
+    <string name="reader_theme">Tema di lettura</string>
+    <string name="reader_palette_default">Tema predefinito</string>
+    <string name="reader_palette_soft_light">Chiaro tenue</string>
+    <string name="reader_palette_pure_light">Bianco puro</string>
+    <string name="reader_palette_sepia">Seppia</string>
+    <string name="reader_palette_sage_green">Verde salvia</string>
+    <string name="reader_palette_dark">Scuro</string>
+    <string name="reader_palette_galaxy">Galassia</string>
+    <string name="reader_palette_sunset">Tramonto</string>
+    <string name="reader_palette_amber_night">Notte ambrata</string>
+    <string name="reader_palette_reverse_sepia">Seppia invertito</string>
+    <string name="reader_palette_amoled_black">Nero AMOLED</string>
     <string name="theme_mode">Modalità tema</string>
     <string name="dynamic_color">Colore dinamico</string>
     <string name="dynamic_color_description">Cambia il colore del tema in base ai colori di sistema</string>

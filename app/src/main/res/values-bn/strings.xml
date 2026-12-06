@@ -100,7 +100,6 @@
     <string name="strTitleInfo">তথ্য!</string>
     <string name="strMsgSearchNoResultsFoundAbsolute">কিছু পাওয়া যায়নি। দয়া করে সার্চ ফিল্টারগুলো দেখুন।</string>
     <string name="library">লাইব্রেরি</string>
-    <string name="strTitleVOTD">আজকের আয়াত</string>
     <string name="strTitleFailed">ব্যর্থ হয়েছে</string>
     <string name="strTitleSuccess">সফল হয়েছে</string>
     <string name="strTitleChapInfoChapterNo">সূরার নম্বর</string>
@@ -327,6 +326,18 @@
     <string name="theme_mono">একরঙা</string>
     <string name="theme_amoled">অ্যামোলেড</string>
     <string name="theme_colors">পছন্দের রঙ বেছে নিন</string>
+    <string name="reader_theme">পাঠকের থিম</string>
+    <string name="reader_palette_default">ডিফল্ট থিম</string>
+    <string name="reader_palette_soft_light">কোমল আলো</string>
+    <string name="reader_palette_pure_light">বিশুদ্ধ সাদা</string>
+    <string name="reader_palette_sepia">সেপিয়া</string>
+    <string name="reader_palette_sage_green">সেজ সবুজ</string>
+    <string name="reader_palette_dark">গাঢ়</string>
+    <string name="reader_palette_galaxy">ছায়াপথ</string>
+    <string name="reader_palette_sunset">সূর্যাস্ত</string>
+    <string name="reader_palette_amber_night">অ্যাম্বার রাত</string>
+    <string name="reader_palette_reverse_sepia">বিপরীত সেপিয়া</string>
+    <string name="reader_palette_amoled_black">AMOLED কালো</string>
     <string name="theme_mode">স্ক্রিনের আবহ বদলান</string>
     <string name="dynamic_color">স্বয়ংক্রিয় রঙ পরিবর্তন</string>
     <string name="dynamic_color_description">ফোনের সিস্টেম কালার অনুযায়ী অ্যাপের রঙ বদলে নিন</string>

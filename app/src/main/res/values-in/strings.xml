@@ -69,7 +69,6 @@
     <string name="strLabelVerseNoWithColon" formatted="false">Ayat : %d</string>
     <string name="strTitleFootnotes">Catatan Kaki</string>
     <string name="strTitleTranslDelete">Hapus terjemahan\?</string>
-    <string name="strTitleVOTD">Ayat Hari Ini</string>
     <string name="strTitleFailed">Gagal</string>
     <string name="strTitleSuccess">Berhasil</string>
     <string name="verses">Ayat</string>
@@ -267,6 +266,18 @@
     <string name="theme_violet">Ungu violet</string>
     <string name="theme_yellow">Kuning</string>
     <string name="theme_colors">Warna Tema</string>
+    <string name="reader_theme">Tema pembaca</string>
+    <string name="reader_palette_default">Tema bawaan</string>
+    <string name="reader_palette_soft_light">Terang lembut</string>
+    <string name="reader_palette_pure_light">Putih murni</string>
+    <string name="reader_palette_sepia">Sepia</string>
+    <string name="reader_palette_sage_green">Hijau sage</string>
+    <string name="reader_palette_dark">Gelap</string>
+    <string name="reader_palette_galaxy">Galaksi</string>
+    <string name="reader_palette_sunset">Matahari terbenam</string>
+    <string name="reader_palette_amber_night">Malam ambar</string>
+    <string name="reader_palette_reverse_sepia">Sepia terbalik</string>
+    <string name="reader_palette_amoled_black">Hitam AMOLED</string>
     <string name="theme_mode">Mode Tema</string>
     <string name="dynamic_color_description">Ubah warna tema berdasarkan warna sistem</string>
     <string name="stopAutoScroll">Hentikan gulir otomatis</string>

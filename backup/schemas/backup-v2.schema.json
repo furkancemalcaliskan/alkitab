@@ -138,19 +138,6 @@
             "dynamicColor": { "type": "boolean" }
           }
         },
-        "reminders": {
-          "type": "object",
-          "additionalProperties": true,
-          "properties": {
-            "dailyVerse": {
-              "type": "object",
-              "additionalProperties": true,
-              "properties": {
-                "enabled": { "type": "boolean" }
-              }
-            }
-          }
-        },
         "reader": { "$ref": "#/$defs/readerSettings" },
         "audio": { "$ref": "#/$defs/audioSettings" }
       }
@@ -178,6 +165,10 @@
             "layoutId": {
               "type": "string",
               "enum": ["page", "flow"]
+            },
+            "paletteId": {
+              "type": "string",
+              "enum": ["default", "softLight", "pureLight", "sepia", "sageGreen", "dark", "galaxy", "sunset", "amberNight", "reverseSepia", "amoledBlack"]
             }
           }
         },

@@ -2,6 +2,7 @@ package com.furkancemalcaliskan.alkitab.compose.theme
 
 import android.app.Activity
 import android.os.Build
+import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
@@ -59,6 +60,21 @@ fun AlKitabTheme(
             content = content
         )
     }
+}
 
+@Composable
+internal fun ReaderContentTheme(palette: ReaderPalette, content: @Composable () -> Unit) {
+    val colors = palette.colors
+    if (colors == null) {
+        content()
+        return
+    }
+
+    CompositionLocalProvider(
+        LocalReaderPalette provides palette,
+        LocalContentColor provides colors.onBackground,
+    ) {
+        MaterialTheme(colorScheme = colors, content = content)
+    }
 }
 

@@ -123,7 +123,6 @@
     <string name="strTitleAddNote">Añadir notas</string>
     <string name="strTitleBookmarks">Marcadores</string>
     <string name="strTitleNote">Nota</string>
-    <string name="strTitleVOTD">Verso del día</string>
     <string name="strLabelCurrentVerse">Verso real</string>
     <string name="strDescVerseNoWithChapter" formatted="false">Capitulo %1$s, verso número %2$d.</string>
     <string name="strMsgSomethingWrong">¡Algo salió mal!</string>
@@ -334,6 +333,18 @@
     <string name="theme_mono">Monocromo</string>
     <string name="theme_amoled">Amoled</string>
     <string name="theme_colors">Colores de tema</string>
+    <string name="reader_theme">Tema del lector</string>
+    <string name="reader_palette_default">Tema predeterminado</string>
+    <string name="reader_palette_soft_light">Claro suave</string>
+    <string name="reader_palette_pure_light">Blanco puro</string>
+    <string name="reader_palette_sepia">Sepia</string>
+    <string name="reader_palette_sage_green">Verde salvia</string>
+    <string name="reader_palette_dark">Oscuro</string>
+    <string name="reader_palette_galaxy">Galaxia</string>
+    <string name="reader_palette_sunset">Atardecer</string>
+    <string name="reader_palette_amber_night">Noche ámbar</string>
+    <string name="reader_palette_reverse_sepia">Sepia invertido</string>
+    <string name="reader_palette_amoled_black">Negro AMOLED</string>
     <string name="theme_mode">Modo de tema</string>
     <string name="dynamic_color">Color dinámico</string>
     <string name="dynamic_color_description">Cambia el color del tema según los colores del sistema</string>

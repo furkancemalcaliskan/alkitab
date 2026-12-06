@@ -86,7 +86,6 @@
     <string name="continue_reading_2">متابعة القراءة »</string>
     <string name="strTitleFailed">فشل</string>
     <string name="strTitleShareVerse">شارك الآية</string>
-    <string name="strTitleVOTD">آية اليوم</string>
     <string name="strTitleSuccess">نجح</string>
     <string name="verses">الآيات</string>
     <string name="strTitleChapInfoRukus">الركوعات</string>
@@ -334,6 +333,18 @@
     <string name="theme_mono">أحادي</string>
     <string name="theme_amoled">أموليد</string>
     <string name="theme_colors">ألوان السمة</string>
+    <string name="reader_theme">سمة القارئ</string>
+    <string name="reader_palette_default">السمة الافتراضية</string>
+    <string name="reader_palette_soft_light">فاتح ناعم</string>
+    <string name="reader_palette_pure_light">أبيض نقي</string>
+    <string name="reader_palette_sepia">بني عتيق</string>
+    <string name="reader_palette_sage_green">أخضر المريمية</string>
+    <string name="reader_palette_dark">داكن</string>
+    <string name="reader_palette_galaxy">مجرة</string>
+    <string name="reader_palette_sunset">غروب الشمس</string>
+    <string name="reader_palette_amber_night">ليل كهرماني</string>
+    <string name="reader_palette_reverse_sepia">بني عتيق معكوس</string>
+    <string name="reader_palette_amoled_black">أسود AMOLED</string>
     <string name="theme_mode">وضع السمة</string>
     <string name="dynamic_color">لون ديناميكي</string>
     <string name="dynamic_color_description">تغيير لون السمة بناءً على ألوان النظام</string>

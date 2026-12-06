@@ -70,7 +70,6 @@
     <string name="strTitleBookmarkDeleteThis">Lesezeichen entfernen\?</string>
     <string name="strTitleBookmarkDeleteCount" formatted="false">Lesezeichen %d entfernen\?</string>
     <string name="strTitleTranslDelete">Übersetzung löschen\?</string>
-    <string name="strTitleVOTD">Vers des Tages</string>
     <string name="strTitleFailed">Fehlgeschlagen</string>
     <string name="strTitleChapInfoChapterNo">Kapitelnummer</string>
     <string name="verses">Verse</string>
@@ -297,6 +296,18 @@
     <string name="theme_mono">Monochrom</string>
     <string name="theme_amoled">Amoled</string>
     <string name="theme_colors">Design Farben</string>
+    <string name="reader_theme">Lesedesign</string>
+    <string name="reader_palette_default">Standarddesign</string>
+    <string name="reader_palette_soft_light">Sanftes Hell</string>
+    <string name="reader_palette_pure_light">Reines Weiß</string>
+    <string name="reader_palette_sepia">Sepia</string>
+    <string name="reader_palette_sage_green">Salbeigrün</string>
+    <string name="reader_palette_dark">Dunkel</string>
+    <string name="reader_palette_galaxy">Galaxie</string>
+    <string name="reader_palette_sunset">Sonnenuntergang</string>
+    <string name="reader_palette_amber_night">Bernsteinnacht</string>
+    <string name="reader_palette_reverse_sepia">Umgekehrtes Sepia</string>
+    <string name="reader_palette_amoled_black">AMOLED-Schwarz</string>
     <string name="theme_mode">Design Modus</string>
     <string name="dynamic_color">Dynamische Farbe</string>
     <string name="dynamic_color_description">Die Farbe des Designs an die Systemfarben anpassen</string>

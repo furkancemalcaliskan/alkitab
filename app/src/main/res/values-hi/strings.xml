@@ -75,7 +75,6 @@
     <string name="strTitleBookmarkDeleteCount" formatted="false">%d बुकमार्क्स हटायें?</string>
     <string name="strTitleTranslDelete">अनुवाद डिलीट करें?</string>
     <string name="strTitleShareVerse">आयत साझा करें</string>
-    <string name="strTitleVOTD">आज की आयत</string>
     <string name="strTitleFailed">असफल हुआ</string>
     <string name="strTitleSuccess">सफल हुआ</string>
     <string name="strTitleChapInfoChapterNo">सूरह संख्या</string>
@@ -299,6 +298,18 @@
     <string name="theme_mono">मोनो</string>
     <string name="theme_amoled">एमोलड</string>
     <string name="theme_colors">थीम के रंग</string>
+    <string name="reader_theme">पठन थीम</string>
+    <string name="reader_palette_default">डिफ़ॉल्ट थीम</string>
+    <string name="reader_palette_soft_light">मृदु प्रकाश</string>
+    <string name="reader_palette_pure_light">शुद्ध सफ़ेद</string>
+    <string name="reader_palette_sepia">सेपिया</string>
+    <string name="reader_palette_sage_green">सेज हरा</string>
+    <string name="reader_palette_dark">गहरा</string>
+    <string name="reader_palette_galaxy">आकाशगंगा</string>
+    <string name="reader_palette_sunset">सूर्यास्त</string>
+    <string name="reader_palette_amber_night">ऐंबर रात</string>
+    <string name="reader_palette_reverse_sepia">उलटा सेपिया</string>
+    <string name="reader_palette_amoled_black">AMOLED काला</string>
     <string name="theme_mode">थीम मोड</string>
     <string name="dynamic_color">गतिशील रंग</string>
     <string name="dynamic_color_description">सिस्टम के रंगों के आधार पर थीम का रंग बदलें</string>

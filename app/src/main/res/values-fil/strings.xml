@@ -54,7 +54,6 @@
     <string name="strTitleBookmarkDeleteCount" formatted="false">Aalisin ang %d na mga bookmarks\?</string>
     <string name="strTitleTranslDelete">Tatanggalin ang translation\?</string>
     <string name="strTitleShareVerse">I-share ang taludtod</string>
-    <string name="strTitleVOTD">Taludtod ng Araw</string>
     <string name="strTitleFailed">Nabigo</string>
     <string name="strTitleSuccess">Tagumpay</string>
     <string name="strTitleChapInfoPages">Mga Pahina</string>
@@ -328,6 +327,18 @@
     <string name="theme_mono">Iisang kulay</string>
     <string name="theme_amoled">Amoled</string>
     <string name="theme_colors">Mga Kulay ng Tema</string>
+    <string name="reader_theme">Tema ng mambabasa</string>
+    <string name="reader_palette_default">Default na tema</string>
+    <string name="reader_palette_soft_light">Banayad na liwanag</string>
+    <string name="reader_palette_pure_light">Purong puti</string>
+    <string name="reader_palette_sepia">Sepia</string>
+    <string name="reader_palette_sage_green">Berdeng salvia</string>
+    <string name="reader_palette_dark">Madilim</string>
+    <string name="reader_palette_galaxy">Galaksiya</string>
+    <string name="reader_palette_sunset">Paglubog ng araw</string>
+    <string name="reader_palette_amber_night">Gabing kulay amber</string>
+    <string name="reader_palette_reverse_sepia">Baligtad na sepia</string>
+    <string name="reader_palette_amoled_black">Itim na AMOLED</string>
     <string name="theme_mode">Mode ng Tema</string>
     <string name="dynamic_color">Dynamic na Kulay</string>
     <string name="dynamic_color_description">Baguhin ang kulay ng tema batay sa mga kulay ng system</string>

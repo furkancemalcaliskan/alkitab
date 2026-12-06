@@ -88,7 +88,6 @@
     <string name="strTitleBookmarkDeleteCount" formatted="false">刪除 %d 個書籤？</string>
     <string name="strTitleTranslDelete">刪除翻譯？</string>
     <string name="strTitleShareVerse">分享節</string>
-    <string name="strTitleVOTD">每日經文</string>
     <string name="strTitleFailed">失敗</string>
     <string name="strTitleSuccess">成功</string>
     <string name="strTitleChapInfoChapterNo">章節號</string>
@@ -328,6 +327,18 @@
     <string name="theme_mono">單色</string>
     <string name="theme_amoled">AMOLED</string>
     <string name="theme_colors">主題顏色</string>
+    <string name="reader_theme">閱讀主題</string>
+    <string name="reader_palette_default">主題預設</string>
+    <string name="reader_palette_soft_light">柔和淺色</string>
+    <string name="reader_palette_pure_light">純白</string>
+    <string name="reader_palette_sepia">棕褐色</string>
+    <string name="reader_palette_sage_green">鼠尾草綠</string>
+    <string name="reader_palette_dark">深色</string>
+    <string name="reader_palette_galaxy">星河</string>
+    <string name="reader_palette_sunset">日落</string>
+    <string name="reader_palette_amber_night">琥珀之夜</string>
+    <string name="reader_palette_reverse_sepia">反轉棕褐色</string>
+    <string name="reader_palette_amoled_black">AMOLED 純黑</string>
     <string name="theme_mode">主題模式</string>
     <string name="dynamic_color">動態顏色</string>
     <string name="dynamic_color_description">根據系統顏色更改主題顏色</string>

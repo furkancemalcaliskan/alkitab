@@ -100,7 +100,6 @@
     <string name="strTitleBookmarkDeleteCount" formatted="false">%d புக்மார்க்குகளை அகற்றவா?</string>
     <string name="strTitleTranslDelete">மொழிபெயர்ப்பை நீக்கவா?</string>
     <string name="strTitleShareVerse">வசனத்தைப் பகிரவும்</string>
-    <string name="strTitleVOTD">அன்றைய உரையாடல்</string>
     <string name="strTitleFailed">தோல்வியுற்றது</string>
     <string name="strTitleSuccess">செய்</string>
     <string name="strTitleChapInfoChapterNo">அத்தியாயம் எண்</string>
@@ -328,6 +327,18 @@
     <string name="theme_mono">ஒற்றை நிறம்</string>
     <string name="theme_amoled">அமோலெட்</string>
     <string name="theme_colors">கருப்பொருள் நிறங்கள்</string>
+    <string name="reader_theme">வாசிப்புத் தீம்</string>
+    <string name="reader_palette_default">இயல்புநிலைத் தீம்</string>
+    <string name="reader_palette_soft_light">மென்மையான வெளிச்சம்</string>
+    <string name="reader_palette_pure_light">தூய வெள்ளை</string>
+    <string name="reader_palette_sepia">செபியா</string>
+    <string name="reader_palette_sage_green">சேஜ் பச்சை</string>
+    <string name="reader_palette_dark">இருள்</string>
+    <string name="reader_palette_galaxy">விண்மீன் மண்டலம்</string>
+    <string name="reader_palette_sunset">சூரிய அஸ்தமனம்</string>
+    <string name="reader_palette_amber_night">அம்பர் இரவு</string>
+    <string name="reader_palette_reverse_sepia">தலைகீழ் செபியா</string>
+    <string name="reader_palette_amoled_black">AMOLED கருப்பு</string>
     <string name="theme_mode">கருப்பொருள் முறை</string>
     <string name="dynamic_color">மாறும் நிறம்</string>
     <string name="dynamic_color_description">கணினி நிறங்களுக்கு ஏற்ப கருப்பொருள் நிறத்தை மாற்று</string>
