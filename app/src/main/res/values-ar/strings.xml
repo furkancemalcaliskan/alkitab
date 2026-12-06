@@ -341,8 +341,6 @@
     <string name="theme_mode">وضع السمة</string>
     <string name="dynamic_color">لون ديناميكي</string>
     <string name="dynamic_color_description">تغيير لون السمة بناءً على ألوان النظام</string>
-    <string name="translationHelp">لا ترى لغتك؟ ساعد في ترجمتها أو تحسينها وجعلها متاحة لمزيد من الناس!</string>
-    <string name="learnMore">معرفة المزيد</string>
     <string name="wordByWord">كلمة بكلمة</string>
     <string name="selectWbwLanguage">اختر اللغة</string>
     <string name="wbwShowTranslation">إظهار الترجمة</string>

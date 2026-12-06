@@ -341,8 +341,6 @@
     <string name="theme_mode">شێوازی ڕووکار</string>
     <string name="dynamic_color">ڕەنگی دینامیکی</string>
     <string name="dynamic_color_description">گۆڕینی ڕەنگی ڕووکار لەسەر بنەمای ڕەنگەکانی سیستم</string>
-    <string name="translationHelp">زمانەکەت نابینیت؟ یارمەتیمان بدە لە وەرگێڕان یان باشترکردنی و وای لێبکە بۆ خەڵکی زیاتر بەردەست بێت!</string>
-    <string name="learnMore">زیاتر بزانە</string>
     <string name="wordByWord">وشە بە وشە</string>
     <string name="selectWbwLanguage">هەڵبژاردنی زمان</string>
     <string name="wbwShowTranslation">پیشاندانی وەرگێڕان</string>

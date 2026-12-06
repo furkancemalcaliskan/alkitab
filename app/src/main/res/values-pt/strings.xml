@@ -341,8 +341,6 @@
     <string name="theme_mode">Modo do Tema</string>
     <string name="dynamic_color">Cor Dinâmica</string>
     <string name="dynamic_color_description">Altera a cor do tema com base nas cores do sistema</string>
-    <string name="translationHelp">Não vê o seu idioma? Ajude a traduzir ou a melhorar e torne-o acessível a mais pessoas!</string>
-    <string name="learnMore">Saiba mais</string>
     <string name="wordByWord">Palavra por Palavra</string>
     <string name="selectWbwLanguage">Selecionar idioma</string>
     <string name="wbwShowTranslation">Mostrar tradução</string>

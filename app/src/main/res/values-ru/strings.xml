@@ -347,10 +347,6 @@
     <string name="theme_mode">Режим темы</string>
     <string name="dynamic_color">Динамический цвет</string>
     <string name="dynamic_color_description">Изменять цвет темы в зависимости от системных цветов</string>
-    <string name="translationHelp">
-        Не видите своего языка? Помогите перевести или улучшить его, чтобы сделать Коран доступным для большего числа людей!
-    </string>
-    <string name="learnMore">Узнать больше</string>
     <string name="wordByWord">Пословно</string>
     <string name="selectWbwLanguage">Выберите язык</string>
     <string name="wbwShowTranslation">Показать перевод</string>

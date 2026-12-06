@@ -342,8 +342,6 @@
     <string name="theme_mode">થીમ મોડ</string>
     <string name="dynamic_color">ગતિશીલ રંગ</string>
     <string name="dynamic_color_description">સિસ્ટમ રંગોના આધારે થીમ રંગ બદલો</string>
-    <string name="translationHelp">તમારી ભાષા દેખાતી નથી? અનુવાદ કરવામાં અથવા તેને સુધારવામાં મદદ કરો!</string>
-    <string name="learnMore">વધુ જાણો</string>
     <string name="wordByWord">શબ્દ-દર-શબ્દ</string>
     <string name="selectWbwLanguage">ભાષા પસંદ કરો</string>
     <string name="wbwShowTranslation">અનુવાદ બતાવો</string>

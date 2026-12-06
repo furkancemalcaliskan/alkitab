@@ -287,13 +287,11 @@
     <string name="labelHizbNo" formatted="false">Hizb %d</string>
     <string name="theme_mono">Monokrom</string>
     <string name="theme_amoled">Amoled</string>
-    <string name="learnMore">Pelajari selengkapnya</string>
     <string name="strHintSearchHizb">Cari hizb atau surah</string>
     <string name="strMsgNoVerseTiming">Memutar seluruh audio surah tanpa sinkronisasi ayat</string>
     <string name="msgRecitationGroupSize">Pilih jumlah ayat Al Quran yang diputar sebelum terjemahan dimulai. Contoh: jika Anda memilih 3, maka 3 ayat Al Quran akan diputar kemudian dilanjut oleh terjemahannya.</string>
     <string name="onboardDescTafsir">Pilih komentar untuk dibaca bersamaan dengan ayat. Anda dapat mengunduh dan mengelola tafsir di dalam pengaturan.</string>
     <string name="theme_default">Standar</string>
-    <string name="translationHelp">Bahasa Anda tidak ada? Bantu terjemahkan atau kembangkan dan buat aplikasi ini mudah diakses untuk lebih banyak orang!</string>
     <string name="playbackCount">Jumlah pemutaran</string>
     <string name="recitationDownloadWaitForOtherReciter">Sedang mengunduh murattal Qari lain. Tunggu hingga selesai atau batalkan sebelum memulai unduhan baru</string>
     <string name="modeVerseByVerse">Mode ayat per ayat</string>

@@ -341,8 +341,6 @@
     <string name="theme_mode">Mode thème</string>
     <string name="dynamic_color">Couleur dynamique</string>
     <string name="dynamic_color_description">Change la couleur du thème en fonction des couleurs du système</string>
-    <string name="translationHelp">Vous ne voyez pas votre langue ? Aidez à traduire ou à améliorer l\'appli pour la rendre accessible à plus de personnes !</string>
-    <string name="learnMore">En savoir plus</string>
     <string name="wordByWord">Mot à mot</string>
     <string name="selectWbwLanguage">Sélectionner la langue</string>
     <string name="wbwShowTranslation">Afficher la traduction</string>

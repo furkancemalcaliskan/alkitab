@@ -334,8 +334,6 @@
     <string name="theme_mode">Mode ng Tema</string>
     <string name="dynamic_color">Dynamic na Kulay</string>
     <string name="dynamic_color_description">Baguhin ang kulay ng tema batay sa mga kulay ng system</string>
-    <string name="translationHelp">Hindi mo makita ang iyong wika? Tumulong sa pagsasalin o pagpapabuti nito at gawin itong accessible sa mas maraming tao!</string>
-    <string name="learnMore">Matuto pa</string>
     <string name="wordByWord">Salita por Salita</string>
     <string name="selectWbwLanguage">Pumili ng wika</string>
     <string name="wbwShowTranslation">Ipakita ang pagsasalin</string>

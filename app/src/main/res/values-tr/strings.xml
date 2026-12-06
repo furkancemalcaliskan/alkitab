@@ -341,8 +341,6 @@
     <string name="theme_mode">Tema Modu</string>
     <string name="dynamic_color">Dinamik Renk</string>
     <string name="dynamic_color_description">Tema rengini sistem renklerine göre değiştirin</string>
-    <string name="translationHelp">Dilinizi görmüyor musunuz? Çeviriye veya geliştirmeye yardımcı olun ve daha fazla insanın erişebilmesini sağlayın!</string>
-    <string name="learnMore">Daha fazlasını öğrenin</string>
     <string name="wordByWord">Kelime kelime</string>
     <string name="selectWbwLanguage">Dil seçin</string>
     <string name="wbwShowTranslation">Çeviriyi göster</string>

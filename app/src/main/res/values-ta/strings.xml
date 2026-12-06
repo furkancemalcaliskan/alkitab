@@ -334,8 +334,6 @@
     <string name="theme_mode">கருப்பொருள் முறை</string>
     <string name="dynamic_color">மாறும் நிறம்</string>
     <string name="dynamic_color_description">கணினி நிறங்களுக்கு ஏற்ப கருப்பொருள் நிறத்தை மாற்று</string>
-    <string name="translationHelp">உங்கள் மொழி இல்லையா? மொழிபெயர்க்க அல்லது மேம்படுத்த உதவுங்கள்!</string>
-    <string name="learnMore">மேலும் அறிய</string>
     <string name="wordByWord">வார்த்தை வாரியாக</string>
     <string name="selectWbwLanguage">மொழியைத் தேர்ந்தெடுக்கவும்</string>
     <string name="wbwShowTranslation">மொழிபெயர்ப்பைக் காட்டு</string>
