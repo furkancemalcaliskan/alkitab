@@ -1,9 +1,6 @@
 package com.furkancemalcaliskan.alkitab.compose.screens.reader
 
 import android.content.Intent
-import androidx.compose.animation.AnimatedVisibility
-import androidx.compose.animation.fadeIn
-import androidx.compose.animation.fadeOut
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -33,7 +30,6 @@ import androidx.compose.foundation.lazy.grid.rememberLazyGridState
 import androidx.compose.foundation.pager.HorizontalPager
 import androidx.compose.foundation.pager.rememberPagerState
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Badge
 import androidx.compose.material3.BadgedBox
@@ -66,7 +62,6 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.ColorFilter
@@ -122,6 +117,7 @@ private enum class ReaderIndexTab {
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun ReaderIndexScreen() {
+    val context = LocalContext.current
     val density = LocalDensity.current
     val viewModel = viewModel<ReaderIndexViewModel>()
 
@@ -158,7 +154,10 @@ fun ReaderIndexScreen() {
         snapAnimationSpec = null
     )
 
-    val selectedTab = tabs[pagerState.currentPage]
+    fun reverseOrder(tab: ReaderIndexTab, listState: LazyGridState) {
+        listReversed[tab] = !listReversed.getOrDefault(tab, false)
+        scope.launch { listState.scrollToItem(0) }
+    }
 
     Scaffold(
         modifier = Modifier.nestedScroll(scrollBehavior.nestedScrollConnection),
@@ -168,23 +167,18 @@ fun ReaderIndexScreen() {
             ReaderIndexTopBar(scrollBehavior)
         },
         floatingActionButton = {
-            ReaderIndexSortFab(
-                visible = selectedTab != ReaderIndexTab.favourites,
-                onClick = {
-                    listReversed[selectedTab] =
-                        !listReversed.getOrDefault(selectedTab, false)
-
-                    scope.launch {
-                        when (selectedTab) {
-                            ReaderIndexTab.chapters -> chaptersListState.scrollToItem(0)
-                            ReaderIndexTab.juz -> juzListState.scrollToItem(0)
-                            ReaderIndexTab.hizb -> hizbListState.scrollToItem(0)
-                            else -> {}
-                        }
-                    }
-                },
-                modifier = Modifier.padding(16.dp)
-            )
+            FloatingActionButton(
+                modifier = Modifier.padding(16.dp).size(48.dp),
+                onClick = { context.startActivity(Intent(context, ActivitySearch::class.java)) },
+                containerColor = colorScheme.primary,
+                contentColor = colorScheme.onPrimary,
+                elevation = FloatingActionButtonDefaults.elevation(4.dp),
+            ) {
+                Icon(
+                    painterResource(R.drawable.dr_icon_search),
+                    contentDescription = stringResource(R.string.strLabelNavSearch),
+                )
+            }
         }
     ) { paddingValues ->
         Column(
@@ -207,6 +201,7 @@ fun ReaderIndexScreen() {
                             surahs = surahs,
                             reversed = listReversed.getOrDefault(ReaderIndexTab.chapters, false),
                             listState = chaptersListState,
+                            onReverseOrder = { reverseOrder(ReaderIndexTab.chapters, chaptersListState) },
                             nestedScrollConnection = scrollBehavior.nestedScrollConnection
                         )
 
@@ -215,6 +210,7 @@ fun ReaderIndexScreen() {
                             juzs = juzs,
                             reversed = listReversed.getOrDefault(ReaderIndexTab.juz, false),
                             listState = juzListState,
+                            onReverseOrder = { reverseOrder(ReaderIndexTab.juz, juzListState) },
                             nestedScrollConnection = scrollBehavior.nestedScrollConnection
                         )
 
@@ -223,6 +219,7 @@ fun ReaderIndexScreen() {
                             hizbs = hizbs,
                             reversed = listReversed.getOrDefault(ReaderIndexTab.hizb, false),
                             listState = hizbListState,
+                            onReverseOrder = { reverseOrder(ReaderIndexTab.hizb, hizbListState) },
                             nestedScrollConnection = scrollBehavior.nestedScrollConnection
                         )
 
@@ -263,7 +260,6 @@ fun ReaderIndexScreen() {
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 private fun ReaderIndexTopBar(scrollBehavior: TopAppBarScrollBehavior) {
-    val context = LocalContext.current
     val collapsedFraction = scrollBehavior.state.collapsedFraction
 
     val appBarHeight = lerp(
@@ -295,38 +291,6 @@ private fun ReaderIndexTopBar(scrollBehavior: TopAppBarScrollBehavior) {
             padding = padding,
             iconBottomSpacing = iconBottomSpacing
         )
-        Row(
-            modifier = Modifier
-                .align(Alignment.TopCenter)
-                .fillMaxWidth()
-                .padding(horizontal = 12.dp, vertical = 10.dp),
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.SpaceBetween
-        ) {
-            Spacer(
-                modifier = Modifier.weight(1f)
-            )
-
-            IconButton(
-                onClick = {
-                    context.startActivity(
-                        Intent(
-                            context,
-                            ActivitySearch::class.java
-                        )
-                    )
-                },
-                modifier = Modifier
-                    .size(40.dp)
-                    .clip(CircleShape)
-            ) {
-                Icon(
-                    painter = painterResource(R.drawable.dr_icon_search),
-                    contentDescription = stringResource(R.string.strHintSearch),
-                    tint = colorScheme.onSurface
-                )
-            }
-        }
     }
 }
 
@@ -426,6 +390,7 @@ private fun ReaderIndexChaptersList(
     reversed: Boolean,
     listState: LazyGridState,
     nestedScrollConnection: NestedScrollConnection,
+    onReverseOrder: () -> Unit,
     modifier: Modifier = Modifier
 ) {
     val context = LocalContext.current
@@ -514,6 +479,7 @@ private fun ReaderIndexChaptersList(
                                 )
                             }
                         }
+                        ReaderIndexSortButton(onReverseOrder)
                     }
                 }
 
@@ -713,6 +679,7 @@ private fun ReaderIndexJuzList(
     reversed: Boolean,
     listState: LazyGridState,
     nestedScrollConnection: NestedScrollConnection,
+    onReverseOrder: () -> Unit,
     modifier: Modifier = Modifier
 ) {
     val context = LocalContext.current
@@ -753,15 +720,20 @@ private fun ReaderIndexJuzList(
             horizontalArrangement = Arrangement.spacedBy(8.dp)
         ) {
             item(span = { GridItemSpan(maxLineSpan) }) {
-                FilterField(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(bottom = 6.dp),
-                    value = searchQuery,
-                    onValueChange = { searchQuery = it },
-                    hint = stringResource(R.string.strHintSearchBy),
-                    keyboardType = KeyboardType.Text,
-                )
+                Row(
+                    modifier = Modifier.fillMaxWidth().padding(bottom = 6.dp),
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    FilterField(
+                        modifier = Modifier.weight(1f),
+                        value = searchQuery,
+                        onValueChange = { searchQuery = it },
+                        hint = stringResource(R.string.strHintSearchBy),
+                        keyboardType = KeyboardType.Text,
+                    )
+                    ReaderIndexSortButton(onReverseOrder)
+                }
             }
 
             items(filteredJuzs, key = { it.unitNo }) { juz ->
@@ -784,6 +756,7 @@ private fun ReaderIndexHizbList(
     reversed: Boolean,
     listState: LazyGridState,
     nestedScrollConnection: NestedScrollConnection,
+    onReverseOrder: () -> Unit,
     modifier: Modifier = Modifier
 ) {
     val context = LocalContext.current
@@ -824,15 +797,20 @@ private fun ReaderIndexHizbList(
             horizontalArrangement = Arrangement.spacedBy(8.dp)
         ) {
             item(span = { GridItemSpan(maxLineSpan) }) {
-                FilterField(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(bottom = 6.dp),
-                    value = searchQuery,
-                    onValueChange = { searchQuery = it },
-                    hint = stringResource(R.string.strHintSearchHizb),
-                    keyboardType = KeyboardType.Text,
-                )
+                Row(
+                    modifier = Modifier.fillMaxWidth().padding(bottom = 6.dp),
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    FilterField(
+                        modifier = Modifier.weight(1f),
+                        value = searchQuery,
+                        onValueChange = { searchQuery = it },
+                        hint = stringResource(R.string.strHintSearchHizb),
+                        keyboardType = KeyboardType.Text,
+                    )
+                    ReaderIndexSortButton(onReverseOrder)
+                }
             }
 
             items(filteredHizbs, key = { it.unitNo }) { hizb ->
@@ -946,29 +924,12 @@ private fun ReaderIndexFavChaptersList(
 }
 
 @Composable
-private fun ReaderIndexSortFab(
-    visible: Boolean,
-    onClick: () -> Unit,
-    modifier: Modifier = Modifier
-) {
-    AnimatedVisibility(
-        visible = visible,
-        enter = fadeIn(),
-        exit = fadeOut(),
-        modifier = modifier
-    ) {
-        FloatingActionButton(
-            modifier = Modifier.size(48.dp),
-            onClick = onClick,
-            containerColor = colorScheme.primary,
-            contentColor = colorScheme.onPrimary,
-            elevation = FloatingActionButtonDefaults.elevation(4.dp)
-        ) {
-            Icon(
-                painter = painterResource(R.drawable.dr_icon_sort),
-                contentDescription = null,
-                modifier = Modifier.size(24.dp)
-            )
-        }
+private fun ReaderIndexSortButton(onClick: () -> Unit) {
+    IconButton(onClick = onClick, modifier = Modifier.size(48.dp)) {
+        Icon(
+            painterResource(R.drawable.dr_icon_sort),
+            contentDescription = stringResource(R.string.strLabelOrder),
+            tint = colorScheme.onBackground,
+        )
     }
 }
