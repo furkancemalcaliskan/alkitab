@@ -6,7 +6,6 @@ import androidx.compose.material3.Icon
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
-import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.furkancemalcaliskan.alkitab.R
 import com.furkancemalcaliskan.alkitab.compose.components.common.ListItem
@@ -24,12 +23,10 @@ fun SettingsItem(
 ) {
     ListItem(
         modifier = modifier,
-        leading = {
-            if (icon != null) SettingsItemIcon(
-                icon = icon,
-                contentDescription = stringResource(title)
-            )
-            else if (iconImage != null) iconImage()
+        leading = if (icon != null) {
+            { SettingsItemIcon(icon = icon, contentDescription = null) }
+        } else {
+            iconImage
         },
         trailing = if (enabled) { { SettingsItemArrow() } } else null,
         enabled = enabled,
@@ -43,7 +40,7 @@ fun SettingsItem(
 @Composable
 fun SettingsItemIcon(
     icon: Int,
-    contentDescription: String
+    contentDescription: String?
 ) {
     Icon(
         modifier = Modifier.size(24.dp),
