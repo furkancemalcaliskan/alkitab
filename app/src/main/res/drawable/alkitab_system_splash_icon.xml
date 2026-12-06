@@ -1,3 +1,3 @@
 <inset xmlns:android="http://schemas.android.com/apk/res/android"
-    android:drawable="@drawable/alkitab_transparent"
+    android:drawable="@drawable/dr_splash_glyph"
     android:inset="15%" />

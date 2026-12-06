@@ -67,10 +67,14 @@ object ThemeUtils {
                 else -> R.style.Theme_AlKitab_Splash_Dynamic
             }
 
-            mode == THEME_MODE_LIGHT -> if (palette == THEME_COLOR_YELLOW) {
-                R.style.Theme_AlKitab_Splash_Light_Yellow
-            } else {
-                R.style.Theme_AlKitab_Splash_Light
+            mode == THEME_MODE_LIGHT -> when (palette) {
+                THEME_COLOR_BLUE -> R.style.Theme_AlKitab_Splash_Light_Blue
+                THEME_COLOR_RED -> R.style.Theme_AlKitab_Splash_Light_Red
+                THEME_COLOR_PURPLE -> R.style.Theme_AlKitab_Splash_Light_Purple
+                THEME_COLOR_VIOLET -> R.style.Theme_AlKitab_Splash_Light_Violet
+                THEME_COLOR_YELLOW -> R.style.Theme_AlKitab_Splash_Light_Yellow
+                THEME_COLOR_MONO -> R.style.Theme_AlKitab_Splash_Light_Mono
+                else -> R.style.Theme_AlKitab_Splash_Light
             }
 
             mode == THEME_MODE_DARK -> when (palette) {
@@ -209,14 +213,14 @@ object ThemeUtils {
         }
 
         val preferredColor: BaseColors = when (themeColor) {
-            THEME_COLOR_BLUE -> ThemeBlueColors()
-            THEME_COLOR_RED -> ThemeRedColors()
-            THEME_COLOR_PURPLE -> ThemePurpleColors()
-            THEME_COLOR_MONO -> ThemeMonoColors()
-            THEME_COLOR_AMOLED -> ThemeAmoledColors()
-            THEME_COLOR_VIOLET -> ThemeVioletColors()
-            THEME_COLOR_YELLOW -> ThemeYellowColors()
-            else -> ThemeDefaultColors()
+            THEME_COLOR_BLUE -> ThemeBlueColors(context)
+            THEME_COLOR_RED -> ThemeRedColors(context)
+            THEME_COLOR_PURPLE -> ThemePurpleColors(context)
+            THEME_COLOR_MONO -> ThemeMonoColors(context)
+            THEME_COLOR_AMOLED -> ThemeAmoledColors(context)
+            THEME_COLOR_VIOLET -> ThemeVioletColors(context)
+            THEME_COLOR_YELLOW -> ThemeYellowColors(context)
+            else -> ThemeDefaultColors(context)
         }
 
         return if (isDarkTheme) preferredColor.darkColors() else preferredColor.lightColors()

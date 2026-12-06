@@ -49,6 +49,7 @@ An offline-first Quran reader for Android 7.0 and later.
 ## Appearance and sharing
 
 - Choose light, dark, or system appearance, with eight built-in palettes including AMOLED. Dynamic color is available on supported Android versions.
+- The monochrome splash icon uses the active app palette's primary color.
 - App dialogs follow the selected color palette and interface typography.
 - Use the app interface in 23 languages.
 - Share verses as text or as images without an Al-Kitab logo.

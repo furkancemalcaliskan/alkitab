@@ -2,9 +2,6 @@
     <item
         android:width="125dp"
         android:height="125dp"
-        android:gravity="center">
-        <bitmap
-            android:src="@drawable/alkitab_transparent"
-            android:gravity="fill" />
-    </item>
+        android:gravity="center"
+        android:drawable="@drawable/dr_splash_glyph" />
 </layer-list>

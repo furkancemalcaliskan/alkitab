@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="theme_primary_default_light">#316B55</color>
+    <color name="theme_primary_default_dark">#C9F2DC</color>
+    <color name="theme_primary_blue_light">#0058CB</color>
+    <color name="theme_primary_blue_dark">#B0C6FF</color>
+    <color name="theme_primary_red_light">#9F4034</color>
+    <color name="theme_primary_red_dark">#FFB4A9</color>
+    <color name="theme_primary_purple_light">#9B3489</color>
+    <color name="theme_primary_purple_dark">#FFACE7</color>
+    <color name="theme_primary_violet_light">#714AAA</color>
+    <color name="theme_primary_violet_dark">#D7BAFF</color>
+    <color name="theme_primary_yellow_light">#6B4F3A</color>
+    <color name="theme_primary_yellow_dark">#D1B08A</color>
+    <color name="theme_primary_mono_light">#616161</color>
+    <color name="theme_primary_mono_dark">#959595</color>
+</resources>
