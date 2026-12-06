@@ -44,7 +44,7 @@ import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.input.nestedscroll.NestedScrollConnection
 import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.layout.onGloballyPositioned
-import androidx.compose.ui.layout.positionInParent
+import androidx.compose.ui.layout.onPlaced
 import androidx.compose.ui.layout.positionInRoot
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
@@ -696,15 +696,11 @@ private fun MushafWordsRow(
                 Modifier
             } else {
                 Modifier.onGloballyPositioned { coordinates ->
-                    val pos = coordinates.positionInParent()
-                    val sz = coordinates.size
-
                     bounds.update(
                         index = index,
-                        left = pos.x - 2,
-                        top = pos.y + 4,
-                        right = pos.x + sz.width + 2,
-                        bottom = pos.y + sz.height - 4,
+                        wordCoordinates = coordinates,
+                        horizontalOutset = 2f,
+                        verticalInset = 4f,
                     )
                 }
             }
@@ -729,6 +725,7 @@ private fun MushafWordsRow(
                     visibilityTracker.recordRow(words, top, top + coordinates.size.height)
                 }
             )
+            .onPlaced { bounds.containerCoordinates = it }
             .drawBehind {
                 val primaryAyahId = navigationAyahId ?: playingAyahId
 

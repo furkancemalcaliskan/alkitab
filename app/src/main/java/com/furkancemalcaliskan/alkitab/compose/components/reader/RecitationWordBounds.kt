@@ -8,6 +8,7 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.drawscope.DrawScope
+import androidx.compose.ui.layout.LayoutCoordinates
 import com.furkancemalcaliskan.alkitab.db.entities.quran.AyahWordEntity
 
 /**
@@ -26,8 +27,23 @@ internal class RecitationWordBounds(val wordCount: Int) {
         private set
 
     private var dirty = false
+    var containerCoordinates: LayoutCoordinates? = null
 
-    fun update(index: Int, left: Float, top: Float, right: Float, bottom: Float) {
+    fun update(
+        index: Int,
+        wordCoordinates: LayoutCoordinates,
+        horizontalOutset: Float = 0f,
+        verticalInset: Float = 0f,
+    ) {
+        val container = containerCoordinates ?: return
+        if (!container.isAttached || !wordCoordinates.isAttached) return
+
+        // Verse markers and tooltip anchors can introduce a parent between the word and the row.
+        val bounds = container.localBoundingBoxOf(wordCoordinates, clipBounds = false)
+        val left = bounds.left - horizontalOutset
+        val top = bounds.top + verticalInset
+        val right = bounds.right + horizontalOutset
+        val bottom = bounds.bottom - verticalInset
         val offset = index * 4
       
         if (placed[index] &&
