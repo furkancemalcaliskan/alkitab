@@ -522,6 +522,7 @@ private fun ReaderIndexChaptersList(
 
                     ChapterCard(
                         surah = surah,
+                        artworkColor = colorScheme.primary,
                         isFavourite = isFav,
                         onClick = {
                             ReaderFactory.startChapter(context, surah.surah.surahNo)
@@ -766,6 +767,7 @@ private fun ReaderIndexJuzList(
             items(filteredJuzs, key = { it.unitNo }) { juz ->
                 JuzCard(
                     juz = juz,
+                    artworkColor = colorScheme.primary,
                     onClick = {
                         ReaderFactory.startJuz(context, juz.unitNo)
                     },
@@ -911,6 +913,7 @@ private fun ReaderIndexFavChaptersList(
                     items(favSurahs, key = { it.surah.surahNo }) { surah ->
                         ChapterCard(
                             surah = surah,
+                            artworkColor = colorScheme.primary,
                             isFavourite = true,
                             onClick = {
                                 ReaderFactory.startChapter(context, surah.surah.surahNo)

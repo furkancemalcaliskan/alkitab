@@ -35,6 +35,7 @@ An offline-first Quran reader for Android 7.0 and later.
 ## Reading and navigation
 
 - Open the Quran index from the first tab and access Library and Settings alongside it.
+- Arabic artwork in the Quran index's Surahs, Juz, and Favorites lists follows the active palette.
 - Read verse by verse or in Mushaf view. Navigate by surah, ayah, juz, hizb, or page.
 - Choose Uthmani Hafs, IndoPak with 15- or 16-line pages, or King Fahd Complex scripts (v1, v2, and v4 with tajweed colors).
 - Adjust the Arabic and translation text sizes.
