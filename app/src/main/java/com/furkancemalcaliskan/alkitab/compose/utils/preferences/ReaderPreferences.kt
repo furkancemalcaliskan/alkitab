@@ -11,6 +11,7 @@ import androidx.datastore.preferences.core.stringPreferencesKey
 import androidx.datastore.preferences.core.stringSetPreferencesKey
 import com.furkancemalcaliskan.alkitab.compose.components.reader.ReaderMode
 import com.furkancemalcaliskan.alkitab.compose.components.reader.ReadingLayout
+import com.furkancemalcaliskan.alkitab.compose.theme.ReaderPalette
 import com.furkancemalcaliskan.alkitab.db.DatabaseProvider
 import com.furkancemalcaliskan.alkitab.utils.reader.QuranScriptUtils
 import com.furkancemalcaliskan.alkitab.utils.reader.QuranScriptVariant
@@ -76,6 +77,8 @@ object ReaderPreferences {
         PrefKey(stringPreferencesKey(QuranScriptUtils.KEY_SCRIPT), QuranScriptUtils.SCRIPT_DEFAULT)
 
     val KEY_SCRIPT_VARIANT = PrefKey(stringPreferencesKey("script_variant"), "")
+
+    private val readerPaletteKey = PrefKey(stringPreferencesKey("reader.palette"), ReaderPalette.AppDefault.id)
 
     val KEY_READER_MODE =
         PrefKey(stringPreferencesKey(Keys.READER_KEY_READER_MODE), ReaderMode.VerseByVerse.value)
@@ -442,6 +445,15 @@ object ReaderPreferences {
     @Composable
     fun observeReaderMode(): ReaderMode {
         return DataStoreManager.observe(KEY_READER_MODE).let { ReaderMode.fromValue(it) }
+    }
+
+    @Composable
+    fun observeReaderPalette(): ReaderPalette = ReaderPalette.fromId(DataStoreManager.observe(readerPaletteKey))
+
+    suspend fun getReaderPalette(): ReaderPalette = ReaderPalette.fromId(DataStoreManager.readFirst(readerPaletteKey))
+
+    suspend fun setReaderPalette(palette: ReaderPalette) {
+        DataStoreManager.write(readerPaletteKey, palette.id)
     }
 
     suspend fun getReadingLayout(): ReadingLayout {

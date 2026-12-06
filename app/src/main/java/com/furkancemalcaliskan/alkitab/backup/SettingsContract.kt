@@ -4,6 +4,7 @@ import com.furkancemalcaliskan.alkitab.compose.components.player.dialogs.AudioEn
 import com.furkancemalcaliskan.alkitab.compose.components.player.dialogs.AudioOption
 import com.furkancemalcaliskan.alkitab.compose.components.reader.ReaderMode
 import com.furkancemalcaliskan.alkitab.compose.components.reader.ReadingLayout
+import com.furkancemalcaliskan.alkitab.compose.theme.ReaderPalette
 import com.furkancemalcaliskan.alkitab.compose.utils.NumeralSystem
 import com.furkancemalcaliskan.alkitab.compose.utils.ThemeUtils
 import com.furkancemalcaliskan.alkitab.utils.reader.QuranScriptVariant
@@ -55,6 +56,7 @@ object SettingsContract {
     const val STYLE = "reader.display.styleId"
     const val KEEP_SCREEN_ON = "reader.display.keepScreenOn"
     const val READING_LAYOUT = "reader.display.layoutId"
+    const val READER_PALETTE = "reader.display.paletteId"
     const val PLAYBACK_SPEED = "audio.playback.speed"
     const val AUDIO_MODE = "audio.playback.mode"
     const val END_BEHAVIOUR = "audio.playback.endBehaviour"
@@ -138,6 +140,12 @@ object SettingsContract {
             SettingKind.TEXT,
             true,
             allowed = ReadingLayout.entries.map { it.value }.toSet(),
+        ),
+        SettingSpec(
+            READER_PALETTE,
+            SettingKind.TEXT,
+            true,
+            allowed = ReaderPalette.entries.map { it.id }.toSet(),
         ),
         SettingSpec(
             PLAYBACK_SPEED,

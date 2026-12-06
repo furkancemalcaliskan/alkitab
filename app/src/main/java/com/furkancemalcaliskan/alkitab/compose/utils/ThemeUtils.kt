@@ -14,6 +14,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.datastore.preferences.core.booleanPreferencesKey
 import androidx.datastore.preferences.core.stringPreferencesKey
 import com.furkancemalcaliskan.alkitab.R
+import com.furkancemalcaliskan.alkitab.compose.theme.LocalReaderPalette
 import com.furkancemalcaliskan.alkitab.compose.theme.colors.BaseColors
 import com.furkancemalcaliskan.alkitab.compose.theme.colors.ThemeAmoledColors
 import com.furkancemalcaliskan.alkitab.compose.theme.colors.ThemeBlueColors
@@ -115,7 +116,7 @@ object ThemeUtils {
 
     @Composable
     fun observeDarkTheme(themeMode: String = observeThemeMode()): Boolean {
-        return when (themeMode) {
+        return LocalReaderPalette.current.isDark ?: when (themeMode) {
             THEME_MODE_LIGHT -> false
             THEME_MODE_DARK -> true
             else -> isSystemInDarkTheme()
@@ -159,7 +160,8 @@ object ThemeUtils {
 
     @Composable
     fun observeIsMonoPalette(): Boolean {
-        return observeThemeColor() == THEME_COLOR_MONO && !observeIsDynamicColor()
+        return LocalReaderPalette.current.colors == null &&
+                observeThemeColor() == THEME_COLOR_MONO && !observeIsDynamicColor()
     }
 
     suspend fun setDynamicColor(isDynamicColor: Boolean) {

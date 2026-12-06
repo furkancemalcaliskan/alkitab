@@ -21,6 +21,7 @@ import com.furkancemalcaliskan.alkitab.compose.utils.preferences.DataStoreManage
 
 @Composable
 fun AlKitabTheme(
+    readerPalette: ReaderPalette = ReaderPalette.AppDefault,
     content: @Composable () -> Unit
 ) {
     val view = LocalView.current
@@ -29,8 +30,9 @@ fun AlKitabTheme(
     val themeMode = ThemeUtils.observeThemeMode()
     val themeColor = ThemeUtils.observeThemeColor()
     val dynamicColor = ThemeUtils.observeIsDynamicColor()
-    val isDarkTheme = ThemeUtils.observeDarkTheme(themeMode)
-    val colorScheme = ThemeUtils.observeColorScheme(context, isDarkTheme, themeColor, dynamicColor)
+    val isAppDark = ThemeUtils.observeDarkTheme(themeMode)
+    val isDarkTheme = readerPalette.isDark ?: isAppDark
+    val colorScheme = readerPalette.colors ?: ThemeUtils.observeColorScheme(context, isAppDark, themeColor, dynamicColor)
     val appLocale by appLocaleFlow.collectAsState()
 
     if (!view.isInEditMode) {
@@ -52,7 +54,10 @@ fun AlKitabTheme(
         }
     }
 
-    CompositionLocalProvider(LocalAppLocale provides appLocale) {
+    CompositionLocalProvider(
+        LocalAppLocale provides appLocale,
+        LocalReaderPalette provides readerPalette,
+    ) {
         MaterialTheme(
             colorScheme = colorScheme,
             typography = getAppTypography(),

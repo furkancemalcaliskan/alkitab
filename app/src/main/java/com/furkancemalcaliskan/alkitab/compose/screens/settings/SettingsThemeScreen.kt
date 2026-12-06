@@ -3,10 +3,13 @@ package com.furkancemalcaliskan.alkitab.compose.screens.settings
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.lazy.grid.items
 import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
+import androidx.compose.material3.Surface
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -32,7 +35,11 @@ import com.furkancemalcaliskan.alkitab.compose.components.common.SwitchItem
 import com.furkancemalcaliskan.alkitab.compose.components.settings.ListItemCategoryLabel
 import com.furkancemalcaliskan.alkitab.compose.components.settings.SettingsItem
 import com.furkancemalcaliskan.alkitab.compose.components.settings.SettingsThemeItem
+import com.furkancemalcaliskan.alkitab.compose.components.settings.ThemePaletteCard
 import com.furkancemalcaliskan.alkitab.compose.components.settings.ThemeSelectorSheet
+import com.furkancemalcaliskan.alkitab.compose.components.reader.Bismillah
+import com.furkancemalcaliskan.alkitab.compose.theme.ReaderPalette
+import com.furkancemalcaliskan.alkitab.compose.utils.preferences.ReaderPreferences
 import com.furkancemalcaliskan.alkitab.compose.extensions.fullWidthColumn
 import com.furkancemalcaliskan.alkitab.compose.utils.ThemeUtils
 import kotlinx.coroutines.launch
@@ -63,6 +70,8 @@ fun themeColorItems(): List<ThemeItem> {
 @Composable
 fun SettingsThemeScreen() {
     val themeItems = themeColorItems()
+    val readerPalette = ReaderPreferences.observeReaderPalette()
+    val appColors = MaterialTheme.colorScheme
 
     val coroutineScope = rememberCoroutineScope()
     val isDarkTheme = ThemeUtils.observeDarkTheme()
@@ -123,6 +132,24 @@ fun SettingsThemeScreen() {
                             ThemeUtils.setThemeColor(it)
                         }
                     }
+                }
+            }
+            fullWidthColumn(span) {
+                ListItemCategoryLabel(title = stringResource(R.string.reader_theme))
+            }
+            items(ReaderPalette.entries, key = { it.id }) { palette ->
+                ThemePaletteCard(palette.label, palette.colors ?: appColors, readerPalette == palette) {
+                    coroutineScope.launch { ReaderPreferences.setReaderPalette(palette) }
+                }
+            }
+            fullWidthColumn(span) {
+                val previewColors = readerPalette.colors ?: appColors
+                Surface(
+                    color = previewColors.background,
+                    contentColor = previewColors.onBackground,
+                    shape = MaterialTheme.shapes.medium,
+                ) {
+                    Bismillah()
                 }
             }
         }

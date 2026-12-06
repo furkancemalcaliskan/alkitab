@@ -5,6 +5,7 @@ import com.furkancemalcaliskan.alkitab.compose.components.player.dialogs.AudioEn
 import com.furkancemalcaliskan.alkitab.compose.components.player.dialogs.AudioOption
 import com.furkancemalcaliskan.alkitab.compose.components.reader.ReaderMode
 import com.furkancemalcaliskan.alkitab.compose.components.reader.ReadingLayout
+import com.furkancemalcaliskan.alkitab.compose.theme.ReaderPalette
 import com.furkancemalcaliskan.alkitab.compose.utils.ThemeUtils
 import com.furkancemalcaliskan.alkitab.compose.utils.preferences.AppPreferences
 import com.furkancemalcaliskan.alkitab.compose.utils.preferences.ReaderPreferences
@@ -122,6 +123,7 @@ class BackupImportService(private val context: Context) {
         values[SettingsContract.KEEP_SCREEN_ON] = JsonPrimitive(ReaderPreferences.getKeepScreenOn())
         values[SettingsContract.READING_LAYOUT] =
             JsonPrimitive(ReaderPreferences.getReadingLayout().value)
+        values[SettingsContract.READER_PALETTE] = JsonPrimitive(ReaderPreferences.getReaderPalette().id)
         values[SettingsContract.PLAYBACK_SPEED] = JsonPrimitive(RecitationPreferences.getSpeed())
         values[SettingsContract.REPEAT_COUNT] = JsonPrimitive(
             RecitationPreferences.getRepeatCount().coerceIn(0, 9)
@@ -233,6 +235,10 @@ class BackupImportService(private val context: Context) {
                 ReaderPreferences.setReadingLayout(
                     ReadingLayout.entries.first { it.value == (setting.value as SettingValue.Text).value }
                 )
+            }
+
+            SettingsContract.READER_PALETTE -> {
+                ReaderPreferences.setReaderPalette(ReaderPalette.fromId((setting.value as SettingValue.Text).value))
             }
 
             SettingsContract.PLAYBACK_SPEED -> {

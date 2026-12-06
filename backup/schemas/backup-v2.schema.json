@@ -178,6 +178,10 @@
             "layoutId": {
               "type": "string",
               "enum": ["page", "flow"]
+            },
+            "paletteId": {
+              "type": "string",
+              "enum": ["default", "softLight", "pureLight", "sepia", "sageGreen", "dark", "galaxy", "sunset", "amberNight", "reverseSepia", "amoledBlack"]
             }
           }
         },

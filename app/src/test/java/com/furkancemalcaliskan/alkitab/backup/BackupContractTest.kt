@@ -1,6 +1,7 @@
 package com.furkancemalcaliskan.alkitab.backup
 
 import com.furkancemalcaliskan.alkitab.compose.utils.preferences.VersePin
+import com.furkancemalcaliskan.alkitab.compose.theme.ReaderPalette
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.JsonPrimitive
 import kotlinx.serialization.json.buildJsonArray
@@ -168,6 +169,18 @@ class BackupContractTest {
         val document = BackupCodec.read(settingsOnly, schema)
         assertNull(document.bookmarks)
         assertNull(document.collections)
+    }
+
+    @Test
+    fun readerPalettesRoundTripThroughSettings() {
+        assertNull(ReaderPalette.AppDefault.colors)
+        assertEquals(ReaderPalette.AppDefault, ReaderPalette.fromId("unknown"))
+        for (palette in ReaderPalette.entries) {
+            val settings = SettingsContract.nest(mapOf(SettingsContract.READER_PALETTE to JsonPrimitive(palette.id)))
+            val backup = BackupCodec.write(Instant.EPOCH, null, settings, null, schema)
+            val restored = BackupCodec.read(backup, schema).settings!!
+            assertEquals(palette.id, text(SettingsContract.read(restored), SettingsContract.READER_PALETTE))
+        }
     }
 
     @Test
