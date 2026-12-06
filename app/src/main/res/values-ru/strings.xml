@@ -126,7 +126,6 @@
     <string name="strTitleReaderSettings">Настройки ридера</string>
     <string name="titleOtherSettings">Другие настройки</string>
     <string name="strTitleAppLanguage">Язык приложения</string>
-    <string name="strTitleNoInternet">Нет подключения</string>
     <string name="strLabelPlay">Воспроизвести</string>
     <string name="strLabelPause">Пауза</string>
     <string name="strLabelBookmark">В закладки</string>
@@ -140,7 +139,6 @@
     <string name="strLabelCurrentVerse">Текущий аят</string>
     <string name="strLabelIncludeFootnotes">Включая примечания</string>
     <string name="includeBookmarkNote">Включить заметку закладки (если есть)</string>
-    <string name="strLabelLater">Позже</string>
     <string name="strHintSearch">Поиск</string>
     <string name="strHintSearchQuran">Введите запрос, например: \"Жизнь\"</string>
     <string name="strHintSearchChapter">Искать суру</string>
@@ -173,8 +171,6 @@
     <string name="strTextPleaseWait">Пожалуйста, подождите…</string>
     <string name="strTitleInfo">Информация!</string>
     <string name="strMsgUpdateAvailable">ДОСТУПНО ОБНОВЛЕНИЕ! Пожалуйста, обновите приложение для доступа к новейшим функциям.</string>
-    <string name="strMsgUpdateAvailable4Dialog">ДОСТУПНО ОБНОВЛЕНИЕ!
-\nПожалуйста, обновите приложение.</string>
     <string name="strMsgUpdateAvailable2Continue">ТРЕБУЕТСЯ ОБНОВЛЕНИЕ!
 \nПожалуста, обновите приложение, чтобы продолжить.</string>
     <string name="titleDownloadScriptResources">Загрузить ресурсы для этого шрифта?</string>

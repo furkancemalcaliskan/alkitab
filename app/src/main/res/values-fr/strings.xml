@@ -75,7 +75,6 @@
     <string name="strTitleReaderSettings">Paramètres du lecteur</string>
     <string name="strTitleAppLanguage">Langue de l\'application</string>
     <string name="strTitleTheme">Thème</string>
-    <string name="strTitleNoInternet">Pas d\'Internet</string>
     <string name="strLabelPlay">Jouer</string>
     <string name="strLabelPause">Pause</string>
     <string name="strLabelBookmark">Marque-page</string>
@@ -118,14 +117,11 @@
     <string name="strLabelNavSearch">Recherche</string>
     <string name="strTitleInfo">Info !</string>
     <string name="strMsgUpdateAvailable">MISE À JOUR DISPONIBLE ! Veuillez mettre à jour l\'application pour obtenir les dernières fonctionnalités.</string>
-    <string name="strMsgUpdateAvailable4Dialog">MISE A JOUR DISPONIBLE !
-\nVeuillez mettre à jour l\'application.</string>
     <string name="strTitleBookmarkDeleteCount" formatted="false">Supprimer %d marques-pages \?</string>
     <string name="strTitleVOTD">Verset du jour</string>
     <string name="strLabelSelectTranslations">Sélectionner des traductions</string>
     <string name="strHintBookmarkViewerNote">Écrivez ici une note supplémentaire sur le marque-page…</string>
     <string name="strLabelVerseRange">Plage de versets</string>
-    <string name="strLabelLater">Plus tard</string>
     <string name="strMsgInvalidChapterNo" formatted="false">%d n\'est pas un numéro de sourate valide.</string>
     <string name="strMsgBookmarkAdded">Verset ajouté avec succès aux marques-pages</string>
     <string name="strMsgBookmarkAddFailed">Le verset n\'a pas pu être ajouté aux marques-pages</string>

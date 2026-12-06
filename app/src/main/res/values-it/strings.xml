@@ -51,7 +51,6 @@
     <string name="strLabelIncludeFootnotes">Includi note a piè di pagina</string>
     <string name="includeBookmarkNote">Includi nota del segnalibro (se presente)</string>
     <string name="strLabelIncludeArabic">Includi l\'arabo</string>
-    <string name="strLabelLater">Dopo</string>
     <string name="strLabelRetry">Riprova</string>
     <string name="strLabelEdit">Modifica</string>
     <string name="strLabelDone">Fatto</string>
@@ -94,7 +93,6 @@
     <string name="strTitleReaderSettings">Impostazioni lettore</string>
     <string name="strTitleAppLanguage">Lingua dell\'app</string>
     <string name="strTitleTheme">Tema</string>
-    <string name="strTitleNoInternet">Senza internet</string>
     <string name="strLabelPause">Pausa</string>
     <string name="strLabelShare">condividere</string>
     <string name="strLabelReport">Rapporto</string>
@@ -142,8 +140,6 @@
     <string name="strMsgBookmarkDateToday" formatted="false">Oggi alle %s</string>
     <string name="strDescGoBack">Torna indietro</string>
     <string name="strMsgNoInternet">Per favore controlla la tua connessione Internet.</string>
-    <string name="strMsgUpdateAvailable4Dialog">AGGIORNAMENTO DISPONIBILE
-\nSi prega di aggiornare l\'app.</string>
     <string name="strMsgShareRange" formatted="false">Inserisci un intervallo compreso tra %1$d–%2$d</string>
     <string name="strDescVerseNoWithChapter" formatted="false">Sura %1$s, versetto numero %2$d.</string>
     <string name="strMsgBookmarkDate" formatted="false">%1$s a %2$s</string>

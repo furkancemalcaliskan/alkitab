@@ -62,7 +62,6 @@
     <string name="strTitleReaderSettings">Mga Settings ng Mambabasa</string>
     <string name="titleOtherSettings">Iba pang mga settings</string>
     <string name="strTitleAppLanguage">Wika ng App</string>
-    <string name="strTitleNoInternet">Walang internet</string>
     <string name="strLabelPlay">I-play</string>
     <string name="strLabelPause">Itigil</string>
     <string name="strLabelBookmark">I-bookmark</string>
@@ -103,7 +102,6 @@
     <string name="strLabelShare">I-share</string>
     <string name="strLabelReport">I-report</string>
     <string name="strLabelVerseRange">Saklaw ng taludtod</string>
-    <string name="strLabelLater">Mamaya</string>
     <string name="strHintBookmarkViewerNote">Sumulat ng karagdagang tala sa bookmark na ito dito…</string>
     <string name="strTitleAddNote">Maglagay ng note</string>
     <string name="strTitleRecitations">Mga Recitation</string>
@@ -145,7 +143,6 @@
     <string name="strTextPleaseWait">Mangyaring maghintay…</string>
     <string name="strTitleInfo">Impormasyon!</string>
     <string name="strMsgUpdateAvailable">MAGAGAMIT ANG UPDATE! Mangyaring i-update ang app upang makuha ang pinakabagong mga tampok.</string>
-    <string name="strMsgUpdateAvailable4Dialog">MAGAGAMIT ANG UPDATE!\nPaki-update ang app.</string>
     <string name="strMsgTryLater">Pakisubukang muli mamaya.</string>
     <string name="strMsgEnterValidRange">Mangyaring magpasok ng wastong hanay</string>
     <string name="strLabelNavSearch">Maghanap</string>
