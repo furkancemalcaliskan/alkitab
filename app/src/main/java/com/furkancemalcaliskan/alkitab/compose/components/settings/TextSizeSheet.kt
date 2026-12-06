@@ -31,7 +31,6 @@ import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.furkancemalcaliskan.alkitab.R
-import com.furkancemalcaliskan.alkitab.compose.components.common.AlertCard
 import com.furkancemalcaliskan.alkitab.compose.components.dialogs.BottomSheet
 import com.furkancemalcaliskan.alkitab.compose.components.reader.QuranWordText
 import com.furkancemalcaliskan.alkitab.compose.utils.LocalAppLocale
@@ -73,16 +72,6 @@ fun TextSizeSheet(isOpen: Boolean, onDismiss: () -> Unit) {
         icon = R.drawable.icon_font_size,
         title = stringResource(R.string.textSizes),
     ) {
-        AlertCard(
-            modifier = Modifier.padding(horizontal = 12.dp),
-        ) {
-            Text(
-                stringResource(R.string.textSizeVerseByVerseOnly),
-                style = MaterialTheme.typography.bodyMedium,
-                textAlign = TextAlign.Center,
-            )
-        }
-
         Column(
             modifier = Modifier
                 .fillMaxWidth()

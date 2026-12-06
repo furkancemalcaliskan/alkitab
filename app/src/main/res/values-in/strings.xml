@@ -298,7 +298,6 @@
     <string name="recitationDownloadWaitForOtherReciter">Sedang mengunduh murattal Qari lain. Tunggu hingga selesai atau batalkan sebelum memulai unduhan baru</string>
     <string name="modeVerseByVerse">Mode ayat per ayat</string>
     <string name="msgRepeat">Atur berapa kali setiap ayat harus diputar sebelum beralih ke ayat berikutnya. Tersedia hanya jika \"Putar hanya Al-Qur\'an\" diaktifkan di Opsi Audio.</string>
-    <string name="textSizeVerseByVerseOnly">Pengaturan ini tidak diterapkan pada mode mushaf.</string>
     <string name="clear">Bersihkan</string>
     <string name="strLabelPrevious">Sebelumnya</string>
     <string name="nextChapter">Surah berikutnya</string>

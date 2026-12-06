@@ -341,7 +341,6 @@
     <string name="theme_mode">Modo de tema</string>
     <string name="dynamic_color">Color dinámico</string>
     <string name="dynamic_color_description">Cambia el color del tema según los colores del sistema</string>
-    <string name="textSizeVerseByVerseOnly">Este ajuste no se aplica en el modo Mushaf.</string>
     <string name="translationHelp">¿No ves tu idioma? ¡Ayuda a traducir o mejorarlo y hazlo accesible a más personas!</string>
     <string name="learnMore">Saber más</string>
     <string name="wordByWord">Palabra por palabra</string>
