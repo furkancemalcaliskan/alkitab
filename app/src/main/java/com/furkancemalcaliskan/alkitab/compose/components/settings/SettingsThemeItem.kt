@@ -27,11 +27,12 @@ fun SettingsThemeItem(
     themeItem: ThemeItem,
     isDarkTheme: Boolean,
     currentThemeColor: String,
+    modifier: Modifier = Modifier,
     onChange: (String) -> Unit
 ) {
     val colorScheme =
         if (isDarkTheme) themeItem.color.darkColors() else themeItem.color.lightColors()
-    ThemePaletteCard(themeItem.title, colorScheme, currentThemeColor == themeItem.id) {
+    ThemePaletteCard(themeItem.title, colorScheme, currentThemeColor == themeItem.id, modifier) {
         onChange(themeItem.id)
     }
 }
@@ -41,10 +42,11 @@ internal fun ThemePaletteCard(
     title: Int,
     colorScheme: ColorScheme,
     isSelected: Boolean,
+    modifier: Modifier = Modifier,
     onClick: () -> Unit,
 ) {
     Box(
-        modifier = Modifier
+        modifier = modifier
             .height(100.dp)
             .fillMaxWidth()
             .clip(MaterialTheme.shapes.medium)

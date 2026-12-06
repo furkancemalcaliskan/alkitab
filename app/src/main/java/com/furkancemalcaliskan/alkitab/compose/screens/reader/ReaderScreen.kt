@@ -35,6 +35,8 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.MaterialTheme.colorScheme
 import androidx.compose.material3.MaterialTheme.shapes
+import com.furkancemalcaliskan.alkitab.compose.theme.ReaderContentTheme
+import com.furkancemalcaliskan.alkitab.compose.theme.ReaderPalette
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -118,11 +120,12 @@ fun ReaderScreen(
     val lifecycleOwner = LocalLifecycleOwner.current
 
     val textMeasurer = rememberTextMeasurer()
-    val colors by rememberUpdatedState(MaterialTheme.colorScheme)
+    val readerPalette = ReaderPreferences.observeReaderPalette()
+    val colors by rememberUpdatedState(readerPalette.colors ?: colorScheme)
     val type by rememberUpdatedState(MaterialTheme.typography)
     val density = LocalDensity.current
 
-    val isDark = ThemeUtils.observeDarkTheme()
+    val isAppDark = ThemeUtils.observeDarkTheme()
     val shouldKeepScreenOn = ReaderPreferences.observeKeepScreenOn()
 
     val scope = rememberCoroutineScope()
@@ -230,7 +233,7 @@ fun ReaderScreen(
                         )
                     }
                 },
-                containerColor = if (isDark || usesFlowingPages) colorScheme.background
+                containerColor = if (isAppDark || usesFlowingPages) colorScheme.background
                 else colorScheme.surface,
                 contentWindowInsets = WindowInsets.systemBars.only(
                     WindowInsetsSides.Horizontal + WindowInsetsSides.Top
@@ -264,6 +267,7 @@ fun ReaderScreen(
                             modifier = Modifier.weight(1f),
                             isFullscreen = isFullscreen,
                             isWideScreen = true,
+                            readerPalette = readerPalette,
                             readerMode = readerMode,
                             readerVm = readerVm,
                             scrollBehavior = scrollBehavior,
@@ -275,6 +279,7 @@ fun ReaderScreen(
                         modifier = contentModifier,
                         isFullscreen = isFullscreen,
                         isWideScreen = false,
+                        readerPalette = readerPalette,
                         readerMode = readerMode,
                         readerVm = readerVm,
                         scrollBehavior = scrollBehavior,
@@ -313,6 +318,7 @@ private fun ReaderContentColumn(
     modifier: Modifier,
     isFullscreen: Boolean,
     isWideScreen: Boolean,
+    readerPalette: ReaderPalette,
     readerMode: ReaderMode?,
     readerVm: ReaderViewModel,
     scrollBehavior: TopAppBarScrollBehavior,
@@ -328,11 +334,20 @@ private fun ReaderContentColumn(
             )
         }
 
-        ReaderLayout(
-            readerVm = readerVm,
-            nestedScrollConnection = if (!isFullscreen) scrollBehavior.nestedScrollConnection else null,
-            onSyncStateChanged = onSyncStateChanged,
-        )
+        ReaderContentTheme(readerPalette) {
+            val backgroundModifier = if (readerPalette.colors != null) {
+                Modifier.background(colorScheme.background)
+            } else {
+                Modifier
+            }
+            Box(modifier = Modifier.fillMaxSize().then(backgroundModifier)) {
+                ReaderLayout(
+                    readerVm = readerVm,
+                    nestedScrollConnection = if (!isFullscreen) scrollBehavior.nestedScrollConnection else null,
+                    onSyncStateChanged = onSyncStateChanged,
+                )
+            }
+        }
     }
 }
 

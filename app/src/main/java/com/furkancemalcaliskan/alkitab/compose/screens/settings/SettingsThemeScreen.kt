@@ -3,9 +3,10 @@ package com.furkancemalcaliskan.alkitab.compose.screens.settings
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.lazy.grid.items
-import androidx.compose.foundation.lazy.grid.GridCells
-import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
+import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
@@ -40,7 +41,6 @@ import com.furkancemalcaliskan.alkitab.compose.components.settings.ThemeSelector
 import com.furkancemalcaliskan.alkitab.compose.components.reader.Bismillah
 import com.furkancemalcaliskan.alkitab.compose.theme.ReaderPalette
 import com.furkancemalcaliskan.alkitab.compose.utils.preferences.ReaderPreferences
-import com.furkancemalcaliskan.alkitab.compose.extensions.fullWidthColumn
 import com.furkancemalcaliskan.alkitab.compose.utils.ThemeUtils
 import kotlinx.coroutines.launch
 
@@ -80,26 +80,15 @@ fun SettingsThemeScreen() {
     val isDynamicColor = ThemeUtils.observeIsDynamicColor()
     var showThemeBottomSheet by rememberSaveable { mutableStateOf(false) }
 
-    val span = 2
-
     Scaffold(
         topBar = { AppBar(title = stringResource(R.string.strTitleTheme)) },
     ) { paddingValues ->
-
-        LazyVerticalGrid(
-            columns = GridCells.Fixed(span),
+        LazyColumn(
+            modifier = Modifier.padding(paddingValues),
             verticalArrangement = Arrangement.spacedBy(10.dp),
-            horizontalArrangement = Arrangement.spacedBy(10.dp),
-            modifier = Modifier
-                .padding(paddingValues),
-            contentPadding = PaddingValues(
-                start = 12.dp,
-                end = 12.dp,
-                top = 16.dp,
-                bottom = 150.dp
-            ),
+            contentPadding = PaddingValues(start = 12.dp, end = 12.dp, top = 16.dp, bottom = 24.dp),
         ) {
-            fullWidthColumn(span) {
+            item {
                 SettingsItem(
                     title = R.string.theme_mode,
                     subtitle = ThemeUtils.resolveThemeModeLabel(themeMode),
@@ -107,42 +96,51 @@ fun SettingsThemeScreen() {
             }
 
             if (ThemeUtils.isDynamicColorSupported()) {
-                fullWidthColumn(span) {
+                item {
                     SwitchItem(
                         title = R.string.dynamic_color,
                         subtitle = R.string.dynamic_color_description,
                         checked = isDynamicColor,
                     ) {
-                        coroutineScope.launch {
-                            ThemeUtils.setDynamicColor(it)
-                        }
+                        coroutineScope.launch { ThemeUtils.setDynamicColor(it) }
                     }
                 }
             }
 
             if (!ThemeUtils.isDynamicColorSupported() || !isDynamicColor) {
-                fullWidthColumn(span) { ListItemCategoryLabel(title = stringResource(R.string.theme_colors)) }
-                items(themeItems.size) { index ->
-                    SettingsThemeItem(
-                        themeItem = themeItems[index],
-                        isDarkTheme = isDarkTheme,
-                        currentThemeColor = themeColor,
-                    ) {
-                        coroutineScope.launch {
-                            ThemeUtils.setThemeColor(it)
+                item { ListItemCategoryLabel(title = stringResource(R.string.theme_colors)) }
+                item {
+                    LazyRow(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                        items(themeItems, key = { it.id }) { item ->
+                            SettingsThemeItem(
+                                themeItem = item,
+                                isDarkTheme = isDarkTheme,
+                                currentThemeColor = themeColor,
+                                modifier = Modifier.width(132.dp),
+                            ) {
+                                coroutineScope.launch { ThemeUtils.setThemeColor(it) }
+                            }
                         }
                     }
                 }
             }
-            fullWidthColumn(span) {
-                ListItemCategoryLabel(title = stringResource(R.string.reader_theme))
-            }
-            items(ReaderPalette.entries, key = { it.id }) { palette ->
-                ThemePaletteCard(palette.label, palette.colors ?: appColors, readerPalette == palette) {
-                    coroutineScope.launch { ReaderPreferences.setReaderPalette(palette) }
+
+            item { ListItemCategoryLabel(title = stringResource(R.string.reader_theme)) }
+            item {
+                LazyRow(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                    items(ReaderPalette.entries, key = { it.id }) { palette ->
+                        ThemePaletteCard(
+                            title = palette.label,
+                            colorScheme = palette.colors ?: appColors,
+                            isSelected = readerPalette == palette,
+                            modifier = Modifier.width(132.dp),
+                        ) {
+                            coroutineScope.launch { ReaderPreferences.setReaderPalette(palette) }
+                        }
+                    }
                 }
             }
-            fullWidthColumn(span) {
+            item {
                 val previewColors = readerPalette.colors ?: appColors
                 Surface(
                     color = previewColors.background,

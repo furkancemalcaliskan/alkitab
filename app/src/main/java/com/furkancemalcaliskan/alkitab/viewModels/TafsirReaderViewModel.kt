@@ -384,7 +384,8 @@ class TafsirReaderViewModel(application: Application) : AndroidViewModel(applica
         val verseWeb = buildQuranVerseWebAssets(
             QuranVerseWebRequest(
                 context = context,
-                colorScheme = ThemeUtils.colorSchemeFromPreferences(context),
+                colorScheme = ReaderPreferences.getReaderPalette().colors
+                    ?: ThemeUtils.colorSchemeFromPreferences(context),
                 repository = repository,
                 scriptCode = scriptCode,
                 atlasAyahImageCache = atlasAyahImageCache,

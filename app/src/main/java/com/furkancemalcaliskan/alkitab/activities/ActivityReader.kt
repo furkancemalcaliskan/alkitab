@@ -12,7 +12,6 @@ import com.furkancemalcaliskan.alkitab.activities.base.BaseActivity
 import com.furkancemalcaliskan.alkitab.compose.components.reader.ReaderMode
 import com.furkancemalcaliskan.alkitab.compose.screens.reader.ReaderScreen
 import com.furkancemalcaliskan.alkitab.compose.theme.AlKitabTheme
-import com.furkancemalcaliskan.alkitab.compose.utils.preferences.ReaderPreferences
 import com.furkancemalcaliskan.alkitab.utils.IntentUtils.INTENT_ACTION_OPEN_READER
 import com.furkancemalcaliskan.alkitab.utils.Log
 import com.furkancemalcaliskan.alkitab.utils.reader.ReaderIntentData
@@ -42,7 +41,7 @@ class ActivityReader : BaseActivity() {
             val launchRequestId by launchRequestIdFlow.collectAsState()
             val params = resolveReaderLaunchParams(currentIntent)
 
-            AlKitabTheme(readerPalette = ReaderPreferences.observeReaderPalette()) {
+            AlKitabTheme {
                 ReaderScreen(
                     params = params,
                     launchRequestKey = launchRequestId,
