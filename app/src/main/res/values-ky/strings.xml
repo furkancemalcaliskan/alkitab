@@ -291,7 +291,6 @@
     <string name="theme_mode">Теманын режими</string>
     <string name="dynamic_color">Динамикалык түс</string>
     <string name="dynamic_color_description">Теманын түсүн системанын түстөрүнө жараша өзгөртүү</string>
-    <string name="textSizeVerseByVerseOnly">Бул жөндөө мусхаф режимине таасир этпейт.</string>
     <string name="expandedPlayerModeSpotlight">Ээрчүү</string>
     <string name="theme_default">Демейки</string>
     <string name="theme_blue">Көк</string>

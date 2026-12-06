@@ -339,7 +339,6 @@
     <string name="theme_mode">ദൃശ്യ രീതി</string>
     <string name="dynamic_color">ഡൈനാമിക് കളർ</string>
     <string name="dynamic_color_description">സിസ്റ്റം നിറങ്ങൾക്ക് അനുസരിച്ച് ആപ്പ് നിറം മാറ്റുക</string>
-    <string name="textSizeVerseByVerseOnly">മുസ്ഹഫ് രീതിയിൽ ഈ ഓപ്ഷൻ ലഭ്യമല്ല.</string>
     <string name="translationHelp">നിങ്ങളുടെ ഭാഷ കാണുന്നില്ലേ? പരിഭാഷപ്പെടുത്താൻ സഹായിക്കൂ!</string>
     <string name="learnMore">കൂടുതൽ അറിയുക</string>
     <string name="wordByWord">ഓരോ വാക്കായി</string>

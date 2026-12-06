@@ -305,7 +305,6 @@
     <string name="theme_mode">थीम मोड</string>
     <string name="dynamic_color">गतिशील रंग</string>
     <string name="dynamic_color_description">सिस्टम के रंगों के आधार पर थीम का रंग बदलें</string>
-    <string name="textSizeVerseByVerseOnly">यह सेटिंग पेज मोड में लागू नहीं होती।</string>
     <string name="translationHelp">
         क्या आपको अपनी भाषा नहीं दिख रही? इसे अनुवाद करने या बेहतर बनाने में मदद करें, और इसे ज़्यादा लोगों तक पहुँचाएँ!
     </string>

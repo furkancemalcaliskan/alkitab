@@ -341,7 +341,6 @@
     <string name="theme_mode">حالت تم</string>
     <string name="dynamic_color">رنگ پویا</string>
     <string name="dynamic_color_description">تغییر رنگ تم بر اساس رنگ‌های سیستم</string>
-    <string name="textSizeVerseByVerseOnly">این تنظیم در حالت مصحف اعمال نمی‌شود.</string>
     <string name="translationHelp">زبان خود را نمی‌بینید؟ در ترجمه یا بهبود آن به ما کمک کنید تا برای افراد بیشتری قابل دسترس باشد!</string>
     <string name="learnMore">اطلاعات بیشتر</string>
     <string name="wordByWord">کلمه به کلمه</string>
