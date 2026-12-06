@@ -14,7 +14,7 @@ android {
     compileSdk = 37
 
     defaultConfig {
-        applicationId = "com.furkancemalcaliskan.alkitab"
+        applicationId = "com.alkitab.android"
         minSdk = 24
         targetSdk = 36
 
