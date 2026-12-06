@@ -40,7 +40,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.input.nestedscroll.NestedScrollConnection
 import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.layout.onGloballyPositioned
-import androidx.compose.ui.layout.positionInParent
+import androidx.compose.ui.layout.onPlaced
 import androidx.compose.ui.layout.positionInRoot
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
@@ -476,15 +476,7 @@ private fun ReadingFlowWords(
                 Modifier
             } else {
                 Modifier.onGloballyPositioned { coordinates ->
-                    val pos = coordinates.positionInParent()
-                    val sz = coordinates.size
-                    bounds.update(
-                        index = index,
-                        left = pos.x,
-                        top = pos.y,
-                        right = pos.x + sz.width,
-                        bottom = pos.y + sz.height,
-                    )
+                    bounds.update(index, coordinates)
                 }
             }
         }
@@ -501,6 +493,7 @@ private fun ReadingFlowWords(
             modifier = Modifier
                 .fillMaxWidth()
                 .padding(8.dp)
+                .onPlaced { bounds.containerCoordinates = it }
                 .drawBehind {
                     val primaryAyahId = navigationAyahId ?: playingAyahId
                     if (primaryAyahId >= 0) {
