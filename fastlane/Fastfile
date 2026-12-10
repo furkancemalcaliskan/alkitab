@@ -1,0 +1,20 @@
+default_platform(:android)
+skip_docs
+
+platform :android do
+  desc "Build the Android release app bundle for local validation"
+  lane :build_release_bundle do
+    project_dir = File.expand_path("..", __dir__)
+    wrapper = Gem.win_platform? ? "gradlew.bat" : "gradlew"
+
+    gradle(
+      task: ":app:bundleRelease",
+      project_dir: project_dir,
+      gradle_path: wrapper
+    )
+
+    bundle_path = File.join(project_dir, "app/build/outputs/bundle/release/app-release.aab")
+    UI.user_error!("Release app bundle is missing: #{bundle_path}") unless File.size?(bundle_path)
+    UI.success("Release app bundle: #{bundle_path}")
+  end
+end
