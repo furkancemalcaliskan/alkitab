@@ -1,0 +1,45 @@
+default_platform(:android)
+skip_docs
+
+platform :android do
+  desc "Build the Android release app bundle for local validation"
+  lane :build_release_bundle do
+    project_dir = File.expand_path("..", __dir__)
+    wrapper = Gem.win_platform? ? "gradlew.bat" : "gradlew"
+
+    gradle(
+      task: ":app:bundleRelease",
+      project_dir: project_dir,
+      gradle_path: wrapper
+    )
+
+    bundle_path = File.join(project_dir, "app/build/outputs/bundle/release/app-release.aab")
+    UI.user_error!("Release app bundle is missing: #{bundle_path}") unless File.size?(bundle_path)
+    UI.success("Release app bundle: #{bundle_path}")
+  end
+
+  desc "Validate a signed Android App Bundle against Google Play internal testing"
+  lane :validate_play_internal do |options|
+    project_dir = File.expand_path("..", __dir__)
+    bundle_path = File.expand_path(
+      options[:aab] || "app/build/outputs/bundle/release/app-release.aab",
+      project_dir
+    )
+    credentials = ENV.fetch("GOOGLE_APPLICATION_CREDENTIALS", "")
+
+    UI.user_error!("Set GOOGLE_APPLICATION_CREDENTIALS to an existing JSON file") unless File.file?(credentials)
+    UI.user_error!("AAB file not found: #{bundle_path}") unless File.file?(bundle_path)
+
+    upload_to_play_store(
+      json_key: File.expand_path(credentials),
+      aab: bundle_path,
+      track: "internal",
+      release_status: "draft",
+      validate_only: true,
+      skip_upload_metadata: true,
+      skip_upload_changelogs: true,
+      skip_upload_images: true,
+      skip_upload_screenshots: true
+    )
+  end
+end

@@ -1,0 +1,27 @@
+Categories:
+  - Reading
+License: GPL-3.0-only
+SourceCode: https://github.com/furkancemalcaliskan/alkitab
+IssueTracker: https://github.com/furkancemalcaliskan/alkitab/issues
+Changelog: https://github.com/furkancemalcaliskan/alkitab/releases
+
+AutoName: Al-Kitab
+
+RepoType: git
+Repo: https://github.com/furkancemalcaliskan/alkitab.git
+Binaries: https://github.com/furkancemalcaliskan/alkitab/releases/download/v%v/Al-Kitab-v%v.apk
+
+Builds:
+  - versionName: 1.1.0
+    versionCode: 231111149
+    commit: 0450aeac3674d00db66f125fc2b83dd79c04543e
+    subdir: app
+    gradle:
+      - yes
+
+AllowedAPKSigningKeys: 97abcd781d0e4ac55e4919f0e76c03d74b7249844e7c05fc897f5dcdcc597de0
+
+AutoUpdateMode: None
+UpdateCheckMode: Tags ^v[0-9]+\.[0-9]+\.[0-9]+$
+CurrentVersion: 1.1.0
+CurrentVersionCode: 231111149
