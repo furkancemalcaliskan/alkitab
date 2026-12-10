@@ -20,3 +20,4 @@ local.properties
 keystore.jks
 ktlint.jar
 TEMPLATE_SPEC.md
+/fastlane/report.xml
