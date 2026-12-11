@@ -100,7 +100,7 @@ object AppActions {
                         ctx.copyToClipboard(preview)
                         SPLog.removeLastCrashLogFilename(ctx)
                         Toast.makeText(ctx, R.string.pasteCrashLogGithubIssue, Toast.LENGTH_LONG).show()
-                        AppBridge.newOpener(ctx).browseLink(ApiConfig.GITHUB_ISSUES_BUG_REPORT_URL)
+                        AppBridge.browseLink(ctx, ApiConfig.GITHUB_ISSUES_BUG_REPORT_URL)
                     },
                 ),
             ),

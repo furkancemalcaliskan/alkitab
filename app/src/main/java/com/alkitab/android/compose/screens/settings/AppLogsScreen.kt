@@ -370,8 +370,7 @@ private fun AppLogItem(log: AppLogModel, isCrash: Boolean, handleDelete: (AppLog
                                 R.string.pasteCrashLogGithubIssue,
                                 Toast.LENGTH_LONG,
                             )
-                            AppBridge.newOpener(context)
-                                .browseLink(ApiConfig.GITHUB_ISSUES_BUG_REPORT_URL)
+                            AppBridge.browseLink(context, ApiConfig.GITHUB_ISSUES_BUG_REPORT_URL)
                         },
                         modifier = Modifier.size(36.dp),
                         shape = RoundedCornerShape(100),
