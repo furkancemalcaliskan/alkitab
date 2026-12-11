@@ -40,4 +40,7 @@ interface AtlasWordShapeDao {
 
     @Query("DELETE FROM atlas_word_shapes WHERE bundle_key = :bundleKey")
     suspend fun deleteShapesForBundle(bundleKey: String)
+
+    @Query("DELETE FROM atlas_bundles WHERE bundle_key = :bundleKey")
+    suspend fun deleteBundle(bundleKey: String)
 }

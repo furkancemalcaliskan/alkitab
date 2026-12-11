@@ -66,6 +66,22 @@ object AtlasManager {
         }
     }
 
+    suspend fun removeDownloadedBundle(
+        context: Context,
+        bundleKey: String,
+        db: ExternalQuranDatabase,
+    ) = withContext(Dispatchers.IO) {
+        lock.withLock {
+            val dao = db.atlasWordShapeDao()
+            db.withWriteTransaction {
+                dao.deleteShapesForBundle(bundleKey)
+                dao.deleteBundle(bundleKey)
+            }
+            deleteBundleAtlasImages(context, bundleKey)
+        }
+        QuranAtlasLoader.invalidateBundle(bundleKey)
+    }
+
     fun getPrebuiltAtlasAssetPath(scriptKey: String): String {
         return "atlas/$scriptKey/6x.zip"
     }

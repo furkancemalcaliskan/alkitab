@@ -6,6 +6,7 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.PaddingValues
@@ -17,7 +18,11 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.selection.selectable
+import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.HorizontalDivider
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.MaterialTheme.colorScheme
 import androidx.compose.material3.MaterialTheme.typography
@@ -25,12 +30,11 @@ import androidx.compose.material3.RadioButton
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
+import androidx.compose.material3.VerticalDivider
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -40,6 +44,7 @@ import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -47,10 +52,10 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import com.alkitab.android.R
 import com.alkitab.android.compose.components.common.AppBar
 import com.alkitab.android.compose.components.common.Chip
-import com.alkitab.android.compose.components.common.Loader
 import com.alkitab.android.compose.components.dialogs.AlertDialog
 import com.alkitab.android.compose.components.dialogs.AlertDialogAction
 import com.alkitab.android.compose.components.dialogs.AlertDialogActionStyle
+import com.alkitab.android.compose.components.dialogs.ConfirmationDialog
 import com.alkitab.android.compose.theme.alpha
 import com.alkitab.android.compose.utils.LocalAppLocale
 import com.alkitab.android.compose.utils.ThemeUtils
@@ -63,110 +68,89 @@ import com.alkitab.android.utils.reader.getQuranScriptName
 import com.alkitab.android.utils.reader.getQuranScriptPreview
 import com.alkitab.android.utils.reader.getQuranScriptVariantName
 import com.alkitab.android.utils.reader.isKFQPCScript
-import com.alkitab.android.utils.reader.isQuranAtlasScript
-import com.alkitab.android.viewModels.ScriptEvent
+import com.alkitab.android.utils.reader.isPrebuiltAtlas
+import com.alkitab.android.viewModels.ScriptsUiState
 import com.alkitab.android.viewModels.ScriptsViewModel
-import kotlinx.coroutines.launch
 
 @Composable
 fun ScriptsScreen() {
-    val context = LocalContext.current
-    val scope = rememberCoroutineScope()
     val viewModel = viewModel<ScriptsViewModel>()
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
-
-    var showDownloadAlert by remember {
-        mutableStateOf<Pair<String, QuranScriptUtils.DownloadedFontsInfo>?>(
-            null
-        )
-    }
-
-    var showAtlasDownloadAlert by remember { mutableStateOf<String?>(null) }
-
     val selectedScript = ReaderPreferences.observeQuranScript()
     val selectedVariant = ReaderPreferences.observeQuranScriptVariant()
 
+    var pendingDownload by remember { mutableStateOf<String?>(null) }
+    var pendingRemoval by remember { mutableStateOf<String?>(null) }
 
     Scaffold(
         modifier = Modifier
             .fillMaxSize()
-            .background(MaterialTheme.colorScheme.background),
-        topBar = {
-            AppBar(stringResource(R.string.strTitleScripts))
-        }
+            .background(colorScheme.background),
+        topBar = { AppBar(stringResource(R.string.strTitleScripts)) },
     ) { paddingValues ->
         LazyColumn(
             modifier = Modifier
                 .fillMaxSize()
                 .padding(paddingValues),
             contentPadding = PaddingValues(start = 12.dp, end = 12.dp, top = 12.dp, bottom = 96.dp),
-            verticalArrangement = Arrangement.spacedBy(12.dp)
+            verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
-            items(uiState.scripts.keys.toList()) { script ->
+            items(uiState.scripts.keys.toList(), key = { it }) { script ->
                 ScriptItem(
                     script = script,
-                    variants = uiState.scripts.getOrDefault(script, emptyList()),
-                    selectedScript = selectedScript,
+                    selected = script == selectedScript,
                     selectedVariant = selectedVariant,
-                    downloadStates = uiState.downloadStates,
-                    onCancelDownload = { key ->
-                        viewModel.onEvent(ScriptEvent.CancelDownload(key))
-                    }
-                ) { newScript, newVariant ->
-                    if (script.isKFQPCScript()) {
-                        val fontDownloadedCount =
-                            QuranScriptUtils.getKFQPCFontDownloadedCount(context, script)
-
-                        if (fontDownloadedCount.remaining > 0) {
-                            showDownloadAlert = script to fontDownloadedCount
-                            return@ScriptItem
-                        }
-                    }
-
-                    scope.launch {
-                        if (script.isQuranAtlasScript() && !viewModel.isAtlasInstalled(script)) {
-                            showAtlasDownloadAlert = script
-                            return@launch
-                        }
-
-                        ReaderPreferences.setQuranScriptWithVariant(newScript, newVariant)
-                    }
-                }
+                    uiState = uiState,
+                    onDownload = { pendingDownload = script },
+                    onCancelDownload = { viewModel.cancelDownload(script) },
+                    onRemove = { pendingRemoval = script },
+                    onSelect = { viewModel.selectScript(script, it) },
+                )
             }
         }
     }
 
-    ScriptDownloadRequestAlert(
-        viewModel,
-        info = showDownloadAlert
-    ) {
-        showDownloadAlert = null
+    pendingDownload?.let { script ->
+        ScriptDownloadRequestAlert(
+            script = script,
+            onDismiss = { pendingDownload = null },
+            onDownload = { viewModel.downloadScript(script) },
+        )
     }
 
-    ScriptAtlasDownloadRequestAlert(
-        viewModel = viewModel,
-        scriptKey = showAtlasDownloadAlert,
-        onDismiss = { showAtlasDownloadAlert = null },
-    )
+    pendingRemoval?.let { script ->
+        ConfirmationDialog(
+            isOpen = true,
+            onDismiss = { pendingRemoval = null },
+            title = stringResource(R.string.titleScriptCleanup),
+            confirmLabel = stringResource(R.string.strLabelDelete),
+            onConfirm = { viewModel.removeScript(script) },
+            destructive = true,
+        ) {
+            Text(stringResource(R.string.msgScriptCleanup, script.getQuranScriptName()))
+        }
+    }
 }
 
 @Composable
 private fun ScriptItem(
     script: String,
-    variants: List<QuranScriptVariant>,
-    selectedScript: String,
+    selected: Boolean,
     selectedVariant: QuranScriptVariant?,
-    downloadStates: Map<String, ResourceDownloadStatus>,
-    onCancelDownload: (String) -> Unit,
-    onSelect: (String, QuranScriptVariant?) -> Unit,
+    uiState: ScriptsUiState,
+    onDownload: () -> Unit,
+    onCancelDownload: () -> Unit,
+    onRemove: () -> Unit,
+    onSelect: (QuranScriptVariant?) -> Unit,
 ) {
-    val appLocale = LocalAppLocale.current
     val isDark = ThemeUtils.observeDarkTheme()
-
-    val isSelected = script == selectedScript
-    val downloadState = downloadStates[script] ?: ResourceDownloadStatus.Idle
-    val isDownloading =
-        downloadState is ResourceDownloadStatus.Started || downloadState is ResourceDownloadStatus.InProgress
+    val variants = uiState.scripts.getValue(script)
+    val isInstalled = script in uiState.installedScripts
+    val isBundled = script.isPrebuiltAtlas()
+    val isRemoving = script in uiState.removingScripts
+    val canSelect = uiState.canSelect(script)
+    val downloadState = uiState.downloadStates[script] ?: ResourceDownloadStatus.Idle
+    val isDownloading = uiState.isDownloading(script)
     val applyTint = script != QuranScriptUtils.SCRIPT_KFQPC_V4
 
     Surface(
@@ -174,11 +158,6 @@ private fun ScriptItem(
             .fillMaxWidth()
             .clip(shape = MaterialTheme.shapes.medium)
             .border(1.dp, colorScheme.outline.alpha(0.2f), MaterialTheme.shapes.medium)
-            .clickable {
-                if (!isDownloading && script != selectedScript) {
-                    onSelect(script, variants.firstOrNull())
-                }
-            }
     ) {
         Column(
             modifier = Modifier
@@ -190,6 +169,7 @@ private fun ScriptItem(
                 modifier = Modifier
                     .fillMaxWidth()
                     .height(64.dp)
+                    .clickable(enabled = canSelect && !selected) { onSelect(variants.firstOrNull()) }
                     .padding(12.dp),
                 contentScale = ContentScale.Fit,
                 colorFilter = if (applyTint) ColorFilter.tint(colorScheme.onSurface) else null
@@ -199,94 +179,84 @@ private fun ScriptItem(
                 color = colorScheme.outline.alpha(0.2f),
             )
 
-            Column(
-                modifier = Modifier.padding(16.dp),
-                verticalArrangement = Arrangement.spacedBy(16.dp)
-            ) {
-                Row(
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(16.dp)
-                ) {
-                    if (isDownloading) {
-                        Loader(
-                            size = 20.dp
-                        )
-                    } else {
-                        RadioButton(
-                            selected = isSelected,
-                            onClick = {
-                                if (!isDownloading) {
-                                    onSelect(script, null)
-                                }
-                            },
-                            modifier = Modifier.size(24.dp)
-                        )
-                    }
-
-                    Text(
-                        script.getQuranScriptName(),
-                        modifier = Modifier.weight(1f),
-                        style = typography.labelLarge,
-                        color = if (isSelected) colorScheme.primary else colorScheme.onSurface
-                    )
-                }
-
-                if (isDownloading) {
+            Column(modifier = Modifier.padding(horizontal = 12.dp, vertical = 8.dp)) {
+                Row(verticalAlignment = Alignment.CenterVertically) {
                     Row(
-                        modifier = Modifier.fillMaxWidth(),
-                        horizontalArrangement = Arrangement.SpaceBetween,
-                        verticalAlignment = Alignment.CenterVertically
+                        modifier = Modifier
+                            .weight(1f)
+                            .selectable(
+                                selected = selected && canSelect,
+                                enabled = canSelect,
+                                role = Role.RadioButton,
+                                onClick = { if (!selected) onSelect(variants.firstOrNull()) },
+                            )
+                            .padding(horizontal = 4.dp, vertical = 12.dp),
+                        horizontalArrangement = Arrangement.spacedBy(12.dp),
+                        verticalAlignment = Alignment.CenterVertically,
                     ) {
-                        Text(
-                            text = when (downloadState) {
-                                is ResourceDownloadStatus.InProgress -> if (downloadState.progress <= 100) {
-                                    String.format(
-                                        appLocale.platformLocale,
-                                        "%1\$s (%2\$d%%)",
-                                        stringResource(
-                                            if (script.isQuranAtlasScript()) {
-                                                R.string.textDownloading
-                                            } else {
-                                                R.string.msgDownloadingFonts
-                                            },
-                                        ),
-                                        downloadState.progress
-                                    )
-                                } else {
-                                    if (script.isQuranAtlasScript()) {
-                                        stringResource(R.string.textDownloading)
-                                    } else {
-                                        stringResource(R.string.msgExtractingFonts)
-                                    }
-                                }
-
-                                else -> stringResource(R.string.textDownloading)
-                            },
-                            modifier = Modifier.weight(1f),
-                            style = typography.bodyMedium.copy(
-                                color = colorScheme.onSurface.alpha(0.75f),
-                                fontStyle = FontStyle.Italic
-                            ),
+                        RadioButton(
+                            selected = selected && canSelect,
+                            enabled = canSelect,
+                            onClick = null,
+                            modifier = Modifier.size(24.dp),
                         )
-                        TextButton(onClick = { onCancelDownload(script) }) {
-                            Text(stringResource(R.string.strLabelCancel))
+                        Column(modifier = Modifier.weight(1f)) {
+                            Row(
+                                horizontalArrangement = Arrangement.spacedBy(6.dp),
+                                verticalAlignment = Alignment.CenterVertically,
+                            ) {
+                                Text(
+                                    text = script.getQuranScriptName(),
+                                    style = typography.labelLarge,
+                                    color = if (selected && canSelect) colorScheme.primary else colorScheme.onSurface,
+                                    modifier = Modifier.weight(1f, fill = false),
+                                )
+                                if (isInstalled && !isBundled && !isRemoving) {
+                                    Icon(
+                                        painter = painterResource(R.drawable.dr_icon_check),
+                                        contentDescription = stringResource(R.string.strLabelDownloaded),
+                                        tint = colorScheme.primary,
+                                        modifier = Modifier.size(14.dp),
+                                    )
+                                }
+                            }
+                            if (isDownloading) {
+                                Text(
+                                    text = scriptDownloadLabel(script, downloadState),
+                                    style = typography.labelMedium.copy(fontStyle = FontStyle.Italic),
+                                    color = colorScheme.primary,
+                                )
+                            }
                         }
                     }
+                    if (!isBundled) {
+                        VerticalDivider(
+                            modifier = Modifier.height(38.dp),
+                            color = colorScheme.outlineVariant.copy(alpha = 0.4f),
+                        )
+                        ScriptDownloadAction(
+                            state = downloadState,
+                            busy = uiState.isLoading || isRemoving,
+                            isInstalled = isInstalled,
+                            onDownload = onDownload,
+                            onCancel = onCancelDownload,
+                            onRemove = onRemove,
+                        )
+                    }
                 }
 
-                if (isSelected && variants.isNotEmpty()) {
+                if (selected && canSelect && variants.isNotEmpty()) {
                     FlowRow(
+                        modifier = Modifier.padding(start = 40.dp, top = 4.dp, bottom = 8.dp),
                         horizontalArrangement = Arrangement.spacedBy(8.dp),
                         verticalArrangement = Arrangement.spacedBy(8.dp),
                     ) {
                         variants.forEach { variant ->
                             Chip(
-                                label = {
-                                    Text(variant.getQuranScriptVariantName())
-                                },
-                                selected = selectedVariant == variant
+                                label = { Text(variant.getQuranScriptVariantName()) },
+                                selected = selectedVariant == variant,
                             ) {
-                                onSelect(script, variant)
+                                onSelect(variant)
                             }
                         }
                     }
@@ -297,84 +267,115 @@ private fun ScriptItem(
 }
 
 @Composable
-private fun ScriptDownloadRequestAlert(
-    viewModel: ScriptsViewModel,
-    info: Pair<String, QuranScriptUtils.DownloadedFontsInfo>?,
-    onDismiss: () -> Unit
-) {
-    AlertDialog(
-        isOpen = info != null,
-        onClose = onDismiss,
-        title = stringResource(R.string.titleDownloadScriptResources),
-        actions = listOf(
-            AlertDialogAction(
-                text = stringResource(R.string.strLabelCancel)
-            ),
-            AlertDialogAction(
-                text = stringResource(R.string.labelDownload),
-                style = AlertDialogActionStyle.Primary,
-                onClick = {
-                    viewModel.onEvent(ScriptEvent.DownloadScript(info!!.first))
-                }
-            )
-        )
-    ) {
-        if (info == null) return@AlertDialog
-
-        val msg = StringBuilder(stringResource(R.string.msgDownloadKFQPCResources)).append("\n")
-        val downloadSize = info.first.getQuranScriptFontPackSizeMb()
-
-        if (info.second.remaining > 0) {
-            msg.append("\n").append(
-                stringResource(
-                    R.string.msgDownloadFontsSize,
-                    downloadSize.first / 1000,
-                    downloadSize.second / 1000
-                )
-            )
-        }
-
-        Text(msg.toString())
+private fun scriptDownloadLabel(script: String, state: ResourceDownloadStatus): String {
+    val downloading = stringResource(
+        if (script.isKFQPCScript()) R.string.msgDownloadingFonts else R.string.textDownloading
+    )
+    val progress = (state as? ResourceDownloadStatus.InProgress)?.progress
+    return when {
+        progress != null && progress in 0..100 ->
+            String.format(LocalAppLocale.current.platformLocale, "%1\$s (%2\$d%%)", downloading, progress)
+        progress != null && progress > 100 -> stringResource(R.string.msgExtractingFonts)
+        else -> downloading
     }
 }
 
 @Composable
-private fun ScriptAtlasDownloadRequestAlert(
-    viewModel: ScriptsViewModel,
-    scriptKey: String?,
-    onDismiss: () -> Unit,
+private fun ScriptDownloadAction(
+    state: ResourceDownloadStatus,
+    busy: Boolean,
+    isInstalled: Boolean,
+    onDownload: () -> Unit,
+    onCancel: () -> Unit,
+    onRemove: () -> Unit,
 ) {
-    val estimatedSizeBytes = scriptKey?.getQuranScriptFontPackSizeMb()?.first ?: 0
+    Box(modifier = Modifier.size(48.dp), contentAlignment = Alignment.Center) {
+        val progress = (state as? ResourceDownloadStatus.InProgress)?.progress
+        if (busy || state == ResourceDownloadStatus.Started || progress != null) {
+            if (progress != null && progress in 0..100) {
+                CircularProgressIndicator(
+                    progress = { progress / 100f },
+                    modifier = Modifier.size(24.dp),
+                    strokeWidth = 2.5.dp,
+                    trackColor = colorScheme.surfaceVariant,
+                )
+            } else {
+                CircularProgressIndicator(modifier = Modifier.size(24.dp), strokeWidth = 2.dp)
+            }
+            if (!busy) {
+                IconButton(onClick = onCancel, modifier = Modifier.size(40.dp)) {
+                    Icon(
+                        painter = painterResource(R.drawable.dr_icon_close),
+                        contentDescription = stringResource(R.string.strLabelCancel),
+                        tint = colorScheme.onSurfaceVariant,
+                        modifier = Modifier.size(12.dp),
+                    )
+                }
+            }
+        } else {
+            val failed = state is ResourceDownloadStatus.Failed
+            IconButton(
+                onClick = if (isInstalled) onRemove else onDownload,
+                modifier = Modifier.size(40.dp),
+            ) {
+                Icon(
+                    painter = painterResource(
+                        when {
+                            isInstalled -> R.drawable.dr_icon_delete
+                            failed -> R.drawable.dr_icon_refresh
+                            else -> R.drawable.dr_icon_download
+                        }
+                    ),
+                    contentDescription = stringResource(
+                        when {
+                            isInstalled -> R.string.strLabelDelete
+                            failed -> R.string.strLabelRetry
+                            else -> R.string.labelDownload
+                        }
+                    ),
+                    tint = if (isInstalled || failed) colorScheme.error else colorScheme.onSurfaceVariant,
+                    modifier = Modifier.size(20.dp),
+                )
+            }
+        }
+    }
+}
+
+@Composable
+private fun ScriptDownloadRequestAlert(
+    script: String,
+    onDismiss: () -> Unit,
+    onDownload: () -> Unit,
+) {
     val context = LocalContext.current
+    val (downloadSize, extractedSize) = script.getQuranScriptFontPackSizeMb()
 
     AlertDialog(
-        isOpen = scriptKey != null,
+        isOpen = true,
         onClose = onDismiss,
         title = stringResource(R.string.titleDownloadScriptResources),
         actions = listOf(
-            AlertDialogAction(
-                text = stringResource(R.string.strLabelCancel)
-            ),
+            AlertDialogAction(text = stringResource(R.string.strLabelCancel)),
             AlertDialogAction(
                 text = stringResource(R.string.labelDownload),
                 style = AlertDialogActionStyle.Primary,
-                onClick = {
-                    val key = scriptKey ?: return@AlertDialogAction
-                    viewModel.onEvent(
-                        ScriptEvent.DownloadAtlas(key, 6)
-                    )
-                }
-            )
+                onClick = onDownload,
+            ),
         )
     ) {
-        if (scriptKey == null) return@AlertDialog
-
-        Text(
-            scriptKey.getQuranScriptName() + "\n" +
+        if (script.isKFQPCScript()) {
+            Text(
+                stringResource(R.string.msgDownloadKFQPCResources) + "\n\n" +
+                    stringResource(R.string.msgDownloadFontsSize, downloadSize / 1000, extractedSize / 1000)
+            )
+        } else {
+            Text(
+                script.getQuranScriptName() + "\n" +
                     stringResource(
                         R.string.estimatedSize,
-                        Formatter.formatFileSize(context, estimatedSizeBytes * 1000L)
+                        Formatter.formatFileSize(context, downloadSize * 1000L),
                     )
-        )
+            )
+        }
     }
 }

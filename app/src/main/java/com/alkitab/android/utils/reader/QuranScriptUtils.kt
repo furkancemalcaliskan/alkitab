@@ -6,10 +6,14 @@ import androidx.compose.runtime.Composable
 import com.alkitab.android.R
 import com.alkitab.android.compose.utils.appFallbackLanguageCodes
 import com.alkitab.android.compose.utils.preferences.ReaderPreferences
+import com.alkitab.android.db.DatabaseProvider
+import com.alkitab.android.utils.reader.atlas.AtlasManager
 import com.alkitab.android.utils.app.AppUtils
 import com.alkitab.android.utils.reader.QuranScriptUtils.SCRIPT_NAMES
 import com.alkitab.android.utils.reader.QuranScriptUtils.VARIANT_NAMES
 import com.alkitab.android.utils.univ.FileUtils
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
 import java.io.File
 import java.util.Locale
 
@@ -136,6 +140,27 @@ object QuranScriptUtils {
         }
 
         return scriptCode
+    }
+
+    suspend fun removeDownloadedScript(context: Context, script: String) {
+        require(!script.isPrebuiltAtlas())
+
+        withContext(Dispatchers.IO) {
+            if (ReaderPreferences.getQuranScript() == script) {
+                ReaderPreferences.setQuranScriptWithVariant(SCRIPT_DEFAULT, null)
+            }
+
+            if (script.isQuranAtlasScript()) {
+                val db = DatabaseProvider.getExternalQuranDatabase(context)
+                AtlasManager.removeDownloadedBundle(context, script, db)
+            } else {
+                val files = FileUtils.newInstance(context)
+                val fontDirectory = files.getKFQPCScriptFontDir(script)
+                val scriptFile = files.getScriptFile(script)
+                if (fontDirectory.exists()) files.deleteRecursively(fontDirectory)
+                if (scriptFile.exists()) files.deleteRecursively(scriptFile)
+            }
+        }
     }
 
     data class DownloadedFontsInfo(
