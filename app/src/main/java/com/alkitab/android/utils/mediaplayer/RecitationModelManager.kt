@@ -320,7 +320,7 @@ class RecitationModelManager private constructor(
         val root = getRecitationsDir()
         var mp3Count = 0
         var recitersWithAudio = 0
-        root.listFiles()?.filter { it.isDirectory && it.name != "timing_metadata" }
+        root?.listFiles()?.filter { it.isDirectory && it.name != "timing_metadata" }
             ?.forEach { dir ->
                 var hasMp3 = false
                 dir.walkTopDown().forEach { f ->

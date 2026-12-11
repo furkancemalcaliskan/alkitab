@@ -60,7 +60,7 @@ fun StorageCleanupScriptsScreen(
         withContext(Dispatchers.IO) {
             val list = mutableListOf<ScriptCleanupRow>()
 
-            fileUtils.scriptFontDir.listFiles()?.filter { it.isDirectory }?.forEach { dir ->
+            fileUtils.scriptFontDir?.listFiles()?.filter { it.isDirectory }?.forEach { dir ->
                 val key = dir.name
                 val info = QuranScriptUtils.getKFQPCFontDownloadedCount(context, key)
 
