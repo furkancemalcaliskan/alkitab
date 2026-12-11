@@ -116,6 +116,12 @@ object QuranAtlasLoader {
             }
         }
 
+    suspend fun invalidateBundle(bundleKey: String) {
+        bundleMutex.withLock {
+            bundleCache.remove(bundleKey)?.clearTextureCache()
+        }
+    }
+
     fun clearCache() {
         bundleCache.values.forEach { it.clearTextureCache() }
         bundleCache.clear()

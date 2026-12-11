@@ -1,5 +1,6 @@
 package com.alkitab.android.compose.screens.storageCleanup
 
+import android.widget.Toast
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
@@ -31,10 +32,13 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.alkitab.android.R
 import com.alkitab.android.compose.components.dialogs.ConfirmationDialog
-import com.alkitab.android.compose.utils.preferences.ReaderPreferences
+import com.alkitab.android.utils.Log
 import com.alkitab.android.utils.reader.QuranScriptUtils
 import com.alkitab.android.utils.reader.getQuranScriptName
+import com.alkitab.android.utils.reader.isPrebuiltAtlas
 import com.alkitab.android.utils.univ.FileUtils
+import com.alkitab.android.utils.univ.MessageUtils
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -60,8 +64,10 @@ fun StorageCleanupScriptsScreen(
         withContext(Dispatchers.IO) {
             val list = mutableListOf<ScriptCleanupRow>()
 
-            fileUtils.scriptFontDir?.listFiles()?.filter { it.isDirectory }?.forEach { dir ->
+            fileUtils.scriptFontDir?.listFiles()?.forEach { dir ->
+                if (!dir.isDirectory || dir.name.startsWith('.')) return@forEach
                 val key = dir.name
+                if (key.isPrebuiltAtlas()) return@forEach
                 val info = QuranScriptUtils.getKFQPCFontDownloadedCount(context, key)
 
                 if (info.downloaded > 0) {
@@ -153,17 +159,15 @@ fun StorageCleanupScriptsScreen(
         confirmLabel = stringResource(R.string.strLabelDelete),
         onConfirm = {
             toDelete?.let { row ->
-                scope.launch(Dispatchers.IO) {
-                    if (ReaderPreferences.getQuranScript() == row.scriptKey) {
-                        ReaderPreferences.setQuranScriptWithVariant(
-                            QuranScriptUtils.SCRIPT_DEFAULT,
-                            null,
-                        )
-                    }
-                    fileUtils.getScriptFile(row.scriptKey).delete()
-                    fileUtils.getKFQPCScriptFontDir(row.scriptKey).deleteRecursively()
-                    withContext(Dispatchers.Main) {
+                scope.launch {
+                    try {
+                        QuranScriptUtils.removeDownloadedScript(context, row.scriptKey)
                         rows.remove(row)
+                    } catch (e: CancellationException) {
+                        throw e
+                    } catch (e: Exception) {
+                        Log.saveError(e, "StorageCleanupScriptsScreen")
+                        MessageUtils.showRemovableToast(context, R.string.strMsgSomethingWrong, Toast.LENGTH_SHORT)
                     }
                 }
             }
