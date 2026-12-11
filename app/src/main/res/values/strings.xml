@@ -7,6 +7,7 @@
     <string name="no_verse_pins">Pin a verse from the reader to see it here.</string>
     <string name="settings_alkitab_section" translatable="false">Al-Kitab</string>
     <string name="about_source_code">Source code</string>
+    <string name="about_privacy_policy">Privacy Policy</string>
     <string name="strTitleAppVersion">App version</string>
     <string name="strLabelClose">Close</string>
     <string name="clear">Clear</string>

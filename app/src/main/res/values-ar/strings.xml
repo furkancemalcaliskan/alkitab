@@ -22,6 +22,7 @@
     <string name="strLabelVerseWithChapNameAndNo" formatted="false">سورة %1$s %2$d : آية %3$d</string>
     <string name="strTitleAppVersion">إصدار التطبيق</string>
     <string name="about_source_code">الشيفرة المصدرية</string>
+    <string name="about_privacy_policy">سياسة الخصوصية</string>
     <string name="strLabelClose">إغلاق</string>
     <string name="strLabelGotIt">فهمتها</string>
     <string name="strLabelCancel">إلغاء</string>

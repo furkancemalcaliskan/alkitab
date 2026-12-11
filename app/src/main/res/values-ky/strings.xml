@@ -170,6 +170,7 @@
     <string name="strLabelSurah" formatted="false">%s сүрөсү</string>
     <string name="strTitleAppVersion">Тиркеме нускасы</string>
     <string name="about_source_code">Баштапкы код</string>
+    <string name="about_privacy_policy">Купуялык саясаты</string>
     <string name="strLabelVerseSerialWithChapter" formatted="false">%1$s %2$d:%3$d</string>
     <string name="strTitleMadani">Мадиналык</string>
     <string name="strLabelThemeLight">Жарык</string>

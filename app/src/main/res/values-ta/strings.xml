@@ -23,6 +23,7 @@
     <string name="translationCanBeFreedUp" formatted="false">%d பதிவிறக்கம் செய்யப்பட்ட மொழிபெயர்ப்புகளை விடுவிக்க முடியும்.</string>
     <string name="strTitleAppVersion">பயன்பாட்டு பதிப்பு</string>
     <string name="about_source_code">மூலக் குறியீடு</string>
+    <string name="about_privacy_policy">தனியுரிமைக் கொள்கை</string>
     <string name="strLabelClose">மூடு</string>
     <string name="strLabelGotIt">கிடைத்தது</string>
     <string name="strLabelCancel">ரத்துசெய்</string>

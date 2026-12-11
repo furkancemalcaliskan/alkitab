@@ -11,6 +11,7 @@
     <string name="strLabelCancel">Batal</string>
     <string name="strTitleAppVersion">Versi aplikasi</string>
     <string name="about_source_code">Kode sumber</string>
+    <string name="about_privacy_policy">Kebijakan privasi</string>
     <string name="strLabelClose">Tutup</string>
     <string name="strLabelApply">Terapkan</string>
     <string name="strLabelRemove">Hapus</string>
