@@ -28,11 +28,7 @@ object ShareImageExporter {
 
         withContext(Dispatchers.Main) {
             try {
-                AppBridge.newSharer(context)
-                    .setData(uri)
-                    .setChooserTitle(chooserTitle)
-                    .setPlatform(AppBridge.Platform.SYSTEM_SHARE)
-                    .share()
+                AppBridge.share(context, uri, chooserTitle)
                 true
             } catch (_: Exception) {
                 false

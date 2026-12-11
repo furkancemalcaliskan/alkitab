@@ -819,9 +819,5 @@ private fun shareTafsir(
         append(plain)
     }
 
-    AppBridge.newSharer(context)
-        .setData(text)
-        .setChooserTitle(context.getString(R.string.strLabelShare))
-        .setPlatform(AppBridge.Platform.SYSTEM_SHARE)
-        .share()
+    AppBridge.share(context, text, context.getString(R.string.strLabelShare))
 }

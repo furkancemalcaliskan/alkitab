@@ -215,8 +215,7 @@ private fun VodSheetContent(
                 labelRes = R.string.strLabelReport,
                 onClick = {
                     onDismiss()
-                    AppBridge.newOpener(context)
-                        .browseLink(ApiConfig.GITHUB_ISSUES_VERSE_REPORT_URL)
+                    AppBridge.browseLink(context, ApiConfig.GITHUB_ISSUES_VERSE_REPORT_URL)
                 },
             )
         }

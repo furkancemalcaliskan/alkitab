@@ -36,12 +36,12 @@ private val items = listOf(
     AboutItem(
         R.drawable.icon_github_2,
         R.string.about_source_code,
-        onClick = { AppBridge.newOpener(it).browseLink(ApiConfig.GITHUB_REPOSITORY_URL) }
+        onClick = { AppBridge.browseLink(it, ApiConfig.GITHUB_REPOSITORY_URL) }
     ),
     AboutItem(
         R.drawable.ic_lock_keyhole_closed,
         R.string.about_privacy_policy,
-        onClick = { AppBridge.newOpener(it).browseLink(ApiConfig.PRIVACY_POLICY_URL) }
+        onClick = { AppBridge.browseLink(it, ApiConfig.PRIVACY_POLICY_URL) }
     ),
 )
 

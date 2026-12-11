@@ -162,7 +162,7 @@ fun ContentImportSheet(
         dismissible = false,
         actions = {
             TextButton(
-                onClick = { AppBridge.newOpener(context).browseLink(doc.url()) },
+                onClick = { AppBridge.browseLink(context, doc.url()) },
                 contentPadding = PaddingValues(horizontal = 8.dp),
             ) {
                 Icon(

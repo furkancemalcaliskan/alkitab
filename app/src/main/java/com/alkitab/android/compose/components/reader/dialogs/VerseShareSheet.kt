@@ -201,11 +201,7 @@ fun VerseShareSheet(
 
                             if (text.isNullOrEmpty()) return@launch
 
-                            AppBridge.newSharer(context)
-                                .setData(text)
-                                .setChooserTitle(shareTitle)
-                                .setPlatform(AppBridge.Platform.SYSTEM_SHARE)
-                                .share()
+                            AppBridge.share(context, text, shareTitle)
 
                             onDismiss()
                         }
