@@ -42,26 +42,6 @@ interface MushafDao {
 
     @Query(
         """
-        SELECT MIN(m.page_number) FROM mushaf_map AS m
-        INNER JOIN ayahs AS a ON m.start_ayah_id = a.ayah_id
-        WHERE m.mushaf_id = :mushafId AND a.juz_no = :juzNo
-          AND m.start_ayah_id IS NOT NULL
-        """
-    )
-    suspend fun getFirstPageOfJuz(mushafId: Int, juzNo: Int): Int?
-
-    @Query(
-        """
-        SELECT MIN(m.page_number) FROM mushaf_map AS m
-        INNER JOIN ayahs AS a ON m.start_ayah_id = a.ayah_id
-        WHERE m.mushaf_id = :mushafId AND a.hizb_no = :hizbNo
-          AND m.start_ayah_id IS NOT NULL
-        """
-    )
-    suspend fun getFirstPageOfHizb(mushafId: Int, hizbNo: Int): Int?
-
-    @Query(
-        """
         SELECT MIN(
             CASE
                 WHEN m.start_ayah_id > :surahBase

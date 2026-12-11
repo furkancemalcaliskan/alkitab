@@ -1,5 +1,6 @@
 package com.alkitab.android.repository
 
+import com.alkitab.android.components.reader.ChapterVersePair
 import com.alkitab.android.compose.utils.appFallbackLanguageCodes
 import com.alkitab.android.compose.utils.preferences.ReaderPreferences
 import com.alkitab.android.db.ChapterVerseBatch
@@ -615,6 +616,11 @@ class QuranRepository(
 
     fun getHizbs() = getRangesResolved(NavigationType.hizb)
 
+    suspend fun getFirstVerseOfDivision(type: NavigationType, unitNo: Int): ChapterVersePair? =
+        navigationDao.getRangesByUnitNo(type, unitNo).firstOrNull()?.let {
+            ChapterVersePair(it.surahNo, it.startAyah)
+        }
+
     fun getRubs() = getRangesResolved(NavigationType.rub)
     fun getManzil() = getRangesResolved(NavigationType.manzil)
 
@@ -759,22 +765,6 @@ class QuranRepository(
         if (mushafId <= 0 || surahNo <= 0 || ayahNo <= 0) return null
 
         return mushafDao.getPageForVerse(mushafId, ayahId = QuranMeta.getAyahId(surahNo, ayahNo))
-    }
-
-    suspend fun getFirstPageOfJuz(juzNo: Int, scriptCode: String? = null): Int? {
-        val mushafId = (scriptCode ?: ReaderPreferences.getQuranScript())
-            .toQuranMushafId(ReaderPreferences.getQuranScriptVariant())
-
-        if (mushafId <= 0 || juzNo <= 0) return null
-        return mushafDao.getFirstPageOfJuz(mushafId, juzNo)
-    }
-
-    suspend fun getFirstPageOfHizb(hizbNo: Int, scriptCode: String? = null): Int? {
-        val mushafId = (scriptCode ?: ReaderPreferences.getQuranScript())
-            .toQuranMushafId(ReaderPreferences.getQuranScriptVariant())
-
-        if (mushafId <= 0 || hizbNo <= 0) return null
-        return mushafDao.getFirstPageOfHizb(mushafId, hizbNo)
     }
 
     suspend fun getChapterVerseRangesInHizb(hizbNo: Int): List<Pair<Int, IntRange>> {

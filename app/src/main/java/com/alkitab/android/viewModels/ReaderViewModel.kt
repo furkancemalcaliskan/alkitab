@@ -21,6 +21,7 @@ import com.alkitab.android.compose.components.reader.ReadingFlowSection
 import com.alkitab.android.compose.components.reader.TranslationPageItem
 import com.alkitab.android.compose.components.reader.TranslationPageSection
 import com.alkitab.android.compose.utils.preferences.ReaderPreferences
+import com.alkitab.android.db.entities.quran.NavigationType
 import com.alkitab.android.db.entities.user.ReadHistoryEntity
 import com.alkitab.android.utils.Logger
 import com.alkitab.android.utils.others.ShortcutUtils
@@ -388,7 +389,15 @@ class ReaderViewModel(application: Application) : ReaderProviderViewModel(applic
         }
 
         val state = ReaderUiState().resolveIntent(data)
-        _uiState.update { state }
+        val requestedVerse = data.initialVerse?.takeIf { it.isValid }
+        val initialVerse = requestedVerse ?: when (val viewType = state.viewType) {
+            is ReaderViewType.Chapter -> ChapterVersePair(viewType.chapterNo, 1)
+            is ReaderViewType.Juz -> repository.getFirstVerseOfDivision(NavigationType.juz, viewType.juzNo)
+            is ReaderViewType.Hizb -> repository.getFirstVerseOfDivision(NavigationType.hizb, viewType.hizbNo)
+            null -> null
+        }
+        lastKnownVerse = initialVerse
+        _uiState.value = state
 
         when (effectiveReaderMode) {
             ReaderMode.Reading,
@@ -417,57 +426,19 @@ class ReaderViewModel(application: Application) : ReaderProviderViewModel(applic
                     ensureSessionPageCount(script)
                 }
 
-                resolveInitialPage(data, state)?.let { targetPage ->
-                    setInitialPageTarget(targetPage, data.initialVerse)
+                if (initialVerse != null) {
+                    resolvePageNo(initialVerse.chapterNo, initialVerse.verseNo)?.let(::updateCurrentPageNo)
+                    requestVerseNavigation(
+                        initialVerse.chapterNo,
+                        initialVerse.verseNo,
+                        highlightAfterNavigation = requestedVerse != null,
+                    )
                 }
             }
 
             ReaderMode.VerseByVerse -> {
-                data.initialVerse?.takeIf { it.isValid }?.let {
-                    lastKnownVerse = it
-                    requestVerseNavigation(it.chapterNo, it.verseNo)
-                }
+                requestedVerse?.let { requestVerseNavigation(it.chapterNo, it.verseNo) }
             }
-        }
-    }
-
-    private suspend fun resolveInitialPage(
-        data: ReaderIntentData,
-        state: ReaderUiState,
-    ): Int? {
-        data.initialVerse?.takeIf { it.isValid }?.let {
-            return resolvePageNo(it.chapterNo, it.verseNo)
-        }
-
-        return when (val viewType = state.viewType) {
-            is ReaderViewType.Chapter -> resolvePageNo(viewType.chapterNo)
-            is ReaderViewType.Juz -> withContext(Dispatchers.IO) {
-                repository.getFirstPageOfJuz(viewType.juzNo)
-            }
-
-            is ReaderViewType.Hizb -> withContext(Dispatchers.IO) {
-                repository.getFirstPageOfHizb(viewType.hizbNo)
-            }
-
-            null -> null
-        }
-    }
-
-    private suspend fun setInitialPageTarget(
-        pageNo: Int,
-        initialVerse: ChapterVersePair?,
-    ) {
-        _mushafSession.update {
-            it.copy(currentPageNo = pageNo)
-        }
-
-        val verse = initialVerse?.takeIf { it.isValid }
-        lastKnownVerse = verse ?: resolveFirstVerseOnPage(pageNo)
-
-        if (verse != null) {
-            requestVerseNavigation(verse.chapterNo, verse.verseNo)
-        } else {
-            requestPageNavigation(pageNo)
         }
     }
 
@@ -523,7 +494,7 @@ class ReaderViewModel(application: Application) : ReaderProviderViewModel(applic
                 version = if (old.layout != script) old.version + 1 else old.version,
             )
 
-            anchorVerse?.let { lastKnownVerse = it }
+            lastKnownVerse = anchorVerse
 
             ReaderPreferences.setQuranScriptWithVariant(data.mushafCode, data.mushafVariant)
         }
@@ -708,7 +679,8 @@ class ReaderViewModel(application: Application) : ReaderProviderViewModel(applic
         }
     }
 
-    fun requestPageNavigation(pageNo: Int) {
+    suspend fun requestPageNavigation(pageNo: Int) {
+        lastKnownVerse = resolveFirstVerseOnPage(pageNo)
         _navigateToVerse.value = null
         highlightVerseAfterNavigation = false
         _navigateToPage.value = pageNo
