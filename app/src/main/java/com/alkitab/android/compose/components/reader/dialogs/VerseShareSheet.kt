@@ -50,6 +50,7 @@ import com.alkitab.android.components.quran.subcomponents.Translation
 import com.alkitab.android.compose.components.common.Chip
 import com.alkitab.android.compose.components.dialogs.BottomSheetHeader
 import com.alkitab.android.compose.theme.alpha
+import com.alkitab.android.compose.utils.formatStringResource
 import com.alkitab.android.compose.utils.formattedStringResource
 import com.alkitab.android.db.DatabaseProvider
 import com.alkitab.android.db.relations.VerseWithDetails
@@ -120,6 +121,7 @@ fun VerseShareSheet(
 
     val clipboardMsg = stringResource(R.string.copiedToClipboard)
     val shareTitle = stringResource(R.string.strTitleShareVerse)
+    val canShare = state.includeArabic || state.selectedSlugs.isNotEmpty()
 
     ModalBottomSheet(
         onDismissRequest = onDismiss,
@@ -164,32 +166,27 @@ fun VerseShareSheet(
                 }
 
                 Button(
+                    enabled = canShare,
                     onClick = {
                         coroutineScope.launch {
-                            val text = buildShareText(
-                                context,
-                                translRepo,
-                                state = state,
-                                vwd = vwd,
-                            )
+                            val text = buildShareText(context, translRepo, state, vwd)
+                                ?: return@launch
 
-                            if (text.isNullOrEmpty()) return@launch
+                            if (!context.copyToClipboard(text)) {
+                                Toast.makeText(context, R.string.strMsgSomethingWrong, Toast.LENGTH_SHORT).show()
+                                return@launch
+                            }
 
-                            context.copyToClipboard(text)
-
-                            MessageUtils.showClipboardMessage(
-                                context,
-                                clipboardMsg
-                            )
+                            MessageUtils.showClipboardMessage(context, clipboardMsg)
+                            onDismiss()
                         }
-
-                        onDismiss()
                     },
                 ) {
                     Text(stringResource(R.string.strLabelCopy))
                 }
 
                 Button(
+                    enabled = canShare,
                     onClick = {
                         coroutineScope.launch {
                             val text = buildShareText(
@@ -456,6 +453,7 @@ private suspend fun buildShareText(
     }
 
     val sb = StringBuilder()
+    val chapterName = vwd.chapter.getCurrentName()
 
     for (verseNo in fromVerse..toVerse) {
         appendVerseBlock(
@@ -463,9 +461,9 @@ private suspend fun buildShareText(
             sb = sb,
             translFactory = translFactory,
             chapterNo = vwd.chapterNo,
+            chapterName = chapterName,
             verseNo = verseNo,
-            isSingleVerse = fromVerse == toVerse,
-            state,
+            state = state,
         )
 
         if (verseNo < toVerse) {
@@ -475,7 +473,7 @@ private suspend fun buildShareText(
         }
     }
 
-    return sb.toString()
+    return sb.toString().trimStart()
 }
 
 private suspend fun appendVerseBlock(
@@ -483,18 +481,14 @@ private suspend fun appendVerseBlock(
     sb: StringBuilder,
     translFactory: TranslationRepository,
     chapterNo: Int,
+    chapterName: String,
     verseNo: Int,
-    isSingleVerse: Boolean,
     state: VerseShareState,
 ) {
     val repository = DatabaseProvider.getQuranRepository(context)
 
     val transls = translFactory.getTranslations(state.selectedSlugs, chapterNo, verseNo)
     val hasMultiTransls = transls.size > 1
-
-    if (!isSingleVerse || hasMultiTransls) {
-        sb.append("(Quran, Verse ").append(chapterNo).append(":").append(verseNo).append(")")
-    }
 
     if (state.includeArabic) {
         val words = repository.getWordsForAyah(chapterNo, verseNo, QuranScriptUtils.SCRIPT_UTHMANI)
@@ -518,10 +512,6 @@ private suspend fun appendVerseBlock(
         )
     }
 
-    if (isSingleVerse && !hasMultiTransls) {
-        sb.append("\n\n").append("${StringUtils.HYPHEN} Quran $chapterNo:$verseNo")
-    }
-
     if (state.includeBookmarkNote) {
         val userRepository = DatabaseProvider.getUserRepository(context)
 
@@ -537,6 +527,18 @@ private suspend fun appendVerseBlock(
             }
         }
     }
+
+    val reference = formatStringResource(
+        context,
+        R.string.strDescVerseNoWithChapter,
+        chapterName,
+        verseNo,
+    )
+    sb.appendSharedVerseReference(reference)
+}
+
+internal fun StringBuilder.appendSharedVerseReference(reference: String) {
+    append("\n\n").append(reference)
 }
 
 private suspend fun makeTranslText(
