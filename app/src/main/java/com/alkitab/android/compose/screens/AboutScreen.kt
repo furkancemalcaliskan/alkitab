@@ -38,6 +38,11 @@ private val items = listOf(
         R.string.about_source_code,
         onClick = { AppBridge.newOpener(it).browseLink(ApiConfig.GITHUB_REPOSITORY_URL) }
     ),
+    AboutItem(
+        R.drawable.ic_lock_keyhole_closed,
+        R.string.about_privacy_policy,
+        onClick = { AppBridge.newOpener(it).browseLink(ApiConfig.PRIVACY_POLICY_URL) }
+    ),
 )
 
 @Composable

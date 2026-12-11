@@ -79,6 +79,7 @@
     <string name="strMsgBookmarkDateToday" formatted="false">ئەمڕۆ لە %s</string>
     <string name="strTitleAppVersion">وەشانی بەرنامە</string>
     <string name="about_source_code">کۆدی سەرچاوە</string>
+    <string name="about_privacy_policy">سیاسەتی تایبەتمەندی</string>
     <string name="strLabelClose">داخستن</string>
     <string name="strLabelOpenInReader">کردنەوە بەشێوازی خوێندنەوە</string>
     <string name="strLabelGotIt">زانیم</string>

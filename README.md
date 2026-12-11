@@ -32,6 +32,10 @@ Recitation audio is provided by the sources listed in the content catalog.
 
 For custom content, see the guides for [translations](docs/custom-translation/README.md) and [tafsirs](docs/custom-tafsir/README.md).
 
+## Support & privacy
+
+[Support](SUPPORT.md) · [Privacy Policy](PRIVACY.md)
+
 ## Credits
 
 Al-Kitab is a fork of [QuranApp](https://github.com/AlfaazPlus/QuranApp).
