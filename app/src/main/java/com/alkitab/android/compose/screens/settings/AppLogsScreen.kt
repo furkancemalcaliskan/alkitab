@@ -48,6 +48,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import com.peacedesign.android.utils.AppBridge
 import com.alkitab.android.R
+import com.alkitab.android.compose.navigation.screenNavigationSpec
 import com.alkitab.android.api.ApiConfig
 import com.alkitab.android.components.appLogs.AppLogModel
 import com.alkitab.android.compose.components.common.AppBar
@@ -91,7 +92,7 @@ fun AppLogsScreen() {
                         selected = pagerState.currentPage == index,
                         onClick = {
                             coroutineScope.launch {
-                                pagerState.animateScrollToPage(index)
+                                pagerState.animateScrollToPage(index, animationSpec = screenNavigationSpec())
                             }
                         },
                         selectedContentColor = MaterialTheme.colorScheme.primary,

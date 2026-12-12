@@ -43,7 +43,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavType
-import androidx.navigation.compose.NavHost
+import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
 import androidx.paging.LoadState
@@ -56,9 +56,7 @@ import com.alkitab.android.compose.components.common.AppBar
 import com.alkitab.android.compose.components.common.Loader
 import com.alkitab.android.compose.components.common.SearchTextField
 import com.alkitab.android.compose.components.library.CollectionsEmptyState
-import com.alkitab.android.compose.screens.main.predictivePopEnterTransition
-import com.alkitab.android.compose.screens.main.predictivePopExitTransition
-import com.alkitab.android.compose.screens.settings.route
+import com.alkitab.android.compose.navigation.ScreenNavHost
 import com.alkitab.android.compose.theme.alpha
 import com.alkitab.android.db.entities.user.CollectionWithCount
 import com.alkitab.android.utils.univ.CollectionRoutes
@@ -77,15 +75,13 @@ fun CollectionsScreen(
 ) {
     val navController = rememberNavController()
 
-    NavHost(
+    ScreenNavHost(
         modifier = Modifier.fillMaxSize(),
         navController = navController,
         startDestination = initialCollectionId?.let { CollectionRoutes.DETAIL.arg(it) }
             ?: CollectionRoutes.HOME,
-        predictivePopEnterTransition = predictivePopEnterTransition,
-        predictivePopExitTransition = predictivePopExitTransition,
     ) {
-        route(CollectionRoutes.HOME) {
+        composable(CollectionRoutes.HOME) {
             CollectionsHome(
                 vm = vm,
                 onOpenCollection = { id ->
@@ -93,7 +89,7 @@ fun CollectionsScreen(
                 },
             )
         }
-        route(
+        composable(
             route = CollectionRoutes.DETAIL(),
             arguments = listOf(
                 navArgument(Keys.COLLECTION_ID) { type = NavType.LongType },

@@ -55,6 +55,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.alkitab.android.R
+import com.alkitab.android.compose.navigation.screenNavigationSpec
 import com.alkitab.android.api.models.mediaplayer.RecitationAudioKind
 import com.alkitab.android.api.models.recitation2.RecitationModelBase
 import com.alkitab.android.api.models.recitation2.RecitationQuranModel
@@ -365,7 +366,7 @@ private fun RecitationDownloadContent(
                     selected = pagerState.currentPage == index,
                     onClick = {
                         scope.launch {
-                            pagerState.animateScrollToPage(index)
+                            pagerState.animateScrollToPage(index, animationSpec = screenNavigationSpec())
                         }
                     },
                     text = { Text(stringResource(titleRes), style = typography.labelLarge) },

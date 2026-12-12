@@ -69,6 +69,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.util.fastCoerceIn
 import androidx.core.view.WindowCompat
 import com.alkitab.android.R
+import com.alkitab.android.compose.navigation.screenNavigationSpec
 import com.alkitab.android.compose.components.dialogs.SimpleTooltip
 import com.alkitab.android.compose.components.player.dialogs.AudioEndBehaviour
 import com.alkitab.android.compose.components.player.dialogs.AudioEndBehaviourSheet
@@ -133,7 +134,7 @@ fun ExpandedPlayer(
 
     LaunchedEffect(mode) {
         if (pagerState.currentPage != mode.ordinal) {
-            pagerState.animateScrollToPage(mode.ordinal)
+            pagerState.animateScrollToPage(mode.ordinal, animationSpec = screenNavigationSpec())
         }
         if (mode != ExpandedPlayerMode.Spotlight) {
             spotlightHeaderVisible = true
@@ -189,7 +190,7 @@ fun ExpandedPlayer(
                 ExpandedPlayerHeader(
                     mode = mode,
                     onModeChange = { selectedMode ->
-                        scope.launch { pagerState.animateScrollToPage(selectedMode.ordinal) }
+                        scope.launch { pagerState.animateScrollToPage(selectedMode.ordinal, animationSpec = screenNavigationSpec()) }
                     },
                     onCollapse = onCollapse,
                     onOpenInReader = {

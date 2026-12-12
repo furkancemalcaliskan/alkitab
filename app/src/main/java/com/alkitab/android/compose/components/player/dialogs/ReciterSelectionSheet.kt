@@ -38,6 +38,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.alkitab.android.R
+import com.alkitab.android.compose.navigation.screenNavigationSpec
 import com.alkitab.android.activities.ActivitySettings
 import com.alkitab.android.api.models.mediaplayer.RecitationAudioKind
 import com.alkitab.android.compose.components.common.AlertCard
@@ -123,7 +124,7 @@ fun ReciterSelectorSheet(
                         selected = pagerState.currentPage == index,
                         onClick = {
                             coroutineScope.launch {
-                                pagerState.animateScrollToPage(index)
+                                pagerState.animateScrollToPage(index, animationSpec = screenNavigationSpec())
                             }
                         },
                         text = { Text(stringResource(titleRes), style = typography.labelLarge) },

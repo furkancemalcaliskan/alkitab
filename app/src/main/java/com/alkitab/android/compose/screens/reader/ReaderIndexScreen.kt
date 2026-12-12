@@ -82,6 +82,7 @@ import androidx.compose.ui.unit.lerp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.alkitab.android.compose.theme.tightTextStyle
 import com.alkitab.android.R
+import com.alkitab.android.compose.navigation.screenNavigationSpec
 import com.alkitab.android.activities.ActivitySearch
 import com.alkitab.android.compose.components.common.CenteredSecondaryScrollableTabRow
 import com.alkitab.android.compose.components.common.Chip
@@ -247,7 +248,7 @@ fun ReaderIndexScreen() {
                             }
                         } else {
                             scope.launch {
-                                pagerState.animateScrollToPage(index)
+                                pagerState.animateScrollToPage(index, animationSpec = screenNavigationSpec())
                             }
                         }
                     }
