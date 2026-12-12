@@ -277,10 +277,18 @@ private fun TranslationRow(
                     Text(
                         text = bookInfo.bookName,
                         style = MaterialTheme.typography.labelLarge,
+                        color = colorScheme.primary,
                         fontWeight = FontWeight.Bold,
                         maxLines = 2,
                         overflow = TextOverflow.Ellipsis,
-                        modifier = Modifier.weight(1f, fill = false)
+                        modifier = Modifier.weight(1f, fill = false),
+                    )
+                    Spacer(modifier = Modifier.width(6.dp))
+                    Icon(
+                        painter = painterResource(R.drawable.dr_icon_check),
+                        contentDescription = stringResource(R.string.strLabelDownloaded),
+                        tint = colorScheme.primary,
+                        modifier = Modifier.size(14.dp),
                     )
                 }
 
