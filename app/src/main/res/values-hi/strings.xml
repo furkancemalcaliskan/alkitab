@@ -4,6 +4,7 @@
   --><resources>
     <string name="verse_pins">पिन की गई आयतें</string>
     <string name="new_verse_pin">नया पिन</string>
+    <string name="new_collection">नया संग्रह</string>
     <string name="verse_pin_unlinked">कोई आयत जुड़ी नहीं है</string>
     <string name="add_verse_bookmark">बुकमार्क जोड़ें</string>
     <string name="verse_pin_title">पिन का शीर्षक</string>

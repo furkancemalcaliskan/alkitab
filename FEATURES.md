@@ -35,6 +35,7 @@ An offline-first Quran reader for Android 7.0 and later.
 
 ## Reading and navigation
 
+- Switch between Quran, Library, and Settings with the bottom bar. Returning to a tab from another tab opens it at its starting view.
 - Read verse by verse, in Mushaf view, or in translation view. Use the reader header to jump to a surah, ayah, juz, hizb, or page.
 - Choose the bundled Uthmani Hafs script or download IndoPak and King Fahd Complex scripts for offline reading. Remove downloaded scripts from the Scripts screen.
 - [Import a custom Quran font](docs/custom-font/README.md) from a TTF or OTF file with Developer mode enabled.
