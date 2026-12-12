@@ -12,6 +12,7 @@ import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
@@ -39,6 +40,7 @@ import androidx.compose.material3.MaterialTheme.colorScheme
 import androidx.compose.material3.RadioButton
 import androidx.compose.material3.RadioButtonDefaults
 import androidx.compose.material3.Scaffold
+import androidx.compose.material3.ScaffoldDefaults
 import androidx.compose.material3.Text
 import androidx.compose.material3.VerticalDivider
 import androidx.compose.material3.ripple
@@ -85,7 +87,7 @@ import com.alkitab.android.viewModels.TafsirUiState
 import com.alkitab.android.viewModels.TafsirViewModel
 
 @Composable
-fun TafsirSelectionScreen() {
+fun TafsirSelectionScreen(embedded: Boolean = false) {
     val viewModel = viewModel<TafsirViewModel>()
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
     val isDeveloperModeEnabled = AppPreferences.observeDeveloperModeEnabled()
@@ -93,9 +95,12 @@ fun TafsirSelectionScreen() {
     var importSheetOpen by rememberSaveable { mutableStateOf(false) }
 
     Scaffold(
+        contentWindowInsets = if (embedded) WindowInsets(0) else ScaffoldDefaults.contentWindowInsets,
         topBar = {
             AppBar(
-                stringResource(R.string.strTitleTafsir),
+                title = if (embedded) null else stringResource(R.string.strTitleTafsir),
+                showNavigationIcon = !embedded,
+                windowInsets = if (embedded) WindowInsets(0) else null,
                 actions = {
                     if (isDeveloperModeEnabled) {
                         SimpleTooltip(text = importLabel) {
@@ -151,7 +156,7 @@ fun TafsirSelectionScreen() {
 }
 
 @Composable
-internal fun TafsirPickerContent(
+private fun TafsirPickerContent(
     uiState: TafsirUiState,
     onEvent: (TafsirEvent) -> Unit,
     modifier: Modifier = Modifier,

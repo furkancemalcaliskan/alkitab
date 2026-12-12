@@ -9,6 +9,7 @@ import androidx.compose.foundation.interaction.collectIsFocusedAsState
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.RowScope
+import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
@@ -59,6 +60,7 @@ fun AppBar(
     searchPlaceholder: String? = null,
     shadowElevation: Dp = 4.dp,
     showNavigationIcon: Boolean = true,
+    windowInsets: WindowInsets? = null,
     actions: @Composable RowScope.() -> Unit = {},
 ) {
     val backPressedDispatcher = LocalOnBackPressedDispatcherOwner.current?.onBackPressedDispatcher
@@ -81,6 +83,7 @@ fun AppBar(
 
     TopAppBar(
         modifier = Modifier.shadow(shadowElevation),
+        windowInsets = windowInsets ?: TopAppBarDefaults.windowInsets,
         colors = TopAppBarDefaults.topAppBarColors(
             containerColor = bgColor,
             scrolledContainerColor = bgColor,
@@ -103,7 +106,7 @@ fun AppBar(
             }
         },
         navigationIcon = {
-            if (showNavigationIcon) {
+            if (showNavigationIcon || (searchEnabled && searchExpanded)) {
                 BackButton() {
                     if (searchEnabled && searchExpanded) {
                         searchExpanded = false
