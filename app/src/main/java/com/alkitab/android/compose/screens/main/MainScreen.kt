@@ -5,6 +5,10 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import androidx.navigation.compose.composable
@@ -24,6 +28,7 @@ import com.alkitab.android.utils.univ.MainRoutes
 fun MainScreen() {
     val navController = rememberNavController()
     val playerVisibility = rememberMiniPlayerVisibilityState()
+    var lastTabSwitch by remember { mutableStateOf<Pair<String, String>?>(null) }
 
     Box(Modifier.fillMaxSize()) {
         Column {
@@ -32,13 +37,16 @@ fun MainScreen() {
                 startDestination = MainRoutes.HOME,
                 modifier = Modifier.weight(1f)
                     .padding(bottom = if (playerVisibility.isVisible) MINI_PLAYER_HEIGHT else 0.dp),
+                skipTransition = { from, to -> lastTabSwitch == (from.id to to.id) },
             ) {
                 composable(MainRoutes.HOME) { ReaderIndexScreen() }
                 composable(MainRoutes.LIBRARY) { LibraryScreen() }
                 composable(MainRoutes.SETTINGS) { SettingsScreen(null, false, isTab = true) }
             }
 
-            MainBottomNavigationBar(navController)
+            MainBottomNavigationBar(navController) { fromId, toId ->
+                lastTabSwitch = fromId to toId
+            }
         }
 
         RecitationPlayerSheet(
