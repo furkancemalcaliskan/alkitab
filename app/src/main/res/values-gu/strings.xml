@@ -462,6 +462,16 @@
     <string name="recent_history">તાજેતરનો ઇતિહાસ</string>
     <string name="set_as_active">સક્રિય તરીકે સેટ કરો</string>
     <string name="shareAsImage">છબી બનાવો</string>
+    <string name="spotlight_export_title">સ્પોટલાઇટ વિડિઓ બનાવો</string>
+    <string name="spotlight_export_first">પ્રથમ આયત</string>
+    <string name="spotlight_export_last">છેલ્લી આયત</string>
+    <string name="spotlight_export_quality">વિડિઓની ગુણવત્તા</string>
+    <string name="spotlight_export_working">વિડિઓ તૈયાર થઈ રહ્યો છે…</string>
+    <string name="spotlight_export_source">આ તિલાવત સ્રોત વિડિઓ શેર કરવા માટે ઉપલબ્ધ નથી. તિલાવત સેટિંગ્સમાં QuranicAudio ના કારીને પસંદ કરો.</string>
+    <string name="spotlight_export_download">આ સૂરા માટે પસંદ કરેલી તિલાવત ડાઉનલોડ કરીને ફરી પ્રયાસ કરો.</string>
+    <string name="spotlight_export_timing">આ શ્રેણીની આયતોનો સમય ઉપલબ્ધ નથી.</string>
+    <string name="spotlight_export_length">ટૂંકી શ્રેણી પસંદ કરો. ક્લિપ વધુમાં વધુ 60 સેકન્ડની હોઈ શકે છે.</string>
+    <string name="spotlight_export_failed">વિડિઓ બનાવી શકાયો નહીં. ટૂંકી શ્રેણી અથવા ઓછી ગુણવત્તા અજમાવો.</string>
     <string name="customize">કસ્ટમાઇઝ</string>
     <string name="templates">ટેમ્પલેટ</string>
     <string name="image_saved">છબી સાચવાઈ</string>

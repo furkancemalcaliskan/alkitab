@@ -456,6 +456,16 @@
     <string name="recent_history">சமீபத்திய வரலாறு</string>
     <string name="set_as_active">செயலில் உள்ளதாக அமை</string>
     <string name="shareAsImage">படம் உருவாக்கு</string>
+    <string name="spotlight_export_title">ஸ்பாட்லைட் காணொளியை உருவாக்கு</string>
+    <string name="spotlight_export_first">முதல் ஆயத்து</string>
+    <string name="spotlight_export_last">கடைசி ஆயத்து</string>
+    <string name="spotlight_export_quality">காணொளித் தரம்</string>
+    <string name="spotlight_export_working">காணொளி தயாராகிறது…</string>
+    <string name="spotlight_export_source">இந்த ஓதுதல் மூலத்திலிருந்து காணொளியைப் பகிர முடியாது. ஓதுதல் அமைப்புகளில் QuranicAudio ஓதுநரைத் தேர்ந்தெடுக்கவும்.</string>
+    <string name="spotlight_export_download">இந்தச் சூராவிற்குத் தேர்ந்தெடுத்த ஓதுதலைப் பதிவிறக்கி மீண்டும் முயலவும்.</string>
+    <string name="spotlight_export_timing">இந்த வரம்பிற்கான ஆயத்து நேரத் தகவல் கிடைக்கவில்லை.</string>
+    <string name="spotlight_export_length">குறுகிய வரம்பைத் தேர்ந்தெடுக்கவும். துணுக்குகள் அதிகபட்சம் 60 வினாடிகள் நீளமாக இருக்கலாம்.</string>
+    <string name="spotlight_export_failed">காணொளியை உருவாக்க முடியவில்லை. குறுகிய வரம்பு அல்லது குறைந்த தரத்தை முயலவும்.</string>
     <string name="customize">தனிப்பயன்</string>
     <string name="templates">வார்ப்பு</string>
     <string name="image_saved">படம் சேமிக்கப்பட்டது</string>

@@ -451,6 +451,16 @@
     <string name="recent_history">最近歷史</string>
     <string name="set_as_active">設為目前</string>
     <string name="shareAsImage">建立圖片</string>
+    <string name="spotlight_export_title">建立聚焦影片</string>
+    <string name="spotlight_export_first">起始經文</string>
+    <string name="spotlight_export_last">結束經文</string>
+    <string name="spotlight_export_quality">影片畫質</string>
+    <string name="spotlight_export_working">正在準備影片…</string>
+    <string name="spotlight_export_source">此誦讀來源無法用於分享影片。請在誦讀設定中選擇 QuranicAudio 的誦讀者。</string>
+    <string name="spotlight_export_download">請下載所選誦讀者的本章音訊後再試。</string>
+    <string name="spotlight_export_timing">此範圍內的經文時間標記無法使用。</string>
+    <string name="spotlight_export_length">請選擇較短的範圍。片段最長為 60 秒。</string>
+    <string name="spotlight_export_failed">無法建立影片。請嘗試較短的範圍或較低的畫質。</string>
     <string name="customize">自訂</string>
     <string name="templates">範本</string>
     <string name="image_saved">圖片已儲存</string>

@@ -456,6 +456,16 @@
     <string name="recent_history">تازو پڙهيل</string>
     <string name="set_as_active">فعال طور تي سيٽ ڪريو</string>
     <string name="shareAsImage">تصوير ٺاهيو</string>
+    <string name="spotlight_export_title">اسپاٽ لائيٽ وڊيو ٺاهيو</string>
+    <string name="spotlight_export_first">پهرين آيت</string>
+    <string name="spotlight_export_last">آخري آيت</string>
+    <string name="spotlight_export_quality">وڊيو جو معيار</string>
+    <string name="spotlight_export_working">وڊيو تيار ٿي رهي آهي…</string>
+    <string name="spotlight_export_source">هي تلاوت جو ذريعو وڊيو شيئر ڪرڻ لاءِ موجود ناهي. تلاوت جي سيٽنگن ۾ QuranicAudio مان قاري چونڊيو.</string>
+    <string name="spotlight_export_download">هن سورت لاءِ چونڊيل تلاوت ڊائون لوڊ ڪري ٻيهر ڪوشش ڪريو.</string>
+    <string name="spotlight_export_timing">هن حد ۾ آيتن جا وقت موجود ناهن.</string>
+    <string name="spotlight_export_length">ننڍي حد چونڊيو. ڪلپ وڌ ۾ وڌ 60 سيڪنڊن جي ٿي سگهي ٿي.</string>
+    <string name="spotlight_export_failed">وڊيو ٺهي نه سگهي. ننڍي حد يا گهٽ معيار آزمائي ڏسو.</string>
     <string name="customize">ڪسٽمائيز</string>
     <string name="templates">ٽيمپليٽ</string>
     <string name="image_saved">تصوير محفوظ ٿي وئي</string>

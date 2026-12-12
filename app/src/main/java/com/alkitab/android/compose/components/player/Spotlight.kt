@@ -60,6 +60,7 @@ import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.alkitab.android.R
+import com.alkitab.android.activities.ActivityShareAsSpotlightVideo
 import com.alkitab.android.components.reader.ChapterVersePair
 import com.alkitab.android.compose.components.common.Loader
 import com.alkitab.android.compose.components.reader.LocalReaderViewModel
@@ -98,6 +99,7 @@ fun ExpandedPlayerSpotlightSection(
     chromeVisible: Boolean,
     onChromeVisibilityChanged: (Boolean) -> Unit,
 ) {
+    val context = LocalContext.current
     var hideEpoch by remember { mutableIntStateOf(0) }
 
     fun bumpChrome() {
@@ -153,6 +155,9 @@ fun ExpandedPlayerSpotlightSection(
                     isPlaying = isPlaying,
                     isLoading = isLoading,
                     controller = controller,
+                    onExport = {
+                        ActivityShareAsSpotlightVideo.open(context, verse.chapterNo, verse.verseNo)
+                    },
                 )
             }
         }
@@ -441,6 +446,7 @@ private fun SpotlightPlaybackBar(
     isPlaying: Boolean,
     isLoading: Boolean,
     controller: RecitationController,
+    onExport: () -> Unit,
 ) {
     Row(
         modifier = Modifier
@@ -539,6 +545,14 @@ private fun SpotlightPlaybackBar(
                 painterResource(R.drawable.ic_skip_forward),
                 contentDescription = stringResource(R.string.strLabelNextVerse),
                 modifier = Modifier.size(30.dp),
+                tint = PlayerContentColor.alpha(.7f),
+            )
+        }
+
+        IconButton(onClick = onExport) {
+            Icon(
+                painterResource(R.drawable.dr_icon_share),
+                contentDescription = stringResource(R.string.spotlight_export_title),
                 tint = PlayerContentColor.alpha(.7f),
             )
         }

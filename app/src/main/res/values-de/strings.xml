@@ -462,6 +462,16 @@
     <string name="recent_history">Letzter Verlauf</string>
     <string name="set_as_active">Als aktiv festlegen</string>
     <string name="shareAsImage">Bild erstellen</string>
+    <string name="spotlight_export_title">Spotlight-Video erstellen</string>
+    <string name="spotlight_export_first">Erster Vers</string>
+    <string name="spotlight_export_last">Letzter Vers</string>
+    <string name="spotlight_export_quality">Videoqualität</string>
+    <string name="spotlight_export_working">Video wird vorbereitet …</string>
+    <string name="spotlight_export_source">Diese Rezitationsquelle ist für das Teilen von Videos nicht verfügbar. Wähle in den Rezitationseinstellungen einen Rezitator von QuranicAudio.</string>
+    <string name="spotlight_export_download">Lade die ausgewählte Rezitation für diese Sure herunter und versuche es erneut.</string>
+    <string name="spotlight_export_timing">Für diesen Bereich sind keine Verszeitmarken verfügbar.</string>
+    <string name="spotlight_export_length">Wähle einen kürzeren Bereich. Clips können bis zu 60 Sekunden lang sein.</string>
+    <string name="spotlight_export_failed">Das Video konnte nicht erstellt werden. Versuche es mit einem kürzeren Bereich oder geringerer Qualität.</string>
     <string name="customize">Anpassen</string>
     <string name="templates">Vorlagen</string>
     <string name="image_saved">Bild gespeichert</string>

@@ -482,6 +482,16 @@
     <string name="recent_history">السجل الأخير</string>
     <string name="set_as_active">تعيين كنشط</string>
     <string name="shareAsImage">إنشاء صورة</string>
+    <string name="spotlight_export_title">إنشاء فيديو وضع التركيز</string>
+    <string name="spotlight_export_first">الآية الأولى</string>
+    <string name="spotlight_export_last">الآية الأخيرة</string>
+    <string name="spotlight_export_quality">جودة الفيديو</string>
+    <string name="spotlight_export_working">جارٍ إعداد الفيديو…</string>
+    <string name="spotlight_export_source">مصدر التلاوة هذا غير متاح لمشاركة الفيديو. اختر قارئًا من QuranicAudio في إعدادات التلاوة.</string>
+    <string name="spotlight_export_download">نزّل التلاوة المختارة لهذه السورة ثم حاول مجددًا.</string>
+    <string name="spotlight_export_timing">توقيت الآيات غير متاح لهذا النطاق.</string>
+    <string name="spotlight_export_length">اختر نطاقًا أقصر. الحد الأقصى للمقطع 60 ثانية.</string>
+    <string name="spotlight_export_failed">تعذّر إنشاء الفيديو. جرّب نطاقًا أقصر أو جودة أقل.</string>
     <string name="customize">تخصيص</string>
     <string name="templates">القوالب</string>
     <string name="image_saved">تم حفظ الصورة</string>

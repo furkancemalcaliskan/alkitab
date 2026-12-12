@@ -462,6 +462,16 @@
     <string name="recent_history">Son geçmiş</string>
     <string name="set_as_active">Aktif olarak ayarla</string>
     <string name="shareAsImage">Görsel oluştur</string>
+    <string name="spotlight_export_title">Spot Işığı videosu oluştur</string>
+    <string name="spotlight_export_first">İlk ayet</string>
+    <string name="spotlight_export_last">Son ayet</string>
+    <string name="spotlight_export_quality">Video kalitesi</string>
+    <string name="spotlight_export_working">Video hazırlanıyor…</string>
+    <string name="spotlight_export_source">Bu tilavet kaynağı video paylaşımı için kullanılamıyor. Tilavet ayarlarından bir QuranicAudio kârisi seçin.</string>
+    <string name="spotlight_export_download">Seçili tilavetin bu sûreye ait kaydını indirin ve tekrar deneyin.</string>
+    <string name="spotlight_export_timing">Bu aralık için ayet zamanlaması bulunamadı.</string>
+    <string name="spotlight_export_length">Daha kısa bir aralık seçin. Spot Işığı klipleri en fazla 60 saniye olabilir.</string>
+    <string name="spotlight_export_failed">Video oluşturulamadı. Daha kısa bir aralık veya daha düşük kalite deneyin.</string>
     <string name="customize">Özelleştir</string>
     <string name="templates">Şablonlar</string>
     <string name="image_saved">Görsel kaydedildi</string>

@@ -456,6 +456,16 @@
     <string name="recent_history">Акыркы тарых</string>
     <string name="set_as_active">Активдүү кылып коюу</string>
     <string name="shareAsImage">Сүрөт түзүү</string>
+    <string name="spotlight_export_title">Spotlight видеосун түзүү</string>
+    <string name="spotlight_export_first">Биринчи аят</string>
+    <string name="spotlight_export_last">Акыркы аят</string>
+    <string name="spotlight_export_quality">Видеонун сапаты</string>
+    <string name="spotlight_export_working">Видео даярдалууда…</string>
+    <string name="spotlight_export_source">Бул кыраат булагынан видео бөлүшүү мүмкүн эмес. Кыраат жөндөөлөрүнөн QuranicAudio карисин тандаңыз.</string>
+    <string name="spotlight_export_download">Бул сүрө үчүн тандалган кыраатты жүктөп алып, кайра аракет кылыңыз.</string>
+    <string name="spotlight_export_timing">Бул аралыктагы аяттардын убактысы жеткиликсиз.</string>
+    <string name="spotlight_export_length">Кыскараак аралык тандаңыз. Клип 60 секундга чейин созулат.</string>
+    <string name="spotlight_export_failed">Видео түзүлгөн жок. Кыскараак аралыкты же төмөнүрөөк сапатты тандаңыз.</string>
     <string name="customize">Ыңгайлаш</string>
     <string name="templates">Үлгүлөр</string>
     <string name="image_saved">Сүрөт сакталды</string>

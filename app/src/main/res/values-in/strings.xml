@@ -453,6 +453,16 @@
     <string name="recent_history">Riwayat terbaru</string>
     <string name="set_as_active">Jadikan aktif</string>
     <string name="shareAsImage">Buat gambar</string>
+    <string name="spotlight_export_title">Buat video Spotlight</string>
+    <string name="spotlight_export_first">Ayat pertama</string>
+    <string name="spotlight_export_last">Ayat terakhir</string>
+    <string name="spotlight_export_quality">Kualitas video</string>
+    <string name="spotlight_export_working">Menyiapkan video…</string>
+    <string name="spotlight_export_source">Sumber tilawah ini tidak tersedia untuk berbagi video. Pilih qari dari QuranicAudio dalam pengaturan tilawah.</string>
+    <string name="spotlight_export_download">Unduh tilawah yang dipilih untuk surah ini lalu coba lagi.</string>
+    <string name="spotlight_export_timing">Waktu ayat untuk rentang ini tidak tersedia.</string>
+    <string name="spotlight_export_length">Pilih rentang yang lebih pendek. Durasi klip maksimal 60 detik.</string>
+    <string name="spotlight_export_failed">Video tidak dapat dibuat. Coba rentang yang lebih pendek atau kualitas yang lebih rendah.</string>
     <string name="customize">Sesuaikan</string>
     <string name="templates">Templat</string>
     <string name="image_saved">Gambar tersimpan</string>

@@ -478,6 +478,16 @@
     <string name="recent_history">Недавняя история</string>
     <string name="set_as_active">Сделать активным</string>
     <string name="shareAsImage">Создать изображение</string>
+    <string name="spotlight_export_title">Создать видео в режиме фокуса</string>
+    <string name="spotlight_export_first">Первый аят</string>
+    <string name="spotlight_export_last">Последний аят</string>
+    <string name="spotlight_export_quality">Качество видео</string>
+    <string name="spotlight_export_working">Подготовка видео…</string>
+    <string name="spotlight_export_source">Этот источник чтения недоступен для публикации видео. Выберите чтеца QuranicAudio в настройках чтения.</string>
+    <string name="spotlight_export_download">Скачайте выбранную запись для этой суры и попробуйте снова.</string>
+    <string name="spotlight_export_timing">Для этого диапазона нет временных меток аятов.</string>
+    <string name="spotlight_export_length">Выберите более короткий диапазон. Длительность ролика — до 60 секунд.</string>
+    <string name="spotlight_export_failed">Не удалось создать видео. Попробуйте выбрать более короткий диапазон или снизить качество.</string>
     <string name="customize">Настроить</string>
     <string name="templates">Шаблоны</string>
     <string name="image_saved">Изображение сохранено</string>
