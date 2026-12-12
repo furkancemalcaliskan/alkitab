@@ -11,7 +11,7 @@ This guide covers importing custom translations into Al-Kitab on Android.
 
 <img src="import.jpg" alt="Import sheet for a custom translation" width="240">
 
-The file is a UTF-8 JSON object with a `suras` array. Each chapter has an `index` and an `ayas` array. Each verse has an `index` and a `translation`. The files in [inventory/translations](/inventory/translations) are full examples of this shape. A short file looks like this:
+The file is a UTF-8 JSON object with a `suras` array. Each chapter has an `index` and an `ayas` array. Each verse has an `index` and a `translation`. The files in [the Al-Kitab Content translation inventory](https://github.com/furkancemalcaliskan/alkitab-content/tree/main/inventory/translations) are full examples of this shape. A short file looks like this:
 
 ```json
 {
