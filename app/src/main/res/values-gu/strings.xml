@@ -475,6 +475,8 @@
     <string name="developer_mode_description">પોતાની અનુવાદ અને તફસીરની ફાઇલો આયાત કરવાની સુવિધા આપે છે.</string>
     <string name="content_import_format_guide">ફોર્મેટ માર્ગદર્શિકા</string>
     <string name="content_import_error_format">આ ફાઇલ જરૂરી ફોર્મેટ સાથે મેળ ખાતી નથી.</string>
+    <string name="content_import_error_font">કુરાનના પાઠના બધા અક્ષરોને સમર્થન આપતો માન્ય TTF અથવા OTF ફોન્ટ પસંદ કરો.</string>
+    <string name="content_import_font_added">ફોન્ટ ઉમેરાયો</string>
     <string name="content_import_error_details">ફોર્મેટ માર્ગદર્શિકા મુજબ પુસ્તકની વિગતો તપાસો.</string>
     <string name="content_import_error_reserved">આ નામ પહેલેથી જ ઍપમાં સામેલ પુસ્તક માટે વપરાય છે.</string>
     <string name="content_import_error_unreadable">આ ફાઇલ વાંચી શકાઈ નથી.</string>

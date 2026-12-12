@@ -480,6 +480,8 @@
     <string name="developer_mode_description">Permite importar traducciones y tafsires personalizados.</string>
     <string name="content_import_format_guide">Guía de formato</string>
     <string name="content_import_error_format">Este archivo no se ajusta al formato requerido.</string>
+    <string name="content_import_error_font">Elige una fuente TTF u OTF válida que admita todos los caracteres del texto coránico.</string>
+    <string name="content_import_font_added">Fuente añadida</string>
     <string name="content_import_error_details">Comprueba los datos del libro con la guía de formato.</string>
     <string name="content_import_error_reserved">Ya hay un libro integrado con este título.</string>
     <string name="content_import_error_unreadable">No se pudo leer este archivo.</string>

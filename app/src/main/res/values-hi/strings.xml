@@ -476,6 +476,8 @@
     <string name="developer_mode_description">अपने अनुवाद और तफ़सीर आयात करने की सुविधा देता है।</string>
     <string name="content_import_format_guide">प्रारूप मार्गदर्शिका</string>
     <string name="content_import_error_format">यह फ़ाइल ज़रूरी प्रारूप से मेल नहीं खाती।</string>
+    <string name="content_import_error_font">ऐसा मान्य TTF या OTF फ़ॉन्ट चुनें जो क़ुरआन के पाठ के सभी अक्षरों का समर्थन करता हो।</string>
+    <string name="content_import_font_added">फ़ॉन्ट जोड़ा गया</string>
     <string name="content_import_error_details">प्रारूप मार्गदर्शिका के अनुसार किताब की जानकारी जाँचें।</string>
     <string name="content_import_error_reserved">इस नाम की एक किताब पहले से ऐप में शामिल है।</string>
     <string name="content_import_error_unreadable">यह फ़ाइल पढ़ी नहीं जा सकी।</string>

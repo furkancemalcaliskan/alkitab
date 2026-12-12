@@ -475,6 +475,8 @@
     <string name="developer_mode_description">Ermöglicht den Import eigener Übersetzungen und Tafsire.</string>
     <string name="content_import_format_guide">Formatleitfaden</string>
     <string name="content_import_error_format">Diese Datei entspricht nicht dem erforderlichen Format.</string>
+    <string name="content_import_error_font">Wähle eine gültige TTF- oder OTF-Schrift, die alle Zeichen des Korantexts unterstützt.</string>
+    <string name="content_import_font_added">Schrift hinzugefügt</string>
     <string name="content_import_error_details">Prüfe die Buchangaben anhand des Formatleitfadens.</string>
     <string name="content_import_error_reserved">Dieser Buchtitel wird bereits von einem integrierten Buch verwendet.</string>
     <string name="content_import_error_unreadable">Diese Datei konnte nicht gelesen werden.</string>

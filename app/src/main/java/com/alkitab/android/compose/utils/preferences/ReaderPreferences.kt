@@ -398,13 +398,7 @@ object ReaderPreferences {
 
     @Composable
     fun observeQuranScript(): String {
-        val s = DataStoreManager.observe(KEY_SCRIPT)
-
-        if (!QuranScriptUtils.availableScripts().contains(s)) {
-            return QuranScriptUtils.SCRIPT_DEFAULT
-        }
-
-        return s
+        return QuranScriptUtils.validatePreferredScript(DataStoreManager.observe(KEY_SCRIPT))
     }
 
 

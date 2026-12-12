@@ -475,6 +475,8 @@
     <string name="developer_mode_description">وارد کردن ترجمه‌ها و تفسیرهای دلخواه را فعال می‌کند.</string>
     <string name="content_import_format_guide">راهنمای قالب</string>
     <string name="content_import_error_format">این فایل با قالب لازم مطابقت ندارد.</string>
+    <string name="content_import_error_font">یک قلم معتبر TTF یا OTF انتخاب کنید که از همهٔ نویسه‌های متن قرآن پشتیبانی کند.</string>
+    <string name="content_import_font_added">قلم اضافه شد</string>
     <string name="content_import_error_details">مشخصات کتاب را با راهنمای قالب بررسی کنید.</string>
     <string name="content_import_error_reserved">این نام از قبل برای یکی از کتاب‌های داخلی برنامه استفاده شده است.</string>
     <string name="content_import_error_unreadable">خواندن این فایل ممکن نبود.</string>

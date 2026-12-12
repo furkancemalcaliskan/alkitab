@@ -73,7 +73,6 @@ import com.alkitab.android.compose.components.dialogs.BottomSheet
 import com.alkitab.android.utils.reader.importing.ImportException
 import com.alkitab.android.utils.reader.importing.ImportFailure
 import com.alkitab.android.utils.reader.importing.ImportFieldId
-import com.alkitab.android.utils.reader.importing.ImportManifest
 import com.alkitab.android.utils.reader.importing.readImportFileName
 import com.alkitab.android.utils.univ.MessageUtils
 import kotlinx.coroutines.Dispatchers
@@ -116,8 +115,8 @@ fun ContentImportSheet(
     onImported: () -> Unit,
     details: @Composable (Map<ImportFieldId, String>) -> Unit = {},
     canSubmit: (Map<ImportFieldId, String>) -> Boolean = { true },
-    buildManifest: (Context, Map<ImportFieldId, String>) -> ImportManifest,
-    onImport: suspend (Context, ImportManifest, Uri) -> Unit,
+    mimeTypes: List<String> = listOf("application/json", "text/plain"),
+    onImport: suspend (Context, Map<ImportFieldId, String>, Uri) -> Unit,
 ) {
     val context = LocalContext.current
     val resources = LocalResources.current
@@ -207,10 +206,9 @@ fun ContentImportSheet(
                             Intent(Intent.ACTION_OPEN_DOCUMENT).apply {
                                 addCategory(Intent.CATEGORY_OPENABLE)
                                 type = "*/*"
-                                putExtra(
-                                    Intent.EXTRA_MIME_TYPES,
-                                    arrayOf("application/json", "text/plain"),
-                                )
+                                if (mimeTypes.isNotEmpty()) {
+                                    putExtra(Intent.EXTRA_MIME_TYPES, mimeTypes.toTypedArray())
+                                }
                             },
                         )
                     }
@@ -274,8 +272,7 @@ fun ContentImportSheet(
 
                         val failure = withContext(Dispatchers.IO) {
                             runCatching {
-                                val manifest = buildManifest(context, values)
-                                onImport(context, manifest, uri)
+                                onImport(context, values, uri)
                             }.exceptionOrNull()
                         }
 
@@ -297,6 +294,7 @@ fun ContentImportSheet(
                                 ImportFailure.RESERVED -> R.string.content_import_error_reserved
                                 ImportFailure.UNREADABLE -> R.string.content_import_error_unreadable
                                 ImportFailure.TOO_LARGE -> R.string.content_import_error_too_large
+                                ImportFailure.FONT -> R.string.content_import_error_font
                                 ImportFailure.INVALID, null -> R.string.content_import_error_format
                             }
                             if (!importException?.message.isNullOrBlank()) {

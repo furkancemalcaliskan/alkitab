@@ -127,9 +127,8 @@ fun TranslationSelectionScreen() {
                 values[ImportFieldId.BOOK].orEmpty(),
             ) != null
         },
-        buildManifest = { _, values -> values.toTranslationManifest() },
-        onImport = { context, manifest, uri ->
-            CustomTranslationImporter.import(context, manifest, uri)
+        onImport = { context, values, uri ->
+            CustomTranslationImporter.import(context, values.toTranslationManifest(), uri)
         },
     )
 }

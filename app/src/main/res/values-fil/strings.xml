@@ -469,6 +469,8 @@
     <string name="developer_mode_description">Nagbibigay-daan sa pag-import ng sariling mga salin at tafsir.</string>
     <string name="content_import_format_guide">Gabay sa format</string>
     <string name="content_import_error_format">Hindi tugma ang talaksang ito sa kinakailangang format.</string>
+    <string name="content_import_error_font">Pumili ng wastong TTF o OTF na font na sumusuporta sa lahat ng karakter ng teksto ng Quran.</string>
+    <string name="content_import_font_added">Naidagdag ang font</string>
     <string name="content_import_error_details">Suriin ang mga detalye ng aklat ayon sa gabay sa format.</string>
     <string name="content_import_error_reserved">May kasama nang aklat na gumagamit ng pamagat na ito.</string>
     <string name="content_import_error_unreadable">Hindi mabasa ang talaksang ito.</string>

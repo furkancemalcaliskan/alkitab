@@ -466,6 +466,8 @@
     <string name="developer_mode_description">Memungkinkan Anda mengimpor terjemahan dan tafsir kustom.</string>
     <string name="content_import_format_guide">Panduan format</string>
     <string name="content_import_error_format">Berkas ini tidak sesuai dengan format yang diperlukan.</string>
+    <string name="content_import_error_font">Pilih fon TTF atau OTF yang valid dan mendukung semua karakter dalam teks Al-Qur’an.</string>
+    <string name="content_import_font_added">Fon ditambahkan</string>
     <string name="content_import_error_details">Periksa informasi buku berdasarkan panduan format.</string>
     <string name="content_import_error_reserved">Judul ini sudah digunakan oleh buku bawaan.</string>
     <string name="content_import_error_unreadable">Berkas ini tidak dapat dibaca.</string>

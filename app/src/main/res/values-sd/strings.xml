@@ -469,6 +469,8 @@
     <string name="developer_mode_description">پنهنجا ترجما ۽ تفسير درآمد ڪرڻ جي سهولت ڏئي ٿو.</string>
     <string name="content_import_format_guide">فارميٽ جي رهنمائي</string>
     <string name="content_import_error_format">هيءَ فائل گهربل فارميٽ سان نٿي ملي.</string>
+    <string name="content_import_error_font">اهڙو صحيح TTF يا OTF فونٽ چونڊيو جيڪو قرآن جي متن جي سڀني اکرن کي سپورٽ ڪري.</string>
+    <string name="content_import_font_added">فونٽ شامل ڪيو ويو</string>
     <string name="content_import_error_details">فارميٽ جي رهنمائي مطابق ڪتاب جا تفصيل ڏسو.</string>
     <string name="content_import_error_reserved">هي نالو اڳ ۾ ئي ايپ ۾ شامل هڪ ڪتاب لاءِ استعمال ٿيل آهي.</string>
     <string name="content_import_error_unreadable">هيءَ فائل پڙهي نه سگهياسين.</string>

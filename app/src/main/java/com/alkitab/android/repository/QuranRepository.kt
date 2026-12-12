@@ -19,7 +19,9 @@ import com.alkitab.android.db.relations.SurahWithLocalizations
 import com.alkitab.android.db.relations.VerseWithDetails
 import com.alkitab.android.search.SearchNormalizer
 import com.alkitab.android.utils.quran.QuranMeta
+import com.alkitab.android.utils.reader.QuranScriptUtils
 import com.alkitab.android.utils.reader.toQuranMushafId
+import com.alkitab.android.utils.reader.toQuranTextScriptCode
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.combine
 
@@ -41,6 +43,9 @@ class QuranRepository(
     private val navigationDao get() = database.navigationDao()
     private val wbwDao get() = extDatabase.wbwDao()
     val extrasDao get() = database.extrasDao()
+
+    suspend fun getUthmaniWordTexts(): List<String> =
+        ayahWordDao.getDistinctWordTexts(QuranScriptUtils.SCRIPT_UTHMANI)
 
     suspend fun getNumberOfPages(mushafId: Int): Int {
         if (mushafId <= 0) return 0
@@ -153,7 +158,7 @@ class QuranRepository(
         }
 
         val wordsFlat = if (arabicEnabled && verseIds.isNotEmpty()) {
-            ayahWordDao.getWordsForAyahs(verseIds, scriptCode)
+            ayahWordDao.getWordsForAyahs(verseIds, scriptCode.toQuranTextScriptCode())
         } else {
             emptyList()
         }
@@ -214,7 +219,7 @@ class QuranRepository(
 
         val wordsFlat = if (arabicEnabled) {
             verseIds.chunked(ARBITRARY_BATCH_CHUNK_SIZE).flatMap { verseIdChunk ->
-                ayahWordDao.getWordsForAyahs(verseIdChunk, scriptCode)
+                ayahWordDao.getWordsForAyahs(verseIdChunk, scriptCode.toQuranTextScriptCode())
             }
         } else emptyList()
 
@@ -255,7 +260,7 @@ class QuranRepository(
         verseNo: Int,
         scriptCode: String
     ): List<AyahWordEntity> {
-        val words = ayahWordDao.getWordsForAyah(chapterNo, verseNo, scriptCode)
+        val words = ayahWordDao.getWordsForAyah(chapterNo, verseNo, scriptCode.toQuranTextScriptCode())
             .sortedBy { it.wordIndex }
 
         val lastWordIndex = words.lastOrNull()?.wordIndex
@@ -268,7 +273,7 @@ class QuranRepository(
     }
 
     suspend fun getWordsForAyahById(ayahId: Int, scriptCode: String): List<AyahWordEntity> {
-        val words = ayahWordDao.getWordsForAyahById(ayahId, scriptCode)
+        val words = ayahWordDao.getWordsForAyahById(ayahId, scriptCode.toQuranTextScriptCode())
             .sortedBy { it.wordIndex }
 
         val lastWordIndex = words.lastOrNull()?.wordIndex
@@ -323,7 +328,7 @@ class QuranRepository(
                 (wordCache[startAyah] ?: getWordsForAyahById(startAyah, scriptCode))
                     .lastOrNull()?.wordIndex
             } else {
-                ayahWordDao.getLastWordIndexForAyah(startAyah, scriptCode)
+                ayahWordDao.getLastWordIndexForAyah(startAyah, scriptCode.toQuranTextScriptCode())
             }
 
             val words = if (wordCache != null) {
@@ -335,7 +340,7 @@ class QuranRepository(
             } else {
                 ayahWordDao.getWordsForAyahByIndexRange(
                     startAyah,
-                    scriptCode,
+                    scriptCode.toQuranTextScriptCode(),
                     startWi,
                     endWi,
                 )
@@ -375,7 +380,7 @@ class QuranRepository(
             } else {
                 val middleIds = middle.map { it.ayahId }
                 if (middleIds.isNotEmpty()) {
-                    val flat = ayahWordDao.getWordsForAyahs(middleIds, scriptCode)
+                    val flat = ayahWordDao.getWordsForAyahs(middleIds, scriptCode.toQuranTextScriptCode())
                     val byId = groupWordsByAyahIdWithLastFlags(flat)
                     for (ayah in middle) {
                         byId[ayah.ayahId]?.mapTo(out) { it }
@@ -596,7 +601,7 @@ class QuranRepository(
         }
 
         if (ids.isEmpty()) return emptyMap()
-        val flat = ayahWordDao.getWordsForAyahs(ids.toList(), scriptCode)
+        val flat = ayahWordDao.getWordsForAyahs(ids.toList(), scriptCode.toQuranTextScriptCode())
         return groupWordsByAyahIdWithLastFlags(flat)
     }
 

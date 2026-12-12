@@ -474,6 +474,8 @@
     <string name="developer_mode_description">സ്വന്തം പരിഭാഷകളും തഫ്‌സീറുകളും ഇറക്കുമതി ചെയ്യാൻ അനുവദിക്കുന്നു.</string>
     <string name="content_import_format_guide">ഫോർമാറ്റ് മാർഗ്ഗനിർദ്ദേശം</string>
     <string name="content_import_error_format">ഈ ഫയൽ ആവശ്യമായ ഫോർമാറ്റിലല്ല.</string>
+    <string name="content_import_error_font">ഖുർആൻ പാഠത്തിലെ എല്ലാ അക്ഷരങ്ങളെയും പിന്തുണയ്ക്കുന്ന സാധുവായ TTF അല്ലെങ്കിൽ OTF ഫോണ്ട് തിരഞ്ഞെടുക്കുക.</string>
+    <string name="content_import_font_added">ഫോണ്ട് ചേർത്തു</string>
     <string name="content_import_error_details">ഫോർമാറ്റ് മാർഗ്ഗനിർദ്ദേശം അനുസരിച്ച് പുസ്തകവിവരങ്ങൾ പരിശോധിക്കുക.</string>
     <string name="content_import_error_reserved">ഈ പേര് ആപ്പിൽ ഉൾപ്പെടുത്തിയ ഒരു പുസ്തകത്തിന് ഇതിനകം ഉപയോഗിക്കുന്നുണ്ട്.</string>
     <string name="content_import_error_unreadable">ഈ ഫയൽ വായിക്കാനായില്ല.</string>

@@ -11,6 +11,7 @@ import com.alkitab.android.db.DatabaseProvider
 import com.alkitab.android.utils.Log
 import com.alkitab.android.utils.managers.ResourceDownloadStatus
 import com.alkitab.android.utils.managers.ScriptFontsDownloadManager
+import com.alkitab.android.utils.reader.CustomQuranFonts
 import com.alkitab.android.utils.reader.QuranScriptUtils
 import com.alkitab.android.utils.reader.QuranScriptVariant
 import com.alkitab.android.utils.reader.atlas.AtlasDownloadManager
@@ -28,14 +29,19 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
 data class ScriptsUiState(
-    val scripts: Map<String, List<QuranScriptVariant>> = QuranScriptUtils.availableScripts(),
+    val customFonts: Map<String, String> = emptyMap(),
     val installedScripts: Set<String> = setOf(QuranScriptUtils.SCRIPT_DEFAULT),
     val downloadStates: Map<String, ResourceDownloadStatus> = emptyMap(),
     val removingScripts: Set<String> = emptySet(),
     val isLoading: Boolean = true,
 ) {
+    val scripts: Map<String, List<QuranScriptVariant>> =
+        QuranScriptUtils.availableScripts() + customFonts.keys.associateWith { emptyList() }
+
+    fun isInstalled(key: String): Boolean = key in installedScripts || key in customFonts
+
     fun canSelect(key: String): Boolean =
-        key in installedScripts && key !in removingScripts && !isDownloading(key)
+        isInstalled(key) && key !in removingScripts && !isDownloading(key)
 
     fun isDownloading(key: String): Boolean =
         when (downloadStates[key]) {
@@ -56,7 +62,14 @@ class ScriptsViewModel(application: Application) : AndroidViewModel(application)
         observeDownloadStates()
         viewModelScope.launch {
             val installed = _uiState.value.scripts.keys.filter { isInstalled(it) }.toSet()
-            _uiState.update { it.copy(installedScripts = it.installedScripts + installed, isLoading = false) }
+            val customFonts = loadCustomFonts()
+            _uiState.update {
+                it.copy(
+                    customFonts = customFonts,
+                    installedScripts = it.installedScripts + installed,
+                    isLoading = false,
+                )
+            }
         }
     }
 
@@ -73,9 +86,21 @@ class ScriptsViewModel(application: Application) : AndroidViewModel(application)
         }
     }
 
+    private suspend fun loadCustomFonts(): Map<String, String> = withContext(Dispatchers.IO) {
+        CustomQuranFonts.installed()
+    }
+
+    fun refreshCustomFonts() {
+        viewModelScope.launch {
+            val customFonts = loadCustomFonts()
+            _uiState.update { it.copy(customFonts = customFonts) }
+        }
+    }
+
     private suspend fun isInstalled(script: String): Boolean = withContext(Dispatchers.IO) {
         when {
             script.isPrebuiltAtlas() -> true
+            CustomQuranFonts.isKey(script) -> CustomQuranFonts.fontFile(script) != null
             script.isKFQPCScript() ->
                 QuranScriptUtils.getKFQPCFontDownloadedCount(context, script).remaining == 0
             else -> DatabaseProvider.getExternalQuranDatabase(context)
@@ -96,7 +121,8 @@ class ScriptsViewModel(application: Application) : AndroidViewModel(application)
 
     fun downloadScript(key: String) {
         val state = _uiState.value
-        if (key !in state.scripts || state.isLoading || key in state.installedScripts ||
+        if (key !in state.scripts || CustomQuranFonts.isKey(key) || state.isLoading ||
+            key in state.installedScripts ||
             key in state.removingScripts || state.isDownloading(key)
         ) return
         if (!NetworkStateReceiver.canProceed(context)) return
@@ -137,7 +163,12 @@ class ScriptsViewModel(application: Application) : AndroidViewModel(application)
                 val installed = isInstalled(key)
                 _uiState.update {
                     it.copy(
-                        installedScripts = if (installed) it.installedScripts + key else it.installedScripts - key,
+                        customFonts = if (installed) it.customFonts else it.customFonts - key,
+                        installedScripts = when {
+                            CustomQuranFonts.isKey(key) -> it.installedScripts
+                            installed -> it.installedScripts + key
+                            else -> it.installedScripts - key
+                        },
                         removingScripts = it.removingScripts - key,
                     )
                 }

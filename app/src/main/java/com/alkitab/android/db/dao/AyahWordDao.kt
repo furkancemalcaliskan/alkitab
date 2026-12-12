@@ -8,6 +8,16 @@ import com.alkitab.android.db.entities.quran.AyahWordEntity
 interface AyahWordDao {
     @Query(
         """
+        SELECT DISTINCT aw.text
+        FROM ayah_words aw
+        JOIN scripts s ON aw.script_id = s.script_id
+        WHERE s.code = :scriptCode
+        """
+    )
+    suspend fun getDistinctWordTexts(scriptCode: String): List<String>
+
+    @Query(
+        """
         SELECT aw.*
         FROM ayah_words aw
         INNER JOIN ayahs a ON a.surah_no = :chapterNo AND a.ayah_no = :verseNo
