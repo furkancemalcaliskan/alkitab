@@ -65,6 +65,7 @@ import androidx.paging.LoadState
 import androidx.paging.compose.LazyPagingItems
 import androidx.paging.compose.collectAsLazyPagingItems
 import com.alkitab.android.R
+import com.alkitab.android.compose.navigation.screenNavigationSpec
 import com.alkitab.android.compose.components.common.AppBar
 import com.alkitab.android.compose.components.common.Loader
 import com.alkitab.android.compose.components.dialogs.AlertDialog
@@ -406,7 +407,7 @@ private fun ColumnScope.TabbedResults(viewModel: QuranSearchViewModel) {
         selectedTabIndex = pagerState.currentPage,
     ) {
         scope.launch {
-            pagerState.animateScrollToPage(it)
+            pagerState.animateScrollToPage(it, animationSpec = screenNavigationSpec())
         }
     }
 

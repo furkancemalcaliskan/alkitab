@@ -35,7 +35,6 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.alkitab.android.R
 import com.alkitab.android.activities.ActivityReadHistory
-import com.alkitab.android.activities.ActivityReader
 import com.alkitab.android.compose.components.reader.ReaderMode
 import com.alkitab.android.compose.screens.accentColor
 import com.alkitab.android.compose.screens.iconRes
@@ -81,12 +80,7 @@ fun LibrarySectionReadHistory() {
                     ItemCard(
                         history = history,
                         chapterName = chapterNames[history.chapterNo].orEmpty(),
-                        onOpen = {
-                            ReaderFactory.prepareHistoryIntent(history)?.let {
-                                it.setClass(context, ActivityReader::class.java)
-                                context.startActivity(it)
-                            }
-                        },
+                        onOpen = { ReaderFactory.startHistory(context, history) },
                     )
                 }
             }

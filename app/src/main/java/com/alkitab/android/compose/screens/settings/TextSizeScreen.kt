@@ -1,4 +1,4 @@
-package com.alkitab.android.compose.components.settings
+package com.alkitab.android.compose.screens.settings
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -12,6 +12,7 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Slider
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -31,8 +32,9 @@ import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.alkitab.android.R
-import com.alkitab.android.compose.components.dialogs.BottomSheet
+import com.alkitab.android.compose.components.common.AppBar
 import com.alkitab.android.compose.components.reader.QuranWordText
+import com.alkitab.android.compose.components.settings.ListItemCategoryLabel
 import com.alkitab.android.compose.utils.LocalAppLocale
 import com.alkitab.android.compose.utils.ThemeUtils
 import com.alkitab.android.compose.utils.preferences.ReaderPreferences
@@ -65,18 +67,16 @@ private data class ArabicPreviewLoaded(
 )
 
 @Composable
-fun TextSizeSheet(isOpen: Boolean, onDismiss: () -> Unit) {
-    BottomSheet(
-        isOpen = isOpen,
-        onDismiss = onDismiss,
-        icon = R.drawable.icon_font_size,
-        title = stringResource(R.string.textSizes),
-    ) {
+fun TextSizeScreen() {
+    Scaffold(
+        topBar = { AppBar(title = stringResource(R.string.textSizes)) },
+    ) { insets ->
         Column(
             modifier = Modifier
                 .fillMaxWidth()
+                .padding(insets)
                 .verticalScroll(rememberScrollState())
-                .padding(16.dp)
+                .padding(16.dp),
         ) {
             ArabicTextSizeSlider()
             TranslationTextSizeSlider()

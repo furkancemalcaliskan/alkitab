@@ -53,6 +53,7 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.alkitab.android.R
+import com.alkitab.android.compose.navigation.screenNavigationSpec
 import com.alkitab.android.backup.ExportKeys
 import com.alkitab.android.backup.AutoBackup
 import com.alkitab.android.backup.BackupPreferences
@@ -169,7 +170,7 @@ fun ExportImportScreen() {
                         selected = pagerState.currentPage == index,
                         onClick = {
                             coroutineScope.launch {
-                                pagerState.animateScrollToPage(index)
+                                pagerState.animateScrollToPage(index, animationSpec = screenNavigationSpec())
                             }
                         },
                         selectedContentColor = MaterialTheme.colorScheme.primary,

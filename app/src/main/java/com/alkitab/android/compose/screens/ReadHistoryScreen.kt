@@ -56,7 +56,6 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.paging.compose.collectAsLazyPagingItems
 import com.alkitab.android.R
-import com.alkitab.android.activities.ActivityReader
 import com.alkitab.android.compose.components.common.AppBar
 import com.alkitab.android.compose.components.common.MessageCard
 import com.alkitab.android.compose.components.dialogs.ConfirmationDialog
@@ -89,10 +88,7 @@ fun ReadHistoryScreen(vm: ReadHistoryViewModel = viewModel()) {
     var clearAllRequested by remember { mutableStateOf(false) }
 
     val openHistory: (ReadHistoryEntity) -> Unit = { history ->
-        ReaderFactory.prepareHistoryIntent(history)?.let {
-            it.setClass(context, ActivityReader::class.java)
-            context.startActivity(it)
-        }
+        ReaderFactory.startHistory(context, history)
     }
 
     ClearAllHistoryDialog(
