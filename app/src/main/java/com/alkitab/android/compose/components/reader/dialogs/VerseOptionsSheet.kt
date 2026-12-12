@@ -42,6 +42,7 @@ import androidx.compose.ui.unit.dp
 import com.peacedesign.android.utils.AppBridge
 import com.alkitab.android.R
 import com.alkitab.android.activities.ActivityShareAsImage
+import com.alkitab.android.activities.ActivityShareAsSpotlightVideo
 import com.alkitab.android.api.ApiConfig
 import com.alkitab.android.compose.components.dialogs.BottomSheetHeader
 import com.alkitab.android.compose.components.reader.LocalReaderViewModel
@@ -195,6 +196,15 @@ private fun VodSheetContent(
                             putExtra(Keys.READER_KEY_VERSE_NO, verse.verseNo)
                         }
                     )
+                },
+            )
+
+            VodOptionItem(
+                iconRes = R.drawable.ic_play,
+                labelRes = R.string.spotlight_export_title,
+                onClick = {
+                    onDismiss()
+                    ActivityShareAsSpotlightVideo.open(context, verse.chapterNo, verse.verseNo)
                 },
             )
 
