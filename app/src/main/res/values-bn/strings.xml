@@ -470,6 +470,9 @@
     <string name="content_import_error_format">এই ফাইলটি প্রয়োজনীয় বিন্যাসের সঙ্গে মেলে না।</string>
     <string name="content_import_error_font">কুরআনের পাঠের সব অক্ষর সমর্থন করে এমন একটি বৈধ TTF বা OTF ফন্ট বেছে নিন।</string>
     <string name="content_import_font_added">ফন্ট যোগ করা হয়েছে</string>
+    <string name="backupCustomFonts">নিজস্ব ফন্ট</string>
+    <string name="backupCustomTranslations">নিজস্ব অনুবাদ</string>
+    <string name="backupCustomTafsirs">নিজস্ব তাফসির</string>
     <string name="content_import_error_details">বিন্যাস নির্দেশিকা অনুসারে বইয়ের তথ্য যাচাই করুন।</string>
     <string name="content_import_error_reserved">এই নামে অ্যাপের একটি অন্তর্ভুক্ত বই ইতিমধ্যেই রয়েছে।</string>
     <string name="content_import_error_unreadable">এই ফাইলটি পড়া যায়নি।</string>

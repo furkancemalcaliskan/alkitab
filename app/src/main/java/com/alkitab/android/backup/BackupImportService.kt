@@ -19,7 +19,12 @@ import kotlinx.serialization.json.JsonElement
 import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.JsonPrimitive
 import kotlinx.serialization.json.buildJsonArray
+import java.io.File
+import java.io.InputStream
+import java.io.OutputStream
 import java.time.Instant
+import java.util.UUID
+import java.util.zip.ZipFile
 import kotlinx.coroutines.flow.first
 
 class ExportKeys {
@@ -28,6 +33,12 @@ class ExportKeys {
         const val PINS = "pins"
         const val COLLECTIONS = "collections"
         const val SETTINGS = "settings"
+        const val CUSTOM_FONTS = "custom-fonts"
+        const val CUSTOM_TRANSLATIONS = "custom-translations"
+        const val CUSTOM_TAFSIRS = "custom-tafsirs"
+        val CUSTOM = setOf(CUSTOM_FONTS, CUSTOM_TRANSLATIONS, CUSTOM_TAFSIRS)
+
+        fun includesCustom(scopes: Map<String, Boolean>): Boolean = CUSTOM.any { scopes[it] == true }
     }
 }
 
@@ -44,7 +55,18 @@ class BackupImportService(private val context: Context) {
     private val repository by lazy { DatabaseProvider.getUserRepository(context) }
     private val quran by lazy { DatabaseProvider.getQuranRepository(context) }
 
-    suspend fun exportBytes(scopes: Map<String, Boolean>): ByteArray {
+    suspend fun exportBytes(scopes: Map<String, Boolean>): ByteArray =
+        BackupFiles.gzip(exportJson(scopes))
+
+    suspend fun export(output: OutputStream, scopes: Map<String, Boolean>) {
+        if (ExportKeys.includesCustom(scopes)) {
+            CustomContentBackup(context).write(output, exportJson(scopes), scopes)
+        } else {
+            output.write(exportBytes(scopes))
+        }
+    }
+
+    private suspend fun exportJson(scopes: Map<String, Boolean>): String {
         val bookmarks = if (scopes[ExportKeys.BOOKMARKS] == true) {
             repository.getBookmarks().map { it.toBackupBookmark() }.takeIf { it.isNotEmpty() }
         } else {
@@ -59,13 +81,39 @@ class BackupImportService(private val context: Context) {
 
         val settings = if (scopes[ExportKeys.SETTINGS] == true) exportSettings() else null
         val pins = if (scopes[ExportKeys.PINS] == true) VersePinPreferences.pins.first() else null
-        val text = BackupCodec.write(Instant.now(), bookmarks, settings, collections, schema, pins = pins)
-
-        return BackupFiles.gzip(text)
+        return BackupCodec.write(Instant.now(), bookmarks, settings, collections, schema, pins = pins)
     }
 
-    suspend fun import(bytes: ByteArray, scopes: Map<String, Boolean>): ImportResult {
-        val document = BackupCodec.read(BackupFiles.decode(bytes), schema)
+    suspend fun import(input: InputStream, scopes: Map<String, Boolean>): ImportResult {
+        val source = input.buffered()
+        source.mark(4)
+        val isZip = source.read() == 0x50 && source.read() == 0x4B &&
+            source.read() == 0x03 && source.read() == 0x04
+        source.reset()
+        if (!isZip) {
+            val document = BackupCodec.read(BackupFiles.decode(BackupFiles.readLimited(source)), schema)
+            return importDocument(document, scopes)
+        }
+
+        val directory = File(context.cacheDir, "backup-${UUID.randomUUID()}")
+        if (!directory.mkdir()) throw BackupReadException(BackupReadFailure.UNREADABLE)
+        try {
+            val archiveFile = File(directory, "archive.zip")
+            archiveFile.outputStream().buffered().use { source.copyBackupTo(it, MAX_ZIP_BYTES) }
+            return ZipFile(archiveFile).use { zip ->
+                val archive = BackupZipReader(zip)
+                val catalog = archive.catalog()
+                val document = BackupCodec.read(archive.readText(ZIP_BACKUP_JSON), schema)
+                val content = CustomContentBackup(context).restore(archive, catalog, scopes, directory)
+                val result = importDocument(document, scopes)
+                result.copy(counts = result.counts + content)
+            }
+        } finally {
+            directory.deleteRecursively()
+        }
+    }
+
+    private suspend fun importDocument(document: BackupDocument, scopes: Map<String, Boolean>): ImportResult {
         val bookmarks = if (scopes[ExportKeys.BOOKMARKS] == true) document.bookmarks else null
         val collections = if (scopes[ExportKeys.COLLECTIONS] == true) document.collections else null
 

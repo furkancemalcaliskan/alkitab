@@ -53,42 +53,70 @@ object CustomQuranFonts {
 
     suspend fun import(context: Context, name: String, uri: Uri) = withContext(Dispatchers.IO) {
         if (!AppPreferences.getDeveloperModeEnabled()) throw ImportException(ImportFailure.DETAILS)
-        val label = name.trim()
-        if (label.isEmpty() || label.length > MAX_NAME_LENGTH || label.any { it.isISOControl() }) {
-            throw ImportException(ImportFailure.DETAILS)
-        }
-
+        val label = validateName(name)
         val key = "custom_" + UUID.randomUUID().toString().replace("-", "")
-        val destination = directory(key) ?: throw ImportException(ImportFailure.UNREADABLE)
-        val staging = destination.resolveSibling(".$key")
         try {
-            if (!staging.mkdirs()) throw IOException("Could not create staging directory")
-            val file = staging.resolve(FONT_FILE)
-            val input = context.contentResolver.openInputStream(uri)
-                ?: throw ImportException(ImportFailure.UNREADABLE)
-            input.use { source ->
-                file.outputStream().buffered().use { output ->
-                    val buffer = ByteArray(DEFAULT_BUFFER_SIZE)
-                    var size = 0
-                    while (true) {
-                        ensureActive()
-                        val count = source.read(buffer)
-                        if (count < 0) break
-                        size += count
-                        if (size > MAX_BYTES) throw ImportException(ImportFailure.TOO_LARGE)
-                        output.write(buffer, 0, count)
+            install(key, label) { file ->
+                val input = context.contentResolver.openInputStream(uri)
+                    ?: throw ImportException(ImportFailure.UNREADABLE)
+                input.use { source ->
+                    file.outputStream().buffered().use { output ->
+                        val buffer = ByteArray(DEFAULT_BUFFER_SIZE)
+                        var size = 0
+                        while (true) {
+                            currentCoroutineContext().ensureActive()
+                            val count = source.read(buffer)
+                            if (count < 0) break
+                            size += count
+                            if (size > MAX_BYTES) throw ImportException(ImportFailure.TOO_LARGE)
+                            output.write(buffer, 0, count)
+                        }
                     }
                 }
+                validateFont(context, file)
             }
-
-            validateFont(context, file)
-            staging.resolve(NAME_FILE).writeText(label)
-            ensureActive()
-            if (!staging.renameTo(destination)) throw IOException("Could not install font")
         } catch (_: IOException) {
             throw ImportException(ImportFailure.UNREADABLE)
         } catch (_: SecurityException) {
             throw ImportException(ImportFailure.UNREADABLE)
+        }
+    }
+
+    internal suspend fun validateBackup(context: Context, name: String, file: File) {
+        validateName(name)
+        if (file.length() !in 1L..MAX_BYTES.toLong()) {
+            throw ImportException(ImportFailure.FONT)
+        }
+        validateFont(context, file)
+    }
+
+    internal suspend fun restoreValidated(key: String, name: String, file: File): Boolean =
+        install(key, validateName(name)) { file.copyTo(it) }
+
+    private fun validateName(name: String): String {
+        val label = name.trim()
+        if (label.isEmpty() || label.length > MAX_NAME_LENGTH || label.any { it.isISOControl() }) {
+            throw ImportException(ImportFailure.DETAILS)
+        }
+        return label
+    }
+
+    private suspend fun install(key: String, label: String, write: suspend (File) -> Unit): Boolean {
+        val destination = directory(key) ?: throw ImportException(ImportFailure.UNREADABLE)
+        if (destination.exists()) return false
+
+        val staging = destination.resolveSibling(".$key-${UUID.randomUUID()}")
+        try {
+            if (!staging.mkdirs()) throw IOException("Could not create staging directory")
+            write(staging.resolve(FONT_FILE))
+            staging.resolve(NAME_FILE).writeText(label)
+            currentCoroutineContext().ensureActive()
+            if (destination.exists()) return false
+            if (!staging.renameTo(destination)) {
+                if (destination.exists()) return false
+                throw IOException("Could not install font")
+            }
+            return true
         } finally {
             staging.deleteRecursively()
         }

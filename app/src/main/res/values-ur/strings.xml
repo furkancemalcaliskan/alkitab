@@ -477,6 +477,9 @@
     <string name="content_import_error_format">یہ فائل مطلوبہ فارمیٹ کے مطابق نہیں ہے۔</string>
     <string name="content_import_error_font">ایک درست TTF یا OTF فونٹ منتخب کریں جو قرآنی متن کے تمام حروف کو سپورٹ کرتا ہو۔</string>
     <string name="content_import_font_added">فونٹ شامل کر دیا گیا</string>
+    <string name="backupCustomFonts">حسبِ ضرورت فونٹس</string>
+    <string name="backupCustomTranslations">حسبِ ضرورت تراجم</string>
+    <string name="backupCustomTafsirs">حسبِ ضرورت تفاسیر</string>
     <string name="content_import_error_details">فارمیٹ کی رہنمائی کے مطابق کتاب کی تفصیلات چیک کریں۔</string>
     <string name="content_import_error_reserved">یہ نام پہلے ہی ایپ میں شامل ایک کتاب کے لیے استعمال ہو رہا ہے۔</string>
     <string name="content_import_error_unreadable">یہ فائل پڑھی نہیں جا سکی۔</string>

@@ -493,6 +493,9 @@
     <string name="content_import_error_format">Файл не соответствует требуемому формату.</string>
     <string name="content_import_error_font">Выберите корректный шрифт TTF или OTF, поддерживающий все символы текста Корана.</string>
     <string name="content_import_font_added">Шрифт добавлен</string>
+    <string name="backupCustomFonts">Пользовательские шрифты</string>
+    <string name="backupCustomTranslations">Пользовательские переводы</string>
+    <string name="backupCustomTafsirs">Пользовательские тафсиры</string>
     <string name="content_import_error_details">Сверьте данные книги с описанием формата.</string>
     <string name="content_import_error_reserved">Это название уже используется встроенной книгой.</string>
     <string name="content_import_error_unreadable">Не удалось прочитать файл.</string>

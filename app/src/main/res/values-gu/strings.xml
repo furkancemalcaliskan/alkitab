@@ -477,6 +477,9 @@
     <string name="content_import_error_format">આ ફાઇલ જરૂરી ફોર્મેટ સાથે મેળ ખાતી નથી.</string>
     <string name="content_import_error_font">કુરાનના પાઠના બધા અક્ષરોને સમર્થન આપતો માન્ય TTF અથવા OTF ફોન્ટ પસંદ કરો.</string>
     <string name="content_import_font_added">ફોન્ટ ઉમેરાયો</string>
+    <string name="backupCustomFonts">કસ્ટમ ફોન્ટ</string>
+    <string name="backupCustomTranslations">કસ્ટમ અનુવાદ</string>
+    <string name="backupCustomTafsirs">કસ્ટમ તફસીર</string>
     <string name="content_import_error_details">ફોર્મેટ માર્ગદર્શિકા મુજબ પુસ્તકની વિગતો તપાસો.</string>
     <string name="content_import_error_reserved">આ નામ પહેલેથી જ ઍપમાં સામેલ પુસ્તક માટે વપરાય છે.</string>
     <string name="content_import_error_unreadable">આ ફાઇલ વાંચી શકાઈ નથી.</string>

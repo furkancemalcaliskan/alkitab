@@ -125,6 +125,41 @@ class QuranTafsirDBHelper(private val context: Context) : SQLiteOpenHelper(
         }
     }
 
+    internal fun insertBackupTafsir(info: TafsirInfoModel, tafsirs: List<TafsirModel>): Boolean =
+        writableDatabase.transaction {
+            if (getStoredTafsirInfos().any { it.key == info.key }) return@transaction false
+            storeTafsirs(tafsirs, "1", System.currentTimeMillis())
+            storeTafsirInfo(info)
+            true
+        }
+
+    internal fun getBackupBlocks(key: String): List<TafsirModel> {
+        val columns = arrayOf(
+            QuranTafsirEntry._ID,
+            QuranTafsirEntry.COL_CHAPTER_NO,
+            QuranTafsirEntry.COL_FROM_VERSE_NO,
+            QuranTafsirEntry.COL_TO_VERSE_NO,
+            QuranTafsirEntry.COL_TEXT,
+        )
+        return readableDatabase.query(
+            QuranTafsirEntry.TABLE_NAME,
+            columns,
+            "${QuranTafsirEntry.COL_TAFSIR_KEY} = ?",
+            arrayOf(key), null, null,
+            "${QuranTafsirEntry.COL_CHAPTER_NO} + 0, ${QuranTafsirEntry.COL_FROM_VERSE_NO}",
+        ).use { cursor ->
+            buildList {
+                while (cursor.moveToNext()) {
+                    val anchor = cursor.getString(0).removePrefix("$key:")
+                    val chapter = cursor.getInt(1)
+                    val range = cursor.getInt(2)..cursor.getInt(3)
+                    val verses = listOf(anchor) + range.map { "$chapter:$it" }.filter { it != anchor }
+                    add(TafsirModel(key, anchor, verses, cursor.getString(4)))
+                }
+            }
+        }
+    }
+
     fun getTafsirByVerse(tafsirKey: String, chapterNo: Int, verseNo: Int): TafsirModel? {
         val db = readableDatabase
         val verseKey = makeVerseKey(chapterNo, verseNo)

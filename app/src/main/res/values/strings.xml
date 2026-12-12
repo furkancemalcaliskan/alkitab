@@ -499,6 +499,9 @@
     <string name="content_import_error_format">This file does not match the required format.</string>
     <string name="content_import_error_font">Choose a valid TTF or OTF font that supports all characters in the Quran text.</string>
     <string name="content_import_font_added">Font added</string>
+    <string name="backupCustomFonts">Custom fonts</string>
+    <string name="backupCustomTranslations">Custom translations</string>
+    <string name="backupCustomTafsirs">Custom tafsirs</string>
     <string name="content_import_error_details">Check the book details against the format guide.</string>
     <string name="content_import_error_reserved">This book name is already used by a built-in book.</string>
     <string name="content_import_error_unreadable">Could not read this file.</string>

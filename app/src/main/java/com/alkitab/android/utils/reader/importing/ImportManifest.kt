@@ -1,5 +1,6 @@
 package com.alkitab.android.utils.reader.importing
 
+@kotlinx.serialization.Serializable
 data class ImportManifest(
     val slug: String,
     val book: String,
