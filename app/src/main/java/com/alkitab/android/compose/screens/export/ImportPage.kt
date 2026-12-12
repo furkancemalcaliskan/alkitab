@@ -25,6 +25,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.Saver
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -43,6 +44,7 @@ import com.alkitab.android.compose.components.common.AlertType
 import com.alkitab.android.compose.components.dialogs.ConfirmationDialog
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 
 private val uriSaver = Saver<Uri?, String>(
     save = { it?.toString().orEmpty() },
@@ -67,6 +69,7 @@ fun ImportPage() {
         mutableStateOf(setOf<String>())
     }
     var confirmImport by rememberSaveable { mutableStateOf(false) }
+    var importing by remember { mutableStateOf(false) }
     val selectedCount = selectedItems.size
     val fileSelected = fileName != null
 
@@ -77,6 +80,7 @@ fun ImportPage() {
     ) {
         Spacer(modifier = Modifier.height(20.dp))
         OutlinedButton(
+            enabled = !importing,
             onClick = {
                 importLauncher.launch(
                     Intent(Intent.ACTION_OPEN_DOCUMENT).apply {
@@ -84,7 +88,7 @@ fun ImportPage() {
                         type = "*/*"
                         putExtra(
                             Intent.EXTRA_MIME_TYPES,
-                            arrayOf("application/json", "application/gzip", "application/x-gzip"),
+                            arrayOf("application/json", "application/gzip", "application/x-gzip", "application/zip", "application/x-zip-compressed"),
                         )
                     },
                 )
@@ -136,7 +140,7 @@ fun ImportPage() {
             SelectedActionButton(
                 text = stringResource(R.string.labelImportSelected, selectedCount),
                 icon = R.drawable.dr_icon_download,
-                enabled = selectedCount > 0,
+                enabled = selectedCount > 0 && !importing,
                 onClick = { confirmImport = true },
             )
         }
@@ -151,8 +155,14 @@ fun ImportPage() {
             onConfirm = {
                 val uri = importUri
                 if (uri != null) {
-                    scope.launch(Dispatchers.IO) {
-                        importBackup(context, uri, selectedScopes(selectedItems))
+                    val scopes = selectedScopes(selectedItems)
+                    scope.launch {
+                        importing = true
+                        try {
+                            withContext(Dispatchers.IO) { importBackup(context, uri, scopes) }
+                        } finally {
+                            importing = false
+                        }
                     }
                 }
             },

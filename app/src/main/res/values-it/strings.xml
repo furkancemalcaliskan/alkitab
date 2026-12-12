@@ -476,6 +476,9 @@
     <string name="content_import_error_format">Il file non rispetta il formato richiesto.</string>
     <string name="content_import_error_font">Scegli un carattere TTF o OTF valido che supporti tutti i caratteri del testo coranico.</string>
     <string name="content_import_font_added">Carattere aggiunto</string>
+    <string name="backupCustomFonts">Caratteri personalizzati</string>
+    <string name="backupCustomTranslations">Traduzioni personalizzate</string>
+    <string name="backupCustomTafsirs">Tafsir personalizzati</string>
     <string name="content_import_error_details">Verifica i dati del libro consultando la guida al formato.</string>
     <string name="content_import_error_reserved">Questo titolo è già usato da un libro integrato.</string>
     <string name="content_import_error_unreadable">Impossibile leggere il file.</string>

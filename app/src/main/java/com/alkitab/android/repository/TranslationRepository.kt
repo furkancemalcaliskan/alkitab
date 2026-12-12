@@ -70,6 +70,11 @@ class TranslationRepository(
         storeParsed(dao(), bookInfo, translData)
     }
 
+    internal suspend fun insertBackupTranslation(bookInfo: TranslationBookInfoModel, text: String): Boolean {
+        val parsed = parseTranslation(bookInfo.slug, text)
+        return dao().insertBackupSlug(bookInfo.toEntity(), TranslationSlice(parsed.verses, parsed.footnotes))
+    }
+
     private suspend fun storeParsed(
         targetDao: TranslationDao,
         bookInfo: TranslationBookInfoModel,
@@ -112,6 +117,8 @@ class TranslationRepository(
 
         return books.associate { it.slug to it.toModel() }
     }
+
+    internal suspend fun getBackupSlice(slug: String) = dao().getBackupSlice(slug)
 
     suspend fun getDownloadedBooks(): Map<String, TranslationBookInfoModel> = getBooks()
 

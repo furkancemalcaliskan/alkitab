@@ -23,16 +23,7 @@ object CustomTranslationImporter {
     suspend fun import(context: Context, manifest: ImportManifest, uri: Uri) {
         try {
             val text = readImportText(context, uri)
-            val root = try {
-                JSONObject(text)
-            } catch (error: JSONException) {
-                invalid(error.message ?: "The file is not valid JSON.")
-            }
-
-            val chapters = root.optJSONArray(QuranConstants.KEY_CHAPTER_LIST)
-                ?: invalid("Missing \"suras\" array.")
-
-            validateVerses(chapters)
+            validate(text)
 
             DatabaseProvider.getTranslationRepository(context)
                 .store(manifest.toBookInfo(), text)
@@ -43,6 +34,24 @@ object CustomTranslationImporter {
             Log.saveError(error, "CustomTranslationImporter")
             throw ImportException(ImportFailure.UNREADABLE)
         }
+    }
+
+    internal fun validate(text: String) {
+        val root = try {
+            JSONObject(text)
+        } catch (error: JSONException) {
+            invalid(error.message ?: "The file is not valid JSON.")
+        }
+        val chapters = root.optJSONArray(QuranConstants.KEY_CHAPTER_LIST)
+            ?: invalid("Missing suras array.")
+        validateVerses(chapters)
+    }
+
+    internal suspend fun restoreValidated(context: Context, manifest: ImportManifest, text: String): Boolean {
+        val installed = DatabaseProvider.getTranslationRepository(context)
+            .insertBackupTranslation(manifest.toBookInfo(), text)
+        if (installed) SearchIndexScheduler.enqueueSlug(context.applicationContext, manifest.slug)
+        return installed
     }
 
     private fun ImportManifest.toBookInfo(): TranslationBookInfoModel {

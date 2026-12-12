@@ -482,6 +482,9 @@
     <string name="content_import_error_format">Este ficheiro não corresponde ao formato exigido.</string>
     <string name="content_import_error_font">Escolha um tipo de letra TTF ou OTF válido que suporte todos os caracteres do texto do Alcorão.</string>
     <string name="content_import_font_added">Tipo de letra adicionado</string>
+    <string name="backupCustomFonts">Tipos de letra personalizados</string>
+    <string name="backupCustomTranslations">Traduções personalizadas</string>
+    <string name="backupCustomTafsirs">Tafsirs personalizados</string>
     <string name="content_import_error_details">Verifique os dados do livro de acordo com o guia de formato.</string>
     <string name="content_import_error_reserved">Já existe um livro integrado com este título.</string>
     <string name="content_import_error_unreadable">Não foi possível ler este ficheiro.</string>

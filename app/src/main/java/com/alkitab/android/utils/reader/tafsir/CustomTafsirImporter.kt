@@ -20,13 +20,7 @@ object CustomTafsirImporter {
                 throw ImportException(ImportFailure.RESERVED)
             }
 
-            val repository = DatabaseProvider.getQuranRepository(context)
-            val models = parseTafsirImport(
-                readImportText(context, uri),
-                manifest.slug
-            ) { chapterNo, verseNo ->
-                repository.isVerseValid4Chapter(chapterNo, verseNo)
-            }
+            val models = validate(context, manifest, readImportText(context, uri))
 
             val info = manifest.toInfo()
             val dbHelper = QuranTafsirDBHelper(context)
@@ -46,6 +40,19 @@ object CustomTafsirImporter {
             Log.saveError(error, "CustomTafsirImporter")
             throw ImportException(ImportFailure.UNREADABLE)
         }
+    }
+
+    internal suspend fun validate(context: Context, manifest: ImportManifest, text: String) =
+        parseTafsirImport(text, manifest.slug) { chapter, verse ->
+            DatabaseProvider.getQuranRepository(context).isVerseValid4Chapter(chapter, verse)
+        }
+
+    internal suspend fun restoreValidated(context: Context, manifest: ImportManifest, text: String): Boolean {
+        val models = validate(context, manifest, text)
+        val info = manifest.toInfo()
+        val installed = QuranTafsirDBHelper(context).use { it.insertBackupTafsir(info, models) }
+        if (installed) TafsirManager.add(info)
+        return installed
     }
 
     private fun ImportManifest.toInfo(): TafsirInfoModel {
