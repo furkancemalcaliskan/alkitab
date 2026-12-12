@@ -10,6 +10,16 @@ An open-source, offline-first Quran reader for Android.
 
 Read in Arabic, verse by verse, in Mushaf view, or with a translation. Download translations, tafsirs, and recitations for offline use. Keep your place with bookmarks, collections, and verse pins. See the [full feature list](FEATURES.md).
 
+## Screenshots
+
+<p align="center">
+  <img src="repo_assets/screenshots/1.png" alt="Quran chapter list" width="150" />
+  <img src="repo_assets/screenshots/2.png" alt="Verse-by-verse reader with an English translation" width="150" />
+  <img src="repo_assets/screenshots/3.png" alt="Tafsir reader" width="150" />
+  <img src="repo_assets/screenshots/4.png" alt="Mushaf page view" width="150" />
+  <img src="repo_assets/screenshots/5.png" alt="Library with reading history, bookmarks, and pins" width="150" />
+</p>
+
 ## Resources
 
 - [Downloadable content and recitation sources](https://github.com/furkancemalcaliskan/alkitab-content)
