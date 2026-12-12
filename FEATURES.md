@@ -7,7 +7,7 @@ An offline-first Quran reader for Android 7.0 and later.
 - Read the bundled Arabic Quran without an internet connection or an account.
 - Reading progress, bookmarks, and collections are stored on the device.
 - Download translations, tafsirs, recitations, and other optional resources for offline use. Confirm before deleting downloaded resources.
-- First-run setup shares the language, theme, translation, and tafsir screens with Settings, including language search and the reader theme preview.
+- During first-run setup, choose your language and theme, preview the reader palette, and download optional translations and tafsirs.
 
 ## Translations
 
@@ -35,12 +35,10 @@ An offline-first Quran reader for Android 7.0 and later.
 
 ## Reading and navigation
 
-- Switch instantly between Quran, Library, and Settings using the bottom navigation. Reader and Settings pages use Android’s screen transitions.
-- Arabic artwork in the Quran index's Surahs, Juz, and Favorites lists follows the active palette.
-- Read verse by verse or in Mushaf view. Use the reader header to navigate by surah, ayah, juz, hizb, or page. The navigator opens beside the text on wide screens and in a bottom sheet on smaller screens.
+- Read verse by verse, in Mushaf view, or in translation view. Use the reader header to jump to a surah, ayah, juz, hizb, or page.
 - Choose the bundled Uthmani Hafs script or download IndoPak and King Fahd Complex scripts for offline reading. Remove downloaded scripts from the Scripts screen.
 - [Import a custom Quran font](docs/custom-font/README.md) from a TTF or OTF file with Developer mode enabled.
-- Preview Arabic and translation/tafsir text sizes in Settings → Text sizes. The same sizes apply to the tafsir reader, and windows at least 600 dp wide offer sizes up to 300%.
+- Preview and adjust Arabic and translation/tafsir text sizes in Settings. The same settings apply to the tafsir reader. Wider windows offer text sizes up to 300%.
 
 ## Search and library
 
@@ -53,10 +51,8 @@ An offline-first Quran reader for Android 7.0 and later.
 ## Appearance and sharing
 
 - Choose light, dark, or system appearance, with eight built-in palettes including AMOLED. Dynamic color is available on supported Android versions.
-- The monochrome splash icon uses the active app palette's primary color.
 - Choose a separate reader palette or let the reader follow the app theme. Preview the choice with the Bismillah.
-- App dialogs follow the selected color palette and interface typography.
 - Use the app interface in 23 languages.
-- Share verses as text or as images without an Al-Kitab logo.
+- Share verses as text or images. Copied text includes the localized surah and verse reference.
 
 Content counts reflect the [Al-Kitab Content catalog snapshot](https://github.com/furkancemalcaliskan/alkitab-content/tree/e75ebfb143658929342f63cdb519b8157f96f6de) and can change as the catalog is updated.
