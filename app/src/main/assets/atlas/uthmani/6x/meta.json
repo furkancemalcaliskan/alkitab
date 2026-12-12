@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "kind": "word_glyph_atlas",
+  "font": {
+    "units_per_em": 2048,
+    "ascender_fu": 2400,
+    "descender_fu": -1200,
+    "height_fu": 3600,
+    "line_gap_fu": 0
+  },
+  "base_ppem": 32,
+  "layout": {
+    "kind": "words",
+    "file": "layout.json"
+  },
+  "sizes": [
+    {
+      "label": "6x",
+      "scale": 6,
+      "ppem": 192,
+      "atlas": "atlas.json",
+      "textures": [
+        {
+          "index": 0,
+          "width": 4093,
+          "height": 3409,
+          "padding": 2,
+          "channels": "L",
+          "format": "png",
+          "image": "atlas_0.png"
+        }
+      ]
+    }
+  ],
+  "bundle": {
+    "scale": "6x",
+    "ppem": 192
+  }
+}
