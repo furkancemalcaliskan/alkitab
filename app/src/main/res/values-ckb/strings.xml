@@ -466,6 +466,8 @@
     <string name="spotlight_export_first">یەکەم ئایەت</string>
     <string name="spotlight_export_last">کۆتا ئایەت</string>
     <string name="spotlight_export_quality">کوالێتی ڤیدیۆ</string>
+    <string name="spotlight_export_word_tracking">شوێنکەوتنی وشەکان</string>
+    <string name="spotlight_export_range" formatted="false">سورەتی %1$s، ئایەتەکانی %2$s</string>
     <string name="spotlight_export_working">ڤیدیۆ ئامادە دەکرێت…</string>
     <string name="spotlight_export_source">ئەم سەرچاوەیە بۆ هاوبەشکردنی ڤیدیۆ بەردەست نییە. قارییەک لە QuranicAudio لە ڕێکخستنەکانی تلاوەت هەڵبژێرە.</string>
     <string name="spotlight_export_download">تلاوەتی هەڵبژێردراوی ئەم سوورەتە دابەزێنە و دووبارە هەوڵ بدەوە.</string>

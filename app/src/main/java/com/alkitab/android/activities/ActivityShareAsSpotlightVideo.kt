@@ -25,6 +25,8 @@ import androidx.compose.material3.FilterChip
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Scaffold
+import androidx.compose.material3.Switch
+import androidx.compose.ui.Alignment
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -91,6 +93,7 @@ private fun SpotlightExportScreen(chapterNo: Int, verseNo: Int) {
     var first by rememberSaveable(chapterNo) { mutableStateOf(verseNo) }
     var last by rememberSaveable(chapterNo) { mutableStateOf(verseNo) }
     var quality by rememberSaveable { mutableStateOf(SpotlightVideoQuality.HD) }
+    var wordTracking by rememberSaveable { mutableStateOf(true) }
     var export by remember { mutableStateOf<Job?>(null) }
     var error by rememberSaveable { mutableStateOf<Int?>(null) }
     val exporting = export != null
@@ -136,6 +139,14 @@ private fun SpotlightExportScreen(chapterNo: Int, verseNo: Int) {
                     )
                 }
             }
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                Text(stringResource(R.string.spotlight_export_word_tracking), Modifier.weight(1f))
+                Switch(checked = wordTracking, onCheckedChange = { wordTracking = it }, enabled = !exporting)
+            }
             error?.let { Text(stringResource(it), color = MaterialTheme.colorScheme.error) }
             if (exporting) {
                 CircularProgressIndicator()
@@ -149,7 +160,7 @@ private fun SpotlightExportScreen(chapterNo: Int, verseNo: Int) {
                         focusManager.clearFocus()
                         export = scope.launch {
                             try {
-                                val file = SpotlightVideoExporter.export(context, chapterNo, range, quality, colors)
+                                val file = SpotlightVideoExporter.export(context, chapterNo, range, quality, colors, wordTracking)
                                 shareVideo(context, file, exportTitle)
                             } catch (cancelled: CancellationException) {
                                 throw cancelled

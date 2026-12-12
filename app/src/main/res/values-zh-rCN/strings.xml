@@ -455,6 +455,8 @@
     <string name="spotlight_export_first">起始经文</string>
     <string name="spotlight_export_last">结束经文</string>
     <string name="spotlight_export_quality">视频画质</string>
+    <string name="spotlight_export_word_tracking">逐词跟随</string>
+    <string name="spotlight_export_range" formatted="false">%1$s 章，第 %2$s 节</string>
     <string name="spotlight_export_working">正在准备视频…</string>
     <string name="spotlight_export_source">此诵读来源无法用于分享视频。请在诵读设置中选择 QuranicAudio 的诵读者。</string>
     <string name="spotlight_export_download">请下载所选诵读者的本章音频后重试。</string>

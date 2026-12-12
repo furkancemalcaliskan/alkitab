@@ -459,6 +459,8 @@
     <string name="spotlight_export_first">প্রথম আয়াত</string>
     <string name="spotlight_export_last">শেষ আয়াত</string>
     <string name="spotlight_export_quality">ভিডিওর গুণমান</string>
+    <string name="spotlight_export_word_tracking">শব্দ অনুসরণ</string>
+    <string name="spotlight_export_range" formatted="false">সূরা %1$s, আয়াত %2$s</string>
     <string name="spotlight_export_working">ভিডিও প্রস্তুত হচ্ছে…</string>
     <string name="spotlight_export_source">এই তিলাওয়াতের উৎস থেকে ভিডিও শেয়ার করা যায় না। তিলাওয়াত সেটিংসে একজন QuranicAudio কারি বেছে নিন।</string>
     <string name="spotlight_export_download">এই সূরার নির্বাচিত তিলাওয়াত ডাউনলোড করে আবার চেষ্টা করুন।</string>

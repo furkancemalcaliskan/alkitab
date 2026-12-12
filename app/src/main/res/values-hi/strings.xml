@@ -467,6 +467,8 @@
     <string name="spotlight_export_first">पहली आयत</string>
     <string name="spotlight_export_last">आखिरी आयत</string>
     <string name="spotlight_export_quality">वीडियो की गुणवत्ता</string>
+    <string name="spotlight_export_word_tracking">शब्द अनुसरण</string>
+    <string name="spotlight_export_range" formatted="false">सूरह %1$s, आयतें %2$s</string>
     <string name="spotlight_export_working">वीडियो तैयार हो रहा है…</string>
     <string name="spotlight_export_source">इस तिलावत स्रोत से वीडियो साझा नहीं किया जा सकता। तिलावत सेटिंग में QuranicAudio के किसी क़ारी को चुनें।</string>
     <string name="spotlight_export_download">इस सूरह की चुनी हुई तिलावत डाउनलोड करके फिर कोशिश करें।</string>

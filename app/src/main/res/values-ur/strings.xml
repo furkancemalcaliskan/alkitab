@@ -466,6 +466,8 @@
     <string name="spotlight_export_first">پہلی آیت</string>
     <string name="spotlight_export_last">آخری آیت</string>
     <string name="spotlight_export_quality">ویڈیو کا معیار</string>
+    <string name="spotlight_export_word_tracking">الفاظ کی پیروی</string>
+    <string name="spotlight_export_range" formatted="false">سورہ %1$s، آیات %2$s</string>
     <string name="spotlight_export_working">ویڈیو تیار ہو رہی ہے…</string>
     <string name="spotlight_export_source">تلاوت کا یہ ذریعہ ویڈیو شیئر کرنے کے لیے دستیاب نہیں۔ تلاوت کی ترتیبات میں QuranicAudio سے قاری منتخب کریں۔</string>
     <string name="spotlight_export_download">اس سورت کی منتخب تلاوت ڈاؤن لوڈ کر کے دوبارہ کوشش کریں۔</string>

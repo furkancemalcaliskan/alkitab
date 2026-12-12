@@ -460,6 +460,8 @@
     <string name="spotlight_export_first">پهرين آيت</string>
     <string name="spotlight_export_last">آخري آيت</string>
     <string name="spotlight_export_quality">وڊيو جو معيار</string>
+    <string name="spotlight_export_word_tracking">لفظن جي پيروي</string>
+    <string name="spotlight_export_range" formatted="false">سورت %1$s، آيتون %2$s</string>
     <string name="spotlight_export_working">وڊيو تيار ٿي رهي آهي…</string>
     <string name="spotlight_export_source">هي تلاوت جو ذريعو وڊيو شيئر ڪرڻ لاءِ موجود ناهي. تلاوت جي سيٽنگن ۾ QuranicAudio مان قاري چونڊيو.</string>
     <string name="spotlight_export_download">هن سورت لاءِ چونڊيل تلاوت ڊائون لوڊ ڪري ٻيهر ڪوشش ڪريو.</string>

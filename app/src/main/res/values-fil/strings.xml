@@ -460,6 +460,8 @@
     <string name="spotlight_export_first">Unang talata</string>
     <string name="spotlight_export_last">Huling talata</string>
     <string name="spotlight_export_quality">Kalidad ng video</string>
+    <string name="spotlight_export_word_tracking">Pagsubaybay sa mga salita</string>
+    <string name="spotlight_export_range" formatted="false">Surah %1$s, mga talata %2$s</string>
     <string name="spotlight_export_working">Inihahanda ang video…</string>
     <string name="spotlight_export_source">Hindi magagamit ang pinagmulan ng pagbigkas na ito sa pagbabahagi ng video. Pumili ng tagapagbigkas mula sa QuranicAudio sa mga setting ng pagbigkas.</string>
     <string name="spotlight_export_download">I-download ang napiling pagbigkas para sa surah na ito at subukang muli.</string>

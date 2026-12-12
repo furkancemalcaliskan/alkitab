@@ -466,6 +466,8 @@
     <string name="spotlight_export_first">પ્રથમ આયત</string>
     <string name="spotlight_export_last">છેલ્લી આયત</string>
     <string name="spotlight_export_quality">વિડિઓની ગુણવત્તા</string>
+    <string name="spotlight_export_word_tracking">શબ્દ અનુસરણ</string>
+    <string name="spotlight_export_range" formatted="false">સૂરહ %1$s, આયતો %2$s</string>
     <string name="spotlight_export_working">વિડિઓ તૈયાર થઈ રહ્યો છે…</string>
     <string name="spotlight_export_source">આ તિલાવત સ્રોત વિડિઓ શેર કરવા માટે ઉપલબ્ધ નથી. તિલાવત સેટિંગ્સમાં QuranicAudio ના કારીને પસંદ કરો.</string>
     <string name="spotlight_export_download">આ સૂરા માટે પસંદ કરેલી તિલાવત ડાઉનલોડ કરીને ફરી પ્રયાસ કરો.</string>

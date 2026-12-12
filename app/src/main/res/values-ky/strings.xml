@@ -460,6 +460,8 @@
     <string name="spotlight_export_first">Биринчи аят</string>
     <string name="spotlight_export_last">Акыркы аят</string>
     <string name="spotlight_export_quality">Видеонун сапаты</string>
+    <string name="spotlight_export_word_tracking">Сөздөрдү ээрчүү</string>
+    <string name="spotlight_export_range" formatted="false">%1$s сүрөсү, %2$s-аяттар</string>
     <string name="spotlight_export_working">Видео даярдалууда…</string>
     <string name="spotlight_export_source">Бул кыраат булагынан видео бөлүшүү мүмкүн эмес. Кыраат жөндөөлөрүнөн QuranicAudio карисин тандаңыз.</string>
     <string name="spotlight_export_download">Бул сүрө үчүн тандалган кыраатты жүктөп алып, кайра аракет кылыңыз.</string>

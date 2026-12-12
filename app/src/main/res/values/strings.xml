@@ -140,6 +140,8 @@
     <string name="spotlight_export_first">First verse</string>
     <string name="spotlight_export_last">Last verse</string>
     <string name="spotlight_export_quality">Video quality</string>
+    <string name="spotlight_export_word_tracking">Word tracking</string>
+    <string name="spotlight_export_range" formatted="false">Surah %1$s, verses %2$s</string>
     <string name="spotlight_export_working">Preparing video…</string>
     <string name="spotlight_export_source">This recitation source is unavailable for video sharing. Choose a QuranicAudio reciter in Recitation settings.</string>
     <string name="spotlight_export_download">Download the selected recitation for this surah and try again.</string>

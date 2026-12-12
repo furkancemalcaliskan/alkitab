@@ -466,6 +466,8 @@
     <string name="spotlight_export_first">İlk ayet</string>
     <string name="spotlight_export_last">Son ayet</string>
     <string name="spotlight_export_quality">Video kalitesi</string>
+    <string name="spotlight_export_word_tracking">Kelime takibi</string>
+    <string name="spotlight_export_range" formatted="false">%1$s Suresi, %2$s. Ayet</string>
     <string name="spotlight_export_working">Video hazırlanıyor…</string>
     <string name="spotlight_export_source">Bu tilavet kaynağı video paylaşımı için kullanılamıyor. Tilavet ayarlarından bir QuranicAudio kârisi seçin.</string>
     <string name="spotlight_export_download">Seçili tilavetin bu sûreye ait kaydını indirin ve tekrar deneyin.</string>

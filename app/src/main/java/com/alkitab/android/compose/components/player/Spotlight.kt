@@ -159,6 +159,9 @@ fun ExpandedPlayerSpotlightSection(
     }
 }
 
+internal const val SPOTLIGHT_FADE_MS = 500
+internal const val SPOTLIGHT_ENTER_DELAY_MS = 200
+
 @Composable
 private fun SpotlightVersePanel(
     versePair: ChapterVersePair,
@@ -204,12 +207,12 @@ private fun SpotlightVersePanel(
                 transitionSpec = {
                     fadeIn(
                         animationSpec = tween(
-                            durationMillis = 500,
-                            delayMillis = 200,
+                            durationMillis = SPOTLIGHT_FADE_MS,
+                            delayMillis = SPOTLIGHT_ENTER_DELAY_MS,
                             easing = FastOutSlowInEasing,
                         ),
                     ) togetherWith fadeOut(
-                        animationSpec = tween(500, easing = FastOutSlowInEasing),
+                        animationSpec = tween(SPOTLIGHT_FADE_MS, easing = FastOutSlowInEasing),
                     )
                 },
                 contentAlignment = Alignment.Center,

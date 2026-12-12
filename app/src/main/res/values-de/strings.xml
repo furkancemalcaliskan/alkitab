@@ -466,6 +466,8 @@
     <string name="spotlight_export_first">Erster Vers</string>
     <string name="spotlight_export_last">Letzter Vers</string>
     <string name="spotlight_export_quality">Videoqualität</string>
+    <string name="spotlight_export_word_tracking">Wortverfolgung</string>
+    <string name="spotlight_export_range" formatted="false">Sure %1$s, Verse %2$s</string>
     <string name="spotlight_export_working">Video wird vorbereitet …</string>
     <string name="spotlight_export_source">Diese Rezitationsquelle ist für das Teilen von Videos nicht verfügbar. Wähle in den Rezitationseinstellungen einen Rezitator von QuranicAudio.</string>
     <string name="spotlight_export_download">Lade die ausgewählte Rezitation für diese Sure herunter und versuche es erneut.</string>

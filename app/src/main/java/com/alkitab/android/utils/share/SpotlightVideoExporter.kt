@@ -3,6 +3,8 @@ package com.alkitab.android.utils.share
 import android.content.Context
 import android.graphics.Bitmap
 import android.graphics.Canvas
+import android.graphics.Paint
+import androidx.compose.animation.core.FastOutSlowInEasing
 import androidx.annotation.StringRes
 import androidx.compose.material3.ColorScheme
 import androidx.compose.ui.geometry.Size
@@ -25,7 +27,13 @@ import androidx.media3.transformer.Transformer
 import com.alkitab.android.R
 import com.alkitab.android.api.models.mediaplayer.ChapterTimingMetadata
 import com.alkitab.android.compose.components.player.drawSpotlightBackground
+import com.alkitab.android.compose.components.player.PlayerContentColor
+import com.alkitab.android.compose.components.player.SPOTLIGHT_FADE_MS
+import com.alkitab.android.compose.components.player.SPOTLIGHT_ENTER_DELAY_MS
 import com.alkitab.android.compose.utils.formatStringResource
+import com.alkitab.android.compose.utils.readAppLocale
+import java.text.NumberFormat
+import kotlin.math.roundToInt
 import com.alkitab.android.compose.utils.preferences.ReaderPreferences
 import com.alkitab.android.db.DatabaseProvider
 import com.alkitab.android.utils.mediaplayer.RecitationAudioRepository
@@ -55,7 +63,8 @@ internal class SpotlightExportFailure(@param:StringRes val messageRes: Int) : IO
 
 private const val FINAL_HOLD_MS = 1_200L
 private const val MAX_VIDEO_MS = 60_000L
-private const val EXPORT_FPS = 30
+private const val EXPORT_FPS = 20
+private const val FRAME_MS = 1_000L / EXPORT_FPS
 private const val SHARED_CACHE_AGE_MS = 24 * 60 * 60 * 1000L
 
 internal data class SpotlightTimeline(
@@ -95,6 +104,7 @@ internal object SpotlightVideoExporter {
         verses: IntRange,
         quality: SpotlightVideoQuality,
         colors: ColorScheme,
+        wordTracking: Boolean,
     ): File {
         val outputDir = File(context.cacheDir, "spotlight_videos")
         val id = UUID.randomUUID().toString()
@@ -128,23 +138,55 @@ internal object SpotlightVideoExporter {
 
                 val script = QuranScriptUtils.validatePreferredScript(ReaderPreferences.getQuranScript())
                 val slug = ReaderPreferences.primaryTranslationSlug()
-                val renderer = SpotlightFrameRenderer(context, quality, colors, script, slug)
+                val renderer = SpotlightFrameRenderer(
+                    context, quality, colors, script, slug,
+                    ReaderPreferences.getArabicTextSizeMultiplier(),
+                    ReaderPreferences.getTranslationTextSizeMultiplier(),
+                )
                 val video = try {
-                    verses.mapIndexed { index, verseNo ->
-                        ensureActive()
-                        val frame = File(scratch, "$index.jpg")
-                        renderer.writeFrame(
-                            chapterNo,
-                            verseNo,
-                            reciter.getReciterName().takeIf { verseNo == verses.last },
-                            frame,
-                        )
-                        EditedMediaItem.Builder(
-                            MediaItem.Builder()
-                                .setUri(frame.toUri())
-                                .setImageDurationMs(timeline.frameDurationsMs[index])
-                                .build()
-                        ).setFrameRate(EXPORT_FPS).build()
+                    val recitationLength = timeline.audioEndMs - timeline.audioStartMs
+                    val credit = "Quran Foundation · ${reciter.getReciterName()}"
+                    var elapsed = 0L
+                    var previous: SpotlightFrame? = null
+                    var frameIndex = 0
+                    buildList<EditedMediaItem> {
+                        for ((index, verseNo) in verses.withIndex()) {
+                            val verseDuration = timeline.frameDurationsMs[index]
+                            val verseEnd = elapsed + verseDuration
+                            val current = renderer.prepareFrame(chapterNo, verseNo, verses.takeIf { verseNo == verses.last })
+                            val verseTiming = timing.getVerseTiming(verseNo)
+                            var timestamp = ((elapsed + FRAME_MS - 1) / FRAME_MS) * FRAME_MS
+                            while (timestamp < verseEnd) {
+                                ensureActive()
+                                fun appearance(time: Long): SpotlightAppearance {
+                                    val sinceSwitch = time - elapsed
+                                    val outgoing = if (previous == null) 0 else {
+                                        255 - fadeAlpha(sinceSwitch)
+                                    }
+                                    val incoming = if (previous == null) 255 else fadeAlpha(sinceSwitch - SPOTLIGHT_ENTER_DELAY_MS)
+                                    val activeWord = if (wordTracking && time < recitationLength) {
+                                        verseTiming?.getSegmentAtPosition(timeline.audioStartMs + time)?.index
+                                    } else null
+                                    return SpotlightAppearance(outgoing, incoming, activeWord, time < minOf(1_200L, recitationLength))
+                                }
+
+                                val look = appearance(timestamp)
+                                var next = timestamp + FRAME_MS
+                                while (next < verseEnd && appearance(next) == look) next += FRAME_MS
+
+                                val frame = File(scratch, "${frameIndex++}.jpg")
+                                renderer.writeFrame(current, previous, look, credit, frame)
+                                val duration = next - timestamp
+                                add(
+                                    EditedMediaItem.Builder(
+                                        MediaItem.Builder().setUri(frame.toUri()).setImageDurationMs(duration).build()
+                                    ).setFrameRate(EXPORT_FPS).build()
+                                )
+                                timestamp = next
+                            }
+                            previous = current
+                            elapsed = verseEnd
+                        }
                     }
                 } finally {
                     renderer.close()
@@ -211,14 +253,33 @@ internal object SpotlightVideoExporter {
     }
 }
 
+private fun fadeAlpha(elapsedMs: Long): Int {
+    val fraction = (elapsedMs.toFloat() / SPOTLIGHT_FADE_MS).coerceIn(0f, 1f)
+    return (255 * FastOutSlowInEasing.transform(fraction)).roundToInt()
+}
+
+private data class SpotlightAppearance(
+    val outgoing: Int,
+    val incoming: Int,
+    val activeWord: Int?,
+    val creditVisible: Boolean,
+)
+
+private data class SpotlightFrame(val scene: PreparedVerseScene, val wordIndices: List<Int>)
+
 private class SpotlightFrameRenderer(
     private val context: Context,
     private val quality: SpotlightVideoQuality,
     colors: ColorScheme,
     private val script: String,
     private val translationSlug: String,
+    arabicSizeMultiplier: Float,
+    translationSizeMultiplier: Float,
 ) {
     private val size = quality.width to quality.height
+    private val highlightColor = colors.primary.copy(alpha = 0.55f).toArgb()
+    private val creditColor = colors.onBackground.toArgb()
+    private val frame = createBitmap(quality.width, quality.height)
     private val background = createBitmap(quality.width, quality.height).apply {
         CanvasDrawScope().draw(
             Density(1f), LayoutDirection.Ltr, ComposeCanvas(Canvas(this)),
@@ -236,8 +297,8 @@ private class SpotlightFrameRenderer(
             verticalAlignment = TemplateVerticalAlignment.CENTER,
             safeArea = TemplateSafeArea(0.08f, 0.06f, 0.08f, 0.06f),
             spacing = TemplateSpacing(SpacingRange(0.01f, 0.025f), SpacingRange(0.01f, 0.025f)),
-            arabic = TextBlockStyle(colors.onBackground.toArgb(), 0.069f, 0.021f, 1.75f, 1.42f),
-            translation = TextBlockStyle(colors.onBackground.copy(alpha = 0.85f).toArgb(), 0.043f, 0.016f, 1.45f, 1.18f),
+            arabic = TextBlockStyle(PlayerContentColor.toArgb(), 0.069f * arabicSizeMultiplier, 0.021f, 1.75f, 1.42f),
+            translation = TextBlockStyle(PlayerContentColor.copy(alpha = 0.85f).toArgb(), 0.043f * translationSizeMultiplier, 0.016f, 1.45f, 1.18f),
             reference = ReferenceBlockStyle(
                 ReferenceMode.FLOW, colors.onBackground.toArgb(), 0.029f, 0.02f, 0f, 0f, 0f, 0f,
             ),
@@ -248,7 +309,7 @@ private class SpotlightFrameRenderer(
     private val translationRepository = DatabaseProvider.getTranslationRepository(context)
     private val fontResolver = FontResolver.getInstance(context)
 
-    suspend fun writeFrame(chapterNo: Int, verseNo: Int, finalCredit: String?, output: File) {
+    suspend fun prepareFrame(chapterNo: Int, verseNo: Int, finalRange: IntRange?): SpotlightFrame {
         val verse = repository.getVerseWithDetails(chapterNo, verseNo, script, arabicEnabled = true)
             ?.takeIf { it.words.isNotEmpty() } ?: throw IOException("Missing verse text")
         val atlas = if (script.isQuranAtlasScript()) {
@@ -258,11 +319,15 @@ private class SpotlightFrameRenderer(
         val translation = translationSlug.takeIf { it.isNotBlank() }?.let {
             translationRepository.getTranslation(it, chapterNo, verseNo)
         }
-        val reference = finalCredit?.let {
-            val verseReference = formatStringResource(
-                context, R.string.strDescVerseNoWithChapter, verse.chapter.getCurrentName(), verseNo,
-            )
-            "$verseReference\nQuran Foundation · $it"
+        val reference = finalRange?.let { range ->
+            val chapter = verse.chapter.getCurrentName()
+            if (range.first == range.last) {
+                formatStringResource(context, R.string.strDescVerseNoWithChapter, chapter, range.first)
+            } else {
+                val number = NumberFormat.getIntegerInstance(readAppLocale(context).platformLocale)
+                val numbers = "${number.format(range.first)}–${number.format(range.last)}"
+                formatStringResource(context, R.string.spotlight_export_range, chapter, numbers)
+            }
         }.orEmpty()
         val scene = VerseTemplateRenderer.prepareScene(
             context, fontResolver,
@@ -270,23 +335,55 @@ private class SpotlightFrameRenderer(
                 template, verse.words, verse.pageNo, script, atlas,
                 atlas?.getPlacementsForWords(verse.words, verse.pageNo).orEmpty(),
                 VerseTemplateRenderer.cleanTranslationText(translation), translationSlug, reference,
-                showArabic = true, showTranslation = translation != null, showReference = finalCredit != null,
+                showArabic = true, showTranslation = translation != null, showReference = finalRange != null,
             ),
             canvasSize = size,
         )
         if (scene.fitResult.stage == VerseFitStage.REJECTED) throw IOException("Verse does not fit the video frame")
-        val frame = createBitmap(quality.width, quality.height)
-        try {
-            scene.draw(Canvas(frame), background, allowBlockingTextureLoad = true)
-            if (!output.outputStream().use { frame.compress(Bitmap.CompressFormat.JPEG, 95, it) }) {
-                throw IOException("Could not write video frame")
+        return SpotlightFrame(scene, verse.words.map { it.wordIndex })
+    }
+
+    fun writeFrame(
+        frameContent: SpotlightFrame,
+        previous: SpotlightFrame?,
+        appearance: SpotlightAppearance,
+        credit: String,
+        output: File,
+    ) {
+        val canvas = Canvas(frame)
+        canvas.drawBitmap(background, 0f, 0f, null)
+        fun draw(content: SpotlightFrame, alpha: Int, word: Int?) {
+            if (alpha == 0) return
+            val layer = if (alpha == 255) canvas.save() else {
+                canvas.saveLayerAlpha(0f, 0f, quality.width.toFloat(), quality.height.toFloat(), alpha)
             }
-        } finally {
-            frame.recycle()
+            try {
+                content.scene.draw(
+                    canvas, null, allowBlockingTextureLoad = true, drawBackground = false,
+                    highlightedWord = word?.let(content.wordIndices::indexOf)?.takeIf { it >= 0 },
+                    highlightColor = highlightColor,
+                )
+            } finally {
+                canvas.restoreToCount(layer)
+            }
+        }
+        if (previous != null) draw(previous, appearance.outgoing, null)
+        draw(frameContent, appearance.incoming, appearance.activeWord)
+        if (appearance.creditVisible) {
+            val paint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+                color = creditColor
+                textSize = quality.width * 0.026f
+                textAlign = Paint.Align.CENTER
+            }
+            canvas.drawText(credit, quality.width * 0.5f, quality.height * 0.075f, paint)
+        }
+        if (!output.outputStream().use { frame.compress(Bitmap.CompressFormat.JPEG, 95, it) }) {
+            throw IOException("Could not write video frame")
         }
     }
 
     fun close() {
+        frame.recycle()
         background.recycle()
     }
 }

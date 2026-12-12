@@ -482,6 +482,8 @@
     <string name="spotlight_export_first">Первый аят</string>
     <string name="spotlight_export_last">Последний аят</string>
     <string name="spotlight_export_quality">Качество видео</string>
+    <string name="spotlight_export_word_tracking">Подсветка слов</string>
+    <string name="spotlight_export_range" formatted="false">Сура %1$s, аяты %2$s</string>
     <string name="spotlight_export_working">Подготовка видео…</string>
     <string name="spotlight_export_source">Этот источник чтения недоступен для публикации видео. Выберите чтеца QuranicAudio в настройках чтения.</string>
     <string name="spotlight_export_download">Скачайте выбранную запись для этой суры и попробуйте снова.</string>
