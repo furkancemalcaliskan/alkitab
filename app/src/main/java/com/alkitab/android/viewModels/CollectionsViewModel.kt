@@ -11,8 +11,6 @@ import com.alkitab.android.db.entities.user.CollectionItemEntity
 import com.alkitab.android.db.entities.user.CollectionWithCount
 import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.flow.Flow
-import kotlinx.coroutines.flow.SharingStarted
-import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
@@ -24,13 +22,6 @@ class CollectionsViewModel(application: Application) : AndroidViewModel(applicat
     val allCollections = collections("")
 
     fun collections(query: String): Flow<PagingData<CollectionWithCount>> = repo.getCollectionsPaginated(query)
-
-    val recentCollections = repo.getCollectionsFlow(4)
-        .stateIn(
-            viewModelScope,
-            started = SharingStarted.WhileSubscribed(),
-            initialValue = emptyList()
-        )
 
     fun observeCollection(id: Long) = repo.observeCollection(id)
 

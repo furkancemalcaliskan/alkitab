@@ -37,6 +37,9 @@ fun SettingsScreen(intent: Intent?, isNewIntent: Boolean) {
     }
 
     val startDestination = requestedDestination ?: SettingRoutes.MAIN.arg(false)
+    val summary = if (startDestination == SettingRoutes.MAIN.arg(false) || startDestination == SettingRoutes.MAIN.arg(true)) {
+        rememberSettingsSummary()
+    } else null
 
     Surface(modifier = Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
         ScreenNavHost(
@@ -50,6 +53,7 @@ fun SettingsScreen(intent: Intent?, isNewIntent: Boolean) {
                 )
             ) { entry ->
                 SettingsMainScreen(
+                    summary = summary?.value,
                     showReaderSettingsOnly = entry.arguments?.getBoolean(Keys.SHOW_READER_SETTINGS_ONLY) == true,
                 )
             }
