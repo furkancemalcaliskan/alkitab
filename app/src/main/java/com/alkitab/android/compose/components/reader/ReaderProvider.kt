@@ -14,7 +14,10 @@ import androidx.compose.runtime.setValue
 import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.lifecycle.repeatOnLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.alkitab.android.R
 import com.alkitab.android.components.reader.ChapterVersePair
@@ -32,6 +35,7 @@ import com.alkitab.android.compose.components.reader.dialogs.WbwSheetData
 import com.alkitab.android.compose.utils.preferences.ReaderPreferences
 import com.alkitab.android.db.entities.quran.AyahWordEntity
 import com.alkitab.android.db.relations.VerseWithDetails
+import com.alkitab.android.db.tafsir.QuranTafsirDBHelper
 import com.alkitab.android.utils.Log
 import com.alkitab.android.utils.mediaplayer.RecitationController
 import com.alkitab.android.utils.mediaplayer.WbwAudioPlayResult
@@ -47,7 +51,9 @@ import com.alkitab.android.utils.reader.wbw.WbwManager
 import com.alkitab.android.utils.univ.MessageUtils
 import com.alkitab.android.utils.univ.StringUtils
 import com.alkitab.android.viewModels.ReaderProviderViewModel
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 
 
 val LocalReaderViewModel = staticCompositionLocalOf<ReaderProviderViewModel> {
@@ -181,6 +187,22 @@ fun ReaderProvider(
         }
     }
 
+    val selectedTafsir = ReaderPreferences.observeTafsirId()
+    val lifecycleOwner = LocalLifecycleOwner.current
+    val downloadedTafsir by produceState<String?>(null, context, selectedTafsir, lifecycleOwner) {
+        value = null
+        if (selectedTafsir == null) return@produceState
+
+        lifecycleOwner.repeatOnLifecycle(Lifecycle.State.RESUMED) {
+            value = withContext(Dispatchers.IO) {
+                QuranTafsirDBHelper(context.applicationContext).use { db ->
+                    selectedTafsir.takeIf { it in db.getDownloadedTafsirKeys() }
+                }
+            }
+        }
+    }
+    val canOpenTafsir = selectedTafsir != null && downloadedTafsir == selectedTafsir
+
     val pins by VersePinPreferences.pins.collectAsStateWithLifecycle(emptyList())
     val pinsByAyah = remember(pins) {
         pins.asReversed().associateBy { QuranMeta.getAyahId(it.chapterNo, it.verseNo) }
@@ -191,9 +213,13 @@ fun ReaderProvider(
         LocalVersePinsByAyah provides pinsByAyah,
         LocalReaderViewModel provides viewModel,
         LocalQuranAtlasBundle provides bundle,
-        LocalVerseActions provides remember(onOpenTafsir) {
+        LocalVerseActions provides remember(context, onOpenTafsir, canOpenTafsir) {
             VerseActions(
-                onOpenTafsir = onOpenTafsir,
+                onOpenTafsir = if (canOpenTafsir) {
+                    onOpenTafsir ?: { chapter, verse -> ReaderFactory.startTafsir(context, chapter, verse) }
+                } else {
+                    null
+                },
                 onReferenceClick = { slugs, chapterNo, verses ->
                     quickReferenceData = QuickReferenceData(slugs, chapterNo, verses)
                 },
