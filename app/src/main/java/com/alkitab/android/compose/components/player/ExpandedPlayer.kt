@@ -69,6 +69,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.util.fastCoerceIn
 import androidx.core.view.WindowCompat
 import com.alkitab.android.R
+import com.alkitab.android.activities.ActivityShareAsSpotlightVideo
 import com.alkitab.android.compose.navigation.screenNavigationSpec
 import com.alkitab.android.compose.components.dialogs.SimpleTooltip
 import com.alkitab.android.compose.components.player.dialogs.AudioEndBehaviour
@@ -193,6 +194,9 @@ fun ExpandedPlayer(
                         scope.launch { pagerState.animateScrollToPage(selectedMode.ordinal, animationSpec = screenNavigationSpec()) }
                     },
                     onCollapse = onCollapse,
+                    onExport = {
+                        ActivityShareAsSpotlightVideo.open(context, verse.chapterNo, verse.verseNo)
+                    },
                     onOpenInReader = {
                         if (onSyncRequest != null) onSyncRequest(true)
                         else ReaderFactory.startVerse(context, verse.chapterNo, verse.verseNo)
@@ -382,7 +386,8 @@ private fun ExpandedPlayerHeader(
     mode: ExpandedPlayerMode,
     onModeChange: (ExpandedPlayerMode) -> Unit,
     onCollapse: () -> Unit,
-    onOpenInReader: () -> Unit = {},
+    onOpenInReader: () -> Unit,
+    onExport: () -> Unit,
 ) {
     Row(
         modifier = Modifier
@@ -390,7 +395,7 @@ private fun ExpandedPlayerHeader(
             .statusBarsPadding()
             .padding(horizontal = 12.dp, vertical = 8.dp),
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(12.dp)
+        horizontalArrangement = Arrangement.spacedBy(if (mode == ExpandedPlayerMode.Spotlight) 4.dp else 12.dp)
     ) {
         IconButton(onClick = onCollapse) {
             Icon(
@@ -405,6 +410,20 @@ private fun ExpandedPlayerHeader(
             selected = mode,
             onSelect = onModeChange,
         )
+
+        if (mode == ExpandedPlayerMode.Spotlight) {
+            val label = stringResource(R.string.spotlight_export_title)
+            SimpleTooltip(label) {
+                IconButton(onClick = onExport) {
+                    Icon(
+                        painterResource(R.drawable.dr_icon_share),
+                        contentDescription = label,
+                        modifier = Modifier.size(22.dp),
+                        tint = PlayerContentColor,
+                    )
+                }
+            }
+        }
 
         SimpleTooltip(
             stringResource(R.string.strLabelOpenInReader)
