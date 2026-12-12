@@ -3,6 +3,7 @@ package com.alkitab.android.compose.screens.settings
 
 import android.content.Intent
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.padding
@@ -10,23 +11,19 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Scaffold
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
-import androidx.lifecycle.Lifecycle
-import androidx.lifecycle.compose.LocalLifecycleOwner
-import androidx.lifecycle.repeatOnLifecycle
 import com.alkitab.android.R
 import com.alkitab.android.activities.ActivityAbout
 import com.alkitab.android.activities.ActivityExportImport
 import com.alkitab.android.activities.ActivitySettingsPage
 import com.alkitab.android.activities.ActivityStorageCleanup
 import com.alkitab.android.compose.components.common.AppBar
+import com.alkitab.android.compose.components.common.Loader
 import com.alkitab.android.compose.components.common.SwitchItem
 import com.alkitab.android.compose.components.settings.ListItemCategoryLabel
 import com.alkitab.android.compose.components.settings.SettingsItem
@@ -36,21 +33,16 @@ import com.alkitab.android.compose.utils.ThemeUtils
 import com.alkitab.android.compose.utils.formatString
 import com.alkitab.android.compose.utils.formattedStringResource
 import com.alkitab.android.compose.utils.preferences.ReaderPreferences
-import com.alkitab.android.db.DatabaseProvider
 import com.alkitab.android.utils.extensions.getStringArray
-import com.alkitab.android.utils.mediaplayer.RecitationAudioRepository
 import com.alkitab.android.utils.reader.ReaderTextSizeUtils
 import com.alkitab.android.utils.reader.getQuranScriptName
 import com.alkitab.android.utils.reader.getQuranScriptVariantName
-import com.alkitab.android.utils.reader.tafsir.TafsirManager
 import com.alkitab.android.utils.sharedPrefs.SPAppConfigs
-import com.alkitab.android.utils.reader.wbw.WbwManager
-import kotlinx.coroutines.flow.collectLatest
-import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.launch
 
 @Composable
-fun SettingsMainScreen(
+internal fun SettingsMainScreen(
+    summary: SettingsSummary?,
     showReaderSettingsOnly: Boolean,
     showNavigationIcon: Boolean = true,
 ) {
@@ -73,37 +65,6 @@ fun SettingsMainScreen(
     }
 
     val slugs = ReaderPreferences.observeTranslations()
-    val tafsirId = ReaderPreferences.observeTafsirId()
-    val selectedTafsirName by produceState("", context, tafsirId) {
-        tafsirId?.let {
-            TafsirManager.prepare(context, false) {
-                value = TafsirManager.getModel(tafsirId)?.name ?: ""
-            }
-        }
-    }
-
-    val wbwId = ReaderPreferences.observeWbwId()
-    val selectedWbwLanguage by produceState<String?>(null, context, wbwId) {
-        value = null
-        if (wbwId.isBlank()) return@produceState
-        val dao = DatabaseProvider.getExternalQuranDatabase(context).wbwDao()
-        dao.observeDownloadedWbw(wbwId).distinctUntilChanged().collectLatest { downloaded ->
-            value = if (downloaded) {
-                WbwManager.getAvailable(context)?.wbw?.firstOrNull { it.id == wbwId }?.langName
-            } else {
-                null
-            }
-        }
-    }
-
-    val lifecycleOwner = LocalLifecycleOwner.current
-    val downloadedReciters by produceState(0, context, lifecycleOwner) {
-        val audioRepository = RecitationAudioRepository(context.applicationContext)
-        lifecycleOwner.repeatOnLifecycle(Lifecycle.State.RESUMED) {
-            audioRepository.observeFullyDownloadedQuranReciters().collect { value = it }
-        }
-    }
-
     val arabicTextSizeMult = ReaderPreferences.observeArabicTextSizeMultiplier()
     val translationTextSizeMult = ReaderPreferences.observeTranlationTextSizeMultiplier()
     val selectedScript = ReaderPreferences.observeQuranScript()
@@ -112,6 +73,10 @@ fun SettingsMainScreen(
     Scaffold(
         topBar = { AppBar(title = stringResource(R.string.strTitleSettings), showNavigationIcon = showNavigationIcon) }
     ) { paddingValues ->
+        if (summary == null) {
+            Box(Modifier.padding(paddingValues)) { Loader(fill = true) }
+            return@Scaffold
+        }
         Column(
             verticalArrangement = Arrangement.spacedBy(10.dp),
             modifier = Modifier
@@ -174,7 +139,7 @@ fun SettingsMainScreen(
             SettingsItem(
                 title = R.string.wordByWord,
                 icon = R.drawable.ic_verse_end,
-                subtitleStr = selectedWbwLanguage,
+                subtitleStr = summary.wordByWordLanguage,
             ) {
                 ActivitySettingsPage.open(context, SettingRoutes.WWB)
             }
@@ -182,7 +147,7 @@ fun SettingsMainScreen(
             SettingsItem(
                 title = R.string.strTitleTafsir,
                 icon = R.drawable.ic_book_open_text,
-                subtitleStr = selectedTafsirName
+                subtitleStr = summary.tafsirName
             ) {
                 ActivitySettingsPage.open(context, SettingRoutes.TAFSIR)
             }
@@ -190,8 +155,8 @@ fun SettingsMainScreen(
             SettingsItem(
                 title = R.string.strTitleRecitations,
                 icon = R.drawable.dr_icon_download,
-                subtitleStr = if (downloadedReciters > 0) {
-                    formattedStringResource(R.string.recitationDownloadedCount, downloadedReciters)
+                subtitleStr = if (summary.downloadedReciters > 0) {
+                    formattedStringResource(R.string.recitationDownloadedCount, summary.downloadedReciters)
                 } else {
                     null
                 },

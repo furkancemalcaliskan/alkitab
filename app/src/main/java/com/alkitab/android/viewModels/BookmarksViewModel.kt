@@ -28,13 +28,6 @@ class BookmarksViewModel(private val application: Application) : AndroidViewMode
     val allBookmarks = userRepository.getBookmarksPagingFlow()
         .cachedIn(viewModelScope)
 
-    val recentBookmarks = userRepository.getBookmarksFlow(4)
-        .stateIn(
-            viewModelScope,
-            started = SharingStarted.WhileSubscribed(),
-            initialValue = emptyList()
-        )
-
     suspend fun removeBookmark(id: Long) {
         userRepository.removeBookmarksBulk(longArrayOf(id))
     }

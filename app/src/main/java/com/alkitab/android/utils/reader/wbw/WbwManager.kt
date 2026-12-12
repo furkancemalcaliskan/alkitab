@@ -44,6 +44,9 @@ object WbwManager {
         return File(getRootDir(context), "${id}.tmp")
     }
 
+    internal suspend fun getCachedAvailable(context: Context): AvailableWbwInfoModel? =
+        cachedManifest ?: loadLocal(context)
+
     suspend fun getAvailable(
         context: Context,
         forceRefresh: Boolean = false

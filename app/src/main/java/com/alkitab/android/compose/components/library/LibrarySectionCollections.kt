@@ -31,8 +31,6 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import androidx.lifecycle.viewmodel.compose.viewModel
 import com.alkitab.android.R
 import com.alkitab.android.activities.ActivityCollections
 import com.alkitab.android.compose.components.collections.CollectionStyleBadge
@@ -41,12 +39,11 @@ import com.alkitab.android.compose.components.collections.collectionIcon
 import com.alkitab.android.compose.theme.alpha
 import com.alkitab.android.db.entities.user.CollectionWithCount
 import com.alkitab.android.utils.univ.Keys
-import com.alkitab.android.viewModels.CollectionsViewModel
 
 @Composable
-fun LibrarySectionCollections() {
-    val viewModel = viewModel<CollectionsViewModel>()
-    val collections by viewModel.recentCollections.collectAsStateWithLifecycle()
+fun LibrarySectionCollections(
+    collections: List<CollectionWithCount>,
+) {
 
     var showCreateCollectionSheet by remember { mutableStateOf(false) }
 
