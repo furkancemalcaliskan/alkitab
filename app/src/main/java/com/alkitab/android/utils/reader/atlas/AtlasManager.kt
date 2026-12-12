@@ -82,85 +82,62 @@ object AtlasManager {
         QuranAtlasLoader.invalidateBundle(bundleKey)
     }
 
-    fun getPrebuiltAtlasAssetPath(scriptKey: String): String {
-        return "atlas/$scriptKey/6x.zip"
-    }
-
-    suspend fun importAtlasFromZip(
+    suspend fun importBundledAtlas(
         context: Context,
-        zipFile: File,
         bundleKey: String,
         db: ExternalQuranDatabase,
-    ): AtlasBundleEntity? = withContext(Dispatchers.IO) {
+    ): AtlasBundleEntity = withContext(Dispatchers.IO) {
         lock.withLock {
-            importFromZipFile(context, zipFile, bundleKey, db)
-        }
-    }
-
-    suspend fun importAtlasFromZip(
-        context: Context,
-        zipStream: InputStream,
-        bundleKey: String,
-        db: ExternalQuranDatabase,
-    ): AtlasBundleEntity? = withContext(Dispatchers.IO) {
-        lock.withLock {
-            val tempZip =
-                File.createTempFile("${bundleKey}_atlas_import", ".zip", getRootDir(context))
-            try {
-                tempZip.outputStream().use { out ->
-                    zipStream.use { input -> input.copyTo(out) }
-                }
-
-                importFromZipFile(context, tempZip, bundleKey, db)
-            } finally {
-                tempZip.delete()
+            val assetDirectory = "atlas/$bundleKey/6x"
+            importAtlas(context, bundleKey, db) { path ->
+                context.assets.open("$assetDirectory/${normalizeZipPath(path)}")
             }
         }
     }
 
-    private suspend fun importFromZipFile(
+    suspend fun importAtlasFromZip(
         context: Context,
         zipFile: File,
         bundleKey: String,
         db: ExternalQuranDatabase,
+    ): AtlasBundleEntity = withContext(Dispatchers.IO) {
+        lock.withLock {
+            ZipFile(zipFile).use { zip ->
+                val entries = normalizedZipEntries(zip)
+                importAtlas(context, bundleKey, db) { path ->
+                    val entry = entries[normalizeZipPath(path)] ?: error("atlas zip missing $path")
+                    zip.getInputStream(entry)
+                }
+            }
+        }
+    }
+
+    private suspend fun importAtlas(
+        context: Context,
+        bundleKey: String,
+        db: ExternalQuranDatabase,
+        openEntry: (String) -> InputStream,
     ): AtlasBundleEntity {
-        ZipFile(zipFile).use { zip ->
-            val entries = normalizedZipEntries(zip)
-            val metaJson = readZipEntryText(zip, entries, "meta.json")
-            val meta = atlasJson.decodeFromString<AtlasMetaRoot>(metaJson)
-            val layoutEntry = entries[normalizeZipPath(meta.layout.file)]
-                ?: error("atlas zip missing layout file: ${meta.layout.file}")
+        val metaJson = openEntry("meta.json").bufferedReader().use { it.readText() }
+        val meta = atlasJson.decodeFromString<AtlasMetaRoot>(metaJson)
 
+        openEntry(meta.layout.file).use { layout ->
             val atlasJsonPath = meta.sizes.firstOrNull()?.atlas ?: ""
-            val layerJson = readZipEntryText(zip, entries, atlasJsonPath)
-            val layer = atlasJson.decodeFromString<AtlasLayerJson>(layerJson).also {
-                if (it.textures.isEmpty()) {
-                    error("atlas.json missing textures[]")
-                }
-            }
+            val layerJson = openEntry(atlasJsonPath).bufferedReader().use { it.readText() }
+            val layer = atlasJson.decodeFromString<AtlasLayerJson>(layerJson)
+            check(layer.textures.isNotEmpty()) { "atlas.json missing textures[]" }
 
             deleteBundleAtlasImages(context, bundleKey)
 
             for (texture in layer.textures.sortedBy { it.index }) {
-                val textureEntry = entries[normalizeZipPath(texture.image)]
-                    ?: error("atlas zip missing texture file: ${texture.image}")
-
-                zip.getInputStream(textureEntry).use { input ->
+                openEntry(texture.image).use { input ->
                     atlasTextureFile(context, bundleKey, texture.index).outputStream().use { out ->
                         input.copyTo(out)
                     }
                 }
             }
 
-            return processImport(
-                zip = zip,
-                layoutEntry = layoutEntry,
-                bundleKey = bundleKey,
-                db = db,
-                meta = meta,
-                metaJson = metaJson,
-                layerJson = layerJson,
-            )
+            return processImport(layout, bundleKey, db, meta, metaJson, layerJson)
         }
     }
 
@@ -179,21 +156,8 @@ object AtlasManager {
         return out
     }
 
-    private fun readZipEntryText(
-        zip: ZipFile,
-        entries: Map<String, ZipEntry>,
-        path: String,
-    ): String {
-        val entry = entries[normalizeZipPath(path)] ?: error("atlas zip missing $path")
-
-        return zip.getInputStream(entry).use { input ->
-            InputStreamReader(input, Charsets.UTF_8).readText()
-        }
-    }
-
     private suspend fun processImport(
-        zip: ZipFile,
-        layoutEntry: ZipEntry,
+        layout: InputStream,
         bundleKey: String,
         db: ExternalQuranDatabase,
         meta: AtlasMetaRoot,
@@ -205,14 +169,12 @@ object AtlasManager {
         db.withWriteTransaction {
             dao.deleteShapesForBundle(bundleKey)
 
-            zip.getInputStream(layoutEntry).use { input ->
-                streamWordShapesFromLayout(
-                    input = input,
-                    bundleKey = bundleKey,
-                    requirePage = meta.isPageScopedGlyphAtlas(),
-                ) { rows ->
-                    dao.insertShapes(rows)
-                }
+            streamWordShapesFromLayout(
+                input = layout,
+                bundleKey = bundleKey,
+                requirePage = meta.isPageScopedGlyphAtlas(),
+            ) { rows ->
+                dao.insertShapes(rows)
             }
 
             val bundle = AtlasBundleEntity(
