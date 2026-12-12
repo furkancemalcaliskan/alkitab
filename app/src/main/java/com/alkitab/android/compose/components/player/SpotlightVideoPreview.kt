@@ -1,14 +1,16 @@
 package com.alkitab.android.compose.components.player
 
 import android.os.SystemClock
-import androidx.compose.foundation.Canvas
-import androidx.compose.foundation.layout.Arrangement
+import android.util.LruCache
+import androidx.compose.foundation.Image
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.material3.CircularProgressIndicator
@@ -18,13 +20,23 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.derivedStateOf
+import androidx.compose.runtime.produceState
+import androidx.compose.runtime.withFrameNanos
 import androidx.compose.runtime.mutableLongStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.nativeCanvas
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.CompositingStrategy
+import androidx.compose.ui.graphics.ImageBitmap
+import androidx.compose.ui.graphics.asImageBitmap
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.draw.clipToBounds
+import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
@@ -50,6 +62,8 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.awaitCancellation
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.ensureActive
+import kotlinx.coroutines.sync.Mutex
+import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
 
 private data class PreviewVerse(val number: Int, val startMs: Long, val frame: SpotlightFrame)
@@ -57,9 +71,23 @@ private data class PreviewVerse(val number: Int, val startMs: Long, val frame: S
 private class VideoPreview(
     val source: SpotlightSource,
     val renderer: SpotlightFrameRenderer,
-    val size: Pair<Int, Int>,
+    size: Pair<Int, Int>,
     val verses: List<PreviewVerse>,
-)
+) {
+    private val rasterLock = Mutex()
+    private val cache = LruCache<Pair<Int, Int?>, ImageBitmap>(6)
+    private val rasterSize = if (size.first > size.second) 640 to 360 else 360 to 640
+
+    suspend fun image(verseIndex: Int, word: Int?): ImageBitmap = withContext(Dispatchers.Default) {
+        rasterLock.withLock {
+            val key = verseIndex to word
+            cache.get(key) ?: renderer.rasterize(verses[verseIndex].frame, word, rasterSize).asImageBitmap()
+                .also { cache.put(key, it) }
+        }
+    }
+}
+
+private data class PreviewLayer(val index: Int, val image: ImageBitmap)
 
 @Composable
 internal fun SpotlightVideoPreview(
@@ -112,7 +140,7 @@ internal fun SpotlightVideoPreview(
     if (current != null) {
         PreviewPlayback(current, orientation, wordTracking, exporting)
     } else {
-        Column(horizontalAlignment = Alignment.CenterHorizontally) {
+        Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
             Box(Modifier.previewViewport(orientation), contentAlignment = Alignment.Center) {
                 Background {}
                 error?.let { Text(stringResource(it), Modifier.padding(16.dp), color = PlayerContentColor) }
@@ -126,6 +154,7 @@ private fun Modifier.previewViewport(orientation: SpotlightVideoOrientation): Mo
     widthIn(max = if (orientation == SpotlightVideoOrientation.PORTRAIT) 224.dp else 420.dp)
         .fillMaxWidth()
         .aspectRatio(orientation.aspectRatio)
+        .clipToBounds()
 
 @Composable
 private fun PreviewPlayback(
@@ -184,7 +213,7 @@ private fun PreviewPlayback(
                 }
             }
             playing = player.playWhenReady
-            delay(40)
+            if (playing) withFrameNanos { } else delay(100)
         }
     }
 
@@ -194,45 +223,96 @@ private fun PreviewPlayback(
         if (position >= audioLength) player.pause()
     }
 
-    val index = preview.verses.indexOfLast { it.startMs <= position }.coerceAtLeast(0)
-    val current = preview.verses[index]
+    val index by remember(preview, player) {
+        derivedStateOf { preview.verses.indexOfLast { it.startMs <= position }.coerceAtLeast(0) }
+    }
+    val readPosition = remember(player) { { position } }
     val previous = preview.verses.getOrNull(index - 1)
-    val appearance = preview.source.appearance(current.number, position, current.startMs, previous != null, wordTracking)
-    Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(8.dp)) {
-        Canvas(Modifier.previewViewport(orientation)) {
-            val canvas = drawContext.canvas.nativeCanvas
-            val saved = canvas.save()
-            try {
-                canvas.scale(size.width / preview.size.first, size.height / preview.size.second)
-                preview.renderer.drawFrame(canvas, current.frame, previous?.frame, appearance, preview.source.credit)
-            } finally {
-                canvas.restoreToCount(saved)
-            }
+    val sliderPosition by remember(player) { derivedStateOf { if (position >= duration) duration else position / 100L * 100L } }
+    var controlsVisible by remember(player) { mutableStateOf(true) }
+
+    LaunchedEffect(playing) {
+        if (!playing) controlsVisible = true
+    }
+    LaunchedEffect(playing, controlsVisible) {
+        if (playing && controlsVisible) {
+            delay(2_000)
+            controlsVisible = false
         }
-        if (failed) Text(stringResource(R.string.spotlight_export_failed))
-        Background(Modifier.fillMaxWidth().height(124.dp)) {
-            Column(Modifier.fillMaxSize(), verticalArrangement = Arrangement.Center) {
-                PlaybackProgressBar(position, duration, 16.dp) {
-                    if (!exporting && !failed) seek(it)
-                }
-                SpotlightPlaybackBar(
-                    isPlaying = playing,
-                    isLoading = loading,
-                    enabled = !exporting && !failed,
-                    onPrevious = { seek(previous?.startMs ?: 0L) },
-                    onRewind = { seek(position - 5_000L) },
-                    onTogglePlayback = {
-                        if (player.playWhenReady) {
-                            player.pause()
-                        } else {
-                            if (position >= audioLength) seek(0L)
-                            player.play()
+    }
+
+    Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
+        Box(Modifier.previewViewport(orientation)) {
+            Background {
+                PreviewPicture(preview, index, wordTracking, readPosition)
+            }
+            Box(Modifier.matchParentSize().clickable { controlsVisible = !controlsVisible })
+            if (controlsVisible) {
+                BoxWithConstraints(
+                    Modifier.align(Alignment.BottomCenter).fillMaxWidth()
+                        .background(Brush.verticalGradient(listOf(Color.Transparent, Color.Black.copy(alpha = .88f)))),
+                ) {
+                    val compact = maxWidth < 288.dp
+                    Column(Modifier.fillMaxWidth().padding(bottom = 6.dp)) {
+                        PlaybackProgressBar(sliderPosition, duration, if (compact) 10.dp else 16.dp) {
+                            if (!exporting && !failed) seek(it)
                         }
-                    },
-                    onForward = { seek(position + 5_000L) },
-                    onNext = { seek(preview.verses.getOrNull(index + 1)?.startMs ?: duration) },
-                )
+                        SpotlightPlaybackBar(
+                            isPlaying = playing,
+                            isLoading = loading,
+                            enabled = !exporting && !failed,
+                            compact = compact,
+                            onPrevious = { seek(previous?.startMs ?: 0L) },
+                            onRewind = { seek(position - 5_000L) },
+                            onTogglePlayback = {
+                                if (player.playWhenReady) {
+                                    player.pause()
+                                } else {
+                                    if (position >= audioLength) seek(0L)
+                                    player.play()
+                                }
+                            },
+                            onForward = { seek(position + 5_000L) },
+                            onNext = { seek(preview.verses.getOrNull(index + 1)?.startMs ?: duration) },
+                        )
+                    }
+                }
             }
+            if (failed) Text(stringResource(R.string.spotlight_export_failed), Modifier.align(Alignment.Center), color = PlayerContentColor)
         }
+    }
+}
+
+@Composable
+private fun PreviewPicture(preview: VideoPreview, index: Int, wordTracking: Boolean, readPosition: () -> Long) {
+    val current = preview.verses[index]
+    val look by remember(preview, index, wordTracking, readPosition) {
+        derivedStateOf { preview.source.appearance(current.number, readPosition(), current.startMs, index > 0, wordTracking) }
+    }
+    val incoming by produceState<PreviewLayer?>(null, preview, index, look.activeWord) {
+        value = PreviewLayer(index, preview.image(index, look.activeWord))
+    }
+    val outgoing by produceState<PreviewLayer?>(null, preview, index) {
+        value = if (index > 0) PreviewLayer(index - 1, preview.image(index - 1, null)) else null
+    }
+    outgoing?.takeIf { it.index == index - 1 }?.let {
+        Image(
+            it.image, null,
+            Modifier.fillMaxSize().graphicsLayer {
+                alpha = look.outgoing / 255f
+                compositingStrategy = CompositingStrategy.ModulateAlpha
+            },
+            contentScale = ContentScale.FillBounds,
+        )
+    }
+    incoming?.takeIf { it.index == index }?.let {
+        Image(
+            it.image, null,
+            Modifier.fillMaxSize().graphicsLayer {
+                alpha = look.incoming / 255f
+                compositingStrategy = CompositingStrategy.ModulateAlpha
+            },
+            contentScale = ContentScale.FillBounds,
+        )
     }
 }

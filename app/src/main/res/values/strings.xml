@@ -141,6 +141,7 @@
     <string name="spotlight_export_last">Last verse</string>
     <string name="spotlight_export_quality">Video quality</string>
     <string name="spotlight_export_word_tracking">Word tracking</string>
+    <string name="spotlight_export_orientation">Video orientation</string>
     <string name="spotlight_export_vertical">Vertical</string>
     <string name="spotlight_export_horizontal">Horizontal</string>
     <string name="spotlight_export_range" formatted="false">Surah %1$s, verses %2$s</string>

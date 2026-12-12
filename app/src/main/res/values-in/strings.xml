@@ -458,6 +458,7 @@
     <string name="spotlight_export_last">Ayat terakhir</string>
     <string name="spotlight_export_quality">Kualitas video</string>
     <string name="spotlight_export_word_tracking">Pelacakan kata</string>
+    <string name="spotlight_export_orientation">Orientasi video</string>
     <string name="spotlight_export_vertical">Vertikal</string>
     <string name="spotlight_export_horizontal">Horizontal</string>
     <string name="spotlight_export_range" formatted="false">Surah %1$s, ayat %2$s</string>

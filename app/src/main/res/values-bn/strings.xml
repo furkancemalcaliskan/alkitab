@@ -460,6 +460,7 @@
     <string name="spotlight_export_last">শেষ আয়াত</string>
     <string name="spotlight_export_quality">ভিডিওর গুণমান</string>
     <string name="spotlight_export_word_tracking">শব্দ অনুসরণ</string>
+    <string name="spotlight_export_orientation">ভিডিওর অভিমুখ</string>
     <string name="spotlight_export_vertical">উল্লম্ব</string>
     <string name="spotlight_export_horizontal">অনুভূমিক</string>
     <string name="spotlight_export_range" formatted="false">সূরা %1$s, আয়াত %2$s</string>

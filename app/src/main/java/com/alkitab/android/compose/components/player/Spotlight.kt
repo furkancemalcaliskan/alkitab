@@ -453,23 +453,28 @@ internal fun SpotlightPlaybackBar(
     onForward: () -> Unit,
     onNext: () -> Unit,
     enabled: Boolean = true,
+    compact: Boolean = false,
 ) {
+    val sideButtonSize = if (compact) 36.dp else 48.dp
+    val sideIconSize = if (compact) 23.dp else 30.dp
+    val playButtonSize = if (compact) 46.dp else 64.dp
+    val playIconSize = if (compact) 25.dp else 32.dp
     Row(
         modifier = Modifier
             .fillMaxWidth()
-            .padding(horizontal = 8.dp),
+            .padding(horizontal = if (compact) 4.dp else 8.dp),
         horizontalArrangement = Arrangement.SpaceEvenly,
         verticalAlignment = Alignment.CenterVertically,
     ) {
         IconButton(
             onClick = onPrevious,
             enabled = enabled,
-            modifier = Modifier.size(48.dp),
+            modifier = Modifier.size(sideButtonSize),
         ) {
             Icon(
                 painterResource(R.drawable.ic_skip_back),
                 contentDescription = stringResource(R.string.strLabelPreviousVerse),
-                modifier = Modifier.size(30.dp),
+                modifier = Modifier.size(sideIconSize),
                 tint = PlayerContentColor.alpha(.7f),
             )
         }
@@ -477,12 +482,12 @@ internal fun SpotlightPlaybackBar(
         IconButton(
             onClick = onRewind,
             enabled = enabled,
-            modifier = Modifier.size(48.dp),
+            modifier = Modifier.size(sideButtonSize),
         ) {
             Icon(
                 painterResource(R.drawable.ic_replay_5),
                 contentDescription = null,
-                modifier = Modifier.size(30.dp),
+                modifier = Modifier.size(sideIconSize),
                 tint = PlayerContentColor.alpha(.7f),
             )
         }
@@ -490,7 +495,7 @@ internal fun SpotlightPlaybackBar(
         Box(
             contentAlignment = Alignment.Center,
             modifier = Modifier
-                .size(64.dp)
+                .size(playButtonSize)
                 .shadow(
                     elevation = 10.dp,
                     shape = CircleShape,
@@ -508,7 +513,7 @@ internal fun SpotlightPlaybackBar(
         ) {
             if (isLoading) {
                 CircularProgressIndicator(
-                    modifier = Modifier.size(38.dp),
+                    modifier = Modifier.size(playIconSize),
                     strokeWidth = 3.dp,
                     color = colorScheme.onPrimary,
                 )
@@ -520,7 +525,7 @@ internal fun SpotlightPlaybackBar(
                     ),
                     contentDescription = if (isPlaying) stringResource(R.string.strLabelPause)
                     else stringResource(R.string.strLabelPlay),
-                    modifier = Modifier.size(32.dp),
+                    modifier = Modifier.size(playIconSize),
                     tint = colorScheme.onPrimary,
                 )
             }
@@ -529,12 +534,12 @@ internal fun SpotlightPlaybackBar(
         IconButton(
             onClick = onForward,
             enabled = enabled,
-            modifier = Modifier.size(48.dp),
+            modifier = Modifier.size(sideButtonSize),
         ) {
             Icon(
                 painterResource(R.drawable.ic_forward_5),
                 contentDescription = null,
-                modifier = Modifier.size(30.dp),
+                modifier = Modifier.size(sideIconSize),
                 tint = PlayerContentColor.alpha(.7f),
             )
         }
@@ -542,12 +547,12 @@ internal fun SpotlightPlaybackBar(
         IconButton(
             onClick = onNext,
             enabled = enabled,
-            modifier = Modifier.size(48.dp),
+            modifier = Modifier.size(sideButtonSize),
         ) {
             Icon(
                 painterResource(R.drawable.ic_skip_forward),
                 contentDescription = stringResource(R.string.strLabelNextVerse),
-                modifier = Modifier.size(30.dp),
+                modifier = Modifier.size(sideIconSize),
                 tint = PlayerContentColor.alpha(.7f),
             )
         }

@@ -461,6 +461,7 @@
     <string name="spotlight_export_last">Акыркы аят</string>
     <string name="spotlight_export_quality">Видеонун сапаты</string>
     <string name="spotlight_export_word_tracking">Сөздөрдү ээрчүү</string>
+    <string name="spotlight_export_orientation">Видеонун багыты</string>
     <string name="spotlight_export_vertical">Тик</string>
     <string name="spotlight_export_horizontal">Туурасынан</string>
     <string name="spotlight_export_range" formatted="false">%1$s сүрөсү, %2$s-аяттар</string>

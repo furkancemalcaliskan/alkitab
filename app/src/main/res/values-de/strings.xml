@@ -467,6 +467,7 @@
     <string name="spotlight_export_last">Letzter Vers</string>
     <string name="spotlight_export_quality">Videoqualität</string>
     <string name="spotlight_export_word_tracking">Wortverfolgung</string>
+    <string name="spotlight_export_orientation">Videoausrichtung</string>
     <string name="spotlight_export_vertical">Hochformat</string>
     <string name="spotlight_export_horizontal">Querformat</string>
     <string name="spotlight_export_range" formatted="false">Sure %1$s, Verse %2$s</string>

@@ -14,7 +14,6 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
@@ -389,15 +388,10 @@ private fun ExpandedPlayerHeader(
     onOpenInReader: () -> Unit,
     onExport: () -> Unit,
 ) {
-    Row(
-        modifier = Modifier
-            .fillMaxWidth()
-            .statusBarsPadding()
-            .padding(horizontal = 12.dp, vertical = 8.dp),
-        verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(if (mode == ExpandedPlayerMode.Spotlight) 4.dp else 12.dp)
+    Box(
+        modifier = Modifier.fillMaxWidth().statusBarsPadding().padding(horizontal = 12.dp, vertical = 8.dp),
     ) {
-        IconButton(onClick = onCollapse) {
+        IconButton(onClick = onCollapse, modifier = Modifier.align(Alignment.CenterStart)) {
             Icon(
                 painterResource(R.drawable.dr_icon_chevron_down),
                 contentDescription = "Collapse",
@@ -409,37 +403,27 @@ private fun ExpandedPlayerHeader(
         ModeTabs(
             selected = mode,
             onSelect = onModeChange,
+            modifier = Modifier.align(Alignment.Center).padding(horizontal = 80.dp),
         )
 
-        if (mode == ExpandedPlayerMode.Spotlight) {
-            val label = stringResource(R.string.spotlight_export_title)
-            SimpleTooltip(label) {
-                IconButton(onClick = onExport) {
-                    Icon(
-                        painterResource(R.drawable.dr_icon_share),
-                        contentDescription = label,
-                        modifier = Modifier.size(22.dp),
-                        tint = PlayerContentColor,
-                    )
+        Row(Modifier.align(Alignment.CenterEnd), verticalAlignment = Alignment.CenterVertically) {
+            val exportLabel = stringResource(R.string.spotlight_export_title)
+            SimpleTooltip(exportLabel) {
+                IconButton(onClick = onExport, modifier = Modifier.size(40.dp)) {
+                    Icon(painterResource(R.drawable.dr_icon_share), exportLabel, Modifier.size(22.dp), tint = PlayerContentColor)
                 }
             }
-        }
-
-        SimpleTooltip(
-            stringResource(R.string.strLabelOpenInReader)
-        ) {
-            IconButton(
-                onClick = {
-                    onOpenInReader()
-                    onCollapse()
-                },
-            ) {
-                Icon(
-                    painterResource(R.drawable.dr_icon_open),
-                    contentDescription = stringResource(R.string.strLabelOpenInReader),
-                    modifier = Modifier.size(22.dp),
-                    tint = PlayerContentColor,
-                )
+            val readerLabel = stringResource(R.string.strLabelOpenInReader)
+            SimpleTooltip(readerLabel) {
+                IconButton(
+                    onClick = {
+                        onOpenInReader()
+                        onCollapse()
+                    },
+                    modifier = Modifier.size(40.dp),
+                ) {
+                    Icon(painterResource(R.drawable.dr_icon_open), readerLabel, Modifier.size(22.dp), tint = PlayerContentColor)
+                }
             }
         }
     }
@@ -447,14 +431,12 @@ private fun ExpandedPlayerHeader(
 
 
 @Composable
-private fun RowScope.ModeTabs(
+private fun ModeTabs(
     selected: ExpandedPlayerMode,
     onSelect: (ExpandedPlayerMode) -> Unit,
+    modifier: Modifier = Modifier,
 ) {
-    Box(
-        Modifier.weight(1f),
-        contentAlignment = Alignment.Center,
-    ) {
+    Box(modifier, contentAlignment = Alignment.Center) {
         Row(
             modifier = Modifier
                 .clip(RoundedCornerShape(999.dp))

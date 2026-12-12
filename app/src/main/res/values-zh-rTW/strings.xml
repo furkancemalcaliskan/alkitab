@@ -456,6 +456,7 @@
     <string name="spotlight_export_last">結束經文</string>
     <string name="spotlight_export_quality">影片畫質</string>
     <string name="spotlight_export_word_tracking">逐詞跟隨</string>
+    <string name="spotlight_export_orientation">影片方向</string>
     <string name="spotlight_export_vertical">直向</string>
     <string name="spotlight_export_horizontal">橫向</string>
     <string name="spotlight_export_range" formatted="false">%1$s 章，第 %2$s 節</string>

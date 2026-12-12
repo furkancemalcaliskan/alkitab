@@ -3,7 +3,6 @@ package com.alkitab.android.utils.share
 import android.content.Context
 import android.graphics.Bitmap
 import android.graphics.Canvas
-import android.graphics.Paint
 import android.media.MediaMetadataRetriever
 import androidx.compose.animation.core.FastOutSlowInEasing
 import androidx.annotation.StringRes
@@ -56,6 +55,8 @@ import kotlinx.coroutines.suspendCancellableCoroutine
 import kotlinx.coroutines.withContext
 
 internal enum class SpotlightVideoQuality(val width: Int, val height: Int) {
+    SD_360(360, 640),
+    SD_480(480, 854),
     HD(720, 1280),
     FULL_HD(1080, 1920),
 }
@@ -69,6 +70,8 @@ internal enum class SpotlightVideoOrientation {
 
     val aspectRatio: Float get() = if (this == PORTRAIT) 9f / 16f else 16f / 9f
 }
+
+internal data class SpotlightVideo(val file: File, val attribution: String)
 
 internal class SpotlightExportFailure(@param:StringRes val messageRes: Int) : IOException()
 
@@ -117,7 +120,7 @@ internal object SpotlightVideoExporter {
         colors: ColorScheme,
         wordTracking: Boolean,
         orientation: SpotlightVideoOrientation,
-    ): File {
+    ): SpotlightVideo {
         val outputDir = File(context.cacheDir, "spotlight_videos")
         val id = UUID.randomUUID().toString()
         val output = File(outputDir, "Al-Kitab-$id.mp4")
@@ -125,7 +128,7 @@ internal object SpotlightVideoExporter {
         var complete = false
 
         try {
-            val composition = withContext(Dispatchers.IO) {
+            val (composition, attribution) = withContext<Pair<Composition, String>>(Dispatchers.IO) {
                 val source = resolveSpotlightSource(context, chapterNo, verses)
                 val timeline = source.timeline
                 if (!scratch.mkdirs()) throw IOException("Could not create video workspace")
@@ -158,7 +161,7 @@ internal object SpotlightVideoExporter {
                                 while (next < verseEnd && appearance(next) == look) next += FRAME_MS
 
                                 val frame = File(scratch, "${frameIndex++}.jpg")
-                                renderer.writeFrame(current, previous, look, source.credit, frame)
+                                renderer.writeFrame(current, previous, look, frame)
                                 val duration = next - timestamp
                                 add(
                                     EditedMediaItem.Builder(
@@ -180,14 +183,14 @@ internal object SpotlightVideoExporter {
                 Composition.Builder(
                     EditedMediaItemSequence.withVideoFrom(video),
                     EditedMediaItemSequence.withAudioFrom(listOf(audio)),
-                ).build()
+                ).build() to source.credit
             }
 
             withContext(Dispatchers.Main.immediate) {
                 exportComposition(context, composition, output)
             }
             complete = true
-            return output
+            return SpotlightVideo(output, attribution)
         } finally {
             withContext(NonCancellable + Dispatchers.IO) {
                 scratch.deleteRecursively()
@@ -248,7 +251,7 @@ internal class SpotlightSource(
         val word = if (wordTracking && timeMs < audioLengthMs) {
             timing.getVerseTiming(verseNo)?.getSegmentAtPosition(timeline.audioStartMs + timeMs)?.index
         } else null
-        return SpotlightAppearance(outgoing, incoming, word, timeMs < minOf(1_200L, audioLengthMs))
+        return SpotlightAppearance(outgoing, incoming, word)
     }
 
     fun audioItem(): MediaItem = MediaItem.Builder()
@@ -306,7 +309,6 @@ internal data class SpotlightAppearance(
     val outgoing: Int,
     val incoming: Int,
     val activeWord: Int?,
-    val creditVisible: Boolean,
 )
 
 internal data class SpotlightFrame(val scene: PreparedVerseScene, val wordIndices: List<Int>)
@@ -314,7 +316,7 @@ internal data class SpotlightFrame(val scene: PreparedVerseScene, val wordIndice
 internal class SpotlightFrameRenderer(
     private val context: Context,
     private val size: Pair<Int, Int>,
-    colors: ColorScheme,
+    private val colors: ColorScheme,
     private val script: String,
     private val translationSlug: String,
     arabicSizeMultiplier: Float,
@@ -323,13 +325,15 @@ internal class SpotlightFrameRenderer(
     private val width = size.first
     private val height = size.second
     private val highlightColor = colors.primary.copy(alpha = 0.55f).toArgb()
-    private val creditColor = colors.onBackground.toArgb()
     private var exportFrame: Bitmap? = null
-    private val background = createBitmap(width, height).apply {
+    private var exportBackground: Bitmap? = null
+
+    private fun background(): Bitmap = exportBackground ?: createBitmap(width, height).also { bitmap ->
         CanvasDrawScope().draw(
-            Density(1f), LayoutDirection.Ltr, ComposeCanvas(Canvas(this)),
+            Density(1f), LayoutDirection.Ltr, ComposeCanvas(Canvas(bitmap)),
             Size(width.toFloat(), height.toFloat()),
         ) { drawSpotlightBackground(colors) }
+        exportBackground = bitmap
     }
     private val template = VerseTemplate(
         id = "spotlight",
@@ -392,54 +396,44 @@ internal class SpotlightFrameRenderer(
         frameContent: SpotlightFrame,
         previous: SpotlightFrame?,
         appearance: SpotlightAppearance,
-        credit: String,
         output: File,
     ) {
         val frame = exportFrame ?: createBitmap(width, height).also { exportFrame = it }
-        drawFrame(Canvas(frame), frameContent, previous, appearance, credit)
+        val canvas = Canvas(frame)
+        canvas.drawBitmap(background(), 0f, 0f, null)
+        if (previous != null) drawVerse(canvas, previous, appearance.outgoing, null)
+        drawVerse(canvas, frameContent, appearance.incoming, appearance.activeWord)
         if (!output.outputStream().use { frame.compress(Bitmap.CompressFormat.JPEG, 95, it) }) {
             throw IOException("Could not write video frame")
         }
     }
 
-    fun drawFrame(
-        canvas: Canvas,
-        frameContent: SpotlightFrame,
-        previous: SpotlightFrame?,
-        appearance: SpotlightAppearance,
-        credit: String,
-    ) {
-        if (background.isRecycled) return
-        canvas.drawBitmap(background, 0f, 0f, null)
-        fun draw(content: SpotlightFrame, alpha: Int, word: Int?) {
-            if (alpha == 0) return
-            val layer = if (alpha == 255) canvas.save() else {
-                canvas.saveLayerAlpha(0f, 0f, width.toFloat(), height.toFloat(), alpha)
-            }
-            try {
-                content.scene.draw(
-                    canvas, null, allowBlockingTextureLoad = true, drawBackground = false,
-                    highlightedWord = word?.let(content.wordIndices::indexOf)?.takeIf { it >= 0 },
-                    highlightColor = highlightColor,
-                )
-            } finally {
-                canvas.restoreToCount(layer)
-            }
+    fun rasterize(content: SpotlightFrame, word: Int?, size: Pair<Int, Int>): Bitmap {
+        val bitmap = createBitmap(size.first, size.second)
+        val canvas = Canvas(bitmap)
+        canvas.scale(size.first.toFloat() / width, size.second.toFloat() / height)
+        drawVerse(canvas, content, 255, word)
+        return bitmap
+    }
+
+    private fun drawVerse(canvas: Canvas, content: SpotlightFrame, alpha: Int, word: Int?) {
+        if (alpha == 0) return
+        val layer = if (alpha == 255) canvas.save() else {
+            canvas.saveLayerAlpha(0f, 0f, width.toFloat(), height.toFloat(), alpha)
         }
-        if (previous != null) draw(previous, appearance.outgoing, null)
-        draw(frameContent, appearance.incoming, appearance.activeWord)
-        if (appearance.creditVisible) {
-            val paint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
-                color = creditColor
-                textSize = width * 0.026f
-                textAlign = Paint.Align.CENTER
-            }
-            canvas.drawText(credit, width * 0.5f, height * 0.075f, paint)
+        try {
+            content.scene.draw(
+                canvas, null, allowBlockingTextureLoad = true, drawBackground = false,
+                highlightedWord = word?.let(content.wordIndices::indexOf)?.takeIf { it >= 0 },
+                highlightColor = highlightColor,
+            )
+        } finally {
+            canvas.restoreToCount(layer)
         }
     }
 
     fun close() {
         exportFrame?.recycle()
-        background.recycle()
+        exportBackground?.recycle()
     }
 }

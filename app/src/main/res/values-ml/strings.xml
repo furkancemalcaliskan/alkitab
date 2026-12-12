@@ -466,6 +466,7 @@
     <string name="spotlight_export_last">അവസാന ആയത്ത്</string>
     <string name="spotlight_export_quality">വീഡിയോ നിലവാരം</string>
     <string name="spotlight_export_word_tracking">വാക്കുകൾ പിന്തുടരുക</string>
+    <string name="spotlight_export_orientation">വീഡിയോ ദിശ</string>
     <string name="spotlight_export_vertical">ലംബം</string>
     <string name="spotlight_export_horizontal">തിരശ്ചീനം</string>
     <string name="spotlight_export_range" formatted="false">സൂറത്ത് %1$s, ആയത്തുകൾ %2$s</string>

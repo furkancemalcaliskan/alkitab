@@ -467,6 +467,7 @@
     <string name="spotlight_export_last">آیه آخر</string>
     <string name="spotlight_export_quality">کیفیت ویدیو</string>
     <string name="spotlight_export_word_tracking">دنبال‌کردن کلمات</string>
+    <string name="spotlight_export_orientation">جهت ویدیو</string>
     <string name="spotlight_export_vertical">عمودی</string>
     <string name="spotlight_export_horizontal">افقی</string>
     <string name="spotlight_export_range" formatted="false">سورهٔ %1$s، آیات %2$s</string>

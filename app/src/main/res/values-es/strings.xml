@@ -472,6 +472,7 @@
     <string name="spotlight_export_last">Última aleya</string>
     <string name="spotlight_export_quality">Calidad del vídeo</string>
     <string name="spotlight_export_word_tracking">Seguimiento de palabras</string>
+    <string name="spotlight_export_orientation">Orientación del vídeo</string>
     <string name="spotlight_export_vertical">Vertical</string>
     <string name="spotlight_export_horizontal">Horizontal</string>
     <string name="spotlight_export_range" formatted="false">Sura %1$s, aleyas %2$s</string>

@@ -461,6 +461,7 @@
     <string name="spotlight_export_last">கடைசி ஆயத்து</string>
     <string name="spotlight_export_quality">காணொளித் தரம்</string>
     <string name="spotlight_export_word_tracking">சொற்களைப் பின்தொடர்</string>
+    <string name="spotlight_export_orientation">காணொளியின் திசை</string>
     <string name="spotlight_export_vertical">செங்குத்து</string>
     <string name="spotlight_export_horizontal">கிடைமட்டம்</string>
     <string name="spotlight_export_range" formatted="false">சூரா %1$s, ஆயத்துகள் %2$s</string>

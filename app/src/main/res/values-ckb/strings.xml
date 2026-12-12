@@ -467,6 +467,7 @@
     <string name="spotlight_export_last">کۆتا ئایەت</string>
     <string name="spotlight_export_quality">کوالێتی ڤیدیۆ</string>
     <string name="spotlight_export_word_tracking">شوێنکەوتنی وشەکان</string>
+    <string name="spotlight_export_orientation">ئاڕاستەی ڤیدیۆ</string>
     <string name="spotlight_export_vertical">ستوونی</string>
     <string name="spotlight_export_horizontal">ئاسۆیی</string>
     <string name="spotlight_export_range" formatted="false">سورەتی %1$s، ئایەتەکانی %2$s</string>

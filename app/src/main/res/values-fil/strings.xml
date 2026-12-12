@@ -461,6 +461,7 @@
     <string name="spotlight_export_last">Huling talata</string>
     <string name="spotlight_export_quality">Kalidad ng video</string>
     <string name="spotlight_export_word_tracking">Pagsubaybay sa mga salita</string>
+    <string name="spotlight_export_orientation">Oryentasyon ng video</string>
     <string name="spotlight_export_vertical">Patayo</string>
     <string name="spotlight_export_horizontal">Pahalang</string>
     <string name="spotlight_export_range" formatted="false">Surah %1$s, mga talata %2$s</string>

@@ -7,6 +7,7 @@ import android.os.Bundle
 import androidx.activity.compose.setContent
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -125,8 +126,8 @@ private fun SpotlightExportScreen(chapterNo: Int, verseNo: Int) {
                                 focusManager.clearFocus()
                                 export = scope.launch {
                                     try {
-                                        val file = SpotlightVideoExporter.export(context, chapterNo, range, quality, colors, wordTracking, orientation)
-                                        shareVideo(context, file, exportTitle)
+                                        val video = SpotlightVideoExporter.export(context, chapterNo, range, quality, colors, wordTracking, orientation)
+                                        shareVideo(context, video.file, exportTitle, video.attribution)
                                     } catch (cancelled: CancellationException) {
                                         throw cancelled
                                     } catch (failure: SpotlightExportFailure) {
@@ -184,7 +185,7 @@ private fun SpotlightExportScreen(chapterNo: Int, verseNo: Int) {
                 )
             }
             Text(stringResource(R.string.spotlight_export_quality), style = MaterialTheme.typography.titleSmall)
-            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 SpotlightVideoQuality.entries.forEach { option ->
                     FilterChip(
                         selected = quality == option, onClick = { quality = option }, enabled = !exporting,
@@ -192,6 +193,7 @@ private fun SpotlightExportScreen(chapterNo: Int, verseNo: Int) {
                     )
                 }
             }
+            Text(stringResource(R.string.spotlight_export_orientation), style = MaterialTheme.typography.titleSmall)
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 SpotlightVideoOrientation.entries.forEach { option ->
                     val label = if (option == SpotlightVideoOrientation.PORTRAIT) {
@@ -267,11 +269,12 @@ private fun VerseDropdown(
     }
 }
 
-private fun shareVideo(context: Context, file: File, title: String) {
+private fun shareVideo(context: Context, file: File, title: String, attribution: String) {
     val uri = FileProvider.getUriForFile(context, "${context.packageName}.provider", file)
     val send = Intent(Intent.ACTION_SEND).apply {
         type = "video/mp4"
         putExtra(Intent.EXTRA_STREAM, uri)
+        putExtra(Intent.EXTRA_TEXT, attribution)
         clipData = ClipData.newUri(context.contentResolver, title, uri)
         addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
     }
