@@ -161,9 +161,14 @@ fun SectionEmptyMessage(
 }
 
 @Composable
-fun SectionCreateButton(text: String, onClick: () -> Unit) {
+fun SectionCreateButton(
+    text: String,
+    modifier: Modifier = Modifier,
+    onClick: () -> Unit,
+) {
     Button(
         onClick = onClick,
+        modifier = modifier,
         shape = CircleShape,
         contentPadding = PaddingValues(horizontal = 12.dp, vertical = 4.dp),
     ) {

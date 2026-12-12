@@ -1,7 +1,6 @@
 package com.alkitab.android.compose.components.library
 
 import android.content.Intent
-import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -15,7 +14,6 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.MaterialTheme.colorScheme
 import androidx.compose.material3.MaterialTheme.shapes
 import androidx.compose.material3.MaterialTheme.typography
-import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -60,16 +58,20 @@ fun LibrarySectionCollections(
         SectionTitle(
             iconRes = R.drawable.ic_library,
             title = stringResource(R.string.my_collections),
-            headerRightContent = {
-                SectionCreateButton(
-                    text = stringResource(R.string.new_collection),
-                    onClick = { showCreateCollectionSheet = true },
-                )
-            },
+            headerRightContent = if (collections.isNotEmpty()) {
+                {
+                    SectionHeaderViewAll {
+                        context.startActivity(Intent(context, ActivityCollections::class.java))
+                    }
+                }
+            } else null,
         )
 
         if (collections.isEmpty()) {
-            SectionEmptyMessage(message = stringResource(R.string.no_collections))
+            CollectionsEmptyState(
+                modifier = Modifier.padding(horizontal = 16.dp),
+                onCreateCollection = { showCreateCollectionSheet = true },
+            )
         } else {
             LibraryPreviewList(items = collections) { item ->
                 CollectionCard(item = item) {
@@ -78,14 +80,6 @@ fun LibrarySectionCollections(
                             putExtra(Keys.COLLECTION_ID, item.collection.id)
                         }
                     )
-                }
-            }
-            Row(
-                modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp),
-                horizontalArrangement = Arrangement.End,
-            ) {
-                SectionHeaderViewAll {
-                    context.startActivity(Intent(context, ActivityCollections::class.java))
                 }
             }
         }
@@ -113,18 +107,10 @@ fun CollectionsEmptyState(
             textAlign = TextAlign.Center,
         )
 
-        OutlinedButton(
+        SectionCreateButton(
+            text = stringResource(R.string.new_collection),
             onClick = onCreateCollection,
-            border = BorderStroke(
-                width = 1.dp,
-                color = colorScheme.primary,
-            ),
-        ) {
-            Text(
-                text = stringResource(R.string.create_collection),
-                style = MaterialTheme.typography.bodyLarge,
-            )
-        }
+        )
     }
 }
 
