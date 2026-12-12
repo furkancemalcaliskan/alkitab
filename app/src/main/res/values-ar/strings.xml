@@ -64,7 +64,7 @@
     <string name="strTitleVerseOptions">خيارات الآية</string>
     <string name="strTitleVerseRecitation">تلاوة الآية</string>
     <string name="strTitleAboutUs">معلومات عنا</string>
-    <string name="strTitleReaderTextSizeTransl">حجم خط الترجمة</string>
+    <string name="strTitleReaderTextSizeTransl">حجم خط الترجمة والتفسير</string>
     <string name="strLabelOn">مفعل</string>
     <string name="strTitleSettings">الإعدادات</string>
     <string name="strTitleAddNote">إضافة ملاحظة</string>
@@ -187,7 +187,6 @@
     <string name="noItems">لا توجد عناصر</string>
     <string name="msgChapterRemovedFromFavourites">تم إزالة السورة من المفضلة.</string>
     <string name="msgChapterAddedToFavourites">تم إضافة السورة إلى المفضلة.</string>
-    <string name="titleReaderTextSizeTafsir">حجم خط التفسير</string>
     <string name="downloadRecitations">تنزيل التلاوات</string>
     <string name="audioOption">خيارات الصوت</string>
     <string name="playbackSpeed">سرعة التشغيل</string>

@@ -189,8 +189,6 @@ class BackupImportService(private val context: Context) {
             JsonPrimitive(RecitationPreferences.getAudioOption().value)
         values[SettingsContract.END_BEHAVIOUR] =
             JsonPrimitive(RecitationPreferences.getAudioEndBehaviour().value)
-        values[SettingsContract.TAFSIR_SCALE] =
-            JsonPrimitive(ReaderPreferences.getTafsirTextSizeMultiplier())
         values[SettingsContract.ARABIC_SCALE] =
             JsonPrimitive(ReaderPreferences.getArabicTextSizeMultiplier())
         values[SettingsContract.TRANSLATION_SCALE] =
@@ -317,10 +315,6 @@ class BackupImportService(private val context: Context) {
                 RecitationPreferences.setAudioEndBehaviour(
                     AudioEndBehaviour.entries.first { it.value == (setting.value as SettingValue.Text).value }
                 )
-            }
-
-            SettingsContract.TAFSIR_SCALE -> {
-                ReaderPreferences.setTafsirTextSizeMultiplier((setting.value as SettingValue.Num).value.toFloat())
             }
 
             SettingsContract.ARABIC_SCALE -> {

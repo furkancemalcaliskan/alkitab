@@ -56,7 +56,7 @@
     <string name="strTitleVerseOptions">Vers-Optionen</string>
     <string name="strTitleVerseRecitation">Vers Rezitation</string>
     <string name="strTitleReaderVerseInformation" formatted="false">Sure %1$s : %2$d</string>
-    <string name="strTitleReaderTextSizeTransl">Textgröße Übersetzung</string>
+    <string name="strTitleReaderTextSizeTransl">Textgröße für Übersetzung und Tafsir</string>
     <string name="strTitleSettings">Einstellungen</string>
     <string name="strTitleAboutUs">Über uns</string>
     <string name="strTitleBookmarks">Lesezeichen</string>
@@ -209,7 +209,6 @@
     <string name="msgChapterRemovedFromFavourites">Sura aus den Favoriten entfernt.</string>
     <string name="textNoLogsFound">Keine Protokolle gefunden</string>
     <string name="msgNoFavouriteChapters">Füge ein Kapitel zu den Favoriten hinzu, um es hier zu sehen.</string>
-    <string name="titleReaderTextSizeTafsir">Tafsir Text Größe</string>
     <string name="msgClearReadHistory">Leseverlauf löschen</string>
     <string name="msgClearSearchHistory">Suchverlauf löschen</string>
     <string name="titleArabicTextToggle">Arabischen Verstext anzeigen</string>

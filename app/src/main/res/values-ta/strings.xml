@@ -75,8 +75,7 @@
     <string name="strTitleVerseRecitation">உரையாடல் பாராயணம்</string>
     <string name="strTitleReaderVerseInformation" formatted="false">சூரா %1$s: %2$d</string>
     <string name="strTitleReaderTextSizeArabic">அரபு உரை அளவு</string>
-    <string name="strTitleReaderTextSizeTransl">மொழிபெயர்ப்பு உரை அளவு</string>
-    <string name="titleReaderTextSizeTafsir">தஃப்சிர் உரை அளவு</string>
+    <string name="strTitleReaderTextSizeTransl">மொழிபெயர்ப்பு மற்றும் தஃப்சிர் உரையின் அளவு</string>
     <string name="strTitleSettings">அமைப்புகள்</string>
     <string name="strTitleAboutUs">எங்களைப் பற்றி</string>
     <string name="strTitleBookmarks">புக்மார்க்குகள்</string>

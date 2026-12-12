@@ -75,7 +75,7 @@
     <string name="strTitleBookmarkDeleteCount" formatted="false">%dটা বুকমার্ক রিমুভ করবেন?</string>
     <string name="strLabelVersesWithColon" formatted="false">আয়াত : %1$d থেকে %2$d নং আয়াতে যান</string>
     <string name="strTitleVerseRecitation">আয়াতের তিলাওয়াত শুনুন</string>
-    <string name="strTitleReaderTextSizeTransl">অনুবাদের আকার পরিবর্তন করুন</string>
+    <string name="strTitleReaderTextSizeTransl">অনুবাদ ও তাফসিরের লেখার আকার</string>
     <string name="strLabelIncludeFootnotes">পাদটীকা সংযুক্ত করুন</string>
     <string name="strLabelBookmark">বুকমার্ক করুন</string>
     <string name="strLabelSelectTranslations">অনুবাদগুলো নির্বাচন করুন</string>
@@ -155,7 +155,6 @@
     <string name="audioOnlyTranslation">কেবল অনুবাদ শ্রবণ করুন</string>
     <string name="playbackSpeed">শ্রবণের গতি</string>
     <string name="titleOtherSettings">অন্যান্য সেটিংস</string>
-    <string name="titleReaderTextSizeTafsir">তাফসিরের আকার পরিবর্তন করুন</string>
     <string name="downloadRecitations">তিলাওয়াত ডাউনলোড করুন</string>
     <string name="audioOption">অডিও অপশন</string>
     <string name="audioOnlyArabic">কেবল কুরআন শ্রবণ করুন</string>

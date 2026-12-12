@@ -181,7 +181,7 @@
               "additionalProperties": true,
               "properties": {
                 "enabled": { "type": "boolean" },
-                "scale": { "type": "number", "minimum": 0.5, "maximum": 2 }
+                "scale": { "type": "number", "minimum": 0.5, "maximum": 3 }
               }
             },
             "tafsir": {
@@ -195,7 +195,7 @@
               "type": "object",
               "additionalProperties": true,
               "properties": {
-                "scale": { "type": "number", "minimum": 0.5, "maximum": 2 }
+                "scale": { "type": "number", "minimum": 0.5, "maximum": 3 }
               }
             },
             "scriptId": { "type": "string", "minLength": 1 },

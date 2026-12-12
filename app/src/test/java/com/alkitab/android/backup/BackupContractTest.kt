@@ -206,8 +206,8 @@ class BackupContractTest {
                 SettingsContract.AUDIO_MODE to JsonPrimitive("only_quran"),
                 SettingsContract.END_BEHAVIOUR to JsonPrimitive("stop_playback"),
                 SettingsContract.TAFSIR_SCALE to JsonPrimitive(1.03),
-                SettingsContract.ARABIC_SCALE to JsonPrimitive(1.18),
-                SettingsContract.TRANSLATION_SCALE to JsonPrimitive(1.14),
+                SettingsContract.ARABIC_SCALE to JsonPrimitive(3.0),
+                SettingsContract.TRANSLATION_SCALE to JsonPrimitive(2.75),
                 SettingsContract.WBW_SCALE to JsonPrimitive(1.0),
                 SettingsContract.WBW_SOURCE to JsonPrimitive("en"),
                 SettingsContract.WBW_TRANSLATION to JsonPrimitive(false),
@@ -232,6 +232,23 @@ class BackupContractTest {
         assertEquals(true, bool(read, SettingsContract.DEVELOPER_MODE))
         assertTrue(read.issues.isEmpty())
         assertTrue(!text.contains('\n'))
+        val scales = read.accepted.associate { it.path to it.value }
+        assertEquals(SettingValue.Num(3.0), scales[SettingsContract.ARABIC_SCALE])
+        assertEquals(SettingValue.Num(2.75), scales[SettingsContract.TRANSLATION_SCALE])
+        assertNull(scales[SettingsContract.TAFSIR_SCALE])
+    }
+
+    @Test
+    fun legacyTafsirScaleIsRestoredWhenTranslationScaleIsAbsent() {
+        val legacySettings = SettingsContract.nest(
+            mapOf(SettingsContract.TAFSIR_SCALE to JsonPrimitive(1.5))
+        )
+        val restored = SettingsContract.read(legacySettings)
+        assertEquals(
+            listOf(AcceptedSetting(SettingsContract.TRANSLATION_SCALE, SettingValue.Num(1.5))),
+            restored.accepted,
+        )
+        assertTrue(restored.issues.isEmpty())
     }
 
     @Test

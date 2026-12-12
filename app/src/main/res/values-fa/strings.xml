@@ -59,7 +59,7 @@
     <string name="strTitleVerseRecitation">تلاوت آیه</string>
     <string name="strTitleReaderVerseInformation" formatted="false">سوره %1$s: %2$d</string>
     <string name="strTitleReaderTextSizeArabic">اندازه متن عربی</string>
-    <string name="strTitleReaderTextSizeTransl">اندازه متن ترجمه</string>
+    <string name="strTitleReaderTextSizeTransl">اندازه متن ترجمه و تفسیر</string>
     <string name="strTitleSettings">تنظیمات</string>
     <string name="strTitleAboutUs">درباره ما</string>
     <string name="strTitleBookmarks">نشانک ها</string>
@@ -197,7 +197,6 @@
     <string name="playbackSpeed">سرعت بازپخش</string>
     <string name="audioOnlyTranslation">فقط پخش ترجمه</string>
     <string name="noItems">موردی نیست</string>
-    <string name="titleReaderTextSizeTafsir">اندازه متن تفسیر</string>
     <string name="downloadRecitations">دانلود تلاوت ها</string>
     <string name="titleOtherSettings">تنظیمات دیگر</string>
     <string name="appLogs">گزارش های برنامه</string>

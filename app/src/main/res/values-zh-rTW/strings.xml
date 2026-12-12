@@ -63,8 +63,7 @@
     <string name="strTitleVerseRecitation">朗誦經文</string>
     <string name="strTitleReaderVerseInformation" formatted="false">%1$s 章：%2$d</string>
     <string name="strTitleReaderTextSizeArabic">阿拉伯文字大小</string>
-    <string name="strTitleReaderTextSizeTransl">翻譯文字大小</string>
-    <string name="titleReaderTextSizeTafsir">經註文本大小</string>
+    <string name="strTitleReaderTextSizeTransl">翻譯和經註的文字大小</string>
     <string name="strTitleSettings">設定</string>
     <string name="strTitleAboutUs">關於我們</string>
     <string name="strTitleBookmarks">書籤</string>
