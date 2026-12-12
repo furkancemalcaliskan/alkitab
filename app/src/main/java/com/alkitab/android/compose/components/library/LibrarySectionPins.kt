@@ -22,7 +22,6 @@ import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -36,16 +35,13 @@ import androidx.compose.ui.semantics.onLongClick
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.alkitab.android.R
 import com.alkitab.android.compose.components.collections.CollectionStyleBadge
 import com.alkitab.android.compose.components.dialogs.ConfirmationDialog
 import com.alkitab.android.compose.components.reader.PinEditorSheet
-import com.alkitab.android.compose.utils.LocalAppLocale
 import com.alkitab.android.compose.utils.formattedStringResource
 import com.alkitab.android.compose.utils.preferences.VersePin
 import com.alkitab.android.compose.utils.preferences.VersePinPreferences
-import com.alkitab.android.db.DatabaseProvider
 import com.alkitab.android.utils.reader.factory.ReaderFactory
 import com.alkitab.android.utils.univ.MessageUtils
 import java.io.IOException
@@ -53,14 +49,7 @@ import kotlinx.coroutines.launch
 import kotlinx.serialization.SerializationException
 
 @Composable
-fun LibrarySectionPins() {
-    val pins by VersePinPreferences.pins.collectAsStateWithLifecycle(emptyList())
-    val context = LocalContext.current
-    val locale = LocalAppLocale.current
-    val chapterNos = remember(pins) { pins.mapNotNull { it.chapterNo }.distinct().sorted() }
-    val chapterNames by produceState(emptyMap(), context, locale, chapterNos) {
-        value = DatabaseProvider.getQuranRepository(context).getChapterNames(chapterNos)
-    }
+fun LibrarySectionPins(pins: List<VersePin>, chapterNames: Map<Int, String>) {
     var createOpen by rememberSaveable { mutableStateOf(false) }
 
     Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {

@@ -21,12 +21,15 @@ import com.alkitab.android.compose.components.player.rememberMiniPlayerVisibilit
 import com.alkitab.android.compose.navigation.ScreenNavHost
 import com.alkitab.android.compose.screens.reader.ReaderIndexScreen
 import com.alkitab.android.compose.screens.settings.SettingsMainScreen
+import com.alkitab.android.compose.screens.settings.rememberSettingsSummary
 import com.alkitab.android.utils.univ.MainRoutes
 
 
 @Composable
 fun MainScreen() {
     val navController = rememberNavController()
+    val libraryPreview by rememberLibraryPreview()
+    val settingsSummary by rememberSettingsSummary()
     val playerVisibility = rememberMiniPlayerVisibilityState()
     var lastTabSwitch by remember { mutableStateOf<Pair<String, String>?>(null) }
 
@@ -40,9 +43,9 @@ fun MainScreen() {
                 skipTransition = { from, to -> lastTabSwitch == (from.id to to.id) },
             ) {
                 composable(MainRoutes.HOME) { ReaderIndexScreen() }
-                composable(MainRoutes.LIBRARY) { LibraryScreen() }
+                composable(MainRoutes.LIBRARY) { LibraryScreen(libraryPreview) }
                 composable(MainRoutes.SETTINGS) {
-                    SettingsMainScreen(showReaderSettingsOnly = false, showNavigationIcon = false)
+                    SettingsMainScreen(settingsSummary, showReaderSettingsOnly = false, showNavigationIcon = false)
                 }
             }
 
