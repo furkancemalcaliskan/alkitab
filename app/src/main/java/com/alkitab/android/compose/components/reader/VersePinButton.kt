@@ -37,6 +37,7 @@ import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import androidx.core.text.layoutDirection
 import com.alkitab.android.R
+import com.alkitab.android.components.reader.ChapterVersePair
 import com.alkitab.android.compose.components.collections.CollectionStyleBadge
 import com.alkitab.android.compose.components.collections.CollectionStylePickers
 import com.alkitab.android.compose.components.common.TextInput
@@ -168,7 +169,9 @@ fun VersePinMenu(
                 saving = saving,
                 onClose = { createOpen = false },
                 onSave = { title, color, icon ->
-                    save { VersePinPreferences.create(title, chapterNo, verseNo, color, icon) }
+                    save {
+                        VersePinPreferences.create(title, color, icon, ChapterVersePair(chapterNo, verseNo))
+                    }
                 },
             )
         }

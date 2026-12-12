@@ -46,7 +46,8 @@ An offline-first Quran reader for Android 7.0 and later.
 
 - Search the Arabic Quran or downloaded translations, use matching filters, and revisit previous searches. Voice search is available on devices with a compatible speech recognizer.
 - Resume reading, bookmark a verse or verse range, and organize verses and notes in collections.
-- Save named pins in Library. Long-press a pin to edit or delete it. In the reader, pinned verses show their selected icon in verse-by-verse view and their selected color on verse numbers in Mushaf and translation views.
+- Create a named pin in Library and attach it to a verse from the reader when ready. Linked pins show the full surah and verse reference. Long-press a pin to edit or delete it.
+- In the reader, pinned verses show their selected icon in verse-by-verse view and their selected color on verse numbers in Mushaf and translation views.
 - Export and import bookmarks, verse pins, collections, and settings. Include custom fonts, translations, or tafsirs in a [ZIP backup](backup/README.md). Schedule automatic backups to a file you choose.
 
 ## Appearance and sharing

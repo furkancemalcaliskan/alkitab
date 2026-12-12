@@ -205,7 +205,12 @@ fun ReaderProvider(
 
     val pins by VersePinPreferences.pins.collectAsStateWithLifecycle(emptyList())
     val pinsByAyah = remember(pins) {
-        pins.asReversed().associateBy { QuranMeta.getAyahId(it.chapterNo, it.verseNo) }
+        buildMap {
+            for (pin in pins.asReversed()) {
+                val verse = pin.verse ?: continue
+                put(verse.ayahId, pin)
+            }
+        }
     }
 
     CompositionLocalProvider(

@@ -114,16 +114,26 @@ class BackupContractTest {
     @Test
     fun pinsRoundTripAndRepeatedImportKeepsLocalChanges() {
         val pin = VersePin("b9b9b5e7-8758-4f7b-a9b1-7c8f8a09d3d1", "Reading", 1, 7, "blue", "book")
-        val backup = BackupCodec.write(Instant.EPOCH, null, null, null, schema, pins = listOf(pin))
+        val unlinked = VersePin("a4c72aa6-a21c-45b7-9a33-59694f0b5cc1", "Later")
+        val backup = BackupCodec.write(Instant.EPOCH, null, null, null, schema, pins = listOf(pin, unlinked))
         val restored = BackupCodec.read(BackupFiles.decode(BackupFiles.gzip(backup)), schema).pins!!
-        assertEquals(listOf(pin), restored)
-        assertEquals(listOf(pin) to MergeCounts(inserted = 1), mergeBackupPins(emptyList(), restored))
-        assertEquals(listOf(pin) to MergeCounts(unchanged = 1), mergeBackupPins(restored, restored))
+        assertEquals(listOf(pin, unlinked), restored)
+        assertEquals(restored, BackupCodec.read(backup, schema).pins)
+        assertEquals(restored to MergeCounts(inserted = 2), mergeBackupPins(emptyList(), restored))
+        assertEquals(restored to MergeCounts(unchanged = 2), mergeBackupPins(restored, restored))
 
         val editedPin = pin.copy(verseNo = 3)
-        assertEquals(listOf(editedPin) to MergeCounts(conflicts = 1), mergeBackupPins(listOf(editedPin), restored))
+        val nowLinked = unlinked.copy(chapterNo = 2, verseNo = 255)
+        val localPins = listOf(editedPin, nowLinked)
+        assertEquals(localPins to MergeCounts(conflicts = 2), mergeBackupPins(localPins, restored))
         assertNull(BackupCodec.read(envelope(2, """{"bookmarks":[]}"""), schema).pins)
         assertNull(BackupCodec.read(v1Sample().readText(), schema).pins)
+    }
+
+    @Test
+    fun pinWithOnlyOneCoordinateIsSkipped() {
+        val data = """{"pins":[{"id":"b9b9b5e7-8758-4f7b-a9b1-7c8f8a09d3d1","title":"Partial","chapterNo":1}]}"""
+        assertEquals(emptyList<VersePin>(), BackupCodec.read(envelope(2, data), schema).pins)
     }
 
     @Test

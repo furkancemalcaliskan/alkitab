@@ -2,6 +2,7 @@
 <resources>
     <string name="verse_pins">Ayat yang disematkan</string>
     <string name="new_verse_pin">Sematan baru</string>
+    <string name="verse_pin_unlinked">Belum ada ayat yang ditautkan</string>
     <string name="add_verse_bookmark">Tambahkan penanda</string>
     <string name="verse_pin_title">Judul sematan</string>
     <string name="no_verse_pins">Sematkan ayat di pembaca untuk menampilkannya di sini.</string>
