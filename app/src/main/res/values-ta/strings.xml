@@ -2,6 +2,7 @@
 <resources>
     <string name="verse_pins">பின் செய்த வசனங்கள்</string>
     <string name="new_verse_pin">புதிய பின்</string>
+    <string name="verse_pin_unlinked">ஆயத்து எதுவும் இணைக்கப்படவில்லை</string>
     <string name="add_verse_bookmark">புக்மார்க்கைச் சேர்</string>
     <string name="verse_pin_title">பின் தலைப்பு</string>
     <string name="no_verse_pins">இங்கே பார்க்க வாசிப்பானில் ஓர் ஆயத்தைப் பின் செய்யுங்கள்.</string>

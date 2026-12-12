@@ -2,6 +2,7 @@
 <resources>
     <string name="verse_pins">Versículos fixados</string>
     <string name="new_verse_pin">Novo versículo fixado</string>
+    <string name="verse_pin_unlinked">Nenhum versículo associado</string>
     <string name="add_verse_bookmark">Adicionar marcador</string>
     <string name="verse_pin_title">Título</string>
     <string name="no_verse_pins">Fixe um versículo no leitor para o ver aqui.</string>

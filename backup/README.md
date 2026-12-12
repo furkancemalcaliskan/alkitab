@@ -1,6 +1,6 @@
 # Al-Kitab backups
 
-Use **Settings → Export data** to select the data to export or restore. Bookmarks, pins, collections, and settings still use the existing JSON backup format. The app accepts older plain JSON and gzip-compressed JSON backups. Scheduled backups continue to use gzip-compressed JSON.
+Use **Settings → Export data** to select the data to export or restore. Bookmarks, linked and unlinked pins, collections, and settings use the JSON backup format. The app accepts older plain JSON and gzip-compressed JSON backups. Scheduled backups continue to use gzip-compressed JSON.
 
 Select custom fonts, translations, or tafsirs to export one ZIP. Select any combination of those categories when restoring it. This works offline and includes files you imported yourself. Downloaded catalog resources can be downloaded again through the app.
 

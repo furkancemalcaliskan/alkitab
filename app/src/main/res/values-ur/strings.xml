@@ -2,6 +2,7 @@
 <resources>
     <string name="verse_pins">پن کی گئی آیات</string>
     <string name="new_verse_pin">نیا پن</string>
+    <string name="verse_pin_unlinked">کوئی آیت منسلک نہیں</string>
     <string name="add_verse_bookmark">بک مارک شامل کریں</string>
     <string name="verse_pin_title">پن کا عنوان</string>
     <string name="no_verse_pins">یہاں دیکھنے کے لیے قاری میں کوئی آیت پن کریں۔</string>

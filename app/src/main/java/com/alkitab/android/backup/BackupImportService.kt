@@ -118,7 +118,10 @@ class BackupImportService(private val context: Context) {
         val collections = if (scopes[ExportKeys.COLLECTIONS] == true) document.collections else null
 
         val pins = if (scopes[ExportKeys.PINS] == true) document.pins.orEmpty() else emptyList()
-        val validPins = pins.filter { quran.isVerseValid4Chapter(it.chapterNo, it.verseNo) }
+        val validPins = pins.filter { pin ->
+            val verse = pin.verse
+            pin.isUnlinked || (verse != null && quran.isVerseValid4Chapter(verse.chapterNo, verse.verseNo))
+        }
 
         val filteredBookmarks = bookmarks?.filter { bookmark ->
             quran.isVerseValid4Chapter(bookmark.chapterNumber, bookmark.startVerseNumber) &&

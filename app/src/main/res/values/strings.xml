@@ -2,6 +2,7 @@
 <resources>
     <string name="verse_pins">Pins</string>
     <string name="new_verse_pin">New pin</string>
+    <string name="verse_pin_unlinked">No verse linked</string>
     <string name="add_verse_bookmark">Add bookmark</string>
     <string name="verse_pin_title">Pin title</string>
     <string name="no_verse_pins">Pin a verse from the reader to see it here.</string>

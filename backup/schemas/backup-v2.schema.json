@@ -65,7 +65,11 @@
     "pin": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["id", "title", "chapterNo", "verseNo"],
+      "required": ["id", "title"],
+      "dependentRequired": {
+        "chapterNo": ["verseNo"],
+        "verseNo": ["chapterNo"]
+      },
       "properties": {
         "id": { "$ref": "#/$defs/uuid" },
         "title": { "type": "string", "minLength": 1 },

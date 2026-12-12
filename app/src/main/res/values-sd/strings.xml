@@ -2,6 +2,7 @@
 <resources>
     <string name="verse_pins">پن ڪيل آيتون</string>
     <string name="new_verse_pin">نئون پن</string>
+    <string name="verse_pin_unlinked">ڪابه آيت ڳنڍيل ناهي</string>
     <string name="add_verse_bookmark">بڪ مارڪ شامل ڪريو</string>
     <string name="verse_pin_title">پن جو عنوان</string>
     <string name="no_verse_pins">هتي ڏسڻ لاءِ پڙهندڙ مان ڪا آيت پن ڪريو.</string>
