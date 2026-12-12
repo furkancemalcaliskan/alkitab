@@ -466,6 +466,8 @@
     <string name="spotlight_export_last">അവസാന ആയത്ത്</string>
     <string name="spotlight_export_quality">വീഡിയോ നിലവാരം</string>
     <string name="spotlight_export_word_tracking">വാക്കുകൾ പിന്തുടരുക</string>
+    <string name="spotlight_export_vertical">ലംബം</string>
+    <string name="spotlight_export_horizontal">തിരശ്ചീനം</string>
     <string name="spotlight_export_range" formatted="false">സൂറത്ത് %1$s, ആയത്തുകൾ %2$s</string>
     <string name="spotlight_export_working">വീഡിയോ തയ്യാറാക്കുന്നു…</string>
     <string name="spotlight_export_source">ഈ പാരായണ ഉറവിടം വീഡിയോ പങ്കിടാൻ ലഭ്യമല്ല. പാരായണ ക്രമീകരണങ്ങളിൽ QuranicAudio-യിൽ നിന്നുള്ള ഒരു ഖാരിയെ തിരഞ്ഞെടുക്കുക.</string>

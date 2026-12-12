@@ -13,9 +13,9 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
-import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.ExposedDropdownMenuAnchorType
@@ -26,6 +26,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Switch
+import androidx.compose.material3.Surface
 import androidx.compose.ui.Alignment
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -46,6 +47,7 @@ import androidx.core.content.FileProvider
 import com.alkitab.android.R
 import com.alkitab.android.activities.base.BaseActivity
 import com.alkitab.android.compose.components.common.AppBar
+import com.alkitab.android.compose.components.player.SpotlightVideoPreview
 import com.alkitab.android.compose.theme.AlKitabTheme
 import com.alkitab.android.compose.utils.LocalAppLocale
 import com.alkitab.android.compose.utils.ThemeUtils
@@ -55,6 +57,7 @@ import com.alkitab.android.utils.Log
 import com.alkitab.android.utils.share.SpotlightExportFailure
 import com.alkitab.android.utils.share.SpotlightVideoExporter
 import com.alkitab.android.utils.share.SpotlightVideoQuality
+import com.alkitab.android.utils.share.SpotlightVideoOrientation
 import com.alkitab.android.utils.univ.Keys
 import java.io.File
 import kotlinx.coroutines.CancellationException
@@ -94,6 +97,8 @@ private fun SpotlightExportScreen(chapterNo: Int, verseNo: Int) {
     var last by rememberSaveable(chapterNo) { mutableStateOf(verseNo) }
     var quality by rememberSaveable { mutableStateOf(SpotlightVideoQuality.HD) }
     var wordTracking by rememberSaveable { mutableStateOf(true) }
+    var orientation by rememberSaveable { mutableStateOf(SpotlightVideoOrientation.PORTRAIT) }
+    var previewReady by remember(first, last, orientation, quality) { mutableStateOf(false) }
     var export by remember { mutableStateOf<Job?>(null) }
     var error by rememberSaveable { mutableStateOf<Int?>(null) }
     val exporting = export != null
@@ -101,11 +106,59 @@ private fun SpotlightExportScreen(chapterNo: Int, verseNo: Int) {
     val valid = first in 1..chapterLength && last in first..chapterLength
     val exportTitle = stringResource(R.string.spotlight_export_title)
 
-    Scaffold(topBar = { AppBar(title = exportTitle) }) { insets ->
+    Scaffold(
+        topBar = { AppBar(title = exportTitle) },
+        bottomBar = {
+            Surface(shadowElevation = 4.dp) {
+                Column(Modifier.fillMaxWidth().navigationBarsPadding().padding(horizontal = 16.dp, vertical = 8.dp)) {
+                    error?.let { Text(stringResource(it), color = MaterialTheme.colorScheme.error) }
+                    if (exporting) {
+                        Text(stringResource(R.string.spotlight_export_working))
+                        TextButton(onClick = { export?.cancel() }, modifier = Modifier.fillMaxWidth()) {
+                            Text(stringResource(R.string.strLabelCancel))
+                        }
+                    } else {
+                        Button(
+                            onClick = {
+                                val range = first..last
+                                error = null
+                                focusManager.clearFocus()
+                                export = scope.launch {
+                                    try {
+                                        val file = SpotlightVideoExporter.export(context, chapterNo, range, quality, colors, wordTracking, orientation)
+                                        shareVideo(context, file, exportTitle)
+                                    } catch (cancelled: CancellationException) {
+                                        throw cancelled
+                                    } catch (failure: SpotlightExportFailure) {
+                                        error = failure.messageRes
+                                    } catch (failure: Exception) {
+                                        Log.saveError(failure, "SpotlightVideoExport")
+                                        error = R.string.spotlight_export_failed
+                                    } finally {
+                                        export = null
+                                    }
+                                }
+                            },
+                            enabled = valid && previewReady,
+                            modifier = Modifier.fillMaxWidth(),
+                        ) {
+                            Text(stringResource(R.string.create))
+                        }
+                    }
+                }
+            }
+        },
+    ) { insets ->
         Column(
             Modifier.fillMaxSize().padding(insets).verticalScroll(rememberScrollState()).padding(16.dp),
             verticalArrangement = Arrangement.spacedBy(16.dp),
         ) {
+            if (valid) {
+                SpotlightVideoPreview(
+                    chapterNo, first..last, orientation, quality, wordTracking, colors, exporting,
+                    onReady = { previewReady = it },
+                )
+            }
             chapter?.getCurrentName()?.let {
                 Text(it, style = MaterialTheme.typography.titleMedium)
             }
@@ -139,6 +192,21 @@ private fun SpotlightExportScreen(chapterNo: Int, verseNo: Int) {
                     )
                 }
             }
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                SpotlightVideoOrientation.entries.forEach { option ->
+                    val label = if (option == SpotlightVideoOrientation.PORTRAIT) {
+                        R.string.spotlight_export_vertical
+                    } else {
+                        R.string.spotlight_export_horizontal
+                    }
+                    FilterChip(
+                        selected = orientation == option,
+                        onClick = { orientation = option },
+                        enabled = !exporting,
+                        label = { Text(stringResource(label)) },
+                    )
+                }
+            }
             Row(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.SpaceBetween,
@@ -146,39 +214,6 @@ private fun SpotlightExportScreen(chapterNo: Int, verseNo: Int) {
             ) {
                 Text(stringResource(R.string.spotlight_export_word_tracking), Modifier.weight(1f))
                 Switch(checked = wordTracking, onCheckedChange = { wordTracking = it }, enabled = !exporting)
-            }
-            error?.let { Text(stringResource(it), color = MaterialTheme.colorScheme.error) }
-            if (exporting) {
-                CircularProgressIndicator()
-                Text(stringResource(R.string.spotlight_export_working))
-                TextButton(onClick = { export?.cancel() }) { Text(stringResource(R.string.strLabelCancel)) }
-            } else {
-                Button(
-                    onClick = {
-                        val range = first..last
-                        error = null
-                        focusManager.clearFocus()
-                        export = scope.launch {
-                            try {
-                                val file = SpotlightVideoExporter.export(context, chapterNo, range, quality, colors, wordTracking)
-                                shareVideo(context, file, exportTitle)
-                            } catch (cancelled: CancellationException) {
-                                throw cancelled
-                            } catch (failure: SpotlightExportFailure) {
-                                error = failure.messageRes
-                            } catch (failure: Exception) {
-                                Log.saveError(failure, "SpotlightVideoExport")
-                                error = R.string.spotlight_export_failed
-                            } finally {
-                                export = null
-                            }
-                        }
-                    },
-                    enabled = valid,
-                    modifier = Modifier.fillMaxWidth(),
-                ) {
-                    Text(stringResource(R.string.create))
-                }
             }
         }
     }

@@ -472,6 +472,8 @@
     <string name="spotlight_export_last">Dernier verset</string>
     <string name="spotlight_export_quality">Qualité vidéo</string>
     <string name="spotlight_export_word_tracking">Suivi des mots</string>
+    <string name="spotlight_export_vertical">Vertical</string>
+    <string name="spotlight_export_horizontal">Horizontal</string>
     <string name="spotlight_export_range" formatted="false">Sourate %1$s, versets %2$s</string>
     <string name="spotlight_export_working">Préparation de la vidéo…</string>
     <string name="spotlight_export_source">Cette source de récitation ne permet pas le partage vidéo. Choisissez un récitateur de QuranicAudio dans les paramètres de récitation.</string>

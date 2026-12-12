@@ -4,6 +4,7 @@ import android.content.Context
 import android.graphics.Bitmap
 import android.graphics.Canvas
 import android.graphics.Paint
+import android.media.MediaMetadataRetriever
 import androidx.compose.animation.core.FastOutSlowInEasing
 import androidx.annotation.StringRes
 import androidx.compose.material3.ColorScheme
@@ -59,9 +60,19 @@ internal enum class SpotlightVideoQuality(val width: Int, val height: Int) {
     FULL_HD(1080, 1920),
 }
 
+internal enum class SpotlightVideoOrientation {
+    PORTRAIT,
+    LANDSCAPE;
+
+    fun dimensions(width: Int, height: Int): Pair<Int, Int> =
+        if (this == PORTRAIT) width to height else height to width
+
+    val aspectRatio: Float get() = if (this == PORTRAIT) 9f / 16f else 16f / 9f
+}
+
 internal class SpotlightExportFailure(@param:StringRes val messageRes: Int) : IOException()
 
-private const val FINAL_HOLD_MS = 1_200L
+internal const val SPOTLIGHT_FINAL_HOLD_MS = 1_200L
 private const val MAX_VIDEO_MS = 60_000L
 private const val EXPORT_FPS = 20
 private const val FRAME_MS = 1_000L / EXPORT_FPS
@@ -73,25 +84,25 @@ internal data class SpotlightTimeline(
     val frameDurationsMs: List<Long>,
 )
 
-internal fun buildSpotlightTimeline(timing: ChapterTimingMetadata, range: IntRange): SpotlightTimeline {
+internal fun buildSpotlightTimeline(timing: ChapterTimingMetadata, range: IntRange, audioDurationMs: Long? = null): SpotlightTimeline {
     if (range.isEmpty()) throw SpotlightExportFailure(R.string.spotlight_export_timing)
     val verses = range.map {
-        timing.getVerseTiming(it)?.takeIf { verse -> verse.durationMs > 0 && verse.endMs <= timing.durationMs }
+        timing.getVerseTiming(it)?.takeIf { verse -> verse.durationMs > 0 }
             ?: throw SpotlightExportFailure(R.string.spotlight_export_timing)
     }
     val start = verses.first().startMs
-    val end = verses.last().endMs
-    if (end - start > MAX_VIDEO_MS - FINAL_HOLD_MS) {
+    val end = minOf(verses.last().endMs, audioDurationMs ?: Long.MAX_VALUE)
+    if (end - start > MAX_VIDEO_MS - SPOTLIGHT_FINAL_HOLD_MS) {
         throw SpotlightExportFailure(R.string.spotlight_export_length)
     }
 
     val durations = verses.mapIndexed { i, verse ->
         val next = verses.getOrNull(i + 1)
         val duration = (next?.startMs ?: end) - verse.startMs
-        if (duration <= 0 || verse.endMs > end) {
+        if (duration <= 0 || (next != null && next.startMs >= end)) {
             throw SpotlightExportFailure(R.string.spotlight_export_timing)
         }
-        duration + if (next == null) FINAL_HOLD_MS else 0
+        duration + if (next == null) SPOTLIGHT_FINAL_HOLD_MS else 0
     }
     return SpotlightTimeline(start, end, durations)
 }
@@ -105,6 +116,7 @@ internal object SpotlightVideoExporter {
         quality: SpotlightVideoQuality,
         colors: ColorScheme,
         wordTracking: Boolean,
+        orientation: SpotlightVideoOrientation,
     ): File {
         val outputDir = File(context.cacheDir, "spotlight_videos")
         val id = UUID.randomUUID().toString()
@@ -114,21 +126,8 @@ internal object SpotlightVideoExporter {
 
         try {
             val composition = withContext(Dispatchers.IO) {
-                val manager = RecitationModelManager.get(context)
-                val reciter = manager.getSelectedQuranModel()
-                if (reciter == null ||
-                    !reciter.urlTemplate.startsWith("https://download.quranicaudio.com/", ignoreCase = true)
-                ) {
-                    throw SpotlightExportFailure(R.string.spotlight_export_source)
-                }
-                val audioFile = manager.getRecitationAudioFile(reciter.id, chapterNo)
-                if (!audioFile.isFile || audioFile.length() == 0L) {
-                    throw SpotlightExportFailure(R.string.spotlight_export_download)
-                }
-                val timing = RecitationAudioRepository(context).resolveChapterTimingMetadata(reciter, chapterNo)
-                    ?: throw SpotlightExportFailure(R.string.spotlight_export_timing)
-                val timeline = buildSpotlightTimeline(timing, verses)
-
+                val source = resolveSpotlightSource(context, chapterNo, verses)
+                val timeline = source.timeline
                 if (!scratch.mkdirs()) throw IOException("Could not create video workspace")
                 outputDir.listFiles()?.forEach { file ->
                     if (file.isFile && System.currentTimeMillis() - file.lastModified() > SHARED_CACHE_AGE_MS) {
@@ -136,16 +135,9 @@ internal object SpotlightVideoExporter {
                     }
                 }
 
-                val script = QuranScriptUtils.validatePreferredScript(ReaderPreferences.getQuranScript())
-                val slug = ReaderPreferences.primaryTranslationSlug()
-                val renderer = SpotlightFrameRenderer(
-                    context, quality, colors, script, slug,
-                    ReaderPreferences.getArabicTextSizeMultiplier(),
-                    ReaderPreferences.getTranslationTextSizeMultiplier(),
-                )
+                val size = orientation.dimensions(quality.width, quality.height)
+                val renderer = createSpotlightRenderer(context, size, colors)
                 val video = try {
-                    val recitationLength = timeline.audioEndMs - timeline.audioStartMs
-                    val credit = "Quran Foundation · ${reciter.getReciterName()}"
                     var elapsed = 0L
                     var previous: SpotlightFrame? = null
                     var frameIndex = 0
@@ -154,28 +146,19 @@ internal object SpotlightVideoExporter {
                             val verseDuration = timeline.frameDurationsMs[index]
                             val verseEnd = elapsed + verseDuration
                             val current = renderer.prepareFrame(chapterNo, verseNo, verses.takeIf { verseNo == verses.last })
-                            val verseTiming = timing.getVerseTiming(verseNo)
                             var timestamp = ((elapsed + FRAME_MS - 1) / FRAME_MS) * FRAME_MS
                             while (timestamp < verseEnd) {
                                 ensureActive()
-                                fun appearance(time: Long): SpotlightAppearance {
-                                    val sinceSwitch = time - elapsed
-                                    val outgoing = if (previous == null) 0 else {
-                                        255 - fadeAlpha(sinceSwitch)
-                                    }
-                                    val incoming = if (previous == null) 255 else fadeAlpha(sinceSwitch - SPOTLIGHT_ENTER_DELAY_MS)
-                                    val activeWord = if (wordTracking && time < recitationLength) {
-                                        verseTiming?.getSegmentAtPosition(timeline.audioStartMs + time)?.index
-                                    } else null
-                                    return SpotlightAppearance(outgoing, incoming, activeWord, time < minOf(1_200L, recitationLength))
-                                }
+                                fun appearance(time: Long) = source.appearance(
+                                    verseNo, time, elapsed, previous != null, wordTracking,
+                                )
 
                                 val look = appearance(timestamp)
                                 var next = timestamp + FRAME_MS
                                 while (next < verseEnd && appearance(next) == look) next += FRAME_MS
 
                                 val frame = File(scratch, "${frameIndex++}.jpg")
-                                renderer.writeFrame(current, previous, look, credit, frame)
+                                renderer.writeFrame(current, previous, look, source.credit, frame)
                                 val duration = next - timestamp
                                 add(
                                     EditedMediaItem.Builder(
@@ -192,17 +175,7 @@ internal object SpotlightVideoExporter {
                     renderer.close()
                 }
 
-                val audio = EditedMediaItem.Builder(
-                    MediaItem.Builder()
-                        .setUri(audioFile.toUri())
-                        .setClippingConfiguration(
-                            MediaItem.ClippingConfiguration.Builder()
-                                .setStartPositionMs(timeline.audioStartMs)
-                                .setEndPositionMs(timeline.audioEndMs)
-                                .build()
-                        )
-                        .build()
-                ).setRemoveVideo(true).build()
+                val audio = EditedMediaItem.Builder(source.audioItem()).setRemoveVideo(true).build()
 
                 Composition.Builder(
                     EditedMediaItemSequence.withVideoFrom(video),
@@ -253,37 +226,109 @@ internal object SpotlightVideoExporter {
     }
 }
 
+internal class SpotlightSource(
+    val audio: File,
+    val timing: ChapterTimingMetadata,
+    val timeline: SpotlightTimeline,
+    val credit: String,
+) {
+    val audioLengthMs: Long get() = timeline.audioEndMs - timeline.audioStartMs
+    val durationMs: Long get() = audioLengthMs + SPOTLIGHT_FINAL_HOLD_MS
+
+    fun appearance(
+        verseNo: Int,
+        timeMs: Long,
+        verseOffsetMs: Long,
+        hasPrevious: Boolean,
+        wordTracking: Boolean,
+    ): SpotlightAppearance {
+        val sinceSwitch = timeMs - verseOffsetMs
+        val outgoing = if (hasPrevious) 255 - fadeAlpha(sinceSwitch) else 0
+        val incoming = if (hasPrevious) fadeAlpha(sinceSwitch - SPOTLIGHT_ENTER_DELAY_MS) else 255
+        val word = if (wordTracking && timeMs < audioLengthMs) {
+            timing.getVerseTiming(verseNo)?.getSegmentAtPosition(timeline.audioStartMs + timeMs)?.index
+        } else null
+        return SpotlightAppearance(outgoing, incoming, word, timeMs < minOf(1_200L, audioLengthMs))
+    }
+
+    fun audioItem(): MediaItem = MediaItem.Builder()
+        .setUri(audio.toUri())
+        .setClippingConfiguration(
+            MediaItem.ClippingConfiguration.Builder()
+                .setStartPositionMs(timeline.audioStartMs)
+                .setEndPositionMs(timeline.audioEndMs)
+                .build()
+        )
+        .build()
+}
+
+internal suspend fun resolveSpotlightSource(context: Context, chapterNo: Int, verses: IntRange): SpotlightSource {
+    val manager = RecitationModelManager.get(context)
+    val reciter = manager.getSelectedQuranModel()
+    if (reciter == null || !reciter.urlTemplate.startsWith("https://download.quranicaudio.com/", ignoreCase = true)) {
+        throw SpotlightExportFailure(R.string.spotlight_export_source)
+    }
+    val audio = manager.getRecitationAudioFile(reciter.id, chapterNo)
+    if (!audio.isFile || audio.length() == 0L) throw SpotlightExportFailure(R.string.spotlight_export_download)
+    val timing = RecitationAudioRepository(context).resolveChapterTimingMetadata(reciter, chapterNo)
+        ?: throw SpotlightExportFailure(R.string.spotlight_export_timing)
+    val retriever = MediaMetadataRetriever()
+    val duration = try {
+        retriever.setDataSource(audio.absolutePath)
+        retriever.extractMetadata(MediaMetadataRetriever.METADATA_KEY_DURATION)?.toLongOrNull()?.takeIf { it > 0 }
+    } finally {
+        retriever.release()
+    }
+    return SpotlightSource(
+        audio, timing, buildSpotlightTimeline(timing, verses, duration),
+        "Quran Foundation · ${reciter.getReciterName()}",
+    )
+}
+
+internal suspend fun createSpotlightRenderer(
+    context: Context,
+    size: Pair<Int, Int>,
+    colors: ColorScheme,
+): SpotlightFrameRenderer = SpotlightFrameRenderer(
+    context, size, colors,
+    QuranScriptUtils.validatePreferredScript(ReaderPreferences.getQuranScript()),
+    ReaderPreferences.primaryTranslationSlug(),
+    ReaderPreferences.getArabicTextSizeMultiplier(),
+    ReaderPreferences.getTranslationTextSizeMultiplier(),
+)
+
 private fun fadeAlpha(elapsedMs: Long): Int {
     val fraction = (elapsedMs.toFloat() / SPOTLIGHT_FADE_MS).coerceIn(0f, 1f)
     return (255 * FastOutSlowInEasing.transform(fraction)).roundToInt()
 }
 
-private data class SpotlightAppearance(
+internal data class SpotlightAppearance(
     val outgoing: Int,
     val incoming: Int,
     val activeWord: Int?,
     val creditVisible: Boolean,
 )
 
-private data class SpotlightFrame(val scene: PreparedVerseScene, val wordIndices: List<Int>)
+internal data class SpotlightFrame(val scene: PreparedVerseScene, val wordIndices: List<Int>)
 
-private class SpotlightFrameRenderer(
+internal class SpotlightFrameRenderer(
     private val context: Context,
-    private val quality: SpotlightVideoQuality,
+    private val size: Pair<Int, Int>,
     colors: ColorScheme,
     private val script: String,
     private val translationSlug: String,
     arabicSizeMultiplier: Float,
     translationSizeMultiplier: Float,
 ) {
-    private val size = quality.width to quality.height
+    private val width = size.first
+    private val height = size.second
     private val highlightColor = colors.primary.copy(alpha = 0.55f).toArgb()
     private val creditColor = colors.onBackground.toArgb()
-    private val frame = createBitmap(quality.width, quality.height)
-    private val background = createBitmap(quality.width, quality.height).apply {
+    private var exportFrame: Bitmap? = null
+    private val background = createBitmap(width, height).apply {
         CanvasDrawScope().draw(
             Density(1f), LayoutDirection.Ltr, ComposeCanvas(Canvas(this)),
-            Size(quality.width.toFloat(), quality.height.toFloat()),
+            Size(width.toFloat(), height.toFloat()),
         ) { drawSpotlightBackground(colors) }
     }
     private val template = VerseTemplate(
@@ -291,8 +336,8 @@ private class SpotlightFrameRenderer(
         name = "Spotlight",
         bgSrc = "",
         layout = VerseTemplateLayout(
-            aspectRatioRaw = "9:16",
-            aspectRatio = 9f / 16f,
+            aspectRatioRaw = "$width:$height",
+            aspectRatio = width.toFloat() / height,
             alignment = TemplateHorizontalAlignment.CENTER,
             verticalAlignment = TemplateVerticalAlignment.CENTER,
             safeArea = TemplateSafeArea(0.08f, 0.06f, 0.08f, 0.06f),
@@ -350,12 +395,26 @@ private class SpotlightFrameRenderer(
         credit: String,
         output: File,
     ) {
-        val canvas = Canvas(frame)
+        val frame = exportFrame ?: createBitmap(width, height).also { exportFrame = it }
+        drawFrame(Canvas(frame), frameContent, previous, appearance, credit)
+        if (!output.outputStream().use { frame.compress(Bitmap.CompressFormat.JPEG, 95, it) }) {
+            throw IOException("Could not write video frame")
+        }
+    }
+
+    fun drawFrame(
+        canvas: Canvas,
+        frameContent: SpotlightFrame,
+        previous: SpotlightFrame?,
+        appearance: SpotlightAppearance,
+        credit: String,
+    ) {
+        if (background.isRecycled) return
         canvas.drawBitmap(background, 0f, 0f, null)
         fun draw(content: SpotlightFrame, alpha: Int, word: Int?) {
             if (alpha == 0) return
             val layer = if (alpha == 255) canvas.save() else {
-                canvas.saveLayerAlpha(0f, 0f, quality.width.toFloat(), quality.height.toFloat(), alpha)
+                canvas.saveLayerAlpha(0f, 0f, width.toFloat(), height.toFloat(), alpha)
             }
             try {
                 content.scene.draw(
@@ -372,18 +431,15 @@ private class SpotlightFrameRenderer(
         if (appearance.creditVisible) {
             val paint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
                 color = creditColor
-                textSize = quality.width * 0.026f
+                textSize = width * 0.026f
                 textAlign = Paint.Align.CENTER
             }
-            canvas.drawText(credit, quality.width * 0.5f, quality.height * 0.075f, paint)
-        }
-        if (!output.outputStream().use { frame.compress(Bitmap.CompressFormat.JPEG, 95, it) }) {
-            throw IOException("Could not write video frame")
+            canvas.drawText(credit, width * 0.5f, height * 0.075f, paint)
         }
     }
 
     fun close() {
-        frame.recycle()
+        exportFrame?.recycle()
         background.recycle()
     }
 }

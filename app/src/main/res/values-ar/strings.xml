@@ -487,6 +487,8 @@
     <string name="spotlight_export_last">الآية الأخيرة</string>
     <string name="spotlight_export_quality">جودة الفيديو</string>
     <string name="spotlight_export_word_tracking">تتبّع الكلمات</string>
+    <string name="spotlight_export_vertical">عمودي</string>
+    <string name="spotlight_export_horizontal">أفقي</string>
     <string name="spotlight_export_range" formatted="false">سورة %1$s، الآيات %2$s</string>
     <string name="spotlight_export_working">جارٍ إعداد الفيديو…</string>
     <string name="spotlight_export_source">مصدر التلاوة هذا غير متاح لمشاركة الفيديو. اختر قارئًا من QuranicAudio في إعدادات التلاوة.</string>

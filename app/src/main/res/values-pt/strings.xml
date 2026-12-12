@@ -472,6 +472,8 @@
     <string name="spotlight_export_last">Último versículo</string>
     <string name="spotlight_export_quality">Qualidade do vídeo</string>
     <string name="spotlight_export_word_tracking">Acompanhar palavras</string>
+    <string name="spotlight_export_vertical">Vertical</string>
+    <string name="spotlight_export_horizontal">Horizontal</string>
     <string name="spotlight_export_range" formatted="false">Sura %1$s, versículos %2$s</string>
     <string name="spotlight_export_working">A preparar o vídeo…</string>
     <string name="spotlight_export_source">Esta fonte de recitação não está disponível para partilhar vídeos. Escolha um recitador do QuranicAudio nas definições de recitação.</string>

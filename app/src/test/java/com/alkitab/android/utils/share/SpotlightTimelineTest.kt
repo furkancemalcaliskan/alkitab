@@ -43,6 +43,20 @@ class SpotlightTimelineTest {
     }
 
     @Test
+    fun completeFatihaAcceptsVerseEndPastRoundedCatalogDuration() {
+        val boundaries = listOf(0L, 5_220L, 11_570L, 16_140L, 20_840L, 27_760L, 33_190L, 48_210L)
+        val husary = ChapterTimingMetadata(
+            chapterNo = 1,
+            durationMs = 48_000L,
+            verses = boundaries.zipWithNext().mapIndexed { index, (start, end) -> VerseTiming(index + 1, start, end) },
+        )
+        val fullChapter = buildSpotlightTimeline(husary, 1..7)
+        assertEquals(48_210L, fullChapter.audioEndMs)
+        assertEquals(49_410L, fullChapter.frameDurationsMs.sum())
+        assertEquals(48_150L, buildSpotlightTimeline(husary, 1..7, audioDurationMs = 48_150L).audioEndMs)
+    }
+
+    @Test
     fun clipLengthIncludesTheFinalHold() {
         val longTiming = timing.copy(durationMs = 60_000, verses = listOf(VerseTiming(1, 0, 59_000)))
         val tooLong = assertThrows(SpotlightExportFailure::class.java) {

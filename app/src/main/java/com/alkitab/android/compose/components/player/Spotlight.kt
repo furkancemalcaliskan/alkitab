@@ -152,7 +152,11 @@ fun ExpandedPlayerSpotlightSection(
                 SpotlightPlaybackBar(
                     isPlaying = isPlaying,
                     isLoading = isLoading,
-                    controller = controller,
+                    onPrevious = controller::previousVerse,
+                    onRewind = controller::seekLeft,
+                    onTogglePlayback = controller::playPause,
+                    onForward = controller::seekRight,
+                    onNext = controller::nextVerse,
                 )
             }
         }
@@ -440,10 +444,15 @@ private fun SpotlightTranslationText(
 
 
 @Composable
-private fun SpotlightPlaybackBar(
+internal fun SpotlightPlaybackBar(
     isPlaying: Boolean,
     isLoading: Boolean,
-    controller: RecitationController,
+    onPrevious: () -> Unit,
+    onRewind: () -> Unit,
+    onTogglePlayback: () -> Unit,
+    onForward: () -> Unit,
+    onNext: () -> Unit,
+    enabled: Boolean = true,
 ) {
     Row(
         modifier = Modifier
@@ -453,9 +462,8 @@ private fun SpotlightPlaybackBar(
         verticalAlignment = Alignment.CenterVertically,
     ) {
         IconButton(
-            onClick = {
-                controller.previousVerse()
-            },
+            onClick = onPrevious,
+            enabled = enabled,
             modifier = Modifier.size(48.dp),
         ) {
             Icon(
@@ -467,9 +475,8 @@ private fun SpotlightPlaybackBar(
         }
 
         IconButton(
-            onClick = {
-                controller.seekLeft()
-            },
+            onClick = onRewind,
+            enabled = enabled,
             modifier = Modifier.size(48.dp),
         ) {
             Icon(
@@ -495,9 +502,8 @@ private fun SpotlightPlaybackBar(
                 .clickable(
                     interactionSource = remember { MutableInteractionSource() },
                     indication = null,
-                    onClick = {
-                        controller.playPause()
-                    },
+                    enabled = enabled,
+                    onClick = onTogglePlayback,
                 ),
         ) {
             if (isLoading) {
@@ -521,7 +527,8 @@ private fun SpotlightPlaybackBar(
         }
 
         IconButton(
-            onClick = { controller.seekRight() },
+            onClick = onForward,
+            enabled = enabled,
             modifier = Modifier.size(48.dp),
         ) {
             Icon(
@@ -533,9 +540,8 @@ private fun SpotlightPlaybackBar(
         }
 
         IconButton(
-            onClick = {
-                controller.nextVerse()
-            },
+            onClick = onNext,
+            enabled = enabled,
             modifier = Modifier.size(48.dp),
         ) {
             Icon(

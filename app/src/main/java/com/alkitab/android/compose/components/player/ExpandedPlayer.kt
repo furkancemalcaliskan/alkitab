@@ -712,16 +712,12 @@ private fun ProgressSeekBar(
 ) {
     var positionMs by remember { mutableLongStateOf(controller.currentPositionMs) }
     var durationMs by remember { mutableLongStateOf(controller.durationMs) }
-    var isDragging by remember { mutableStateOf(false) }
-    var dragProgress by remember { mutableFloatStateOf(0f) }
     var pendingSeekMs by remember { mutableStateOf<Long?>(null) }
     var pendingSeekAt by remember { mutableLongStateOf(0L) }
 
     LaunchedEffect(isPlaying) {
         fun syncFromPlayer() {
             durationMs = controller.durationMs
-
-            if (isDragging) return
 
             val pending = pendingSeekMs
             val actual = controller.currentPositionMs
@@ -746,6 +742,24 @@ private fun ProgressSeekBar(
         if (!isPlaying) syncFromPlayer()
     }
 
+    PlaybackProgressBar(positionMs, durationMs, horizontalPadding) { seekPosition ->
+        positionMs = seekPosition
+        pendingSeekMs = seekPosition
+        pendingSeekAt = SystemClock.elapsedRealtime()
+        controller.seekTo(seekPosition)
+    }
+}
+
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+internal fun PlaybackProgressBar(
+    positionMs: Long,
+    durationMs: Long,
+    horizontalPadding: Dp,
+    onSeek: (Long) -> Unit,
+) {
+    var isDragging by remember { mutableStateOf(false) }
+    var dragProgress by remember { mutableFloatStateOf(0f) }
     val progress = if (durationMs > 0) positionMs.toFloat() / durationMs.toFloat() else 0f
     val sliderValue = (if (isDragging) dragProgress else progress).coerceIn(0f, 1f)
 
@@ -770,10 +784,7 @@ private fun ProgressSeekBar(
                 if (durationMs > 0) {
                     val seekPosition = (dragProgress * durationMs).toLong().coerceIn(0L, durationMs)
 
-                    positionMs = seekPosition
-                    pendingSeekMs = seekPosition
-                    pendingSeekAt = SystemClock.elapsedRealtime()
-                    controller.seekTo(seekPosition)
+                    onSeek(seekPosition)
                 }
 
                 isDragging = false

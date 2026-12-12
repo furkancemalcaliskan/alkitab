@@ -54,6 +54,6 @@ An offline-first Quran reader for Android 7.0 and later.
 - Choose a separate reader palette or let the reader follow the app theme. Preview the choice with the Bismillah.
 - Use the app interface in 23 languages.
 - Share verses as text or images. Copied text includes the localized surah and verse reference.
-- Create a 720p or 1080p Spotlight clip from a range in one surah. Clips run up to 60 seconds with a downloaded QuranicAudio recitation, the selected primary translation when available, and optional word tracking. The final card shows the surah and selected verse range.
+- Preview and create vertical or horizontal Spotlight clips at 720p or 1080p. Choose a range in one surah and optionally follow individual words. Clips run up to 60 seconds with a downloaded QuranicAudio recitation, and the final card shows the surah and verse range.
 
 Content counts reflect the [Al-Kitab Content catalog snapshot](https://github.com/furkancemalcaliskan/alkitab-content/tree/e75ebfb143658929342f63cdb519b8157f96f6de) and can change as the catalog is updated.

@@ -467,6 +467,8 @@
     <string name="spotlight_export_last">آیه آخر</string>
     <string name="spotlight_export_quality">کیفیت ویدیو</string>
     <string name="spotlight_export_word_tracking">دنبال‌کردن کلمات</string>
+    <string name="spotlight_export_vertical">عمودی</string>
+    <string name="spotlight_export_horizontal">افقی</string>
     <string name="spotlight_export_range" formatted="false">سورهٔ %1$s، آیات %2$s</string>
     <string name="spotlight_export_working">در حال آماده‌سازی ویدیو…</string>
     <string name="spotlight_export_source">این منبع تلاوت برای اشتراک‌گذاری ویدیو در دسترس نیست. در تنظیمات تلاوت، قاری‌ای از QuranicAudio انتخاب کنید.</string>
