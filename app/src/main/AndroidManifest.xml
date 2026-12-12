@@ -144,6 +144,7 @@
         <activity android:name="com.alkitab.android.activities.ActivityStorageCleanup" />
         <activity android:name="com.alkitab.android.activities.ActivityExportImport" />
         <activity android:name="com.alkitab.android.activities.ActivityShareAsImage" />
+        <activity android:name="com.alkitab.android.activities.ActivityShareAsSpotlightVideo" />
 
 
         <provider

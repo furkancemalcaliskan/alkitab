@@ -463,6 +463,20 @@
     <string name="recent_history">हाल का इतिहास</string>
     <string name="set_as_active">सक्रिय के रूप में सेट करें</string>
     <string name="shareAsImage">इमेज बनाएँ</string>
+    <string name="spotlight_export_title">स्पॉटलाइट वीडियो बनाएँ</string>
+    <string name="spotlight_export_first">पहली आयत</string>
+    <string name="spotlight_export_last">आखिरी आयत</string>
+    <string name="spotlight_export_quality">वीडियो की गुणवत्ता</string>
+    <string name="spotlight_export_word_tracking">शब्द अनुसरण</string>
+    <string name="spotlight_export_vertical">लंबवत</string>
+    <string name="spotlight_export_horizontal">क्षैतिज</string>
+    <string name="spotlight_export_range" formatted="false">सूरह %1$s, आयतें %2$s</string>
+    <string name="spotlight_export_working">वीडियो तैयार हो रहा है…</string>
+    <string name="spotlight_export_source">इस तिलावत स्रोत से वीडियो साझा नहीं किया जा सकता। तिलावत सेटिंग में QuranicAudio के किसी क़ारी को चुनें।</string>
+    <string name="spotlight_export_download">इस सूरह की चुनी हुई तिलावत डाउनलोड करके फिर कोशिश करें।</string>
+    <string name="spotlight_export_timing">इस सीमा में आयतों की समय जानकारी उपलब्ध नहीं है।</string>
+    <string name="spotlight_export_length">छोटी सीमा चुनें। क्लिप अधिकतम 60 सेकंड की हो सकती है।</string>
+    <string name="spotlight_export_failed">वीडियो नहीं बन सका। छोटी सीमा या कम गुणवत्ता आज़माएँ।</string>
     <string name="customize">कस्टमाइज़</string>
     <string name="templates">टेम्पलेट</string>
     <string name="image_saved">इमेज सेव हो गई</string>

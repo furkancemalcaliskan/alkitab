@@ -69,6 +69,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.util.fastCoerceIn
 import androidx.core.view.WindowCompat
 import com.alkitab.android.R
+import com.alkitab.android.activities.ActivityShareAsSpotlightVideo
 import com.alkitab.android.compose.navigation.screenNavigationSpec
 import com.alkitab.android.compose.components.dialogs.SimpleTooltip
 import com.alkitab.android.compose.components.player.dialogs.AudioEndBehaviour
@@ -193,6 +194,9 @@ fun ExpandedPlayer(
                         scope.launch { pagerState.animateScrollToPage(selectedMode.ordinal, animationSpec = screenNavigationSpec()) }
                     },
                     onCollapse = onCollapse,
+                    onExport = {
+                        ActivityShareAsSpotlightVideo.open(context, verse.chapterNo, verse.verseNo)
+                    },
                     onOpenInReader = {
                         if (onSyncRequest != null) onSyncRequest(true)
                         else ReaderFactory.startVerse(context, verse.chapterNo, verse.verseNo)
@@ -382,7 +386,8 @@ private fun ExpandedPlayerHeader(
     mode: ExpandedPlayerMode,
     onModeChange: (ExpandedPlayerMode) -> Unit,
     onCollapse: () -> Unit,
-    onOpenInReader: () -> Unit = {},
+    onOpenInReader: () -> Unit,
+    onExport: () -> Unit,
 ) {
     Row(
         modifier = Modifier
@@ -390,7 +395,7 @@ private fun ExpandedPlayerHeader(
             .statusBarsPadding()
             .padding(horizontal = 12.dp, vertical = 8.dp),
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(12.dp)
+        horizontalArrangement = Arrangement.spacedBy(if (mode == ExpandedPlayerMode.Spotlight) 4.dp else 12.dp)
     ) {
         IconButton(onClick = onCollapse) {
             Icon(
@@ -405,6 +410,20 @@ private fun ExpandedPlayerHeader(
             selected = mode,
             onSelect = onModeChange,
         )
+
+        if (mode == ExpandedPlayerMode.Spotlight) {
+            val label = stringResource(R.string.spotlight_export_title)
+            SimpleTooltip(label) {
+                IconButton(onClick = onExport) {
+                    Icon(
+                        painterResource(R.drawable.dr_icon_share),
+                        contentDescription = label,
+                        modifier = Modifier.size(22.dp),
+                        tint = PlayerContentColor,
+                    )
+                }
+            }
+        }
 
         SimpleTooltip(
             stringResource(R.string.strLabelOpenInReader)
@@ -693,16 +712,12 @@ private fun ProgressSeekBar(
 ) {
     var positionMs by remember { mutableLongStateOf(controller.currentPositionMs) }
     var durationMs by remember { mutableLongStateOf(controller.durationMs) }
-    var isDragging by remember { mutableStateOf(false) }
-    var dragProgress by remember { mutableFloatStateOf(0f) }
     var pendingSeekMs by remember { mutableStateOf<Long?>(null) }
     var pendingSeekAt by remember { mutableLongStateOf(0L) }
 
     LaunchedEffect(isPlaying) {
         fun syncFromPlayer() {
             durationMs = controller.durationMs
-
-            if (isDragging) return
 
             val pending = pendingSeekMs
             val actual = controller.currentPositionMs
@@ -727,6 +742,24 @@ private fun ProgressSeekBar(
         if (!isPlaying) syncFromPlayer()
     }
 
+    PlaybackProgressBar(positionMs, durationMs, horizontalPadding) { seekPosition ->
+        positionMs = seekPosition
+        pendingSeekMs = seekPosition
+        pendingSeekAt = SystemClock.elapsedRealtime()
+        controller.seekTo(seekPosition)
+    }
+}
+
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+internal fun PlaybackProgressBar(
+    positionMs: Long,
+    durationMs: Long,
+    horizontalPadding: Dp,
+    onSeek: (Long) -> Unit,
+) {
+    var isDragging by remember { mutableStateOf(false) }
+    var dragProgress by remember { mutableFloatStateOf(0f) }
     val progress = if (durationMs > 0) positionMs.toFloat() / durationMs.toFloat() else 0f
     val sliderValue = (if (isDragging) dragProgress else progress).coerceIn(0f, 1f)
 
@@ -751,10 +784,7 @@ private fun ProgressSeekBar(
                 if (durationMs > 0) {
                     val seekPosition = (dragProgress * durationMs).toLong().coerceIn(0L, durationMs)
 
-                    positionMs = seekPosition
-                    pendingSeekMs = seekPosition
-                    pendingSeekAt = SystemClock.elapsedRealtime()
-                    controller.seekTo(seekPosition)
+                    onSeek(seekPosition)
                 }
 
                 isDragging = false

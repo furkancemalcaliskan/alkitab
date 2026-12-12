@@ -462,6 +462,20 @@
     <string name="recent_history">سابقهٔ اخیر</string>
     <string name="set_as_active">تنظیم به‌عنوان فعال</string>
     <string name="shareAsImage">ایجاد تصویر</string>
+    <string name="spotlight_export_title">ساخت ویدیوی حالت تمرکز</string>
+    <string name="spotlight_export_first">آیه اول</string>
+    <string name="spotlight_export_last">آیه آخر</string>
+    <string name="spotlight_export_quality">کیفیت ویدیو</string>
+    <string name="spotlight_export_word_tracking">دنبال‌کردن کلمات</string>
+    <string name="spotlight_export_vertical">عمودی</string>
+    <string name="spotlight_export_horizontal">افقی</string>
+    <string name="spotlight_export_range" formatted="false">سورهٔ %1$s، آیات %2$s</string>
+    <string name="spotlight_export_working">در حال آماده‌سازی ویدیو…</string>
+    <string name="spotlight_export_source">این منبع تلاوت برای اشتراک‌گذاری ویدیو در دسترس نیست. در تنظیمات تلاوت، قاری‌ای از QuranicAudio انتخاب کنید.</string>
+    <string name="spotlight_export_download">تلاوت انتخابی این سوره را دانلود کنید و دوباره تلاش کنید.</string>
+    <string name="spotlight_export_timing">زمان‌بندی آیات این محدوده در دسترس نیست.</string>
+    <string name="spotlight_export_length">محدوده کوتاه‌تری انتخاب کنید. حداکثر زمان کلیپ ۶۰ ثانیه است.</string>
+    <string name="spotlight_export_failed">ساخت ویدیو ممکن نبود. محدوده کوتاه‌تر یا کیفیت پایین‌تر را امتحان کنید.</string>
     <string name="customize">سفارشی</string>
     <string name="templates">قالب‌ها</string>
     <string name="image_saved">تصویر ذخیره شد</string>

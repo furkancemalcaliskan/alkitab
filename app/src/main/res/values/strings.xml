@@ -136,6 +136,20 @@
     <string name="strTitleTranslDelete">Delete Translation?</string>
     <string name="strTitleShareVerse">Share Verse</string>
     <string name="shareAsImage">Create Image</string>
+    <string name="spotlight_export_title">Create Spotlight video</string>
+    <string name="spotlight_export_first">First verse</string>
+    <string name="spotlight_export_last">Last verse</string>
+    <string name="spotlight_export_quality">Video quality</string>
+    <string name="spotlight_export_word_tracking">Word tracking</string>
+    <string name="spotlight_export_vertical">Vertical</string>
+    <string name="spotlight_export_horizontal">Horizontal</string>
+    <string name="spotlight_export_range" formatted="false">Surah %1$s, verses %2$s</string>
+    <string name="spotlight_export_working">Preparing video…</string>
+    <string name="spotlight_export_source">This recitation source is unavailable for video sharing. Choose a QuranicAudio reciter in Recitation settings.</string>
+    <string name="spotlight_export_download">Download the selected recitation for this surah and try again.</string>
+    <string name="spotlight_export_timing">Verse timing is unavailable for this range.</string>
+    <string name="spotlight_export_length">Choose a shorter range. Spotlight clips can be up to 60 seconds.</string>
+    <string name="spotlight_export_failed">Could not create the video. Try a shorter range or lower quality.</string>
     <string name="customize">Customize</string>
     <string name="templates">Templates</string>
     <string name="image_saved">Image saved</string>

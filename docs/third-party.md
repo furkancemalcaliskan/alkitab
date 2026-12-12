@@ -2,6 +2,8 @@
 
 Downloadable content and recitations have their own sources and terms. The [Al-Kitab Content catalog](https://github.com/furkancemalcaliskan/alkitab-content) lists those resources and their providers.
 
+Spotlight video sharing uses short clips from downloaded QuranicAudio recordings. The opening credits Quran Foundation and the reciter. See the [Quran Foundation Developer Terms](https://api-docs.quran.com/legal/developer-terms/).
+
 ## Bundled UI and reading fonts
 
 Android UI typography uses a subset of Google Sans v14.000 from [Google Fonts](https://github.com/google/fonts/tree/d4eb04601981780781306966afb88e876652bab4/ofl/googlesans). The [SIL Open Font License 1.1](../app/src/main/assets/google_sans_ofl.txt) ships with the app. The bundled fonts retain Latin, Greek, and Cyrillic coverage, common punctuation, and the original variation axes. Android 7 and characters outside the included scripts use system fonts.

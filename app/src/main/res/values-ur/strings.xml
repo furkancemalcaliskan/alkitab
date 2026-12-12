@@ -462,6 +462,20 @@
     <string name="recent_history">حالیہ سرگزشت</string>
     <string name="set_as_active">فعال کے طور پر سیٹ کریں</string>
     <string name="shareAsImage">تصویر بنائیں</string>
+    <string name="spotlight_export_title">اسپاٹ لائٹ ویڈیو بنائیں</string>
+    <string name="spotlight_export_first">پہلی آیت</string>
+    <string name="spotlight_export_last">آخری آیت</string>
+    <string name="spotlight_export_quality">ویڈیو کا معیار</string>
+    <string name="spotlight_export_word_tracking">الفاظ کی پیروی</string>
+    <string name="spotlight_export_vertical">عمودی</string>
+    <string name="spotlight_export_horizontal">افقی</string>
+    <string name="spotlight_export_range" formatted="false">سورہ %1$s، آیات %2$s</string>
+    <string name="spotlight_export_working">ویڈیو تیار ہو رہی ہے…</string>
+    <string name="spotlight_export_source">تلاوت کا یہ ذریعہ ویڈیو شیئر کرنے کے لیے دستیاب نہیں۔ تلاوت کی ترتیبات میں QuranicAudio سے قاری منتخب کریں۔</string>
+    <string name="spotlight_export_download">اس سورت کی منتخب تلاوت ڈاؤن لوڈ کر کے دوبارہ کوشش کریں۔</string>
+    <string name="spotlight_export_timing">اس حد کے لیے آیات کے اوقات دستیاب نہیں ہیں۔</string>
+    <string name="spotlight_export_length">مختصر حد منتخب کریں۔ کلپ زیادہ سے زیادہ 60 سیکنڈ کا ہو سکتا ہے۔</string>
+    <string name="spotlight_export_failed">ویڈیو نہیں بن سکی۔ مختصر حد یا کم معیار آزمائیں۔</string>
     <string name="customize">کسٹمائز</string>
     <string name="templates">سانچے</string>
     <string name="image_saved">تصویر محفوظ ہو گئی</string>

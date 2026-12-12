@@ -467,6 +467,20 @@
     <string name="recent_history">Historial reciente</string>
     <string name="set_as_active">Establecer como activo</string>
     <string name="shareAsImage">Crear imagen</string>
+    <string name="spotlight_export_title">Crear vídeo de Enfoque</string>
+    <string name="spotlight_export_first">Primera aleya</string>
+    <string name="spotlight_export_last">Última aleya</string>
+    <string name="spotlight_export_quality">Calidad del vídeo</string>
+    <string name="spotlight_export_word_tracking">Seguimiento de palabras</string>
+    <string name="spotlight_export_vertical">Vertical</string>
+    <string name="spotlight_export_horizontal">Horizontal</string>
+    <string name="spotlight_export_range" formatted="false">Sura %1$s, aleyas %2$s</string>
+    <string name="spotlight_export_working">Preparando el vídeo…</string>
+    <string name="spotlight_export_source">Esta fuente de recitación no está disponible para compartir vídeos. Elige un recitador de QuranicAudio en los ajustes de recitación.</string>
+    <string name="spotlight_export_download">Descarga la recitación seleccionada para esta sura e inténtalo de nuevo.</string>
+    <string name="spotlight_export_timing">No hay marcas de tiempo para las aleyas de este intervalo.</string>
+    <string name="spotlight_export_length">Elige un intervalo más corto. Los clips pueden durar hasta 60 segundos.</string>
+    <string name="spotlight_export_failed">No se pudo crear el vídeo. Prueba con un intervalo más corto o una calidad menor.</string>
     <string name="customize">Personalizar</string>
     <string name="templates">Plantillas</string>
     <string name="image_saved">Imagen guardada</string>

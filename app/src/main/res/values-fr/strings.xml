@@ -467,6 +467,20 @@
     <string name="recent_history">Historique récent</string>
     <string name="set_as_active">Définir comme actif</string>
     <string name="shareAsImage">Créer une image</string>
+    <string name="spotlight_export_title">Créer une vidéo Spotlight</string>
+    <string name="spotlight_export_first">Premier verset</string>
+    <string name="spotlight_export_last">Dernier verset</string>
+    <string name="spotlight_export_quality">Qualité vidéo</string>
+    <string name="spotlight_export_word_tracking">Suivi des mots</string>
+    <string name="spotlight_export_vertical">Vertical</string>
+    <string name="spotlight_export_horizontal">Horizontal</string>
+    <string name="spotlight_export_range" formatted="false">Sourate %1$s, versets %2$s</string>
+    <string name="spotlight_export_working">Préparation de la vidéo…</string>
+    <string name="spotlight_export_source">Cette source de récitation ne permet pas le partage vidéo. Choisissez un récitateur de QuranicAudio dans les paramètres de récitation.</string>
+    <string name="spotlight_export_download">Téléchargez la récitation sélectionnée pour cette sourate, puis réessayez.</string>
+    <string name="spotlight_export_timing">Le minutage des versets de cette plage est indisponible.</string>
+    <string name="spotlight_export_length">Choisissez une plage plus courte. Un extrait peut durer jusqu’à 60 secondes.</string>
+    <string name="spotlight_export_failed">Impossible de créer la vidéo. Essayez une plage plus courte ou une qualité inférieure.</string>
     <string name="customize">Personnaliser</string>
     <string name="templates">Modèles</string>
     <string name="image_saved">Image enregistrée</string>

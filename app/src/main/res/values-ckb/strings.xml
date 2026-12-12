@@ -462,6 +462,20 @@
     <string name="recent_history">مێژووی دوایی</string>
     <string name="set_as_active">وەک چالاک دایبنێ</string>
     <string name="shareAsImage">وێنە دروست بکە</string>
+    <string name="spotlight_export_title">دروستکردنی ڤیدیۆی تەرکیز</string>
+    <string name="spotlight_export_first">یەکەم ئایەت</string>
+    <string name="spotlight_export_last">کۆتا ئایەت</string>
+    <string name="spotlight_export_quality">کوالێتی ڤیدیۆ</string>
+    <string name="spotlight_export_word_tracking">شوێنکەوتنی وشەکان</string>
+    <string name="spotlight_export_vertical">ستوونی</string>
+    <string name="spotlight_export_horizontal">ئاسۆیی</string>
+    <string name="spotlight_export_range" formatted="false">سورەتی %1$s، ئایەتەکانی %2$s</string>
+    <string name="spotlight_export_working">ڤیدیۆ ئامادە دەکرێت…</string>
+    <string name="spotlight_export_source">ئەم سەرچاوەیە بۆ هاوبەشکردنی ڤیدیۆ بەردەست نییە. قارییەک لە QuranicAudio لە ڕێکخستنەکانی تلاوەت هەڵبژێرە.</string>
+    <string name="spotlight_export_download">تلاوەتی هەڵبژێردراوی ئەم سوورەتە دابەزێنە و دووبارە هەوڵ بدەوە.</string>
+    <string name="spotlight_export_timing">کاتی ئایەتەکان بۆ ئەم مەودایە بەردەست نییە.</string>
+    <string name="spotlight_export_length">مەودایەکی کورتتر هەڵبژێرە. زۆرترین ماوە ٦٠ چرکەیە.</string>
+    <string name="spotlight_export_failed">ڤیدیۆ دروست نەکرا. مەودایەکی کورتتر یان کوالێتییەکی نزمتر تاقی بکەوە.</string>
     <string name="customize">دڵخواز</string>
     <string name="templates">قاڵبەکان</string>
     <string name="image_saved">وێنەکە پاشەکەوت کرا</string>

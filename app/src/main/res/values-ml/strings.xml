@@ -461,6 +461,20 @@
     <string name="recent_history">സമീപകാല ഹിസ്റ്ററി</string>
     <string name="set_as_active">സജീവമായി സജ്ജമാക്കുക</string>
     <string name="shareAsImage">ചിത്രം സൃഷ്ടിക്കുക</string>
+    <string name="spotlight_export_title">സ്പോട്ട്‌ലൈറ്റ് വീഡിയോ സൃഷ്ടിക്കുക</string>
+    <string name="spotlight_export_first">ആദ്യ ആയത്ത്</string>
+    <string name="spotlight_export_last">അവസാന ആയത്ത്</string>
+    <string name="spotlight_export_quality">വീഡിയോ നിലവാരം</string>
+    <string name="spotlight_export_word_tracking">വാക്കുകൾ പിന്തുടരുക</string>
+    <string name="spotlight_export_vertical">ലംബം</string>
+    <string name="spotlight_export_horizontal">തിരശ്ചീനം</string>
+    <string name="spotlight_export_range" formatted="false">സൂറത്ത് %1$s, ആയത്തുകൾ %2$s</string>
+    <string name="spotlight_export_working">വീഡിയോ തയ്യാറാക്കുന്നു…</string>
+    <string name="spotlight_export_source">ഈ പാരായണ ഉറവിടം വീഡിയോ പങ്കിടാൻ ലഭ്യമല്ല. പാരായണ ക്രമീകരണങ്ങളിൽ QuranicAudio-യിൽ നിന്നുള്ള ഒരു ഖാരിയെ തിരഞ്ഞെടുക്കുക.</string>
+    <string name="spotlight_export_download">ഈ സൂറത്തിനായി തിരഞ്ഞെടുത്ത പാരായണം ഡൗൺലോഡ് ചെയ്ത് വീണ്ടും ശ്രമിക്കുക.</string>
+    <string name="spotlight_export_timing">ഈ പരിധിയിലെ ആയത്തുകളുടെ സമയവിവരം ലഭ്യമല്ല.</string>
+    <string name="spotlight_export_length">ചെറിയൊരു പരിധി തിരഞ്ഞെടുക്കുക. ക്ലിപ്പ് പരമാവധി 60 സെക്കൻഡ് വരെയാകാം.</string>
+    <string name="spotlight_export_failed">വീഡിയോ സൃഷ്ടിക്കാനായില്ല. ചെറിയ പരിധിയോ കുറഞ്ഞ നിലവാരമോ പരീക്ഷിക്കുക.</string>
     <string name="customize">കസ്റ്റമൈസ്</string>
     <string name="templates">ടെംപ്ലേറ്റ്</string>
     <string name="image_saved">ചിത്രം സേവ് ചെയ്തു</string>
