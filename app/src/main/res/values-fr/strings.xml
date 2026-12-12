@@ -84,6 +84,7 @@
     <string name="continue_reading_2">Continuer la lecture »</string>
     <string name="strLabelOrder">Ordre</string>
     <string name="strLabelSelectedCount" formatted="false">%d sélectionné</string>
+    <string name="recitationDownloadedCount" formatted="false">%d en local</string>
     <string name="strLabelSelectVerse">Sélectionner des versets</string>
     <string name="strLabelCurrentVerse">Verset actuel</string>
     <string name="strLabelWhatsappStyling">Style Whatsapp</string>

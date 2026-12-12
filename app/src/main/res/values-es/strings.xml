@@ -96,6 +96,7 @@
     <string name="strTitleChapInfoChapterNo">Número de capítulo</string>
     <string name="strTitleAppLanguage">Idioma de la aplicación</string>
     <string name="strLabelSelectedCount" formatted="false">%d seleccionado</string>
+    <string name="recitationDownloadedCount" formatted="false">%d en el dispositivo</string>
     <string name="strLabelSelectVerse">Seleccionar versos</string>
     <string name="strLabelVerseRange">Rango de verso</string>
     <string name="strLabelSelectTranslations">Seleccionar traducciones</string>

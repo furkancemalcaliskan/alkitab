@@ -95,6 +95,7 @@
     <string name="continue_reading_2">पढ़ना जारी करें »</string>
     <string name="strLabelOrder">क्रम</string>
     <string name="strLabelSelectedCount" formatted="false">%d चुना गया</string>
+    <string name="recitationDownloadedCount" formatted="false">%d डाउनलोड किए गए</string>
     <string name="strLabelSelectVerse">आयत चुनें</string>
     <string name="strLabelCurrentVerse">वर्तमान आयत</string>
     <string name="strLabelVerseRange">आयत रेंज</string>

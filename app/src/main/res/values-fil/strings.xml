@@ -67,6 +67,7 @@
     <string name="strLabelBookmark">I-bookmark</string>
     <string name="continue_reading_2">Ipagpatuloy ang pagbabasa »</string>
     <string name="strLabelSelectedCount" formatted="false">%d ang napili</string>
+    <string name="recitationDownloadedCount" formatted="false">%d ang na-download</string>
     <string name="strLabelSelectVerse">Piliin ang Mga Taludtod</string>
     <string name="strLabelCurrentVerse">Kasalukuyang taludtod</string>
     <string name="strLabelSelectTranslations">Piliin ang Translations</string>

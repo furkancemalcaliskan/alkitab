@@ -135,6 +135,7 @@
     <string name="strLabelIncludeArabic">Включая арабский текст</string>
     <string name="strLabelOrder">Порядок</string>
     <string name="strLabelSelectedCount" formatted="false">%d выбрано</string>
+    <string name="recitationDownloadedCount" formatted="false">Скачано: %d</string>
     <string name="strLabelSelectVerse">Выберите аяты</string>
     <string name="strLabelCurrentVerse">Текущий аят</string>
     <string name="strLabelIncludeFootnotes">Включая примечания</string>

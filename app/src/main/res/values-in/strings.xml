@@ -82,6 +82,7 @@
     <string name="strLabelShare">Bagikan</string>
     <string name="strLabelReport">Laporkan</string>
     <string name="strLabelSelectedCount" formatted="false">%d dipilih</string>
+    <string name="recitationDownloadedCount" formatted="false">%d diunduh</string>
     <string name="strLabelSelectVerse">Pilih Ayat</string>
     <string name="strLabelVerseRange">Rentang ayat</string>
     <string name="strLabelSelectTranslations">Pilih terjemahan</string>

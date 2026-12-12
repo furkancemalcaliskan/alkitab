@@ -109,6 +109,7 @@
     <string name="continue_reading_2">繼續閱讀 »</string>
     <string name="strLabelOrder">順序</string>
     <string name="strLabelSelectedCount" formatted="false">已選擇 %d</string>
+    <string name="recitationDownloadedCount" formatted="false">已下載 %d 個</string>
     <string name="strLabelSelectVerse">選擇節</string>
     <string name="strLabelCurrentVerse">當前節</string>
     <string name="strLabelVerseRange">節句範圍</string>

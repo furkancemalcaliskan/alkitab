@@ -86,6 +86,7 @@
     <string name="strMsgTranslDownloaded" formatted="false">Baixado: \"%s\".</string>
     <string name="strTitleReaderTextSizeArabic">Tamanho de texto árabe</string>
     <string name="strLabelSelectedCount" formatted="false">%d selecionado</string>
+    <string name="recitationDownloadedCount" formatted="false">%d transferidos</string>
     <string name="strLabelSelectTranslations">Selecionar traduções</string>
     <string name="strLabelIncludeArabic">Incluir árabe</string>
     <string name="strLabelIncludeFootnotes">Incluir notas de rodapé</string>

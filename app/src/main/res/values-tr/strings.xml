@@ -94,6 +94,7 @@
     <string name="strLabelReport">Bildir</string>
     <string name="continue_reading_2">Okumaya Devam Et »</string>
     <string name="strLabelSelectedCount" formatted="false">%d tane seçildi</string>
+    <string name="recitationDownloadedCount" formatted="false">%d tane indirildi</string>
     <string name="strLabelSelectVerse">Ayet seç</string>
     <string name="strLabelCurrentVerse">Geçerli ayet</string>
     <string name="strLabelVerseRange">Ayet aralığı</string>

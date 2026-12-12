@@ -115,6 +115,7 @@
     <string name="strTitleInfo">വിവരം!</string>
     <string name="strLabelNavSearch">തിരയുക</string>
     <string name="strLabelSelectedCount" formatted="false">%d തിരഞ്ഞെടുത്തു</string>
+    <string name="recitationDownloadedCount" formatted="false">%d എണ്ണം ഡൗൺലോഡ് ചെയ്തു</string>
     <string name="strMsgThemeDark">ഇരുണ്ട മോഡ് ചാർജ് ഉപയോഗം കുറക്കും.</string>
     <string name="strMsgInvalidChapterNo" formatted="false">%d സാധുവായ സൂറത്ത് നമ്പർ അല്ല.</string>
     <string name="strMsgReadShowupHere">നിങ്ങളുടെ വായന ഹിസ്റ്ററി ഇവിടെ കാണിക്കും.</string>
