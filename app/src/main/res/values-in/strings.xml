@@ -50,7 +50,7 @@
     <string name="strTitleVerseRecitation">Pelafalan Ayat</string>
     <string name="strTitleReaderVerseInformation" formatted="false">Surat %1$s : %2$d</string>
     <string name="strTitleReaderTextSizeArabic">Ukuran teks Bahasa Arab</string>
-    <string name="strTitleReaderTextSizeTransl">Ukuran teks terjemahan</string>
+    <string name="strTitleReaderTextSizeTransl">Ukuran teks terjemahan dan tafsir</string>
     <string name="strTitleSettings">Pengaturan</string>
     <string name="strTitleAboutUs">Tentang Kami</string>
     <string name="strTitleBookmarks">Bookmark</string>
@@ -189,7 +189,6 @@
     <string name="textNoLogsFound">Log tidak ditemukan</string>
     <string name="playbackSpeed">Kecepatan pemutaran</string>
     <string name="audioOnlyTranslation">Hanya putar terjemahan</string>
-    <string name="titleReaderTextSizeTafsir">Ukuran teks tafsir</string>
     <string name="downloadRecitations">Unduh Murattal</string>
     <string name="titleOtherSettings">Pengaturan Lainnya</string>
     <string name="appLogs">Log aplikasi</string>

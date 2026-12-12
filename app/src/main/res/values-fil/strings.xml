@@ -45,7 +45,7 @@
     <string name="strTitleReaderChapters">Mga Surat (Mga Kabanata)</string>
     <string name="strTitleReaderJuz">Juz (Para)</string>
     <string name="strTitleReaderTextSizeArabic">Laki ng tekstong Arabic</string>
-    <string name="strTitleReaderTextSizeTransl">Laki ng tekstong Translation</string>
+    <string name="strTitleReaderTextSizeTransl">Laki ng teksto ng salin at tafsir</string>
     <string name="strTitleAboutUs">Tungkol Samin</string>
     <string name="strTitleBookmarks">Mga bookmarks</string>
     <string name="strTitleNote">Tala</string>
@@ -81,7 +81,6 @@
     <string name="strHintFromVerse">Mula sa taludtod</string>
     <string name="strHintToVerse">Sa taludtod</string>
     <string name="strLabelApply">I-apply</string>
-    <string name="titleReaderTextSizeTafsir">Laki ng tekstong Tafsir</string>
     <string name="strTitleSettings">Mga Setting</string>
     <string name="strLabelEdit">I-edit</string>
     <string name="strLabelDone">Tapos na</string>

@@ -68,7 +68,6 @@ import com.alkitab.android.compose.components.common.AppBar
 import com.alkitab.android.compose.components.reader.dialogs.QuickReference
 import com.alkitab.android.compose.components.reader.dialogs.QuickReferenceData
 import com.alkitab.android.compose.components.reader.navigator.ChapterVerseNavigator
-import com.alkitab.android.compose.components.tafsir.dialogs.TafsirTextSizeSheet
 import com.alkitab.android.compose.navigation.SettingRoutes
 import com.alkitab.android.compose.theme.toCssVariables
 import com.alkitab.android.compose.utils.LocalAppLocale
@@ -98,7 +97,6 @@ fun TafsirReaderScreen(
     var webViewScrollY by rememberSaveable { mutableIntStateOf(0) }
     var webViewRef by remember { mutableStateOf<WebView?>(null) }
     var showChapterVerseNavigator by rememberSaveable { mutableStateOf(false) }
-    var showFontSizeSheet by rememberSaveable { mutableStateOf(false) }
 
     val onEvent = viewModel::onEvent
     val context = LocalContext.current
@@ -151,22 +149,6 @@ fun TafsirReaderScreen(
                                 .rotate(90f)
                         )
                     }
-                }
-
-                FloatingActionButton(
-                    onClick = {
-                        showFontSizeSheet = true
-                    },
-                    containerColor = colorScheme.primaryContainer,
-                    contentColor = colorScheme.onPrimaryContainer,
-                    elevation = FloatingActionButtonDefaults.elevation(2.dp),
-                    modifier = Modifier.size(48.dp)
-                ) {
-                    Icon(
-                        painter = painterResource(R.drawable.icon_font_size),
-                        contentDescription = stringResource(R.string.titleReaderTextSizeTafsir),
-                        modifier = Modifier.size(24.dp)
-                    )
                 }
             }
         }
@@ -240,15 +222,6 @@ fun TafsirReaderScreen(
                     verseNo,
                 )
             )
-        },
-    )
-
-    TafsirTextSizeSheet(
-        isOpen = showFontSizeSheet,
-        onDismiss = { showFontSizeSheet = false },
-        textSizeMultiplier = uiState.textSizeMultiplier,
-        onUpdateTextSize = { multiplier ->
-            viewModel.onEvent(TafsirReaderEvent.UpdateTextSize(multiplier))
         },
     )
 
@@ -364,11 +337,9 @@ private fun TafsirWebViewContent(
     val verses = contentState.tafsir.verses
     val verseHeaderHtml = contentState.verseHeaderHtml
     val extraHeadCss = contentState.extraHeadCss
-    val textSizeMultiplier = uiState.textSizeMultiplier
     val langCode = uiState.tafsirInfo?.langCode
     val colors = MaterialTheme.colorScheme
 
-    val fontSizePercent = (textSizeMultiplier * 100).toInt()
 
     val htmlContent = remember(
         text,
@@ -387,7 +358,6 @@ private fun TafsirWebViewContent(
             verses = verses,
             verseHeaderHtml = verseHeaderHtml,
             extraHeadCss = extraHeadCss,
-            fontSizePercent = fontSizePercent,
             arabicReaderSizeMult = arabicReaderSizeMult,
             translationReaderSizeMult = translationReaderSizeMult,
             colorScheme = colors,
@@ -398,7 +368,6 @@ private fun TafsirWebViewContent(
 
     var isLoading by remember { mutableStateOf(true) }
     var lastLoadSignature by remember { mutableStateOf<String?>(null) }
-    var lastAppliedFontSize by remember { mutableIntStateOf(-1) }
 
     val webClient = remember {
         TafsirWebViewClient(
@@ -454,19 +423,12 @@ private fun TafsirWebViewContent(
 
                 if (lastLoadSignature != pageSignature) {
                     lastLoadSignature = pageSignature
-                    lastAppliedFontSize = fontSizePercent
                     isLoading = true
                     webView.loadDataWithBaseURL(
                         "https://assets-file/",
                         htmlContent,
                         "text/html; charset=UTF-8",
                         "utf-8",
-                        null
-                    )
-                } else if (lastAppliedFontSize != fontSizePercent) {
-                    lastAppliedFontSize = fontSizePercent
-                    webView.evaluateJavascript(
-                        "document.body.style.fontSize = '${fontSizePercent}%';",
                         null
                     )
                 }
@@ -534,7 +496,6 @@ private fun buildTafsirHtml(
     verses: List<String>,
     verseHeaderHtml: String,
     extraHeadCss: String,
-    fontSizePercent: Int,
     arabicReaderSizeMult: Float,
     translationReaderSizeMult: Float,
     colorScheme: ColorScheme,
@@ -571,7 +532,6 @@ private fun buildTafsirHtml(
         "{{LANG}}" to langCode,
         "{{ROOT_VARS}}" to rootVarsInner,
         "{{EXTRA_HEAD}}" to extraHeadCss,
-        "{{FONT_SIZE}}" to fontSizePercent.toString(),
         "{{VERSE_HEADER}}" to verseHeaderHtml,
         "{{CONTENT}}" to fullContent,
     )

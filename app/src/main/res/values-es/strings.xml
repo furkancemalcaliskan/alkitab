@@ -136,7 +136,7 @@
     <string name="strTitleReaderTextSizeArabic">Tamaño de texto Árabe</string>
     <string name="strTitleVerseOptions">Opciones de verso</string>
     <string name="strTitleVerseRecitation">Recitación de versos</string>
-    <string name="strTitleReaderTextSizeTransl">Tamaño del texto de traducción</string>
+    <string name="strTitleReaderTextSizeTransl">Tamaño del texto de la traducción y el tafsir</string>
     <string name="strTitleSettings">Ajustes</string>
     <string name="strTitleChapInfoRevType">Tipo de revelación</string>
     <string name="strTitleAppSettings">Ajustes de Aplicacion</string>
@@ -198,7 +198,6 @@
     <string name="playbackSpeed">Velocidad de la reproducción</string>
     <string name="audioOnlyTranslation">Reproducir sólo la traducción</string>
     <string name="labelTranslation">Traducción</string>
-    <string name="titleReaderTextSizeTafsir">Tamaño del texto Tafsir</string>
     <string name="downloadRecitations">Descargar las Recitaciones</string>
     <string name="titleOtherSettings">Otros Ajustes</string>
     <string name="audioOption">Opciones del audio</string>

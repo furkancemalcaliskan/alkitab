@@ -53,7 +53,7 @@
     <string name="strTitleVerseOptions">Options de verset</string>
     <string name="strTitleVerseRecitation">Récitation de versets</string>
     <string name="strTitleReaderVerseInformation" formatted="false">Sourate %1$s : %2$d</string>
-    <string name="strTitleReaderTextSizeTransl">Taille du texte de traduction</string>
+    <string name="strTitleReaderTextSizeTransl">Taille du texte de la traduction et du tafsir</string>
     <string name="strTitleSettings">Paramètres</string>
     <string name="strTitleAboutUs">À propos de nous</string>
     <string name="strTitleBookmarks">Marques-pages</string>
@@ -188,7 +188,6 @@
     <string name="onboardDescTheme">Tu peux modifier ça à tout moment.</string>
     <string name="noFootnotesForThisVerse">Il n\'y a pas de notes de bas de page pour ce verset.</string>
     <string name="onboardDescTranslations">Tu peux télécharger plus de traductions depuis les paramètres et en sélectionner une autre à tout moment.</string>
-    <string name="titleReaderTextSizeTafsir">Taille de la police du tafsir</string>
     <string name="titleRemoveFromFavourites">Supprimer des favoris</string>
     <string name="msgNoFavouriteChapters">Ajouter un chapitre aux favoris pour le voir ici.</string>
     <string name="msgChapterAddedToFavourites">Sourate ajoutée aux favoris.</string>

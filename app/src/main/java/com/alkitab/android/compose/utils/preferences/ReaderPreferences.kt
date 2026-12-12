@@ -61,11 +61,7 @@ object ReaderPreferences {
             ReaderTextSizeUtils.TEXT_SIZE_MULT_TRANSL_DEFAULT
         )
 
-    val KEY_TEXT_SIZE_MULT_TAFSIR =
-        PrefKey(
-            floatPreferencesKey(ReaderTextSizeUtils.KEY_TEXT_SIZE_MULT_TAFSIR),
-            ReaderTextSizeUtils.TEXT_SIZE_MULT_TAFSIR_DEFAULT
-        )
+    private val legacyTafsirScaleKey = floatPreferencesKey("key.textsize.mult.tafsir")
 
     val KEY_TRANSLATIONS =
         PrefKey(
@@ -122,6 +118,15 @@ object ReaderPreferences {
 
     fun migrateFromLegacyIfNeeded(context: Context) {
         runBlocking {
+            if (DataStoreManager.contains(legacyTafsirScaleKey)) {
+                DataStoreManager.edit {
+                    val oldScale = remove(legacyTafsirScaleKey)
+                    val translationScale = KEY_TEXT_SIZE_MULT_TRANSL.key
+                    if (oldScale != null && !contains(translationScale)) {
+                        this[translationScale] = oldScale
+                    }
+                }
+            }
             if (DataStoreManager.readFirst(KEY_LEGACY_MIGRATED)) return@runBlocking
 
             val appCtx = context.applicationContext
@@ -160,13 +165,12 @@ object ReaderPreferences {
                     )
                 )
             }
-            if (spTextStyle.contains(ReaderTextSizeUtils.KEY_TEXT_SIZE_MULT_TAFSIR)) {
+            else if (spTextStyle.contains(legacyTafsirScaleKey.name) &&
+                !DataStoreManager.contains(KEY_TEXT_SIZE_MULT_TRANSL.key)
+            ) {
                 DataStoreManager.write(
-                    KEY_TEXT_SIZE_MULT_TAFSIR,
-                    spTextStyle.getFloat(
-                        ReaderTextSizeUtils.KEY_TEXT_SIZE_MULT_TAFSIR,
-                        ReaderTextSizeUtils.TEXT_SIZE_MULT_TAFSIR_DEFAULT
-                    )
+                    KEY_TEXT_SIZE_MULT_TRANSL,
+                    spTextStyle.getFloat(legacyTafsirScaleKey.name, ReaderTextSizeUtils.TEXT_SIZE_MULT_TRANSL_DEFAULT)
                 )
             }
 
@@ -328,19 +332,6 @@ object ReaderPreferences {
     @Composable
     fun observeTranlationTextSizeMultiplier(): Float {
         return DataStoreManager.observe(KEY_TEXT_SIZE_MULT_TRANSL)
-    }
-
-    suspend fun getTafsirTextSizeMultiplier(): Float {
-        return DataStoreManager.readFirst(KEY_TEXT_SIZE_MULT_TAFSIR)
-    }
-
-    suspend fun setTafsirTextSizeMultiplier(sizeMult: Float) {
-        DataStoreManager.write(KEY_TEXT_SIZE_MULT_TAFSIR, sizeMult)
-    }
-
-    @Composable
-    fun observeTafsirTextSizeMultiplier(): Float {
-        return DataStoreManager.observe(KEY_TEXT_SIZE_MULT_TAFSIR)
     }
 
     suspend fun getTranslations(): Set<String> {

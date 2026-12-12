@@ -84,8 +84,7 @@
     <string name="tafsirForVerse" formatted="false">Tafsir for verse %1$d:%2$d</string>
     <string name="textSizes">Text sizes</string>
     <string name="strTitleReaderTextSizeArabic">Arabic text size</string>
-    <string name="strTitleReaderTextSizeTransl">Translation text size</string>
-    <string name="titleReaderTextSizeTafsir">Tafsir text Size</string>
+    <string name="strTitleReaderTextSizeTransl">Translation/Tafsir text size</string>
     <string name="strTitleSettings">Settings</string>
     <string name="strTitleAboutUs">About Us</string>
     <string name="strTitleBookmarks">Bookmarks</string>

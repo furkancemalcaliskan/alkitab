@@ -45,7 +45,7 @@
     <string name="strLabelVerseSerial" formatted="false">%1$d:%2$d</string>
     <string name="strLabelVerseSerialWithChapter" formatted="false">%1$s %2$d:%3$d</string>
     <string name="strLabelVerseWithChapNameAndNo" formatted="false">സൂറത്ത് %1$s %2$d: വാക്യം %3$d</string>
-    <string name="strTitleReaderTextSizeTransl">വിവർത്തന ടെക്സ്റ്റ് വലുപ്പം</string>
+    <string name="strTitleReaderTextSizeTransl">വിവർത്തനത്തിന്റെയും തഫ്സീറിന്റെയും അക്ഷര വലുപ്പം</string>
     <string name="strLabelNextVerse">അടുത്ത വാക്യം</string>
     <string name="strLabelVerses" formatted="false">വാക്യങ്ങൾ %1$d–%2$d</string>
     <string name="strLabelVerseNo" formatted="false">വാക്യം %d</string>
@@ -204,7 +204,6 @@
     <string name="labelHizbNo">ഹിസ്ബ് %d</string>
     <string name="tafsirForVerse">വചനം %1$d:%2$d-ൻ്റെ തഫ്സീർ</string>
     <string name="textSizes">അക്ഷര വലുപ്പം</string>
-    <string name="titleReaderTextSizeTafsir">തഫ്സീർ അക്ഷര വലുപ്പം</string>
     <string name="sajda">സാഷ്ടാംഗം (സജദ)</string>
     <string name="filterSectionLength">അധ്യായത്തിൻ്റെ ദൈർഘ്യം</string>
     <string name="any">ഏതെങ്കിലും</string>

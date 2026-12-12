@@ -147,8 +147,7 @@
     <string name="tafseerCanBeFreedUp" formatted="false">%d સાચવેલી તફસીરો સાફ કરી શકાય છે.</string>
     <string name="msgRecitationCleanup" formatted="false">%s ના બધા સંગ્રહિત પઠન કાઢી નાખવામાં આવશે. સુરાહ દ્વારા વ્યક્તિગત રીતે પઠન કાઢી નાખવા માટે, સેટિંગ્સમાં જાઓ.</string>
     <string name="strTitleReaderTextSizeArabic">અરબી ટેક્સ્ટનું કદ</string>
-    <string name="strTitleReaderTextSizeTransl">અનુવાદ ટેક્સ્ટનું કદ</string>
-    <string name="titleReaderTextSizeTafsir">તફસીર ટેક્સ્ટનું કદ</string>
+    <string name="strTitleReaderTextSizeTransl">અનુવાદ અને તફસીરના લખાણનું કદ</string>
     <string name="strTitleSettings">સેટિંગ્સ</string>
     <string name="strTitleAboutUs">અમારા વિશે</string>
     <string name="strTitleBookmarks">બુકમાર્ક્સ</string>

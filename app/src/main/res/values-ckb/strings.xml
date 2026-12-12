@@ -7,7 +7,7 @@
     <string name="no_verse_pins">ئایەتێک لە خوێنەرەوە سنجاق بکە بۆ ئەوەی لێرە دەربکەوێت.</string>
     <string name="strTitleVerseRecitation">خوێندنەوەی ئایەت</string>
     <string name="strTitleSettings">ڕێکخستنەکان</string>
-    <string name="strTitleReaderTextSizeTransl">قەبارەی نووسینی وەرگێڕان</string>
+    <string name="strTitleReaderTextSizeTransl">قەبارەی نووسینی وەرگێڕان و تەفسیر</string>
     <string name="strTitleReaderTextSizeArabic">قەبارەی نووسینی قورئان</string>
     <string name="strTitleAboutUs">دەربارەی ئێمە</string>
     <string name="strTitleBookmarks">نیشانەکراوەکان</string>
@@ -201,7 +201,6 @@
     <string name="playbackSpeed">خێرایی لێدان</string>
     <string name="audioOnlyTranslation">تەنیا وەرگێڕان</string>
     <string name="noItems">هیچ شتێک نییە</string>
-    <string name="titleReaderTextSizeTafsir">قەبارەی نووسینی تەفسیر</string>
     <string name="downloadRecitations">داگرتنی دەنگی قورئانخوێن</string>
     <string name="suppressedLogs">تۆماری گشتی</string>
     <string name="audioOption">ڕێکخستنی لێدان</string>

@@ -56,7 +56,6 @@
     <string name="strTitleReaderVerseInformation" formatted="false">%1$s сүрө: %2$d</string>
     <string name="textSizes">Тексттин өлчөмдөрү</string>
     <string name="strTitleReaderTextSizeArabic">Арабча текст</string>
-    <string name="titleReaderTextSizeTafsir">Тафсир текст</string>
     <string name="strTitleAboutUs">Биз тууралуу</string>
     <string name="strTitleBookmarks">Кыстырмалар</string>
     <string name="strTitleAddNote">Эскертме кошуу</string>
@@ -175,7 +174,7 @@
     <string name="strTitleMadani">Мадиналык</string>
     <string name="strLabelThemeLight">Жарык</string>
     <string name="strTitleNote">Эскертме</string>
-    <string name="strTitleReaderTextSizeTransl">Котормо текст</string>
+    <string name="strTitleReaderTextSizeTransl">Котормо жана тафсир текстинин өлчөмү</string>
     <string name="strTitleSettings">Жөндөөлөр</string>
     <string name="strTitleTafsir">Тафсир</string>
     <string name="strTitleBookmarkDeleteAll">Бардык кыстармалар өчүрүлсүнбү?</string>

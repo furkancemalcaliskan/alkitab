@@ -49,7 +49,7 @@
     <string name="strTitleFootnote">Dipnot</string>
     <string name="strTitleVerseOptions">Ayet seçenekleri</string>
     <string name="strTitleVerseRecitation">Ayet tilaveti</string>
-    <string name="strTitleReaderTextSizeTransl">Meal metin boyutu</string>
+    <string name="strTitleReaderTextSizeTransl">Meal/Tefsir metin boyutu</string>
     <string name="strTitleAddNote">Not ekle</string>
     <string name="strTitleTafsir">Tefsir</string>
     <string name="strTitleSelectTafsir">Tefsir seç</string>
@@ -198,7 +198,6 @@
     <string name="playbackSpeed">Oynatma hızı</string>
     <string name="audioOnlyTranslation">Sadece meal</string>
     <string name="noItems">Öğe Yok</string>
-    <string name="titleReaderTextSizeTafsir">Tefsir metin boyutu</string>
     <string name="downloadRecitations">Tilavet indir</string>
     <string name="titleOtherSettings">Diğer ayarlar</string>
     <string name="suppressedLogs">Gizli Günlükler</string>

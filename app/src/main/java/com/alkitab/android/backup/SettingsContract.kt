@@ -79,6 +79,7 @@ object SettingsContract {
     const val WBW_RECITATION = "reader.wordByWord.recitation"
 
     private val textScale = 0.5..2.0
+    private val readingTextScale = 0.5..3.0
     private val localePattern = Regex("^[A-Za-z]{2,3}(-[A-Za-z0-9]{2,8})*$")
 
     val specs: List<SettingSpec> = listOf(
@@ -181,14 +182,14 @@ object SettingsContract {
             ARABIC_SCALE,
             SettingKind.NUMBER,
             true,
-            range = textScale,
+            range = readingTextScale,
             v1Key = "text.size_mult_arabic"
         ),
         SettingSpec(
             TRANSLATION_SCALE,
             SettingKind.NUMBER,
             true,
-            range = textScale,
+            range = readingTextScale,
             v1Key = "text.size_mult_translation"
         ),
         SettingSpec(WBW_SCALE, SettingKind.NUMBER, true, range = textScale),
@@ -275,6 +276,13 @@ object SettingsContract {
 
         walk(settings, "", accepted, issues)
 
+        val legacyScale = accepted.firstOrNull { it.path == TAFSIR_SCALE }
+        if (legacyScale != null) {
+            accepted.remove(legacyScale)
+            if (accepted.none { it.path == TRANSLATION_SCALE }) {
+                accepted += legacyScale.copy(path = TRANSLATION_SCALE)
+            }
+        }
         return SettingsRead(accepted, issues)
     }
 

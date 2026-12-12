@@ -61,7 +61,6 @@
     <string name="strTitleVerseOptions">آيت جا اختيار</string>
     <string name="strTitleVerseRecitation">آيت جي تلاوت</string>
     <string name="strTitleReaderVerseInformation" formatted="false">سورة %1$s : %2$d</string>
-    <string name="titleReaderTextSizeTafsir">تفسير متن جي سائيز</string>
     <string name="strTitleSettings">سيٽنگون</string>
     <string name="strTitleAboutUs">اسان بابت</string>
     <string name="strTitleBookmarks">بُڪ مارڪَ</string>
@@ -231,7 +230,7 @@
     <string name="verseSyncOff">آيت جي هم وقت سازي: بند ڪريو</string>
     <string name="strPreviewTextTransl">الله ٻاجهاري مھربان جي نالي سان ( شروع )</string>
     <string name="strLabelIncludeArabic">عربي شامل ڪريو</string>
-    <string name="strTitleReaderTextSizeTransl">ترجمي جي متن جي سائيز</string>
+    <string name="strTitleReaderTextSizeTransl">ترجمي ۽ تفسير جي متن جي سائيز</string>
     <string name="strMsgTranslFailedToDownload" formatted="false">\"%s\" ڊائون لوڊ ڪرڻ ۾ ناڪام ٿيو.</string>
     <string name="titleDownloadScriptResources">هن اسڪرپٽ لاءِ وسيلا ڊائون لوڊ ڪريو؟</string>
     <string name="strTitleReaderTextSizeArabic">عربي متن جي سائيز</string>
