@@ -47,7 +47,7 @@ fun mainBottomNavigationOuterHeight(): Dp {
 @Composable
 fun MainBottomNavigationBar(
     navController: NavHostController,
-    onTabSwitch: (fromEntryId: String, toEntryId: String) -> Unit,
+    onTabSwitch: (fromEntryId: String, toEntryId: String, route: String) -> Unit,
 ) {
     val navBackStackEntry by navController.currentBackStackEntryAsState()
     val currentDestination = navBackStackEntry?.destination
@@ -55,20 +55,16 @@ fun MainBottomNavigationBar(
     val handleClick = navigateToTab@{ route: String ->
         val currentEntry = navController.currentBackStackEntry
         val currentRoute = currentEntry?.destination?.route
-        val isSettings = route == MainRoutes.SETTINGS
-        if (isSettings && currentRoute == route) return@navigateToTab
+        if (currentRoute == route) return@navigateToTab
 
         navController.navigate(route) {
-            popUpTo(navController.graph.findStartDestination().id) {
-                saveState = currentRoute != MainRoutes.SETTINGS
-            }
+            popUpTo(navController.graph.findStartDestination().id)
             launchSingleTop = true
-            restoreState = !isSettings
         }
 
         val targetEntry = navController.currentBackStackEntry
         if (currentEntry != null && targetEntry != null && currentRoute != targetEntry.destination.route) {
-            onTabSwitch(currentEntry.id, targetEntry.id)
+            onTabSwitch(currentEntry.id, targetEntry.id, route)
         }
     }
 

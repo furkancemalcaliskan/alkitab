@@ -15,10 +15,10 @@ import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
+import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -31,6 +31,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.onLongClick
 import androidx.compose.ui.semantics.semantics
@@ -68,9 +69,10 @@ fun LibrarySectionPins() {
             iconRes = R.drawable.ic_verse_pin,
             title = stringResource(R.string.verse_pins),
             headerRightContent = {
-                TextButton(onClick = { createOpen = true }) {
-                    Text(stringResource(R.string.new_verse_pin))
-                }
+                SectionCreateButton(
+                    text = stringResource(R.string.new_verse_pin),
+                    onClick = { createOpen = true },
+                )
             },
         )
         if (pins.isEmpty()) {
@@ -159,6 +161,7 @@ private fun LibraryPinCard(pin: VersePin, chapterName: String?) {
         DropdownMenu(expanded = showMenu, onDismissRequest = { showMenu = false }) {
             DropdownMenuItem(
                 text = { Text(stringResource(R.string.strLabelEdit)) },
+                leadingIcon = { Icon(painterResource(R.drawable.dr_icon_edit), contentDescription = null) },
                 onClick = {
                     showMenu = false
                     editOpen = true
@@ -166,6 +169,7 @@ private fun LibraryPinCard(pin: VersePin, chapterName: String?) {
             )
             DropdownMenuItem(
                 text = { Text(stringResource(R.string.strLabelDelete)) },
+                leadingIcon = { Icon(painterResource(R.drawable.dr_icon_delete), contentDescription = null) },
                 onClick = {
                     showMenu = false
                     deleteOpen = true

@@ -63,36 +63,32 @@ fun LibrarySectionCollections() {
         SectionTitle(
             iconRes = R.drawable.ic_library,
             title = stringResource(R.string.my_collections),
-            headerRightContent = if (collections.isNotEmpty()) {
-                {
-                    SectionHeaderViewAll {
-                        context.startActivity(Intent(context, ActivityCollections::class.java))
-                    }
-                }
-            } else null,
+            headerRightContent = {
+                SectionCreateButton(
+                    text = stringResource(R.string.new_collection),
+                    onClick = { showCreateCollectionSheet = true },
+                )
+            },
         )
 
-        when {
-            collections.isEmpty() -> {
-                CollectionsEmptyState(
-                    modifier = Modifier.padding(horizontal = 16.dp),
-                ) {
-                    showCreateCollectionSheet = true
+        if (collections.isEmpty()) {
+            SectionEmptyMessage(message = stringResource(R.string.no_collections))
+        } else {
+            LibraryPreviewList(items = collections) { item ->
+                CollectionCard(item = item) {
+                    context.startActivity(
+                        Intent(context, ActivityCollections::class.java).apply {
+                            putExtra(Keys.COLLECTION_ID, item.collection.id)
+                        }
+                    )
                 }
             }
-
-            else -> {
-                LibraryPreviewList(items = collections) { item ->
-                    CollectionCard(item = item) {
-                        context.startActivity(
-                            Intent(
-                                context,
-                                ActivityCollections::class.java
-                            ).apply {
-                                putExtra(Keys.COLLECTION_ID, item.collection.id)
-                            }
-                        )
-                    }
+            Row(
+                modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp),
+                horizontalArrangement = Arrangement.End,
+            ) {
+                SectionHeaderViewAll {
+                    context.startActivity(Intent(context, ActivityCollections::class.java))
                 }
             }
         }

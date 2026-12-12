@@ -6,8 +6,11 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
@@ -28,6 +31,7 @@ import com.alkitab.android.utils.univ.MainRoutes
 fun MainScreen() {
     val navController = rememberNavController()
     val playerVisibility = rememberMiniPlayerVisibilityState()
+    var quranVisit by rememberSaveable { mutableIntStateOf(0) }
     var lastTabSwitch by remember { mutableStateOf<Pair<String, String>?>(null) }
 
     Box(Modifier.fillMaxSize()) {
@@ -39,15 +43,19 @@ fun MainScreen() {
                     .padding(bottom = if (playerVisibility.isVisible) MINI_PLAYER_HEIGHT else 0.dp),
                 skipTransition = { from, to -> lastTabSwitch == (from.id to to.id) },
             ) {
-                composable(MainRoutes.HOME) { ReaderIndexScreen() }
+                composable(MainRoutes.HOME) {
+                    key(quranVisit) { ReaderIndexScreen() }
+                }
                 composable(MainRoutes.LIBRARY) { LibraryScreen() }
                 composable(MainRoutes.SETTINGS) {
                     SettingsMainScreen(showReaderSettingsOnly = false, showNavigationIcon = false)
                 }
             }
 
-            MainBottomNavigationBar(navController) { fromId, toId ->
+            MainBottomNavigationBar(navController) { fromId, toId, route ->
                 lastTabSwitch = fromId to toId
+                // The start destination stays on the back stack across tab switches.
+                if (route == MainRoutes.HOME) quranVisit++
             }
         }
 

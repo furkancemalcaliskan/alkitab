@@ -2,6 +2,7 @@
 <resources>
     <string name="verse_pins">Sabitler</string>
     <string name="new_verse_pin">Yeni sabit</string>
+    <string name="new_collection">Yeni koleksiyon</string>
     <string name="verse_pin_unlinked">Henüz bir ayete bağlı değil</string>
     <string name="add_verse_bookmark">Yer imi ekle</string>
     <string name="verse_pin_title">Sabit başlığı</string>
