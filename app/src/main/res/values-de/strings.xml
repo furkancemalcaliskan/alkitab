@@ -87,6 +87,7 @@
     <string name="strLabelReport">Melden</string>
     <string name="continue_reading_2">Weiterlesen »</string>
     <string name="strLabelSelectedCount" formatted="false">%d ausgewählt</string>
+    <string name="recitationDownloadedCount" formatted="false">%d heruntergeladen</string>
     <string name="strLabelSelectVerse">Verse auswählen</string>
     <string name="strTitleChapInfoRukus">Gruppen</string>
     <string name="strLabelOrder">Reihenfolge</string>

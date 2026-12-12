@@ -171,6 +171,7 @@
     <string name="readingLayoutFlow">Scroll</string>
     <string name="strLabelOrder">Order</string>
     <string name="strLabelSelectedCount" formatted="false">%d selected</string>
+    <string name="recitationDownloadedCount" formatted="false">%d downloaded</string>
     <string name="strLabelSelectVerse">Select Verses</string>
     <string name="strLabelCurrentVerse">Current verse</string>
     <string name="strLabelVerseRange">Verse range</string>

@@ -46,6 +46,7 @@
     <string name="strLabelBookmark">Segnalibro</string>
     <string name="continue_reading_2">Continua a leggere</string>
     <string name="strLabelSelectedCount" formatted="false">%d selezionato</string>
+    <string name="recitationDownloadedCount" formatted="false">%d scaricati</string>
     <string name="strLabelSelectVerse">Seleziona Versetti</string>
     <string name="strLabelWhatsappStyling">Stile Whatsapp</string>
     <string name="strLabelIncludeFootnotes">Includi note a piè di pagina</string>

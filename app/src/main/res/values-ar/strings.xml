@@ -107,6 +107,7 @@
     <string name="strTitleFilters">تصفية</string>
     <string name="strLabelBookmark">الإشارة المرجعية</string>
     <string name="strLabelSelectedCount" formatted="false">%d تم تحديد</string>
+    <string name="recitationDownloadedCount" formatted="false">تم تنزيل %d</string>
     <string name="strLabelCurrentVerse">الآية الحالية</string>
     <string name="strLabelVerseRange">نطاق الآية</string>
     <string name="strLabelSelectVerse">اختيار الآيات</string>

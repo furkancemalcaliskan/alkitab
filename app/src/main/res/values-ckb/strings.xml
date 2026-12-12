@@ -27,6 +27,7 @@
     <string name="continue_reading_2">بەردەوامبون لە خوێندنەوە »</string>
     <string name="strLabelShare">بڵاوکردنەوە</string>
     <string name="strLabelSelectedCount" formatted="false">%d دیاریکراوە</string>
+    <string name="recitationDownloadedCount" formatted="false">%d داگیراوە</string>
     <string name="strLabelVerseRange">مەودای ئایەت</string>
     <string name="strLabelIncludeFootnotes">زانیاری سورەت</string>
     <string name="includeBookmarkNote">تێبینی دڵخوازکراوەکە بخەرە ناوەوە (ئەگەر هەبوو)</string>

@@ -100,6 +100,7 @@
     <string name="continue_reading_2">پڙهڻ جاري رکو »</string>
     <string name="strLabelOrder">سلسلو</string>
     <string name="strLabelSelectedCount" formatted="false">%d چونڊيل</string>
+    <string name="recitationDownloadedCount" formatted="false">%d ڊائونلوڊ ٿيل</string>
     <string name="strLabelCurrentVerse">روان آيت</string>
     <string name="strLabelVerseRange">آيت جي حد</string>
     <string name="strLabelSelectTranslations">ترجما چونڊيو</string>

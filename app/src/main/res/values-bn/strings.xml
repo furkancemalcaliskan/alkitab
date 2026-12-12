@@ -118,6 +118,7 @@
     <string name="strLabelReport">অভিযোগ প্রেরণ করুন</string>
     <string name="continue_reading_2">পড়া চালিয়ে যান »</string>
     <string name="strLabelSelectedCount" formatted="false">%dটা সিলেক্ট করা আছে</string>
+    <string name="recitationDownloadedCount" formatted="false">%dটি ডাউনলোড করা হয়েছে</string>
     <string name="strLabelSelectVerse">আয়াত নির্বাচন করুন</string>
     <string name="strLabelCurrentVerse">বর্তমান আয়াত</string>
     <string name="strLabelVerseRange">কত থেকে কত আয়াত</string>

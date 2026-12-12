@@ -21,6 +21,9 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.compose.LocalLifecycleOwner
+import androidx.lifecycle.repeatOnLifecycle
 import com.alkitab.android.R
 import com.alkitab.android.activities.ActivityAbout
 import com.alkitab.android.activities.ActivityExportImport
@@ -38,6 +41,7 @@ import com.alkitab.android.compose.utils.formattedStringResource
 import com.alkitab.android.compose.utils.preferences.ReaderPreferences
 import com.alkitab.android.db.DatabaseProvider
 import com.alkitab.android.utils.extensions.getStringArray
+import com.alkitab.android.utils.mediaplayer.RecitationAudioRepository
 import com.alkitab.android.utils.reader.ReaderTextSizeUtils
 import com.alkitab.android.utils.reader.getQuranScriptName
 import com.alkitab.android.utils.reader.getQuranScriptVariantName
@@ -95,6 +99,14 @@ fun SettingsMainScreen(
             } else {
                 null
             }
+        }
+    }
+
+    val lifecycleOwner = LocalLifecycleOwner.current
+    val downloadedReciters by produceState(0, context, lifecycleOwner) {
+        val audioRepository = RecitationAudioRepository(context.applicationContext)
+        lifecycleOwner.repeatOnLifecycle(Lifecycle.State.RESUMED) {
+            audioRepository.observeFullyDownloadedQuranReciters().collect { value = it }
         }
     }
 
@@ -184,6 +196,11 @@ fun SettingsMainScreen(
             SettingsItem(
                 title = R.string.strTitleRecitations,
                 icon = R.drawable.dr_icon_download,
+                subtitleStr = if (downloadedReciters > 0) {
+                    formattedStringResource(R.string.recitationDownloadedCount, downloadedReciters)
+                } else {
+                    null
+                },
             ) {
                 navController.navigate(SettingRoutes.RECITATION_DOWNLOAD)
             }

@@ -107,6 +107,7 @@
     <string name="strMsgReadShowupHere">سابقه خواندن شما در اینجا نشان داده می شود.</string>
     <string name="strMsgTranslSelectionLimit" formatted="false">حداکثر %d ترجمه را می توان همزمان انتخاب کرد. لطفاً قبل از انتخاب دیگری، یکی را لغو انتخاب کنید. این برای جلوگیری از افت عملکرد است.</string>
     <string name="strLabelSelectedCount" formatted="false">%d انتخاب شد</string>
+    <string name="recitationDownloadedCount" formatted="false">%d مورد دانلود شد</string>
     <string name="strLabelSelectVerse">آیات را انتخاب کنید</string>
     <string name="strLabelCurrentVerse">آیه فعلی</string>
     <string name="strLabelVerseRange">محدوده آیه</string>

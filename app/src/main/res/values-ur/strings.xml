@@ -92,6 +92,7 @@
     <string name="continue_reading_2">پڑھنا جاری رکھیں »</string>
     <string name="strLabelOrder">ترتیب</string>
     <string name="strLabelSelectedCount" formatted="false">%d منتخب کیا گیا</string>
+    <string name="recitationDownloadedCount" formatted="false">%d ڈاؤن لوڈ ہو گئے</string>
     <string name="strLabelSelectVerse">آیات منتخب کریں</string>
     <string name="strLabelCurrentVerse">موجودہ آیت</string>
     <string name="strLabelVerseRange">آیت کی رینج</string>

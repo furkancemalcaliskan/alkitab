@@ -16,6 +16,7 @@ import com.alkitab.android.compose.utils.appFallbackLanguageCodes
 import com.alkitab.android.compose.utils.preferences.RecitationPreferences
 import com.alkitab.android.utils.Log
 import com.alkitab.android.utils.app.AppUtils
+import com.alkitab.android.utils.quran.QuranMeta
 import com.alkitab.android.utils.univ.FileUtils
 import com.alkitab.android.utils.univ.StringUtils
 import kotlinx.coroutines.CoroutineScope
@@ -332,6 +333,18 @@ class RecitationModelManager private constructor(
                 if (hasMp3) recitersWithAudio++
             }
         return mp3Count to recitersWithAudio
+    }
+
+    internal suspend fun countFullyDownloadedQuranReciters(): Int = withContext(Dispatchers.IO) {
+        val reciters = (cachedQuran ?: loadQuranFromLocal())?.reciters.orEmpty()
+        reciters.map { it.id }.distinct().count { reciterId ->
+            QuranMeta.chapterRange.all { chapterNo -> isChapterAudioDownloaded(reciterId, chapterNo) }
+        }
+    }
+
+    internal fun isChapterAudioDownloaded(reciterId: String, chapterNo: Int): Boolean {
+        val file = getRecitationAudioFile(reciterId, chapterNo)
+        return file.isFile && file.length() > 0L
     }
 
     /** Removes all downloaded chapter audio (and any other files) for this reciter id. */

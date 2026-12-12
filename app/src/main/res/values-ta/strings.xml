@@ -121,6 +121,7 @@
     <string name="continue_reading_2">தொடர்ந்து படிக்க »</string>
     <string name="strLabelOrder">ஒழுங்கு</string>
     <string name="strLabelSelectedCount" formatted="false">%d தேர்ந்தெடுக்கப்பட்டது</string>
+    <string name="recitationDownloadedCount" formatted="false">%d பதிவிறக்கப்பட்டது</string>
     <string name="strLabelSelectVerse">வசனங்களைத் தேர்ந்தெடுக்கவும்</string>
     <string name="strLabelCurrentVerse">தற்போதைய உரையாடல்</string>
     <string name="strLabelVerseRange">உரையாடல் வரம்பு</string>
