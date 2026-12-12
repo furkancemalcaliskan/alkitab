@@ -6,6 +6,7 @@ import com.alkitab.android.compose.components.dialogs.AlertDialogAction
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -22,6 +23,7 @@ import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.MaterialTheme.colorScheme
 import androidx.compose.material3.Scaffold
+import androidx.compose.material3.ScaffoldDefaults
 import androidx.compose.material3.Text
 import androidx.compose.material3.VerticalDivider
 import androidx.compose.material3.ripple
@@ -68,7 +70,7 @@ import com.alkitab.android.viewModels.TranslationDownloadUiEvent
 import com.alkitab.android.viewModels.TranslationDownloadViewModel
 
 @Composable
-fun TranslationSelectionScreen() {
+fun TranslationSelectionScreen(embedded: Boolean = false) {
     val selectionVm = viewModel<TranslationViewModel>()
     val selection by selectionVm.uiState.collectAsState()
     val downloadVm = viewModel<TranslationDownloadViewModel>()
@@ -78,9 +80,12 @@ fun TranslationSelectionScreen() {
     var importSheetOpen by rememberSaveable { mutableStateOf(false) }
 
     Scaffold(
+        contentWindowInsets = if (embedded) WindowInsets(0) else ScaffoldDefaults.contentWindowInsets,
         topBar = {
             AppBar(
-                stringResource(R.string.strTitleTranslations),
+                title = if (embedded) null else stringResource(R.string.strTitleTranslations),
+                showNavigationIcon = !embedded,
+                windowInsets = if (embedded) WindowInsets(0) else null,
                 searchPlaceholder = stringResource(R.string.strHintSearch),
                 searchQuery = download.searchQuery,
                 onSearchQueryChange = { downloadVm.onEvent(TranslationDownloadEvent.Search(it)) },
@@ -134,7 +139,7 @@ fun TranslationSelectionScreen() {
 }
 
 @Composable
-internal fun TranslationPickerContent(
+private fun TranslationPickerContent(
     selectionVm: TranslationViewModel,
     downloadVm: TranslationDownloadViewModel,
     modifier: Modifier = Modifier,
