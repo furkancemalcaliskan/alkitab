@@ -469,6 +469,8 @@
     <string name="developer_mode_description">சொந்த மொழிபெயர்ப்புகளையும் தஃப்சீர்களையும் இறக்குமதி செய்ய உதவுகிறது.</string>
     <string name="content_import_format_guide">வடிவமைப்பு வழிகாட்டி</string>
     <string name="content_import_error_format">இந்தக் கோப்பு தேவையான வடிவத்தில் இல்லை.</string>
+    <string name="content_import_error_font">குர்ஆன் உரையின் அனைத்து எழுத்துகளையும் ஆதரிக்கும் செல்லுபடியான TTF அல்லது OTF எழுத்துருவைத் தேர்ந்தெடுக்கவும்.</string>
+    <string name="content_import_font_added">எழுத்துரு சேர்க்கப்பட்டது</string>
     <string name="content_import_error_details">வடிவமைப்பு வழிகாட்டியின்படி நூலின் விவரங்களைச் சரிபார்க்கவும்.</string>
     <string name="content_import_error_reserved">இந்தத் தலைப்பு ஏற்கெனவே செயலியில் உள்ள ஒரு நூலுக்குப் பயன்படுத்தப்படுகிறது.</string>
     <string name="content_import_error_unreadable">இந்தக் கோப்பைப் படிக்க முடியவில்லை.</string>

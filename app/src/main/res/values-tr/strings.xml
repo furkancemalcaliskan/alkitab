@@ -475,6 +475,8 @@
     <string name="developer_mode_description">Özel meal ve tefsirleri içe aktarmayı etkinleştirir.</string>
     <string name="content_import_format_guide">Biçim kılavuzu</string>
     <string name="content_import_error_format">Bu dosya gerekli biçime uymuyor.</string>
+    <string name="content_import_error_font">Kur’an metnindeki tüm karakterleri destekleyen geçerli bir TTF veya OTF yazı tipi seçin.</string>
+    <string name="content_import_font_added">Hat eklendi</string>
     <string name="content_import_error_details">Kitap bilgilerini biçim kılavuzuna göre kontrol edin.</string>
     <string name="content_import_error_reserved">Bu kitap adı uygulamadaki yerleşik bir kitap tarafından kullanılıyor.</string>
     <string name="content_import_error_unreadable">Bu dosya okunamadı.</string>

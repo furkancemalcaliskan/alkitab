@@ -135,11 +135,11 @@ object QuranScriptUtils {
     )
 
     fun validatePreferredScript(scriptCode: String): String {
-        if (!QuranScriptUtils.availableScripts().contains(scriptCode)) {
-            return QuranScriptUtils.SCRIPT_DEFAULT
+        return if (scriptCode in availableScripts() || CustomQuranFonts.fontFile(scriptCode) != null) {
+            scriptCode
+        } else {
+            SCRIPT_DEFAULT
         }
-
-        return scriptCode
     }
 
     suspend fun removeDownloadedScript(context: Context, script: String) {
@@ -150,7 +150,10 @@ object QuranScriptUtils {
                 ReaderPreferences.setQuranScriptWithVariant(SCRIPT_DEFAULT, null)
             }
 
-            if (script.isQuranAtlasScript()) {
+            if (CustomQuranFonts.isKey(script)) {
+                CustomQuranFonts.remove(script)
+                FontResolver.getInstance(context.applicationContext).clearCustomFont(script)
+            } else if (script.isQuranAtlasScript()) {
                 val db = DatabaseProvider.getExternalQuranDatabase(context)
                 AtlasManager.removeDownloadedBundle(context, script, db)
             } else {
@@ -240,7 +243,12 @@ fun String.mushafShowsRuledPageDecoration(): Boolean = when (this) {
     else -> false
 }
 
+fun String.toQuranTextScriptCode(): String =
+    if (CustomQuranFonts.isKey(this)) QuranScriptUtils.SCRIPT_UTHMANI else this
+
 fun String.getQuranScriptName(): String {
+    if (CustomQuranFonts.isKey(this)) return CustomQuranFonts.name(this).orEmpty()
+
     val mapToQuery = SCRIPT_NAMES(this)
 
     return appFallbackLanguageCodes()
@@ -303,7 +311,7 @@ fun String.getQuranScriptFontHasDark(): Boolean = when (this) {
 
 fun String.toQuranMushafId(
     variant: QuranScriptVariant?
-): Int = when (this) {
+): Int = when (toQuranTextScriptCode()) {
     QuranScriptUtils.SCRIPT_NASTALEEQ_INDOPAK,
     QuranScriptUtils.SCRIPT_DK_INDOPAK -> {
         when (variant) {

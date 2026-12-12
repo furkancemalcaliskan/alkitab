@@ -144,9 +144,8 @@ fun TafsirSelectionScreen() {
                 values[ImportFieldId.BOOK].orEmpty(),
             ) != null
         },
-        buildManifest = { _, values -> values.toTranslationManifest() },
-        onImport = { context, manifest, uri ->
-            CustomTafsirImporter.import(context, manifest, uri)
+        onImport = { context, values, uri ->
+            CustomTafsirImporter.import(context, values.toTranslationManifest(), uri)
         },
     )
 }

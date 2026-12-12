@@ -464,6 +464,8 @@
     <string name="developer_mode_description">允許匯入自訂譯文和經註。</string>
     <string name="content_import_format_guide">格式指南</string>
     <string name="content_import_error_format">此檔案不符合所需格式。</string>
+    <string name="content_import_error_font">請選擇支援《古蘭經》文本所有字元的有效 TTF 或 OTF 字型。</string>
+    <string name="content_import_font_added">字型已新增</string>
     <string name="content_import_error_details">請參照格式指南檢查書籍資訊。</string>
     <string name="content_import_error_reserved">此書名已被內建書籍使用。</string>
     <string name="content_import_error_unreadable">無法讀取此檔案。</string>

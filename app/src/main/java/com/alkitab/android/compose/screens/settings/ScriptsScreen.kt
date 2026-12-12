@@ -34,7 +34,9 @@ import androidx.compose.material3.VerticalDivider
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -45,22 +47,32 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontStyle
+import androidx.compose.ui.text.style.TextDirection
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.alkitab.android.R
+import com.alkitab.android.api.DocPage
 import com.alkitab.android.compose.components.common.AppBar
 import com.alkitab.android.compose.components.common.Chip
+import com.alkitab.android.compose.components.common.IconButton as AppIconButton
 import com.alkitab.android.compose.components.dialogs.AlertDialog
 import com.alkitab.android.compose.components.dialogs.AlertDialogAction
 import com.alkitab.android.compose.components.dialogs.AlertDialogActionStyle
 import com.alkitab.android.compose.components.dialogs.ConfirmationDialog
+import com.alkitab.android.compose.components.importing.ContentImportSheet
+import com.alkitab.android.compose.components.importing.ImportField
 import com.alkitab.android.compose.theme.alpha
 import com.alkitab.android.compose.utils.LocalAppLocale
 import com.alkitab.android.compose.utils.ThemeUtils
+import com.alkitab.android.compose.utils.preferences.AppPreferences
 import com.alkitab.android.compose.utils.preferences.ReaderPreferences
 import com.alkitab.android.utils.managers.ResourceDownloadStatus
+import com.alkitab.android.utils.reader.CustomQuranFonts
+import com.alkitab.android.utils.reader.FontResolver
 import com.alkitab.android.utils.reader.QuranScriptUtils
 import com.alkitab.android.utils.reader.QuranScriptVariant
 import com.alkitab.android.utils.reader.getQuranScriptFontPackSizeMb
@@ -69,8 +81,11 @@ import com.alkitab.android.utils.reader.getQuranScriptPreview
 import com.alkitab.android.utils.reader.getQuranScriptVariantName
 import com.alkitab.android.utils.reader.isKFQPCScript
 import com.alkitab.android.utils.reader.isPrebuiltAtlas
+import com.alkitab.android.utils.reader.importing.ImportFieldId
 import com.alkitab.android.viewModels.ScriptsUiState
 import com.alkitab.android.viewModels.ScriptsViewModel
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
 
 @Composable
 fun ScriptsScreen() {
@@ -79,6 +94,9 @@ fun ScriptsScreen() {
     val selectedScript = ReaderPreferences.observeQuranScript()
     val selectedVariant = ReaderPreferences.observeQuranScriptVariant()
 
+    val developerMode = AppPreferences.observeDeveloperModeEnabled()
+    val importLabel = stringResource(R.string.labelImport)
+    var importOpen by rememberSaveable { mutableStateOf(false) }
     var pendingDownload by remember { mutableStateOf<String?>(null) }
     var pendingRemoval by remember { mutableStateOf<String?>(null) }
 
@@ -86,7 +104,21 @@ fun ScriptsScreen() {
         modifier = Modifier
             .fillMaxSize()
             .background(colorScheme.background),
-        topBar = { AppBar(stringResource(R.string.strTitleScripts)) },
+        topBar = {
+            AppBar(
+                stringResource(R.string.strTitleScripts),
+                actions = {
+                    if (developerMode) {
+                        AppIconButton(
+                            painter = painterResource(R.drawable.ic_upload),
+                            contentDescription = importLabel,
+                            enabled = !uiState.isLoading,
+                            onClick = { importOpen = true },
+                        )
+                    }
+                },
+            )
+        },
     ) { paddingValues ->
         LazyColumn(
             modifier = Modifier
@@ -110,6 +142,29 @@ fun ScriptsScreen() {
         }
     }
 
+    if (developerMode) {
+        ContentImportSheet(
+            isOpen = importOpen,
+            onDismiss = { importOpen = false },
+            title = importLabel,
+            fields = listOf(
+                ImportField(
+                    id = ImportFieldId.DISPLAY_NAME,
+                    label = stringResource(R.string.content_import_short_name),
+                    required = true,
+                ),
+            ),
+            doc = DocPage.CUSTOM_FONT,
+            successMessage = stringResource(R.string.content_import_font_added),
+            onImported = viewModel::refreshCustomFonts,
+            canSubmit = { it[ImportFieldId.DISPLAY_NAME].orEmpty().trim().length <= CustomQuranFonts.MAX_NAME_LENGTH },
+            mimeTypes = emptyList(),
+            onImport = { context, values, uri ->
+                CustomQuranFonts.import(context, values[ImportFieldId.DISPLAY_NAME].orEmpty(), uri)
+            },
+        )
+    }
+
     pendingDownload?.let { script ->
         ScriptDownloadRequestAlert(
             script = script,
@@ -127,7 +182,8 @@ fun ScriptsScreen() {
             onConfirm = { viewModel.removeScript(script) },
             destructive = true,
         ) {
-            Text(stringResource(R.string.msgScriptCleanup, script.getQuranScriptName()))
+            val scriptName = uiState.customFonts[script] ?: script.getQuranScriptName()
+            Text(stringResource(R.string.msgScriptCleanup, scriptName))
         }
     }
 }
@@ -145,8 +201,10 @@ private fun ScriptItem(
 ) {
     val isDark = ThemeUtils.observeDarkTheme()
     val variants = uiState.scripts.getValue(script)
-    val isInstalled = script in uiState.installedScripts
+    val isInstalled = uiState.isInstalled(script)
+    val scriptName = uiState.customFonts[script] ?: script.getQuranScriptName()
     val isBundled = script.isPrebuiltAtlas()
+    val isCustom = CustomQuranFonts.isKey(script)
     val isRemoving = script in uiState.removingScripts
     val canSelect = uiState.canSelect(script)
     val downloadState = uiState.downloadStates[script] ?: ResourceDownloadStatus.Idle
@@ -163,17 +221,21 @@ private fun ScriptItem(
             modifier = Modifier
                 .fillMaxWidth(),
         ) {
-            Image(
-                painter = painterResource(script.getQuranScriptPreview(isDark)),
-                contentDescription = script.getQuranScriptName(),
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .height(64.dp)
-                    .clickable(enabled = canSelect && !selected) { onSelect(variants.firstOrNull()) }
-                    .padding(12.dp),
-                contentScale = ContentScale.Fit,
-                colorFilter = if (applyTint) ColorFilter.tint(colorScheme.onSurface) else null
-            )
+            val previewModifier = Modifier.fillMaxWidth()
+                .height(64.dp)
+                .clickable(enabled = canSelect && !selected) { onSelect(variants.firstOrNull()) }
+                .padding(horizontal = 12.dp)
+            if (isCustom) {
+                CustomFontPreview(script, previewModifier)
+            } else {
+                Image(
+                    painter = painterResource(script.getQuranScriptPreview(isDark)),
+                    contentDescription = scriptName,
+                    modifier = previewModifier.padding(vertical = 12.dp),
+                    contentScale = ContentScale.Fit,
+                    colorFilter = if (applyTint) ColorFilter.tint(colorScheme.onSurface) else null,
+                )
+            }
 
             HorizontalDivider(
                 color = colorScheme.outline.alpha(0.2f),
@@ -206,12 +268,12 @@ private fun ScriptItem(
                                 verticalAlignment = Alignment.CenterVertically,
                             ) {
                                 Text(
-                                    text = script.getQuranScriptName(),
+                                    text = scriptName,
                                     style = typography.labelLarge,
                                     color = if (selected && canSelect) colorScheme.primary else colorScheme.onSurface,
                                     modifier = Modifier.weight(1f, fill = false),
                                 )
-                                if (isInstalled && !isBundled && !isRemoving) {
+                                if (isInstalled && !isBundled && !isCustom && !isRemoving) {
                                     Icon(
                                         painter = painterResource(R.drawable.dr_icon_check),
                                         contentDescription = stringResource(R.string.strLabelDownloaded),
@@ -262,6 +324,27 @@ private fun ScriptItem(
                     }
                 }
             }
+        }
+    }
+}
+
+@Composable
+private fun CustomFontPreview(script: String, modifier: Modifier) {
+    val context = LocalContext.current.applicationContext
+    val fontFamily by produceState<FontFamily?>(null, script, context) {
+        value = withContext(Dispatchers.IO) {
+            FontResolver.getInstance(context).fontFamily(script, pageNo = 1, isDark = false)
+        }
+    }
+
+    Box(modifier, contentAlignment = Alignment.Center) {
+        fontFamily?.let {
+            Text(
+                text = "بِسۡمِ ٱللَّهِ ٱلرَّحۡمَٰنِ ٱلرَّحِيمِ",
+                fontFamily = it,
+                fontSize = 28.sp,
+                style = typography.bodyLarge.copy(textDirection = TextDirection.Rtl),
+            )
         }
     }
 }

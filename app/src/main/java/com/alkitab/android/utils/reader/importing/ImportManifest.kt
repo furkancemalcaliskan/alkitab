@@ -23,6 +23,7 @@ enum class ImportFailure {
     UNREADABLE,
     TOO_LARGE,
     RESERVED,
+    FONT,
 }
 
 class ImportException(

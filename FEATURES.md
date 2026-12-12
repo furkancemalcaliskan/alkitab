@@ -38,6 +38,7 @@ An offline-first Quran reader for Android 7.0 and later.
 - Arabic artwork in the Quran index's Surahs, Juz, and Favorites lists follows the active palette.
 - Read verse by verse or in Mushaf view. Navigate by surah, ayah, juz, hizb, or page.
 - Choose the bundled Uthmani Hafs script or download IndoPak and King Fahd Complex scripts for offline reading. Remove downloaded scripts from the Scripts screen.
+- [Import a custom Quran font](docs/custom-font/README.md) from a TTF or OTF file with Developer mode enabled.
 - Adjust the Arabic and translation text sizes.
 
 ## Search and library

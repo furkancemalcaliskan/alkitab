@@ -475,6 +475,8 @@
     <string name="developer_mode_description">هاوردەکردنی وەرگێڕان و تەفسیری تایبەت چالاک دەکات.</string>
     <string name="content_import_format_guide">ڕێنمایی فۆرمات</string>
     <string name="content_import_error_format">ئەم فایلە لەگەڵ فۆرماتی پێویست ناگونجێت.</string>
+    <string name="content_import_error_font">فۆنتێکی دروستی TTF یان OTF هەڵبژێرە کە هەموو پیتەکانی دەقی قورئان پشتگیری بکات.</string>
+    <string name="content_import_font_added">فۆنت زیاد کرا</string>
     <string name="content_import_error_details">زانیارییەکانی کتێب بە پێی ڕێنمایی فۆرمات بپشکنە.</string>
     <string name="content_import_error_reserved">ئەم ناوە پێشتر بۆ کتێبێکی ناوخۆیی بەکارهاتووە.</string>
     <string name="content_import_error_unreadable">ئەم فایلە نەخوێندرایەوە.</string>

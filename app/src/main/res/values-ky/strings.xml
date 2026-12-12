@@ -469,6 +469,8 @@
     <string name="developer_mode_description">Өзүңүздүн котормолоруңузду жана тафсирлериңизди импорттоого мүмкүндүк берет.</string>
     <string name="content_import_format_guide">Формат боюнча колдонмо</string>
     <string name="content_import_error_format">Бул файл талап кылынган форматка туура келбейт.</string>
+    <string name="content_import_error_font">Курандын текстиндеги бардык белгилерди колдогон жарактуу TTF же OTF арибин тандаңыз.</string>
+    <string name="content_import_font_added">Арип кошулду</string>
     <string name="content_import_error_details">Китептин маалыматтарын формат колдонмосуна ылайык текшериңиз.</string>
     <string name="content_import_error_reserved">Бул аталыш колдонмого камтылган китепте колдонулат.</string>
     <string name="content_import_error_unreadable">Бул файлды окуу мүмкүн болгон жок.</string>

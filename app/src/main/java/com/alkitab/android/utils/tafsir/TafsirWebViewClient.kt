@@ -179,8 +179,8 @@ class TafsirWebViewClient(
                         ?: return null
                     headers["Access-Control-Allow-Origin"] = "*"
                     return WebResourceResponse(
-                        URLConnection.guessContentTypeFromName(uri.path),
-                        "utf-8",
+                        "application/font-sfnt",
+                        null,
                         200,
                         "OK",
                         headers,

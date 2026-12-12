@@ -495,6 +495,8 @@
     <string name="developer_mode_description">يتيح استيراد الترجمات والتفاسير المخصصة.</string>
     <string name="content_import_format_guide">دليل التنسيق</string>
     <string name="content_import_error_format">هذا الملف لا يطابق التنسيق المطلوب.</string>
+    <string name="content_import_error_font">اختر خطًا صالحًا بصيغة TTF أو OTF يدعم جميع أحرف النص القرآني.</string>
+    <string name="content_import_font_added">تمت إضافة الخط</string>
     <string name="content_import_error_details">تحقّق من بيانات الكتاب بالرجوع إلى دليل التنسيق.</string>
     <string name="content_import_error_reserved">هذا الاسم مستخدم بالفعل لكتاب مضمّن.</string>
     <string name="content_import_error_unreadable">تعذّرت قراءة هذا الملف.</string>
