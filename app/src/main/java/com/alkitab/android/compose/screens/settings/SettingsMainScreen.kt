@@ -36,12 +36,16 @@ import com.alkitab.android.compose.utils.ThemeUtils
 import com.alkitab.android.compose.utils.formatString
 import com.alkitab.android.compose.utils.formattedStringResource
 import com.alkitab.android.compose.utils.preferences.ReaderPreferences
+import com.alkitab.android.db.DatabaseProvider
 import com.alkitab.android.utils.extensions.getStringArray
 import com.alkitab.android.utils.reader.ReaderTextSizeUtils
 import com.alkitab.android.utils.reader.getQuranScriptName
 import com.alkitab.android.utils.reader.getQuranScriptVariantName
 import com.alkitab.android.utils.reader.tafsir.TafsirManager
 import com.alkitab.android.utils.sharedPrefs.SPAppConfigs
+import com.alkitab.android.utils.reader.wbw.WbwManager
+import kotlinx.coroutines.flow.collectLatest
+import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.launch
 
 @Composable
@@ -76,6 +80,20 @@ fun SettingsMainScreen(
         tafsirId?.let {
             TafsirManager.prepare(context, false) {
                 value = TafsirManager.getModel(tafsirId)?.name ?: ""
+            }
+        }
+    }
+
+    val wbwId = ReaderPreferences.observeWbwId()
+    val selectedWbwLanguage by produceState<String?>(null, context, wbwId) {
+        value = null
+        if (wbwId.isBlank()) return@produceState
+        val dao = DatabaseProvider.getExternalQuranDatabase(context).wbwDao()
+        dao.observeDownloadedWbw(wbwId).distinctUntilChanged().collectLatest { downloaded ->
+            value = if (downloaded) {
+                WbwManager.getAvailable(context)?.wbw?.firstOrNull { it.id == wbwId }?.langName
+            } else {
+                null
             }
         }
     }
@@ -150,6 +168,7 @@ fun SettingsMainScreen(
             SettingsItem(
                 title = R.string.wordByWord,
                 icon = R.drawable.ic_verse_end,
+                subtitleStr = selectedWbwLanguage,
             ) {
                 navController.navigate(SettingRoutes.WWB)
             }
