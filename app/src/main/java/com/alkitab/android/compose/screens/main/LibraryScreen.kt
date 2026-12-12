@@ -47,18 +47,21 @@ fun LibraryScreen() {
                     .fillMaxSize()
                     .background(colorScheme.background)
                     .verticalScroll(rememberScrollState())
-                    .padding(bottom = 192.dp, top = 20.dp),
-                verticalArrangement = Arrangement.spacedBy(30.dp),
+                    .padding(top = 16.dp, bottom = 192.dp),
             ) {
-                Column {
-                    AppUpdateBanner()
-                    AutoBackupDeletedBanner()
-                    HomeResourceUpdatesBanner()
+                AppUpdateBanner()
+                AutoBackupDeletedBanner()
+                HomeResourceUpdatesBanner()
+
+                Column(
+                    modifier = Modifier.padding(top = 16.dp),
+                    verticalArrangement = Arrangement.spacedBy(30.dp),
+                ) {
+                    LibrarySectionReadHistory()
+                    LibrarySectionBookmarks()
+                    LibrarySectionPins()
+                    LibrarySectionCollections()
                 }
-                LibrarySectionReadHistory()
-                LibrarySectionBookmarks()
-                LibrarySectionPins()
-                LibrarySectionCollections()
             }
         }
     }
