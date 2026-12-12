@@ -47,16 +47,14 @@ import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
-import androidx.compose.runtime.saveable.rememberSaveable
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.clipToBounds
+import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.layout
 import androidx.compose.ui.platform.LocalContext
@@ -104,17 +102,17 @@ internal data class ReaderAppBarDimensions(
 }
 
 @Composable
-internal fun rememberAppBarDimensions(isWideScreen: Boolean): ReaderAppBarDimensions {
+internal fun rememberAppBarDimensions(): ReaderAppBarDimensions {
     val statusBarHeight = TopAppBarDefaults.windowInsets.asPaddingValues().calculateTopPadding()
     val toolbarHeight = TopAppBarDefaults.TopAppBarExpandedHeight
 
-    return remember(isWideScreen, statusBarHeight) {
+    return remember(statusBarHeight) {
         ReaderAppBarDimensions(
             statusBarHeight = statusBarHeight,
             toolbarHeight = toolbarHeight,
-            headerHeight = if (isWideScreen) 0.dp else 52.dp,
+            headerHeight = 52.dp,
             dividerHeight = 1.dp,
-            dividerCount = if (isWideScreen) 1 else 2,
+            dividerCount = 2,
         )
     }
 }
@@ -124,15 +122,17 @@ internal fun rememberAppBarDimensions(isWideScreen: Boolean): ReaderAppBarDimens
 fun ReaderAppBar(
     readerVm: ReaderViewModel,
     isWideScreen: Boolean,
+    navigatorOpen: Boolean,
+    onNavigatorOpenChange: (Boolean) -> Unit,
     scrollBehavior: TopAppBarScrollBehavior,
 ) {
-    val appBarDims = rememberAppBarDimensions(isWideScreen)
+    val appBarDims = rememberAppBarDimensions()
+    val toggleNavigator = { onNavigatorOpenChange(!navigatorOpen) }
 
     val context = LocalContext.current
     val backPressedDispatcher = LocalOnBackPressedDispatcherOwner.current?.onBackPressedDispatcher
     val uiState by readerVm.uiState.collectAsStateWithLifecycle()
     val readerMode by readerVm.readerMode.collectAsState()
-    var showNavigatorSheet by rememberSaveable { mutableStateOf(false) }
     val sheetState = rememberModalBottomSheetState(true)
 
     val density = LocalDensity.current
@@ -178,24 +178,6 @@ fun ReaderAppBar(
                         }
                     },
                     actions = {
-                        if (isWideScreen) {
-                            when (readerMode) {
-                                ReaderMode.Reading -> {
-                                    ReadingLayoutSwitch(
-                                        Modifier.padding(end = 4.dp)
-                                    )
-                                }
-
-                                ReaderMode.Translation -> {
-                                    TranslationModeTranslationButton()
-                                }
-
-                                else -> {
-                                    StickyHeaderModeVbV(readerVm, uiState, true) {}
-                                }
-                            }
-                        }
-
                         SimpleTooltip(text = stringResource(R.string.strTitleSettings)) {
                             IconButton(
                                 onClick = {
@@ -216,45 +198,23 @@ fun ReaderAppBar(
                     color = colorScheme.outlineVariant.alpha(0.5f)
                 )
 
-                if (!isWideScreen) {
-                    Box(
-                        Modifier
-                            .fillMaxWidth()
-                            .height(appBarDims.headerHeight),
-                        contentAlignment = Alignment.Center
-                    ) {
-                        when (readerMode) {
-                            ReaderMode.Reading -> {
-                                StickyHeaderModeMushaf(readerVm) {
-                                    if (!isWideScreen) {
-                                        showNavigatorSheet = true
-                                    }
-                                }
-                            }
-
-                            ReaderMode.Translation -> {
-                                StickyHeaderModeTranslation(readerVm) {
-                                    if (!isWideScreen) {
-                                        showNavigatorSheet = true
-                                    }
-                                }
-                            }
-
-                            else -> {
-                                StickyHeaderModeVbV(readerVm, uiState, false) {
-                                    if (!isWideScreen) {
-                                        showNavigatorSheet = true
-                                    }
-                                }
-                            }
-                        }
+                Box(
+                    Modifier
+                        .fillMaxWidth()
+                        .height(appBarDims.headerHeight),
+                    contentAlignment = Alignment.Center,
+                ) {
+                    when (readerMode) {
+                        ReaderMode.Reading -> StickyHeaderModeMushaf(readerVm, navigatorOpen, toggleNavigator)
+                        ReaderMode.Translation -> StickyHeaderModeTranslation(readerVm, navigatorOpen, toggleNavigator)
+                        else -> StickyHeaderModeVbV(uiState, navigatorOpen, toggleNavigator)
                     }
-
-                    HorizontalDivider(
-                        thickness = appBarDims.dividerHeight,
-                        color = colorScheme.outlineVariant.alpha(0.5f)
-                    )
                 }
+
+                HorizontalDivider(
+                    thickness = appBarDims.dividerHeight,
+                    color = colorScheme.outlineVariant.alpha(0.5f),
+                )
             }
 
             Box(
@@ -266,9 +226,9 @@ fun ReaderAppBar(
         }
     }
 
-    if (showNavigatorSheet && !isWideScreen) {
+    if (navigatorOpen && !isWideScreen) {
         ModalBottomSheet(
-            onDismissRequest = { showNavigatorSheet = false },
+            onDismissRequest = { onNavigatorOpenChange(false) },
             sheetState = sheetState,
             scrimColor = colorScheme.scrim.alpha(0.5f),
             containerColor = colorScheme.background,
@@ -280,7 +240,7 @@ fun ReaderAppBar(
             ReaderNavigator(
                 readerVm = readerVm,
                 isInModal = true,
-            ) { showNavigatorSheet = false }
+            ) { onNavigatorOpenChange(false) }
         }
     }
 }
@@ -387,10 +347,9 @@ private fun ModeTabs(
 
 @Composable
 private fun StickyHeaderModeVbV(
-    readerVm: ReaderViewModel,
     uiState: ReaderUiState,
-    isWideScreen: Boolean,
-    onNavigatorRequest: () -> Unit
+    navigatorOpen: Boolean,
+    onNavigatorRequest: () -> Unit,
 ) {
     val context = LocalContext.current
 
@@ -415,49 +374,48 @@ private fun StickyHeaderModeVbV(
             }
         }
 
-        if (!isWideScreen) {
-            Spacer(
-                Modifier.weight(1f)
+        Spacer(
+            Modifier.weight(1f)
+        )
+
+        TextButton(
+            contentPadding = PaddingValues(horizontal = 8.dp, vertical = 0.dp),
+            colors = ButtonDefaults.buttonColors(
+                containerColor = Color.Transparent,
+                contentColor = colorScheme.primary
+            ),
+            onClick = onNavigatorRequest,
+        ) {
+            Icon(
+                painterResource(R.drawable.dr_icon_chevron_down),
+                contentDescription = stringResource(if (navigatorOpen) R.string.strLabelClose else R.string.strLabelOpen),
+                modifier = Modifier
+                    .padding(end = 6.dp)
+                    .size(18.dp)
+                    .rotate(if (navigatorOpen) 180f else 0f)
             )
 
-            TextButton(
-                contentPadding = PaddingValues(horizontal = 8.dp, vertical = 0.dp),
-                colors = ButtonDefaults.buttonColors(
-                    containerColor = Color.Transparent,
-                    contentColor = colorScheme.primary
-                ),
-                onClick = onNavigatorRequest,
-            ) {
-                Icon(
-                    painterResource(R.drawable.dr_icon_chevron_down),
-                    contentDescription = null,
-                    modifier = Modifier
-                        .padding(end = 6.dp)
-                        .size(18.dp)
+            when (val vt = uiState.viewType) {
+                is ReaderViewType.Juz -> JuzIcon(
+                    juzNo = vt.juzNo,
+                    fontSize = 22.sp,
+                    color = colorScheme.primary
                 )
 
-                when (val vt = uiState.viewType) {
-                    is ReaderViewType.Juz -> JuzIcon(
-                        juzNo = vt.juzNo,
-                        fontSize = 22.sp,
-                        color = colorScheme.primary
-                    )
+                is ReaderViewType.Hizb -> Text(
+                    text = formattedStringResource(R.string.labelHizbNo, vt.hizbNo),
+                    style = typography.labelLarge,
+                    color = colorScheme.primary,
+                )
 
-                    is ReaderViewType.Hizb -> Text(
-                        text = formattedStringResource(R.string.labelHizbNo, vt.hizbNo),
-                        style = typography.labelLarge,
-                        color = colorScheme.primary,
-                    )
+                is ReaderViewType.Chapter -> ChapterIcon(
+                    modifier = Modifier.padding(top = 8.dp),
+                    chapterNo = vt.chapterNo,
+                    fontSize = 32.sp,
+                    color = colorScheme.primary
+                )
 
-                    is ReaderViewType.Chapter -> ChapterIcon(
-                        modifier = Modifier.padding(top = 8.dp),
-                        chapterNo = vt.chapterNo,
-                        fontSize = 32.sp,
-                        color = colorScheme.primary
-                    )
-
-                    null -> {}
-                }
+                null -> {}
             }
         }
     }
@@ -466,7 +424,8 @@ private fun StickyHeaderModeVbV(
 @Composable
 private fun StickyHeaderModeMushaf(
     readerVm: ReaderViewModel,
-    onNavigatorRequest: () -> Unit
+    navigatorOpen: Boolean,
+    onNavigatorRequest: () -> Unit,
 ) {
     val mushafSession by readerVm.mushafSession.collectAsState()
     val resources = LocalResources.current
@@ -607,8 +566,9 @@ private fun StickyHeaderModeMushaf(
 
                 Icon(
                     painterResource(R.drawable.dr_icon_chevron_down),
-                    contentDescription = null,
+                    contentDescription = stringResource(if (navigatorOpen) R.string.strLabelClose else R.string.strLabelOpen),
                     tint = colorScheme.primary,
+                    modifier = Modifier.rotate(if (navigatorOpen) 180f else 0f),
                 )
             }
         }
@@ -618,7 +578,8 @@ private fun StickyHeaderModeMushaf(
 @Composable
 private fun StickyHeaderModeTranslation(
     readerVm: ReaderViewModel,
-    onNavigatorRequest: () -> Unit
+    navigatorOpen: Boolean,
+    onNavigatorRequest: () -> Unit,
 ) {
     val mushafSession by readerVm.mushafSession.collectAsState()
     val currentPageNo = mushafSession.currentPageNo
@@ -658,8 +619,9 @@ private fun StickyHeaderModeTranslation(
 
             Icon(
                 painterResource(R.drawable.dr_icon_chevron_down),
-                contentDescription = null,
+                contentDescription = stringResource(if (navigatorOpen) R.string.strLabelClose else R.string.strLabelOpen),
                 tint = colorScheme.primary,
+                modifier = Modifier.rotate(if (navigatorOpen) 180f else 0f),
             )
         }
     }
