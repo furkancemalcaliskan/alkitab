@@ -20,7 +20,7 @@ import com.alkitab.android.utils.reader.factory.ReaderFactory
 import com.alkitab.android.viewModels.ReaderViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
 
-class ActivityReader : BaseActivity() {
+open class ActivityReader : BaseActivity() {
     private val readerVm: ReaderViewModel by viewModels()
     val intentFlow = MutableStateFlow<Intent?>(null)
     private val launchRequestIdFlow = MutableStateFlow(0L)
@@ -193,3 +193,6 @@ class ActivityReader : BaseActivity() {
         }
     }
 }
+
+// In-app launches keep the originating screen on the Android back stack.
+class ActivityReaderForNavigation : ActivityReader()

@@ -11,12 +11,9 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Scaffold
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
-import androidx.compose.runtime.saveable.rememberSaveable
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
@@ -27,12 +24,12 @@ import androidx.lifecycle.repeatOnLifecycle
 import com.alkitab.android.R
 import com.alkitab.android.activities.ActivityAbout
 import com.alkitab.android.activities.ActivityExportImport
+import com.alkitab.android.activities.ActivitySettingsPage
 import com.alkitab.android.activities.ActivityStorageCleanup
 import com.alkitab.android.compose.components.common.AppBar
 import com.alkitab.android.compose.components.common.SwitchItem
 import com.alkitab.android.compose.components.settings.ListItemCategoryLabel
 import com.alkitab.android.compose.components.settings.SettingsItem
-import com.alkitab.android.compose.components.settings.TextSizeSheet
 import com.alkitab.android.compose.navigation.SettingRoutes
 import com.alkitab.android.compose.utils.LocalAppLocale
 import com.alkitab.android.compose.utils.ThemeUtils
@@ -58,13 +55,10 @@ fun SettingsMainScreen(
     showNavigationIcon: Boolean = true,
 ) {
     val context = LocalContext.current
-    val navController = LocalSettingsNavController.current
     val coroutineScope = rememberCoroutineScope()
     val appLocale = LocalAppLocale.current
 
-    var showTextSizesSheet by rememberSaveable { mutableStateOf(false) }
-
-    val selectedLanguage = remember(context) {
+    val selectedLanguage = remember(context, appLocale) {
         val availableLocalesValues = context.getStringArray(R.array.availableLocalesValues)
         val availableLocaleNames = context.getStringArray(R.array.availableLocalesNames)
         val selectedLocaleIndex = SPAppConfigs.getLocale(context).let { languageCode ->
@@ -133,13 +127,13 @@ fun SettingsMainScreen(
                     title = R.string.strTitleAppLanguage,
                     subtitleStr = selectedLanguage,
                     icon = R.drawable.dr_icon_language,
-                ) { navController.navigate(SettingRoutes.LANGUAGE) }
+                ) { ActivitySettingsPage.open(context, SettingRoutes.LANGUAGE) }
 
                 SettingsItem(
                     title = R.string.strTitleTheme,
                     subtitle = ThemeUtils.resolveThemeModeLabel(ThemeUtils.observeThemeMode()),
                     icon = R.drawable.dr_icon_theme,
-                ) { navController.navigate(SettingRoutes.THEME) }
+                ) { ActivitySettingsPage.open(context, SettingRoutes.THEME) }
             }
 
             ListItemCategoryLabel(title = stringResource(R.string.strTitleReaderSettings))
@@ -152,7 +146,7 @@ fun SettingsMainScreen(
                             ?: "")
 
             ) {
-                navController.navigate(SettingRoutes.SCRIPT)
+                ActivitySettingsPage.open(context, SettingRoutes.SCRIPT)
             }
 
             SettingsItem(
@@ -167,14 +161,14 @@ fun SettingsMainScreen(
                     stringResource(R.string.labelTranslation),
                     ReaderTextSizeUtils.calculateProgressText(translationTextSizeMult)
                 )
-            ) { showTextSizesSheet = true }
+            ) { ActivitySettingsPage.open(context, SettingRoutes.TEXT_SIZE) }
 
             SettingsItem(
                 title = R.string.strTitleTranslations,
                 icon = R.drawable.dr_icon_translations,
                 subtitleStr = formattedStringResource(R.string.strLabelSelectedCount, slugs.size)
             ) {
-                navController.navigate(SettingRoutes.TRANSLATIONS)
+                ActivitySettingsPage.open(context, SettingRoutes.TRANSLATIONS)
             }
 
             SettingsItem(
@@ -182,7 +176,7 @@ fun SettingsMainScreen(
                 icon = R.drawable.ic_verse_end,
                 subtitleStr = selectedWbwLanguage,
             ) {
-                navController.navigate(SettingRoutes.WWB)
+                ActivitySettingsPage.open(context, SettingRoutes.WWB)
             }
 
             SettingsItem(
@@ -190,7 +184,7 @@ fun SettingsMainScreen(
                 icon = R.drawable.ic_book_open_text,
                 subtitleStr = selectedTafsirName
             ) {
-                navController.navigate(SettingRoutes.TAFSIR)
+                ActivitySettingsPage.open(context, SettingRoutes.TAFSIR)
             }
 
             SettingsItem(
@@ -202,7 +196,7 @@ fun SettingsMainScreen(
                     null
                 },
             ) {
-                navController.navigate(SettingRoutes.RECITATION_DOWNLOAD)
+                ActivitySettingsPage.open(context, SettingRoutes.RECITATION_DOWNLOAD)
             }
 
             SwitchItem(
@@ -238,7 +232,7 @@ fun SettingsMainScreen(
                     title = R.string.advanced_settings,
                     icon = R.drawable.ic_wrench,
                 ) {
-                    navController.navigate(SettingRoutes.ADVANCED_SETTINGS)
+                    ActivitySettingsPage.open(context, SettingRoutes.ADVANCED_SETTINGS)
                 }
 
                 ListItemCategoryLabel(title = stringResource(R.string.settings_alkitab_section))
@@ -246,10 +240,6 @@ fun SettingsMainScreen(
                 SettingsItem(title = R.string.strTitleAboutUs, icon = R.drawable.dr_icon_info) {
                     context.startActivity(Intent(context, ActivityAbout::class.java))
                 }
-            }
-
-            TextSizeSheet(isOpen = showTextSizesSheet) {
-                showTextSizesSheet = false
             }
         }
     }

@@ -20,7 +20,7 @@ import com.alkitab.android.compose.components.player.RecitationPlayerSheet
 import com.alkitab.android.compose.components.player.rememberMiniPlayerVisibilityState
 import com.alkitab.android.compose.navigation.ScreenNavHost
 import com.alkitab.android.compose.screens.reader.ReaderIndexScreen
-import com.alkitab.android.compose.screens.settings.SettingsScreen
+import com.alkitab.android.compose.screens.settings.SettingsMainScreen
 import com.alkitab.android.utils.univ.MainRoutes
 
 
@@ -41,7 +41,9 @@ fun MainScreen() {
             ) {
                 composable(MainRoutes.HOME) { ReaderIndexScreen() }
                 composable(MainRoutes.LIBRARY) { LibraryScreen() }
-                composable(MainRoutes.SETTINGS) { SettingsScreen(null, false, isTab = true) }
+                composable(MainRoutes.SETTINGS) {
+                    SettingsMainScreen(showReaderSettingsOnly = false, showNavigationIcon = false)
+                }
             }
 
             MainBottomNavigationBar(navController) { fromId, toId ->

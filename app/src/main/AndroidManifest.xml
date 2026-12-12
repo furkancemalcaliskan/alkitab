@@ -95,6 +95,7 @@
         <activity
                 android:name="com.alkitab.android.activities.ActivitySettings"
                 android:launchMode="singleTask" />
+        <activity android:name="com.alkitab.android.activities.ActivitySettingsPage" />
 
         <activity
                 android:name="com.alkitab.android.activities.ActivitySearch"
@@ -135,6 +136,9 @@
                 <data android:pathPattern="/\\d+:\\d+-\\d+" />
             </intent-filter>
         </activity>
+        <activity
+                android:name="com.alkitab.android.activities.ActivityReaderForNavigation"
+                android:launchMode="singleTop" />
         <activity android:name="com.alkitab.android.activities.ActivityOnboarding" />
         <activity android:name="com.alkitab.android.activities.ActivityAbout" />
         <activity android:name="com.alkitab.android.activities.ActivityStorageCleanup" />
