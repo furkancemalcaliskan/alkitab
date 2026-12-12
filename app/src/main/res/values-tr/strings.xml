@@ -35,7 +35,7 @@
     <string name="strLabelNext">Sonraki</string>
     <string name="strLabelUpdate">Güncelle</string>
     <string name="strLabelThemeDark">Karanlık</string>
-    <string name="strLabelSurah" formatted="false">%s suresi</string>
+    <string name="strLabelSurah" formatted="false">%s Suresi</string>
     <string name="strLabelPageNo" formatted="false">%d. sayfa</string>
     <string name="strLabelJuzNo" formatted="false">%d. Cüz</string>
     <string name="strLabelVerseNo" formatted="false">%d. ayet</string>
@@ -72,7 +72,7 @@
     <string name="strTitleReaderChapters">Sureler</string>
     <string name="strTitleFootnotes">Dipnotlar</string>
     <string name="strTitleReaderJuz">Cüzler</string>
-    <string name="strLabelVerseWithChapNameAndNo" formatted="false">(%2$d) %1$s suresi: %3$d. ayet</string>
+    <string name="strLabelVerseWithChapNameAndNo" formatted="false">(%2$d) %1$s Suresi: %3$d. ayet</string>
     <string name="strTitleReaderVerseInformation" formatted="false">%1$s Suresi : %2$d</string>
     <string name="strTitleBookmarkDeleteThis">Bu yer imi kaldırılsın mı\?</string>
     <string name="strTitleBookmarkDeleteAll">Tüm yer imleri kaldırılsın mı\?</string>
