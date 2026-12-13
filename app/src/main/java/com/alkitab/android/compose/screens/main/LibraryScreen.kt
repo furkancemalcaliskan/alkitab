@@ -19,6 +19,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.alkitab.android.R
 import com.alkitab.android.compose.components.common.AppBar
+import com.alkitab.android.compose.components.common.Loader
 import com.alkitab.android.compose.components.homepage.AppUpdateBanner
 import com.alkitab.android.compose.components.homepage.AutoBackupDeletedBanner
 import com.alkitab.android.compose.components.homepage.HomeResourceUpdatesBanner
@@ -28,7 +29,7 @@ import com.alkitab.android.compose.components.library.LibrarySectionPins
 import com.alkitab.android.compose.components.library.LibrarySectionReadHistory
 
 @Composable
-fun LibraryScreen() {
+internal fun LibraryScreen(preview: LibraryPreview?) {
     Box(Modifier.fillMaxSize()) {
         Scaffold(
             contentWindowInsets = ScaffoldDefaults.contentWindowInsets.only(
@@ -41,24 +42,31 @@ fun LibraryScreen() {
                 )
             },
         ) { paddingValues ->
+            if (preview == null) {
+                Box(Modifier.padding(paddingValues)) { Loader(fill = true) }
+                return@Scaffold
+            }
             Column(
                 modifier = Modifier
                     .padding(paddingValues)
                     .fillMaxSize()
                     .background(colorScheme.background)
                     .verticalScroll(rememberScrollState())
-                    .padding(bottom = 192.dp, top = 20.dp),
-                verticalArrangement = Arrangement.spacedBy(30.dp),
+                    .padding(top = 16.dp, bottom = 192.dp),
             ) {
-                Column {
-                    AppUpdateBanner()
-                    AutoBackupDeletedBanner()
-                    HomeResourceUpdatesBanner()
+                AppUpdateBanner()
+                AutoBackupDeletedBanner()
+                HomeResourceUpdatesBanner()
+
+                Column(
+                    modifier = Modifier.padding(top = 16.dp),
+                    verticalArrangement = Arrangement.spacedBy(30.dp),
+                ) {
+                    LibrarySectionReadHistory(preview.histories, preview.chapterNames)
+                    LibrarySectionBookmarks(preview.bookmarks, preview.chapterNames)
+                    LibrarySectionPins(preview.pins, preview.chapterNames)
+                    LibrarySectionCollections(preview.collections)
                 }
-                LibrarySectionReadHistory()
-                LibrarySectionBookmarks()
-                LibrarySectionPins()
-                LibrarySectionCollections()
             }
         }
     }

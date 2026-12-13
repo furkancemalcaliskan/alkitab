@@ -8,6 +8,7 @@ import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxScope
@@ -26,7 +27,6 @@ import androidx.compose.foundation.layout.only
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.systemBars
-import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.WindowInsetsSides
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -42,7 +42,6 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.material3.TopAppBarScrollBehavior
-import androidx.compose.material3.VerticalDivider
 import androidx.compose.material3.adaptive.currentWindowAdaptiveInfoV2
 import androidx.compose.material3.rememberTopAppBarState
 import androidx.compose.runtime.Composable
@@ -67,6 +66,8 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.hideFromAccessibility
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
@@ -157,8 +158,11 @@ fun ReaderScreen(
         WindowSizeClass.HEIGHT_DP_MEDIUM_LOWER_BOUND,
     )
 
-    BackHandler(enabled = isFullscreen) {
-        isFullscreen = false
+    var navigatorOpen by rememberSaveable(launchRequestKey) { mutableStateOf(false) }
+    val wideNavigatorOpen = showTwoPane && !isFullscreen && navigatorOpen
+
+    BackHandler(enabled = isFullscreen || wideNavigatorOpen) {
+        if (wideNavigatorOpen) navigatorOpen = false else isFullscreen = false
     }
 
     var tafsirReturnVerse by rememberSaveable { mutableStateOf<ChapterVersePair?>(null) }
@@ -207,7 +211,7 @@ fun ReaderScreen(
             }
         }
 
-        val appBarDims = rememberAppBarDimensions(showTwoPane)
+        val appBarDims = rememberAppBarDimensions()
         val density = LocalDensity.current
 
         val readerTopBarState = rememberTopAppBarState(
@@ -221,7 +225,7 @@ fun ReaderScreen(
                     .fillMaxSize()
                     .then(if (shouldKeepScreenOn) Modifier.keepScreenOn() else Modifier)
                     .then(
-                        if (!isFullscreen) Modifier.nestedScroll(scrollBehavior.nestedScrollConnection)
+                        if (!isFullscreen && !wideNavigatorOpen) Modifier.nestedScroll(scrollBehavior.nestedScrollConnection)
                         else Modifier
                     ),
                 topBar = {
@@ -229,6 +233,8 @@ fun ReaderScreen(
                         ReaderAppBar(
                             readerVm = readerVm,
                             isWideScreen = showTwoPane,
+                            navigatorOpen = navigatorOpen,
+                            onNavigatorOpenChange = { navigatorOpen = it },
                             scrollBehavior = scrollBehavior,
                         )
                     }
@@ -243,71 +249,56 @@ fun ReaderScreen(
                 val navBarBottomInset = WindowInsets.navigationBars.asPaddingValues()
                     .calculateBottomPadding()
 
-                val contentModifier = Modifier
-                    .padding(padding)
-                    .padding(
-                        bottom = readerBottomInset(
-                            navBarBottomInset,
-                            miniPlayerHeight,
-                            chromeCollapsedFraction,
-                        )
-                    )
-
-                if (showTwoPane && !isFullscreen) {
-                    Row(
-                        modifier = contentModifier.fillMaxSize(),
-                    ) {
-                        ReaderWideSidebar(
-                            readerVm = readerVm,
-                        )
-
-                        VerticalDivider(color = colorScheme.outlineVariant.alpha(0.6f))
-
-                        ReaderContentColumn(
-                            modifier = Modifier.weight(1f),
-                            isFullscreen = isFullscreen,
-                            isWideScreen = true,
-                            readerPalette = readerPalette,
-                            readerMode = readerMode,
-                            readerVm = readerVm,
-                            scrollBehavior = scrollBehavior,
-                            onSyncStateChanged = { isSyncing = it },
-                        )
-                    }
-                } else {
+                val bottomInset = readerBottomInset(
+                    navBarBottomInset,
+                    miniPlayerHeight,
+                    chromeCollapsedFraction,
+                )
+                Box(Modifier.padding(padding).fillMaxSize()) {
                     ReaderContentColumn(
-                        modifier = contentModifier,
+                        modifier = Modifier
+                            .fillMaxSize()
+                            .padding(bottom = bottomInset)
+                            .then(
+                                if (wideNavigatorOpen) Modifier.semantics { hideFromAccessibility() }
+                                else Modifier
+                            ),
                         isFullscreen = isFullscreen,
-                        isWideScreen = false,
                         readerPalette = readerPalette,
                         readerMode = readerMode,
                         readerVm = readerVm,
                         scrollBehavior = scrollBehavior,
                         onSyncStateChanged = { isSyncing = it },
                     )
+
+                    if (wideNavigatorOpen) {
+                        ReaderWideSidebar(readerVm, navBarBottomInset) { navigatorOpen = false }
+                    }
                 }
             }
 
 
-            ReaderCollapsedChrome(
-                readerVm = readerVm,
-                scrollBehavior = scrollBehavior,
-                miniPlayerHeight = miniPlayerHeight,
-                isFullscreen = isFullscreen,
-                onChangeFullscreen = { isFullscreen = it },
-                tajweedBarVisible = tajweedBarVisible,
-                onChangeTajweedBarVisible = { tajweedBarVisible = it },
-                playerVisibilityState = playerVisibilityState,
-                isSyncing = syncIndicatorLocked,
-                onSyncRequest = { forceJump ->
-                    val willSync = !playerVerseSyncPref
-                    playerVerseSyncPref = willSync
+            if (!wideNavigatorOpen) {
+                ReaderCollapsedChrome(
+                    readerVm = readerVm,
+                    scrollBehavior = scrollBehavior,
+                    miniPlayerHeight = miniPlayerHeight,
+                    isFullscreen = isFullscreen,
+                    onChangeFullscreen = { isFullscreen = it },
+                    tajweedBarVisible = tajweedBarVisible,
+                    onChangeTajweedBarVisible = { tajweedBarVisible = it },
+                    playerVisibilityState = playerVisibilityState,
+                    isSyncing = syncIndicatorLocked,
+                    onSyncRequest = { forceJump ->
+                        val willSync = !playerVerseSyncPref
+                        playerVerseSyncPref = willSync
 
-                    if (willSync || forceJump) {
-                        scope.launch { readerVm.syncToPlayingVerse() }
-                    }
-                },
-            )
+                        if (willSync || forceJump) {
+                            scope.launch { readerVm.syncToPlayingVerse() }
+                        }
+                    },
+                )
+            }
         }
     }
 }
@@ -317,7 +308,6 @@ fun ReaderScreen(
 private fun ReaderContentColumn(
     modifier: Modifier,
     isFullscreen: Boolean,
-    isWideScreen: Boolean,
     readerPalette: ReaderPalette,
     readerMode: ReaderMode?,
     readerVm: ReaderViewModel,
@@ -325,7 +315,7 @@ private fun ReaderContentColumn(
     onSyncStateChanged: (Boolean) -> Unit,
 ) {
     Column(modifier = modifier) {
-        if ((isFullscreen || isWideScreen) && (readerMode == ReaderMode.Reading || readerMode == ReaderMode.Translation)) {
+        if (isFullscreen && (readerMode == ReaderMode.Reading || readerMode == ReaderMode.Translation)) {
             FullscreenReaderHeader(
                 readerVm = readerVm,
             )
@@ -352,19 +342,35 @@ private fun ReaderContentColumn(
 }
 
 @Composable
-private fun ReaderWideSidebar(
+private fun BoxScope.ReaderWideSidebar(
     readerVm: ReaderViewModel,
+    bottomInset: Dp,
+    onClose: () -> Unit,
 ) {
-    Column(
-        modifier = Modifier
+    Box(
+        Modifier
+            .align(Alignment.CenterEnd)
             .fillMaxHeight()
-            .width(360.dp)
-            .background(colorScheme.surfaceContainerLow),
+            .fillMaxWidth(0.5f)
+            .background(colorScheme.scrim.alpha(0.5f))
+            .clickable(
+                onClickLabel = stringResource(R.string.strLabelClose),
+                onClick = onClose,
+            ),
+    )
+
+    Box(
+        Modifier
+            .align(Alignment.CenterStart)
+            .fillMaxHeight()
+            .fillMaxWidth(0.5f)
+            .background(colorScheme.surfaceContainerLow)
+            .padding(bottom = bottomInset),
     ) {
         ReaderNavigator(
             readerVm = readerVm,
             isInModal = false,
-            onClose = {},
+            onClose = onClose,
         )
     }
 }

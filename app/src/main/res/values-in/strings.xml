@@ -2,6 +2,8 @@
 <resources>
     <string name="verse_pins">Ayat yang disematkan</string>
     <string name="new_verse_pin">Sematan baru</string>
+    <string name="new_collection">Koleksi baru</string>
+    <string name="verse_pin_unlinked">Belum ada ayat yang ditautkan</string>
     <string name="add_verse_bookmark">Tambahkan penanda</string>
     <string name="verse_pin_title">Judul sematan</string>
     <string name="no_verse_pins">Sematkan ayat di pembaca untuk menampilkannya di sini.</string>
@@ -11,6 +13,7 @@
     <string name="strLabelCancel">Batal</string>
     <string name="strTitleAppVersion">Versi aplikasi</string>
     <string name="about_source_code">Kode sumber</string>
+    <string name="about_privacy_policy">Kebijakan privasi</string>
     <string name="strLabelClose">Tutup</string>
     <string name="strLabelApply">Terapkan</string>
     <string name="strLabelRemove">Hapus</string>
@@ -49,7 +52,7 @@
     <string name="strTitleVerseRecitation">Pelafalan Ayat</string>
     <string name="strTitleReaderVerseInformation" formatted="false">Surat %1$s : %2$d</string>
     <string name="strTitleReaderTextSizeArabic">Ukuran teks Bahasa Arab</string>
-    <string name="strTitleReaderTextSizeTransl">Ukuran teks terjemahan</string>
+    <string name="strTitleReaderTextSizeTransl">Ukuran teks terjemahan dan tafsir</string>
     <string name="strTitleSettings">Pengaturan</string>
     <string name="strTitleAboutUs">Tentang Kami</string>
     <string name="strTitleBookmarks">Bookmark</string>
@@ -81,6 +84,7 @@
     <string name="strLabelShare">Bagikan</string>
     <string name="strLabelReport">Laporkan</string>
     <string name="strLabelSelectedCount" formatted="false">%d dipilih</string>
+    <string name="recitationDownloadedCount" formatted="false">%d diunduh</string>
     <string name="strLabelSelectVerse">Pilih Ayat</string>
     <string name="strLabelVerseRange">Rentang ayat</string>
     <string name="strLabelSelectTranslations">Pilih terjemahan</string>
@@ -187,7 +191,6 @@
     <string name="textNoLogsFound">Log tidak ditemukan</string>
     <string name="playbackSpeed">Kecepatan pemutaran</string>
     <string name="audioOnlyTranslation">Hanya putar terjemahan</string>
-    <string name="titleReaderTextSizeTafsir">Ukuran teks tafsir</string>
     <string name="downloadRecitations">Unduh Murattal</string>
     <string name="titleOtherSettings">Pengaturan Lainnya</string>
     <string name="appLogs">Log aplikasi</string>
@@ -451,6 +454,21 @@
     <string name="recent_history">Riwayat terbaru</string>
     <string name="set_as_active">Jadikan aktif</string>
     <string name="shareAsImage">Buat gambar</string>
+    <string name="spotlight_export_title">Buat video Spotlight</string>
+    <string name="spotlight_export_first">Ayat pertama</string>
+    <string name="spotlight_export_last">Ayat terakhir</string>
+    <string name="spotlight_export_quality">Kualitas video</string>
+    <string name="spotlight_export_word_tracking">Pelacakan kata</string>
+    <string name="spotlight_export_orientation">Orientasi video</string>
+    <string name="spotlight_export_vertical">Vertikal</string>
+    <string name="spotlight_export_horizontal">Horizontal</string>
+    <string name="spotlight_export_range" formatted="false">Surah %1$s, ayat %2$s</string>
+    <string name="spotlight_export_working">Menyiapkan video…</string>
+    <string name="spotlight_export_source">Sumber tilawah ini tidak tersedia untuk berbagi video. Pilih qari dari QuranicAudio dalam pengaturan tilawah.</string>
+    <string name="spotlight_export_download">Unduh tilawah yang dipilih untuk surah ini lalu coba lagi.</string>
+    <string name="spotlight_export_timing">Waktu ayat untuk rentang ini tidak tersedia.</string>
+    <string name="spotlight_export_length">Pilih rentang yang lebih pendek. Durasi klip maksimal 60 detik.</string>
+    <string name="spotlight_export_failed">Video tidak dapat dibuat. Coba rentang yang lebih pendek atau kualitas yang lebih rendah.</string>
     <string name="customize">Sesuaikan</string>
     <string name="templates">Templat</string>
     <string name="image_saved">Gambar tersimpan</string>
@@ -465,6 +483,11 @@
     <string name="developer_mode_description">Memungkinkan Anda mengimpor terjemahan dan tafsir kustom.</string>
     <string name="content_import_format_guide">Panduan format</string>
     <string name="content_import_error_format">Berkas ini tidak sesuai dengan format yang diperlukan.</string>
+    <string name="content_import_error_font">Pilih fon TTF atau OTF yang valid dan mendukung semua karakter dalam teks Al-Qur’an.</string>
+    <string name="content_import_font_added">Fon ditambahkan</string>
+    <string name="backupCustomFonts">Fon khusus</string>
+    <string name="backupCustomTranslations">Terjemahan khusus</string>
+    <string name="backupCustomTafsirs">Tafsir khusus</string>
     <string name="content_import_error_details">Periksa informasi buku berdasarkan panduan format.</string>
     <string name="content_import_error_reserved">Judul ini sudah digunakan oleh buku bawaan.</string>
     <string name="content_import_error_unreadable">Berkas ini tidak dapat dibaca.</string>

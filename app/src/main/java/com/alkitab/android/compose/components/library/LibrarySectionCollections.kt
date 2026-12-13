@@ -1,7 +1,6 @@
 package com.alkitab.android.compose.components.library
 
 import android.content.Intent
-import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -15,7 +14,6 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.MaterialTheme.colorScheme
 import androidx.compose.material3.MaterialTheme.shapes
 import androidx.compose.material3.MaterialTheme.typography
-import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -31,8 +29,6 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import androidx.lifecycle.viewmodel.compose.viewModel
 import com.alkitab.android.R
 import com.alkitab.android.activities.ActivityCollections
 import com.alkitab.android.compose.components.collections.CollectionStyleBadge
@@ -41,12 +37,11 @@ import com.alkitab.android.compose.components.collections.collectionIcon
 import com.alkitab.android.compose.theme.alpha
 import com.alkitab.android.db.entities.user.CollectionWithCount
 import com.alkitab.android.utils.univ.Keys
-import com.alkitab.android.viewModels.CollectionsViewModel
 
 @Composable
-fun LibrarySectionCollections() {
-    val viewModel = viewModel<CollectionsViewModel>()
-    val collections by viewModel.recentCollections.collectAsStateWithLifecycle()
+fun LibrarySectionCollections(
+    collections: List<CollectionWithCount>,
+) {
 
     var showCreateCollectionSheet by remember { mutableStateOf(false) }
 
@@ -72,27 +67,19 @@ fun LibrarySectionCollections() {
             } else null,
         )
 
-        when {
-            collections.isEmpty() -> {
-                CollectionsEmptyState(
-                    modifier = Modifier.padding(horizontal = 16.dp),
-                ) {
-                    showCreateCollectionSheet = true
-                }
-            }
-
-            else -> {
-                LibraryPreviewList(items = collections) { item ->
-                    CollectionCard(item = item) {
-                        context.startActivity(
-                            Intent(
-                                context,
-                                ActivityCollections::class.java
-                            ).apply {
-                                putExtra(Keys.COLLECTION_ID, item.collection.id)
-                            }
-                        )
-                    }
+        if (collections.isEmpty()) {
+            CollectionsEmptyState(
+                modifier = Modifier.padding(horizontal = 16.dp),
+                onCreateCollection = { showCreateCollectionSheet = true },
+            )
+        } else {
+            LibraryPreviewList(items = collections) { item ->
+                CollectionCard(item = item) {
+                    context.startActivity(
+                        Intent(context, ActivityCollections::class.java).apply {
+                            putExtra(Keys.COLLECTION_ID, item.collection.id)
+                        }
+                    )
                 }
             }
         }
@@ -120,18 +107,10 @@ fun CollectionsEmptyState(
             textAlign = TextAlign.Center,
         )
 
-        OutlinedButton(
+        SectionCreateButton(
+            text = stringResource(R.string.new_collection),
             onClick = onCreateCollection,
-            border = BorderStroke(
-                width = 1.dp,
-                color = colorScheme.primary,
-            ),
-        ) {
-            Text(
-                text = stringResource(R.string.create_collection),
-                style = MaterialTheme.typography.bodyLarge,
-            )
-        }
+        )
     }
 }
 

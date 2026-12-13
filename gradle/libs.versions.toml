@@ -53,6 +53,7 @@ media3ExoPlayer = { module = "androidx.media3:media3-exoplayer", version.ref = "
 media3Datasource = { module = "androidx.media3:media3-datasource", version.ref = "media3" }
 media3Database = { module = "androidx.media3:media3-database", version.ref = "media3" }
 media3Session = { module = "androidx.media3:media3-session", version.ref = "media3" }
+media3Transformer = { module = "androidx.media3:media3-transformer", version.ref = "media3" }
 
 retrofit = { group = "com.squareup.retrofit2", name = "retrofit", version.ref = "retrofit" }
 kotlinxSerialization = { group = "org.jetbrains.kotlinx", name = "kotlinx-serialization-json", version.ref = "kotlinxSerialization" }

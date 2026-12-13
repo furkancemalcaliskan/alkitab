@@ -325,7 +325,7 @@ private fun ItemRow(
                 Text(
                     text = bookInfo.bookName,
                     style = MaterialTheme.typography.labelLarge,
-                    color = colorScheme.onSurface,
+                    color = colorScheme.primary,
                     fontWeight = FontWeight.Bold,
                     maxLines = 2,
                     overflow = TextOverflow.Ellipsis

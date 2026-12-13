@@ -27,8 +27,11 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.async
 import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.flow.flowOn
+import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.withContext
 import kotlinx.serialization.json.decodeFromJsonElement
 import kotlinx.serialization.json.intOrNull
@@ -68,6 +71,19 @@ class RecitationAudioRepository(private val context: Context) {
     private val fileUtils = FileUtils.newInstance(context)
     private val modelManager = RecitationModelManager.get(context)
     private val workManager = WorkManager.getInstance(context)
+
+    fun observeFullyDownloadedQuranReciters(): Flow<Int> {
+        fun finishedWork(tag: String) = workManager.getWorkInfosByTagFlow(tag)
+            .map { work -> work.filter { it.state.isFinished }.map { it.id }.toSet() }
+            .distinctUntilChanged()
+
+        return combine(
+            finishedWork(RecitationAudioDownloadWorker.TAG),
+            finishedWork(RecitationBulkDownloadWorker.TAG),
+        ) { _, _ ->
+            modelManager.countFullyDownloadedQuranReciters()
+        }.distinctUntilChanged()
+    }
 
     fun cancelAll() {
         workManager.cancelAllWorkByTag(RecitationAudioDownloadWorker.TAG)

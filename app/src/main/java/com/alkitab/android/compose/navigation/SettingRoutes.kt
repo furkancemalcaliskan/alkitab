@@ -26,6 +26,7 @@ object SettingRoutes {
     const val TRANSLATIONS_DOWNLOAD = "settings.translations.download"
     const val TAFSIR = "settings.tafsir"
     const val SCRIPT = "settings.script"
+    const val TEXT_SIZE = "settings.text_size"
     const val WWB = "settings.wbw"
     const val RECITATION_DOWNLOAD = "settings.recitation_download"
     const val ADVANCED_SETTINGS = "settings.advanced"

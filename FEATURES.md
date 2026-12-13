@@ -7,6 +7,7 @@ An offline-first Quran reader for Android 7.0 and later.
 - Read the bundled Arabic Quran without an internet connection or an account.
 - Reading progress, bookmarks, and collections are stored on the device.
 - Download translations, tafsirs, recitations, and other optional resources for offline use. Confirm before deleting downloaded resources.
+- During first-run setup, choose your language and theme, preview the reader palette, and download optional translations and tafsirs.
 
 ## Translations
 
@@ -34,26 +35,26 @@ An offline-first Quran reader for Android 7.0 and later.
 
 ## Reading and navigation
 
-- Open the Quran index from the first tab and access Library and Settings alongside it.
-- Arabic artwork in the Quran index's Surahs, Juz, and Favorites lists follows the active palette.
-- Read verse by verse or in Mushaf view. Navigate by surah, ayah, juz, hizb, or page.
-- Choose Uthmani Hafs, IndoPak with 15- or 16-line pages, or King Fahd Complex scripts (v1, v2, and v4 with tajweed colors).
-- Adjust the Arabic and translation text sizes.
+- Switch between Quran, Library, and Settings with the bottom bar. Returning to a tab from another tab opens it at its starting view.
+- Read verse by verse, in Mushaf view, or in translation view. Use the reader header to jump to a surah, ayah, juz, hizb, or page.
+- Choose the bundled Uthmani Hafs script or download IndoPak and King Fahd Complex scripts for offline reading. Remove downloaded scripts from the Scripts screen.
+- [Import a custom Quran font](docs/custom-font/README.md) from a TTF or OTF file with Developer mode enabled.
+- Preview and adjust Arabic and translation/tafsir text sizes in Settings. The same settings apply to the tafsir reader. Wider windows offer text sizes up to 300%.
 
 ## Search and library
 
 - Search the Arabic Quran or downloaded translations, use matching filters, and revisit previous searches. Voice search is available on devices with a compatible speech recognizer.
 - Resume reading, bookmark a verse or verse range, and organize verses and notes in collections.
-- Save named pins in Library. Long-press a pin to edit or delete it. In the reader, pinned verses show their selected icon in verse-by-verse view and their selected color on verse numbers in Mushaf and translation views.
-- Export and import bookmarks, verse pins, collections, and settings. Schedule automatic backups to a file you choose.
+- Create a named pin in Library and attach it to a verse from the reader when ready. Linked pins show the full surah and verse reference. Long-press a pin to edit or delete it.
+- In the reader, pinned verses show their selected icon in verse-by-verse view and their selected color on verse numbers in Mushaf and translation views.
+- Export and import bookmarks, verse pins, collections, and settings. Include custom fonts, translations, or tafsirs in a [ZIP backup](backup/README.md). Schedule automatic backups to a file you choose.
 
 ## Appearance and sharing
 
 - Choose light, dark, or system appearance, with eight built-in palettes including AMOLED. Dynamic color is available on supported Android versions.
-- The monochrome splash icon uses the active app palette's primary color.
 - Choose a separate reader palette or let the reader follow the app theme. Preview the choice with the Bismillah.
-- App dialogs follow the selected color palette and interface typography.
 - Use the app interface in 23 languages.
-- Share verses as text or as images without an Al-Kitab logo.
+- Share verses as text or images. Copied text includes the localized surah and verse reference.
+- Preview and create vertical or horizontal Spotlight clips at 360p, 480p, 720p, or 1080p. Choose a range in one surah and optionally follow individual words. Clips run up to 60 seconds with a downloaded QuranicAudio recitation, and the final card shows the surah and verse range.
 
 Content counts reflect the [Al-Kitab Content catalog snapshot](https://github.com/furkancemalcaliskan/alkitab-content/tree/e75ebfb143658929342f63cdb519b8157f96f6de) and can change as the catalog is updated.

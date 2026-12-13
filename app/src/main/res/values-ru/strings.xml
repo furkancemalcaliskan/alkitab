@@ -2,11 +2,14 @@
 <resources>
     <string name="verse_pins">Закреплённые аяты</string>
     <string name="new_verse_pin">Новое закрепление</string>
+    <string name="new_collection">Новая коллекция</string>
+    <string name="verse_pin_unlinked">Аят не привязан</string>
     <string name="add_verse_bookmark">Добавить закладку</string>
     <string name="verse_pin_title">Название закрепления</string>
     <string name="no_verse_pins">Закрепите аят в режиме чтения, чтобы он появился здесь.</string>
     <string name="strTitleAppVersion">Версия приложения</string>
     <string name="about_source_code">Исходный код</string>
+    <string name="about_privacy_policy">Политика конфиденциальности</string>
     <string name="strLabelRemove">Убрать</string>
     <string name="strLabelDelete">Удалить</string>
     <string name="strLabelRemoveAll">Удалить все</string>
@@ -65,8 +68,7 @@
     <string name="strTitleVerseRecitation">Чтение аята</string>
     <string name="strTitleReaderVerseInformation" formatted="false">Сура %1$s : %2$d</string>
     <string name="strTitleReaderTextSizeArabic">Размер арабского текста</string>
-    <string name="strTitleReaderTextSizeTransl">Размер текста перевода</string>
-    <string name="titleReaderTextSizeTafsir">Размер текста Тафсира</string>
+    <string name="strTitleReaderTextSizeTransl">Размер текста перевода и тафсира</string>
     <string name="strTitleSettings">Настройки</string>
     <string name="strTitleAboutUs">О нас</string>
     <string name="strTitleBookmarks">Закладки</string>
@@ -134,6 +136,7 @@
     <string name="strLabelIncludeArabic">Включая арабский текст</string>
     <string name="strLabelOrder">Порядок</string>
     <string name="strLabelSelectedCount" formatted="false">%d выбрано</string>
+    <string name="recitationDownloadedCount" formatted="false">Скачано: %d</string>
     <string name="strLabelSelectVerse">Выберите аяты</string>
     <string name="strLabelCurrentVerse">Текущий аят</string>
     <string name="strLabelIncludeFootnotes">Включая примечания</string>
@@ -476,6 +479,21 @@
     <string name="recent_history">Недавняя история</string>
     <string name="set_as_active">Сделать активным</string>
     <string name="shareAsImage">Создать изображение</string>
+    <string name="spotlight_export_title">Создать видео в режиме фокуса</string>
+    <string name="spotlight_export_first">Первый аят</string>
+    <string name="spotlight_export_last">Последний аят</string>
+    <string name="spotlight_export_quality">Качество видео</string>
+    <string name="spotlight_export_word_tracking">Подсветка слов</string>
+    <string name="spotlight_export_orientation">Ориентация видео</string>
+    <string name="spotlight_export_vertical">Вертикально</string>
+    <string name="spotlight_export_horizontal">Горизонтально</string>
+    <string name="spotlight_export_range" formatted="false">Сура %1$s, аяты %2$s</string>
+    <string name="spotlight_export_working">Подготовка видео…</string>
+    <string name="spotlight_export_source">Этот источник чтения недоступен для публикации видео. Выберите чтеца QuranicAudio в настройках чтения.</string>
+    <string name="spotlight_export_download">Скачайте выбранную запись для этой суры и попробуйте снова.</string>
+    <string name="spotlight_export_timing">Для этого диапазона нет временных меток аятов.</string>
+    <string name="spotlight_export_length">Выберите более короткий диапазон. Длительность ролика — до 60 секунд.</string>
+    <string name="spotlight_export_failed">Не удалось создать видео. Попробуйте выбрать более короткий диапазон или снизить качество.</string>
     <string name="customize">Настроить</string>
     <string name="templates">Шаблоны</string>
     <string name="image_saved">Изображение сохранено</string>
@@ -490,6 +508,11 @@
     <string name="developer_mode_description">Позволяет импортировать собственные переводы и тафсиры.</string>
     <string name="content_import_format_guide">Описание формата</string>
     <string name="content_import_error_format">Файл не соответствует требуемому формату.</string>
+    <string name="content_import_error_font">Выберите корректный шрифт TTF или OTF, поддерживающий все символы текста Корана.</string>
+    <string name="content_import_font_added">Шрифт добавлен</string>
+    <string name="backupCustomFonts">Пользовательские шрифты</string>
+    <string name="backupCustomTranslations">Пользовательские переводы</string>
+    <string name="backupCustomTafsirs">Пользовательские тафсиры</string>
     <string name="content_import_error_details">Сверьте данные книги с описанием формата.</string>
     <string name="content_import_error_reserved">Это название уже используется встроенной книгой.</string>
     <string name="content_import_error_unreadable">Не удалось прочитать файл.</string>

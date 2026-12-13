@@ -2,6 +2,8 @@
 <resources>
     <string name="verse_pins">Sabitler</string>
     <string name="new_verse_pin">Yeni sabit</string>
+    <string name="new_collection">Yeni koleksiyon</string>
+    <string name="verse_pin_unlinked">Henüz bir ayete bağlı değil</string>
     <string name="add_verse_bookmark">Yer imi ekle</string>
     <string name="verse_pin_title">Sabit başlığı</string>
     <string name="no_verse_pins">Bir ayeti buraya eklemek için okuyucudan sabitle.</string>
@@ -10,6 +12,7 @@
     <string name="strLabelDelete">Sil</string>
     <string name="strTitleAppVersion">Uygulama sürümü</string>
     <string name="about_source_code">Kaynak kodu</string>
+    <string name="about_privacy_policy">Gizlilik Politikası</string>
     <string name="strLabelRetry">Yeniden dene</string>
     <string name="strLabelEdit">Düzenle</string>
     <string name="strLabelDone">Bitti</string>
@@ -34,7 +37,7 @@
     <string name="strLabelNext">Sonraki</string>
     <string name="strLabelUpdate">Güncelle</string>
     <string name="strLabelThemeDark">Karanlık</string>
-    <string name="strLabelSurah" formatted="false">%s suresi</string>
+    <string name="strLabelSurah" formatted="false">%s Suresi</string>
     <string name="strLabelPageNo" formatted="false">%d. sayfa</string>
     <string name="strLabelJuzNo" formatted="false">%d. Cüz</string>
     <string name="strLabelVerseNo" formatted="false">%d. ayet</string>
@@ -48,7 +51,7 @@
     <string name="strTitleFootnote">Dipnot</string>
     <string name="strTitleVerseOptions">Ayet seçenekleri</string>
     <string name="strTitleVerseRecitation">Ayet tilaveti</string>
-    <string name="strTitleReaderTextSizeTransl">Meal metin boyutu</string>
+    <string name="strTitleReaderTextSizeTransl">Meal/Tefsir metin boyutu</string>
     <string name="strTitleAddNote">Not ekle</string>
     <string name="strTitleTafsir">Tefsir</string>
     <string name="strTitleSelectTafsir">Tefsir seç</string>
@@ -71,7 +74,7 @@
     <string name="strTitleReaderChapters">Sureler</string>
     <string name="strTitleFootnotes">Dipnotlar</string>
     <string name="strTitleReaderJuz">Cüzler</string>
-    <string name="strLabelVerseWithChapNameAndNo" formatted="false">(%2$d) %1$s suresi: %3$d. ayet</string>
+    <string name="strLabelVerseWithChapNameAndNo" formatted="false">(%2$d) %1$s Suresi: %3$d. ayet</string>
     <string name="strTitleReaderVerseInformation" formatted="false">%1$s Suresi : %2$d</string>
     <string name="strTitleBookmarkDeleteThis">Bu yer imi kaldırılsın mı\?</string>
     <string name="strTitleBookmarkDeleteAll">Tüm yer imleri kaldırılsın mı\?</string>
@@ -93,6 +96,7 @@
     <string name="strLabelReport">Bildir</string>
     <string name="continue_reading_2">Okumaya Devam Et »</string>
     <string name="strLabelSelectedCount" formatted="false">%d tane seçildi</string>
+    <string name="recitationDownloadedCount" formatted="false">%d tane indirildi</string>
     <string name="strLabelSelectVerse">Ayet seç</string>
     <string name="strLabelCurrentVerse">Geçerli ayet</string>
     <string name="strLabelVerseRange">Ayet aralığı</string>
@@ -196,7 +200,6 @@
     <string name="playbackSpeed">Oynatma hızı</string>
     <string name="audioOnlyTranslation">Sadece meal</string>
     <string name="noItems">Öğe Yok</string>
-    <string name="titleReaderTextSizeTafsir">Tefsir metin boyutu</string>
     <string name="downloadRecitations">Tilavet indir</string>
     <string name="titleOtherSettings">Diğer ayarlar</string>
     <string name="suppressedLogs">Gizli Günlükler</string>
@@ -460,6 +463,21 @@
     <string name="recent_history">Son geçmiş</string>
     <string name="set_as_active">Aktif olarak ayarla</string>
     <string name="shareAsImage">Görsel oluştur</string>
+    <string name="spotlight_export_title">Spot Işığı videosu oluştur</string>
+    <string name="spotlight_export_first">İlk ayet</string>
+    <string name="spotlight_export_last">Son ayet</string>
+    <string name="spotlight_export_quality">Video kalitesi</string>
+    <string name="spotlight_export_word_tracking">Kelime takibi</string>
+    <string name="spotlight_export_orientation">Video yönü</string>
+    <string name="spotlight_export_vertical">Dikey</string>
+    <string name="spotlight_export_horizontal">Yatay</string>
+    <string name="spotlight_export_range" formatted="false">%1$s Suresi, %2$s. Ayet</string>
+    <string name="spotlight_export_working">Video hazırlanıyor…</string>
+    <string name="spotlight_export_source">Bu tilavet kaynağı video paylaşımı için kullanılamıyor. Tilavet ayarlarından bir QuranicAudio kârisi seçin.</string>
+    <string name="spotlight_export_download">Seçili tilavetin bu sûreye ait kaydını indirin ve tekrar deneyin.</string>
+    <string name="spotlight_export_timing">Bu aralık için ayet zamanlaması bulunamadı.</string>
+    <string name="spotlight_export_length">Daha kısa bir aralık seçin. Spot Işığı klipleri en fazla 60 saniye olabilir.</string>
+    <string name="spotlight_export_failed">Video oluşturulamadı. Daha kısa bir aralık veya daha düşük kalite deneyin.</string>
     <string name="customize">Özelleştir</string>
     <string name="templates">Şablonlar</string>
     <string name="image_saved">Görsel kaydedildi</string>
@@ -474,6 +492,11 @@
     <string name="developer_mode_description">Özel meal ve tefsirleri içe aktarmayı etkinleştirir.</string>
     <string name="content_import_format_guide">Biçim kılavuzu</string>
     <string name="content_import_error_format">Bu dosya gerekli biçime uymuyor.</string>
+    <string name="content_import_error_font">Kur’an metnindeki tüm karakterleri destekleyen geçerli bir TTF veya OTF yazı tipi seçin.</string>
+    <string name="content_import_font_added">Hat eklendi</string>
+    <string name="backupCustomFonts">Özel hatlar</string>
+    <string name="backupCustomTranslations">Özel mealler</string>
+    <string name="backupCustomTafsirs">Özel tefsirler</string>
     <string name="content_import_error_details">Kitap bilgilerini biçim kılavuzuna göre kontrol edin.</string>
     <string name="content_import_error_reserved">Bu kitap adı uygulamadaki yerleşik bir kitap tarafından kullanılıyor.</string>
     <string name="content_import_error_unreadable">Bu dosya okunamadı.</string>

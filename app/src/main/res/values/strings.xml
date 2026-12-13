@@ -2,11 +2,14 @@
 <resources>
     <string name="verse_pins">Pins</string>
     <string name="new_verse_pin">New pin</string>
+    <string name="new_collection">New collection</string>
+    <string name="verse_pin_unlinked">No verse linked</string>
     <string name="add_verse_bookmark">Add bookmark</string>
     <string name="verse_pin_title">Pin title</string>
     <string name="no_verse_pins">Pin a verse from the reader to see it here.</string>
     <string name="settings_alkitab_section" translatable="false">Al-Kitab</string>
     <string name="about_source_code">Source code</string>
+    <string name="about_privacy_policy">Privacy Policy</string>
     <string name="strTitleAppVersion">App version</string>
     <string name="strLabelClose">Close</string>
     <string name="clear">Clear</string>
@@ -83,8 +86,7 @@
     <string name="tafsirForVerse" formatted="false">Tafsir for verse %1$d:%2$d</string>
     <string name="textSizes">Text sizes</string>
     <string name="strTitleReaderTextSizeArabic">Arabic text size</string>
-    <string name="strTitleReaderTextSizeTransl">Translation text size</string>
-    <string name="titleReaderTextSizeTafsir">Tafsir text Size</string>
+    <string name="strTitleReaderTextSizeTransl">Translation/Tafsir text size</string>
     <string name="strTitleSettings">Settings</string>
     <string name="strTitleAboutUs">About Us</string>
     <string name="strTitleBookmarks">Bookmarks</string>
@@ -135,6 +137,21 @@
     <string name="strTitleTranslDelete">Delete Translation?</string>
     <string name="strTitleShareVerse">Share Verse</string>
     <string name="shareAsImage">Create Image</string>
+    <string name="spotlight_export_title">Create Spotlight video</string>
+    <string name="spotlight_export_first">First verse</string>
+    <string name="spotlight_export_last">Last verse</string>
+    <string name="spotlight_export_quality">Video quality</string>
+    <string name="spotlight_export_word_tracking">Word tracking</string>
+    <string name="spotlight_export_orientation">Video orientation</string>
+    <string name="spotlight_export_vertical">Vertical</string>
+    <string name="spotlight_export_horizontal">Horizontal</string>
+    <string name="spotlight_export_range" formatted="false">Surah %1$s, verses %2$s</string>
+    <string name="spotlight_export_working">Preparing video…</string>
+    <string name="spotlight_export_source">This recitation source is unavailable for video sharing. Choose a QuranicAudio reciter in Recitation settings.</string>
+    <string name="spotlight_export_download">Download the selected recitation for this surah and try again.</string>
+    <string name="spotlight_export_timing">Verse timing is unavailable for this range.</string>
+    <string name="spotlight_export_length">Choose a shorter range. Spotlight clips can be up to 60 seconds.</string>
+    <string name="spotlight_export_failed">Could not create the video. Try a shorter range or lower quality.</string>
     <string name="customize">Customize</string>
     <string name="templates">Templates</string>
     <string name="image_saved">Image saved</string>
@@ -170,6 +187,7 @@
     <string name="readingLayoutFlow">Scroll</string>
     <string name="strLabelOrder">Order</string>
     <string name="strLabelSelectedCount" formatted="false">%d selected</string>
+    <string name="recitationDownloadedCount" formatted="false">%d downloaded</string>
     <string name="strLabelSelectVerse">Select Verses</string>
     <string name="strLabelCurrentVerse">Current verse</string>
     <string name="strLabelVerseRange">Verse range</string>
@@ -496,6 +514,11 @@
     <string name="developer_mode_description">Enables importing custom translations and tafsirs.</string>
     <string name="content_import_format_guide">Format guide</string>
     <string name="content_import_error_format">This file does not match the required format.</string>
+    <string name="content_import_error_font">Choose a valid TTF or OTF font that supports all characters in the Quran text.</string>
+    <string name="content_import_font_added">Font added</string>
+    <string name="backupCustomFonts">Custom fonts</string>
+    <string name="backupCustomTranslations">Custom translations</string>
+    <string name="backupCustomTafsirs">Custom tafsirs</string>
     <string name="content_import_error_details">Check the book details against the format guide.</string>
     <string name="content_import_error_reserved">This book name is already used by a built-in book.</string>
     <string name="content_import_error_unreadable">Could not read this file.</string>

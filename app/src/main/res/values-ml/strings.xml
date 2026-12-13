@@ -2,12 +2,15 @@
 <resources>
     <string name="verse_pins">പിൻ ചെയ്ത ആയത്തുകൾ</string>
     <string name="new_verse_pin">പുതിയ പിൻ</string>
+    <string name="new_collection">പുതിയ ശേഖരം</string>
+    <string name="verse_pin_unlinked">ആയത്തൊന്നും ബന്ധിപ്പിച്ചിട്ടില്ല</string>
     <string name="add_verse_bookmark">ബുക്ക്മാർക്ക് ചേർക്കുക</string>
     <string name="verse_pin_title">പിന്നിന്റെ പേര്</string>
     <string name="no_verse_pins">ഇവിടെ കാണാൻ റീഡറിൽ നിന്ന് ഒരു ആയത്ത് പിൻ ചെയ്യുക.</string>
     <string name="strLabelTop">മുകളിൽ</string>
     <string name="strTitleAppVersion">അപ്ലിക്കേഷൻ പതിപ്പ്</string>
     <string name="about_source_code">സോഴ്‌സ് കോഡ്</string>
+    <string name="about_privacy_policy">സ്വകാര്യതാ നയം</string>
     <string name="strLabelRemove">നീക്കം ചെയ്യുക</string>
     <string name="strLabelCancel">റദ്ദാക്കുക</string>
     <string name="strLabelGotIt">മനസ്സിലായി</string>
@@ -44,7 +47,7 @@
     <string name="strLabelVerseSerial" formatted="false">%1$d:%2$d</string>
     <string name="strLabelVerseSerialWithChapter" formatted="false">%1$s %2$d:%3$d</string>
     <string name="strLabelVerseWithChapNameAndNo" formatted="false">സൂറത്ത് %1$s %2$d: വാക്യം %3$d</string>
-    <string name="strTitleReaderTextSizeTransl">വിവർത്തന ടെക്സ്റ്റ് വലുപ്പം</string>
+    <string name="strTitleReaderTextSizeTransl">വിവർത്തനത്തിന്റെയും തഫ്സീറിന്റെയും അക്ഷര വലുപ്പം</string>
     <string name="strLabelNextVerse">അടുത്ത വാക്യം</string>
     <string name="strLabelVerses" formatted="false">വാക്യങ്ങൾ %1$d–%2$d</string>
     <string name="strLabelVerseNo" formatted="false">വാക്യം %d</string>
@@ -114,6 +117,7 @@
     <string name="strTitleInfo">വിവരം!</string>
     <string name="strLabelNavSearch">തിരയുക</string>
     <string name="strLabelSelectedCount" formatted="false">%d തിരഞ്ഞെടുത്തു</string>
+    <string name="recitationDownloadedCount" formatted="false">%d എണ്ണം ഡൗൺലോഡ് ചെയ്തു</string>
     <string name="strMsgThemeDark">ഇരുണ്ട മോഡ് ചാർജ് ഉപയോഗം കുറക്കും.</string>
     <string name="strMsgInvalidChapterNo" formatted="false">%d സാധുവായ സൂറത്ത് നമ്പർ അല്ല.</string>
     <string name="strMsgReadShowupHere">നിങ്ങളുടെ വായന ഹിസ്റ്ററി ഇവിടെ കാണിക്കും.</string>
@@ -202,7 +206,6 @@
     <string name="labelHizbNo">ഹിസ്ബ് %d</string>
     <string name="tafsirForVerse">വചനം %1$d:%2$d-ൻ്റെ തഫ്സീർ</string>
     <string name="textSizes">അക്ഷര വലുപ്പം</string>
-    <string name="titleReaderTextSizeTafsir">തഫ്സീർ അക്ഷര വലുപ്പം</string>
     <string name="sajda">സാഷ്ടാംഗം (സജദ)</string>
     <string name="filterSectionLength">അധ്യായത്തിൻ്റെ ദൈർഘ്യം</string>
     <string name="any">ഏതെങ്കിലും</string>
@@ -459,6 +462,21 @@
     <string name="recent_history">സമീപകാല ഹിസ്റ്ററി</string>
     <string name="set_as_active">സജീവമായി സജ്ജമാക്കുക</string>
     <string name="shareAsImage">ചിത്രം സൃഷ്ടിക്കുക</string>
+    <string name="spotlight_export_title">സ്പോട്ട്‌ലൈറ്റ് വീഡിയോ സൃഷ്ടിക്കുക</string>
+    <string name="spotlight_export_first">ആദ്യ ആയത്ത്</string>
+    <string name="spotlight_export_last">അവസാന ആയത്ത്</string>
+    <string name="spotlight_export_quality">വീഡിയോ നിലവാരം</string>
+    <string name="spotlight_export_word_tracking">വാക്കുകൾ പിന്തുടരുക</string>
+    <string name="spotlight_export_orientation">വീഡിയോ ദിശ</string>
+    <string name="spotlight_export_vertical">ലംബം</string>
+    <string name="spotlight_export_horizontal">തിരശ്ചീനം</string>
+    <string name="spotlight_export_range" formatted="false">സൂറത്ത് %1$s, ആയത്തുകൾ %2$s</string>
+    <string name="spotlight_export_working">വീഡിയോ തയ്യാറാക്കുന്നു…</string>
+    <string name="spotlight_export_source">ഈ പാരായണ ഉറവിടം വീഡിയോ പങ്കിടാൻ ലഭ്യമല്ല. പാരായണ ക്രമീകരണങ്ങളിൽ QuranicAudio-യിൽ നിന്നുള്ള ഒരു ഖാരിയെ തിരഞ്ഞെടുക്കുക.</string>
+    <string name="spotlight_export_download">ഈ സൂറത്തിനായി തിരഞ്ഞെടുത്ത പാരായണം ഡൗൺലോഡ് ചെയ്ത് വീണ്ടും ശ്രമിക്കുക.</string>
+    <string name="spotlight_export_timing">ഈ പരിധിയിലെ ആയത്തുകളുടെ സമയവിവരം ലഭ്യമല്ല.</string>
+    <string name="spotlight_export_length">ചെറിയൊരു പരിധി തിരഞ്ഞെടുക്കുക. ക്ലിപ്പ് പരമാവധി 60 സെക്കൻഡ് വരെയാകാം.</string>
+    <string name="spotlight_export_failed">വീഡിയോ സൃഷ്ടിക്കാനായില്ല. ചെറിയ പരിധിയോ കുറഞ്ഞ നിലവാരമോ പരീക്ഷിക്കുക.</string>
     <string name="customize">കസ്റ്റമൈസ്</string>
     <string name="templates">ടെംപ്ലേറ്റ്</string>
     <string name="image_saved">ചിത്രം സേവ് ചെയ്തു</string>
@@ -473,6 +491,11 @@
     <string name="developer_mode_description">സ്വന്തം പരിഭാഷകളും തഫ്‌സീറുകളും ഇറക്കുമതി ചെയ്യാൻ അനുവദിക്കുന്നു.</string>
     <string name="content_import_format_guide">ഫോർമാറ്റ് മാർഗ്ഗനിർദ്ദേശം</string>
     <string name="content_import_error_format">ഈ ഫയൽ ആവശ്യമായ ഫോർമാറ്റിലല്ല.</string>
+    <string name="content_import_error_font">ഖുർആൻ പാഠത്തിലെ എല്ലാ അക്ഷരങ്ങളെയും പിന്തുണയ്ക്കുന്ന സാധുവായ TTF അല്ലെങ്കിൽ OTF ഫോണ്ട് തിരഞ്ഞെടുക്കുക.</string>
+    <string name="content_import_font_added">ഫോണ്ട് ചേർത്തു</string>
+    <string name="backupCustomFonts">സ്വന്തം ഫോണ്ടുകൾ</string>
+    <string name="backupCustomTranslations">സ്വന്തം വിവർത്തനങ്ങൾ</string>
+    <string name="backupCustomTafsirs">സ്വന്തം തഫ്സീറുകൾ</string>
     <string name="content_import_error_details">ഫോർമാറ്റ് മാർഗ്ഗനിർദ്ദേശം അനുസരിച്ച് പുസ്തകവിവരങ്ങൾ പരിശോധിക്കുക.</string>
     <string name="content_import_error_reserved">ഈ പേര് ആപ്പിൽ ഉൾപ്പെടുത്തിയ ഒരു പുസ്തകത്തിന് ഇതിനകം ഉപയോഗിക്കുന്നുണ്ട്.</string>
     <string name="content_import_error_unreadable">ഈ ഫയൽ വായിക്കാനായില്ല.</string>

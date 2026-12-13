@@ -18,8 +18,8 @@ android {
         minSdk = 24
         targetSdk = 36
 
-        versionCode = 231_111_150
-        versionName = "1.1.1"
+        versionCode = 231_111_151
+        versionName = "1.2.0"
 
         resValue("string", "app_name", "Al-Kitab")
 
@@ -163,6 +163,7 @@ dependencies {
     implementation(libs.media3Datasource)
     implementation(libs.media3Database)
     implementation(libs.media3Session)
+    implementation(libs.media3Transformer)
 
     coreLibraryDesugaring(libs.desugaring)
     implementation(libs.material)

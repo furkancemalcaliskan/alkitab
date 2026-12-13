@@ -160,14 +160,20 @@ fun ReaderLayout(
         highlightAlpha.animateTo(0f, tween(1000))
     }
 
-    val prevMode = remember { mutableStateOf(readerMode) }
+    val readingLayout = ReaderPreferences.observeReadingLayout()
+    var previousMode by remember { mutableStateOf(readerMode) }
+    var previousReadingLayout by remember { mutableStateOf(readingLayout) }
 
-    LaunchedEffect(readerMode) {
-        val prev = prevMode.value
-        prevMode.value = readerMode
+    LaunchedEffect(readerMode, readingLayout) {
+        val mode = readerMode ?: return@LaunchedEffect
+        val switchedMode = previousMode != mode
+        val switchedReadingLayout =
+            mode == ReaderMode.Reading && previousReadingLayout != readingLayout
+        previousMode = mode
+        previousReadingLayout = readingLayout
 
-        if (prev != null && readerMode != null && prev != readerMode) {
-            readerVm.handleModeTransition(readerMode!!)
+        if (switchedMode || switchedReadingLayout) {
+            readerVm.handleModeTransition(mode)
         }
     }
 
@@ -176,8 +182,6 @@ fun ReaderLayout(
     ) {
         when (readerMode) {
             ReaderMode.Reading -> {
-                val readingLayout = ReaderPreferences.observeReadingLayout()
-
                 if (readingLayout == ReadingLayout.Flow) {
                     ReaderLayoutReadingFlow(
                         readerVm,

@@ -2,12 +2,15 @@
 <resources>
     <string name="verse_pins">سنجاق‌ها</string>
     <string name="new_verse_pin">سنجاق جدید</string>
+    <string name="new_collection">مجموعهٔ جدید</string>
+    <string name="verse_pin_unlinked">آیه‌ای پیوند داده نشده</string>
     <string name="add_verse_bookmark">افزودن نشانک</string>
     <string name="verse_pin_title">عنوان سنجاق</string>
     <string name="no_verse_pins">برای دیدن آیه در اینجا، آن را در قرآن‌خوان سنجاق کنید.</string>
     <string name="strTitleFootnotes">پانویسها و منابع</string>
     <string name="strTitleAppVersion">نسخهٔ برنامه</string>
     <string name="about_source_code">کد منبع</string>
+    <string name="about_privacy_policy">سیاست حفظ حریم خصوصی</string>
     <string name="strLabelClose">بستن</string>
     <string name="strLabelGotIt">فهمیدم</string>
     <string name="strLabelCancel">انصراف</string>
@@ -58,7 +61,7 @@
     <string name="strTitleVerseRecitation">تلاوت آیه</string>
     <string name="strTitleReaderVerseInformation" formatted="false">سوره %1$s: %2$d</string>
     <string name="strTitleReaderTextSizeArabic">اندازه متن عربی</string>
-    <string name="strTitleReaderTextSizeTransl">اندازه متن ترجمه</string>
+    <string name="strTitleReaderTextSizeTransl">اندازه متن ترجمه و تفسیر</string>
     <string name="strTitleSettings">تنظیمات</string>
     <string name="strTitleAboutUs">درباره ما</string>
     <string name="strTitleBookmarks">نشانک ها</string>
@@ -106,6 +109,7 @@
     <string name="strMsgReadShowupHere">سابقه خواندن شما در اینجا نشان داده می شود.</string>
     <string name="strMsgTranslSelectionLimit" formatted="false">حداکثر %d ترجمه را می توان همزمان انتخاب کرد. لطفاً قبل از انتخاب دیگری، یکی را لغو انتخاب کنید. این برای جلوگیری از افت عملکرد است.</string>
     <string name="strLabelSelectedCount" formatted="false">%d انتخاب شد</string>
+    <string name="recitationDownloadedCount" formatted="false">%d مورد دانلود شد</string>
     <string name="strLabelSelectVerse">آیات را انتخاب کنید</string>
     <string name="strLabelCurrentVerse">آیه فعلی</string>
     <string name="strLabelVerseRange">محدوده آیه</string>
@@ -195,7 +199,6 @@
     <string name="playbackSpeed">سرعت بازپخش</string>
     <string name="audioOnlyTranslation">فقط پخش ترجمه</string>
     <string name="noItems">موردی نیست</string>
-    <string name="titleReaderTextSizeTafsir">اندازه متن تفسیر</string>
     <string name="downloadRecitations">دانلود تلاوت ها</string>
     <string name="titleOtherSettings">تنظیمات دیگر</string>
     <string name="appLogs">گزارش های برنامه</string>
@@ -460,6 +463,21 @@
     <string name="recent_history">سابقهٔ اخیر</string>
     <string name="set_as_active">تنظیم به‌عنوان فعال</string>
     <string name="shareAsImage">ایجاد تصویر</string>
+    <string name="spotlight_export_title">ساخت ویدیوی حالت تمرکز</string>
+    <string name="spotlight_export_first">آیه اول</string>
+    <string name="spotlight_export_last">آیه آخر</string>
+    <string name="spotlight_export_quality">کیفیت ویدیو</string>
+    <string name="spotlight_export_word_tracking">دنبال‌کردن کلمات</string>
+    <string name="spotlight_export_orientation">جهت ویدیو</string>
+    <string name="spotlight_export_vertical">عمودی</string>
+    <string name="spotlight_export_horizontal">افقی</string>
+    <string name="spotlight_export_range" formatted="false">سورهٔ %1$s، آیات %2$s</string>
+    <string name="spotlight_export_working">در حال آماده‌سازی ویدیو…</string>
+    <string name="spotlight_export_source">این منبع تلاوت برای اشتراک‌گذاری ویدیو در دسترس نیست. در تنظیمات تلاوت، قاری‌ای از QuranicAudio انتخاب کنید.</string>
+    <string name="spotlight_export_download">تلاوت انتخابی این سوره را دانلود کنید و دوباره تلاش کنید.</string>
+    <string name="spotlight_export_timing">زمان‌بندی آیات این محدوده در دسترس نیست.</string>
+    <string name="spotlight_export_length">محدوده کوتاه‌تری انتخاب کنید. حداکثر زمان کلیپ ۶۰ ثانیه است.</string>
+    <string name="spotlight_export_failed">ساخت ویدیو ممکن نبود. محدوده کوتاه‌تر یا کیفیت پایین‌تر را امتحان کنید.</string>
     <string name="customize">سفارشی</string>
     <string name="templates">قالب‌ها</string>
     <string name="image_saved">تصویر ذخیره شد</string>
@@ -474,6 +492,11 @@
     <string name="developer_mode_description">وارد کردن ترجمه‌ها و تفسیرهای دلخواه را فعال می‌کند.</string>
     <string name="content_import_format_guide">راهنمای قالب</string>
     <string name="content_import_error_format">این فایل با قالب لازم مطابقت ندارد.</string>
+    <string name="content_import_error_font">یک قلم معتبر TTF یا OTF انتخاب کنید که از همهٔ نویسه‌های متن قرآن پشتیبانی کند.</string>
+    <string name="content_import_font_added">قلم اضافه شد</string>
+    <string name="backupCustomFonts">قلم‌های سفارشی</string>
+    <string name="backupCustomTranslations">ترجمه‌های سفارشی</string>
+    <string name="backupCustomTafsirs">تفسیرهای سفارشی</string>
     <string name="content_import_error_details">مشخصات کتاب را با راهنمای قالب بررسی کنید.</string>
     <string name="content_import_error_reserved">این نام از قبل برای یکی از کتاب‌های داخلی برنامه استفاده شده است.</string>
     <string name="content_import_error_unreadable">خواندن این فایل ممکن نبود.</string>

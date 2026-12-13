@@ -257,7 +257,7 @@ private fun <T> parseItems(element: JsonElement?, parse: (JsonObject) -> T?): Li
 private fun parsePin(node: JsonObject): VersePin? {
     val pin = json.decodeFromJsonElement<VersePin>(node)
     if (!UUID.fromString(pin.id).toString().equals(pin.id, ignoreCase = true)) return null
-    return pin.takeIf { it.title.isNotBlank() && it.chapterNo > 0 && it.verseNo > 0 }
+    return pin.takeIf { it.title.isNotBlank() && (it.isUnlinked || it.verse?.isValid == true) }
 }
 
 private fun parseBookmark(node: JsonObject): BackupBookmark? {

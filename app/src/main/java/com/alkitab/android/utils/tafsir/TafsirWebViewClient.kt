@@ -6,7 +6,6 @@ import android.webkit.WebResourceResponse
 import android.webkit.WebView
 import androidx.webkit.WebViewClientCompat
 import com.alkitab.android.R
-import com.alkitab.android.activities.ActivityReader
 import com.alkitab.android.compose.utils.ThemeUtils
 import com.alkitab.android.compose.utils.appPlatformLocale
 import com.alkitab.android.utils.reader.FontResolver
@@ -98,15 +97,7 @@ class TafsirWebViewClient(
             } else {
                 fromVerse
             }
-            view.context.startActivity(
-                ReaderFactory.prepareVerseRangeIntent(
-                    chapterNo,
-                    fromVerse,
-                    toVerse,
-                ).apply {
-                    setClass(view.context, ActivityReader::class.java)
-                }
-            )
+            ReaderFactory.startVerseRange(view.context, chapterNo, fromVerse, toVerse)
         }
 
         return true
@@ -179,8 +170,8 @@ class TafsirWebViewClient(
                         ?: return null
                     headers["Access-Control-Allow-Origin"] = "*"
                     return WebResourceResponse(
-                        URLConnection.guessContentTypeFromName(uri.path),
-                        "utf-8",
+                        "application/font-sfnt",
+                        null,
                         200,
                         "OK",
                         headers,

@@ -21,12 +21,11 @@ import androidx.compose.ui.unit.dp
 import com.alkitab.android.R
 import com.alkitab.android.components.reader.ChapterVersePair
 import com.alkitab.android.compose.components.reader.ReaderMode
+import com.alkitab.android.db.entities.quran.NavigationType
 import com.alkitab.android.utils.reader.ReaderIntentData
 import com.alkitab.android.utils.reader.ReaderLaunchParams
 import com.alkitab.android.viewModels.ReaderViewModel
-import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
-import kotlinx.coroutines.withContext
 
 private enum class NavTab { Chapter, Juz, Hizb, Page }
 
@@ -56,8 +55,7 @@ fun ReaderNavigator(
         scope.launch {
             when (readerMode) {
                 ReaderMode.Reading, ReaderMode.Translation -> {
-                    val page = readerVm.resolvePageNo(chapterNo, 1)
-                    if (page != null) readerVm.requestPageNavigation(page)
+                    readerVm.requestVerseNavigation(chapterNo, 1, highlightAfterNavigation = false)
                 }
 
                 else -> {
@@ -80,10 +78,9 @@ fun ReaderNavigator(
         scope.launch {
             when (readerMode) {
                 ReaderMode.Reading, ReaderMode.Translation -> {
-                    val page = withContext(Dispatchers.IO) {
-                        readerVm.repository.getFirstPageOfJuz(juzNo)
+                    readerVm.repository.getFirstVerseOfDivision(NavigationType.juz, juzNo)?.let {
+                        readerVm.requestVerseNavigation(it.chapterNo, it.verseNo, highlightAfterNavigation = false)
                     }
-                    if (page != null) readerVm.requestPageNavigation(page)
                 }
 
                 else -> {
@@ -99,10 +96,9 @@ fun ReaderNavigator(
         scope.launch {
             when (readerMode) {
                 ReaderMode.Reading, ReaderMode.Translation -> {
-                    val page = withContext(Dispatchers.IO) {
-                        readerVm.repository.getFirstPageOfHizb(hizbNo)
+                    readerVm.repository.getFirstVerseOfDivision(NavigationType.hizb, hizbNo)?.let {
+                        readerVm.requestVerseNavigation(it.chapterNo, it.verseNo, highlightAfterNavigation = false)
                     }
-                    if (page != null) readerVm.requestPageNavigation(page)
                 }
 
                 else -> {

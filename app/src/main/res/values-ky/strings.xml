@@ -2,6 +2,8 @@
 <resources>
     <string name="verse_pins">Кадалган аяттар</string>
     <string name="new_verse_pin">Жаңы кадоо</string>
+    <string name="new_collection">Жаңы жыйнак</string>
+    <string name="verse_pin_unlinked">Аят байланыштырылган эмес</string>
     <string name="add_verse_bookmark">Кыстарма кошуу</string>
     <string name="verse_pin_title">Кадоонун аталышы</string>
     <string name="no_verse_pins">Бул жерден көрүү үчүн окугучтан аятты кадаңыз.</string>
@@ -56,7 +58,6 @@
     <string name="strTitleReaderVerseInformation" formatted="false">%1$s сүрө: %2$d</string>
     <string name="textSizes">Тексттин өлчөмдөрү</string>
     <string name="strTitleReaderTextSizeArabic">Арабча текст</string>
-    <string name="titleReaderTextSizeTafsir">Тафсир текст</string>
     <string name="strTitleAboutUs">Биз тууралуу</string>
     <string name="strTitleBookmarks">Кыстырмалар</string>
     <string name="strTitleAddNote">Эскертме кошуу</string>
@@ -170,11 +171,12 @@
     <string name="strLabelSurah" formatted="false">%s сүрөсү</string>
     <string name="strTitleAppVersion">Тиркеме нускасы</string>
     <string name="about_source_code">Баштапкы код</string>
+    <string name="about_privacy_policy">Купуялык саясаты</string>
     <string name="strLabelVerseSerialWithChapter" formatted="false">%1$s %2$d:%3$d</string>
     <string name="strTitleMadani">Мадиналык</string>
     <string name="strLabelThemeLight">Жарык</string>
     <string name="strTitleNote">Эскертме</string>
-    <string name="strTitleReaderTextSizeTransl">Котормо текст</string>
+    <string name="strTitleReaderTextSizeTransl">Котормо жана тафсир текстинин өлчөмү</string>
     <string name="strTitleSettings">Жөндөөлөр</string>
     <string name="strTitleTafsir">Тафсир</string>
     <string name="strTitleBookmarkDeleteAll">Бардык кыстармалар өчүрүлсүнбү?</string>
@@ -209,6 +211,7 @@
     <string name="readingLayoutPage">Мусхаф барагы</string>
     <string name="strLabelOrder">Тартип</string>
     <string name="strLabelSelectedCount" formatted="false">%d тандалды</string>
+    <string name="recitationDownloadedCount" formatted="false">%d жүктөлдү</string>
     <string name="strLabelSelectVerse">Аяттарды тандоо</string>
     <string name="strLabelCurrentVerse">Учурдагы аят</string>
     <string name="strLabelVerseRange">Аяттар диапазону</string>
@@ -454,6 +457,21 @@
     <string name="recent_history">Акыркы тарых</string>
     <string name="set_as_active">Активдүү кылып коюу</string>
     <string name="shareAsImage">Сүрөт түзүү</string>
+    <string name="spotlight_export_title">Spotlight видеосун түзүү</string>
+    <string name="spotlight_export_first">Биринчи аят</string>
+    <string name="spotlight_export_last">Акыркы аят</string>
+    <string name="spotlight_export_quality">Видеонун сапаты</string>
+    <string name="spotlight_export_word_tracking">Сөздөрдү ээрчүү</string>
+    <string name="spotlight_export_orientation">Видеонун багыты</string>
+    <string name="spotlight_export_vertical">Тик</string>
+    <string name="spotlight_export_horizontal">Туурасынан</string>
+    <string name="spotlight_export_range" formatted="false">%1$s сүрөсү, %2$s-аяттар</string>
+    <string name="spotlight_export_working">Видео даярдалууда…</string>
+    <string name="spotlight_export_source">Бул кыраат булагынан видео бөлүшүү мүмкүн эмес. Кыраат жөндөөлөрүнөн QuranicAudio карисин тандаңыз.</string>
+    <string name="spotlight_export_download">Бул сүрө үчүн тандалган кыраатты жүктөп алып, кайра аракет кылыңыз.</string>
+    <string name="spotlight_export_timing">Бул аралыктагы аяттардын убактысы жеткиликсиз.</string>
+    <string name="spotlight_export_length">Кыскараак аралык тандаңыз. Клип 60 секундга чейин созулат.</string>
+    <string name="spotlight_export_failed">Видео түзүлгөн жок. Кыскараак аралыкты же төмөнүрөөк сапатты тандаңыз.</string>
     <string name="customize">Ыңгайлаш</string>
     <string name="templates">Үлгүлөр</string>
     <string name="image_saved">Сүрөт сакталды</string>
@@ -468,6 +486,11 @@
     <string name="developer_mode_description">Өзүңүздүн котормолоруңузду жана тафсирлериңизди импорттоого мүмкүндүк берет.</string>
     <string name="content_import_format_guide">Формат боюнча колдонмо</string>
     <string name="content_import_error_format">Бул файл талап кылынган форматка туура келбейт.</string>
+    <string name="content_import_error_font">Курандын текстиндеги бардык белгилерди колдогон жарактуу TTF же OTF арибин тандаңыз.</string>
+    <string name="content_import_font_added">Арип кошулду</string>
+    <string name="backupCustomFonts">Өз ариптериңиз</string>
+    <string name="backupCustomTranslations">Өз котормолоруңуз</string>
+    <string name="backupCustomTafsirs">Өз тафсирлериңиз</string>
     <string name="content_import_error_details">Китептин маалыматтарын формат колдонмосуна ылайык текшериңиз.</string>
     <string name="content_import_error_reserved">Бул аталыш колдонмого камтылган китепте колдонулат.</string>
     <string name="content_import_error_unreadable">Бул файлды окуу мүмкүн болгон жок.</string>

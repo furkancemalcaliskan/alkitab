@@ -152,12 +152,19 @@ fun ExpandedPlayerSpotlightSection(
                 SpotlightPlaybackBar(
                     isPlaying = isPlaying,
                     isLoading = isLoading,
-                    controller = controller,
+                    onPrevious = controller::previousVerse,
+                    onRewind = controller::seekLeft,
+                    onTogglePlayback = controller::playPause,
+                    onForward = controller::seekRight,
+                    onNext = controller::nextVerse,
                 )
             }
         }
     }
 }
+
+internal const val SPOTLIGHT_FADE_MS = 500
+internal const val SPOTLIGHT_ENTER_DELAY_MS = 200
 
 @Composable
 private fun SpotlightVersePanel(
@@ -204,12 +211,12 @@ private fun SpotlightVersePanel(
                 transitionSpec = {
                     fadeIn(
                         animationSpec = tween(
-                            durationMillis = 500,
-                            delayMillis = 200,
+                            durationMillis = SPOTLIGHT_FADE_MS,
+                            delayMillis = SPOTLIGHT_ENTER_DELAY_MS,
                             easing = FastOutSlowInEasing,
                         ),
                     ) togetherWith fadeOut(
-                        animationSpec = tween(500, easing = FastOutSlowInEasing),
+                        animationSpec = tween(SPOTLIGHT_FADE_MS, easing = FastOutSlowInEasing),
                     )
                 },
                 contentAlignment = Alignment.Center,
@@ -437,42 +444,50 @@ private fun SpotlightTranslationText(
 
 
 @Composable
-private fun SpotlightPlaybackBar(
+internal fun SpotlightPlaybackBar(
     isPlaying: Boolean,
     isLoading: Boolean,
-    controller: RecitationController,
+    onPrevious: () -> Unit,
+    onRewind: () -> Unit,
+    onTogglePlayback: () -> Unit,
+    onForward: () -> Unit,
+    onNext: () -> Unit,
+    enabled: Boolean = true,
+    compact: Boolean = false,
 ) {
+    val sideButtonSize = if (compact) 36.dp else 48.dp
+    val sideIconSize = if (compact) 23.dp else 30.dp
+    val playButtonSize = if (compact) 46.dp else 64.dp
+    val playIconSize = if (compact) 25.dp else 32.dp
     Row(
         modifier = Modifier
             .fillMaxWidth()
-            .padding(horizontal = 8.dp),
+            .padding(horizontal = if (compact) 4.dp else 8.dp),
         horizontalArrangement = Arrangement.SpaceEvenly,
         verticalAlignment = Alignment.CenterVertically,
     ) {
         IconButton(
-            onClick = {
-                controller.previousVerse()
-            },
-            modifier = Modifier.size(48.dp),
+            onClick = onPrevious,
+            enabled = enabled,
+            modifier = Modifier.size(sideButtonSize),
         ) {
             Icon(
                 painterResource(R.drawable.ic_skip_back),
                 contentDescription = stringResource(R.string.strLabelPreviousVerse),
-                modifier = Modifier.size(30.dp),
+                modifier = Modifier.size(sideIconSize),
                 tint = PlayerContentColor.alpha(.7f),
             )
         }
 
         IconButton(
-            onClick = {
-                controller.seekLeft()
-            },
-            modifier = Modifier.size(48.dp),
+            onClick = onRewind,
+            enabled = enabled,
+            modifier = Modifier.size(sideButtonSize),
         ) {
             Icon(
                 painterResource(R.drawable.ic_replay_5),
                 contentDescription = null,
-                modifier = Modifier.size(30.dp),
+                modifier = Modifier.size(sideIconSize),
                 tint = PlayerContentColor.alpha(.7f),
             )
         }
@@ -480,7 +495,7 @@ private fun SpotlightPlaybackBar(
         Box(
             contentAlignment = Alignment.Center,
             modifier = Modifier
-                .size(64.dp)
+                .size(playButtonSize)
                 .shadow(
                     elevation = 10.dp,
                     shape = CircleShape,
@@ -492,14 +507,13 @@ private fun SpotlightPlaybackBar(
                 .clickable(
                     interactionSource = remember { MutableInteractionSource() },
                     indication = null,
-                    onClick = {
-                        controller.playPause()
-                    },
+                    enabled = enabled,
+                    onClick = onTogglePlayback,
                 ),
         ) {
             if (isLoading) {
                 CircularProgressIndicator(
-                    modifier = Modifier.size(38.dp),
+                    modifier = Modifier.size(playIconSize),
                     strokeWidth = 3.dp,
                     color = colorScheme.onPrimary,
                 )
@@ -511,34 +525,34 @@ private fun SpotlightPlaybackBar(
                     ),
                     contentDescription = if (isPlaying) stringResource(R.string.strLabelPause)
                     else stringResource(R.string.strLabelPlay),
-                    modifier = Modifier.size(32.dp),
+                    modifier = Modifier.size(playIconSize),
                     tint = colorScheme.onPrimary,
                 )
             }
         }
 
         IconButton(
-            onClick = { controller.seekRight() },
-            modifier = Modifier.size(48.dp),
+            onClick = onForward,
+            enabled = enabled,
+            modifier = Modifier.size(sideButtonSize),
         ) {
             Icon(
                 painterResource(R.drawable.ic_forward_5),
                 contentDescription = null,
-                modifier = Modifier.size(30.dp),
+                modifier = Modifier.size(sideIconSize),
                 tint = PlayerContentColor.alpha(.7f),
             )
         }
 
         IconButton(
-            onClick = {
-                controller.nextVerse()
-            },
-            modifier = Modifier.size(48.dp),
+            onClick = onNext,
+            enabled = enabled,
+            modifier = Modifier.size(sideButtonSize),
         ) {
             Icon(
                 painterResource(R.drawable.ic_skip_forward),
                 contentDescription = stringResource(R.string.strLabelNextVerse),
-                modifier = Modifier.size(30.dp),
+                modifier = Modifier.size(sideIconSize),
                 tint = PlayerContentColor.alpha(.7f),
             )
         }

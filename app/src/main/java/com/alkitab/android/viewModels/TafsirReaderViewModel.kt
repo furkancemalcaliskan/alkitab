@@ -55,7 +55,6 @@ data class TafsirReaderUiState(
     val verseNo: Int = 0,
     val chapterMeta: SurahWithLocalizations? = null,
     val contentState: TafsirContentState = TafsirContentState.Loading,
-    val textSizeMultiplier: Float = 1.0f
 )
 
 sealed interface TafsirReaderEvent {
@@ -66,7 +65,6 @@ sealed interface TafsirReaderEvent {
     object NextVerse : TafsirReaderEvent
     object PreviousVerse : TafsirReaderEvent
     object Retry : TafsirReaderEvent
-    data class UpdateTextSize(val multiplier: Float) : TafsirReaderEvent
 }
 
 class TafsirReaderViewModel(application: Application) : AndroidViewModel(application) {
@@ -106,7 +104,6 @@ class TafsirReaderViewModel(application: Application) : AndroidViewModel(applica
             is TafsirReaderEvent.NextVerse -> navigateByTafsirGroup(1)
             is TafsirReaderEvent.PreviousVerse -> navigateByTafsirGroup(-1)
             is TafsirReaderEvent.Retry -> loadTafsirContent()
-            is TafsirReaderEvent.UpdateTextSize -> updateTextSize(event.multiplier)
         }
     }
 
@@ -123,9 +120,8 @@ class TafsirReaderViewModel(application: Application) : AndroidViewModel(applica
         }
 
         val tafsirInfo = TafsirManager.getModel(key)
-        val (chapterMeta, textSizeMultiplier) = withContext(Dispatchers.IO) {
-            repository.getSurahWithLocalizations(chapterNo) to
-                    ReaderPreferences.getTafsirTextSizeMultiplier()
+        val chapterMeta = withContext(Dispatchers.IO) {
+            repository.getSurahWithLocalizations(chapterNo)
         }
 
         _uiState.update {
@@ -135,7 +131,6 @@ class TafsirReaderViewModel(application: Application) : AndroidViewModel(applica
                 chapterNo = chapterNo,
                 verseNo = verseNo,
                 chapterMeta = chapterMeta,
-                textSizeMultiplier = textSizeMultiplier,
                 contentState = TafsirContentState.Loading
             )
         }
@@ -273,11 +268,6 @@ class TafsirReaderViewModel(application: Application) : AndroidViewModel(applica
         } finally {
             dbHelper.close()
         }
-    }
-
-    private fun updateTextSize(multiplier: Float) {
-        viewModelScope.launch { ReaderPreferences.setTafsirTextSizeMultiplier(multiplier) }
-        _uiState.update { it.copy(textSizeMultiplier = multiplier) }
     }
 
     private fun loadTafsirContent() {

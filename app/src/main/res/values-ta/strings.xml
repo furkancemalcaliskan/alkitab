@@ -2,6 +2,8 @@
 <resources>
     <string name="verse_pins">பின் செய்த வசனங்கள்</string>
     <string name="new_verse_pin">புதிய பின்</string>
+    <string name="new_collection">புதிய தொகுப்பு</string>
+    <string name="verse_pin_unlinked">ஆயத்து எதுவும் இணைக்கப்படவில்லை</string>
     <string name="add_verse_bookmark">புக்மார்க்கைச் சேர்</string>
     <string name="verse_pin_title">பின் தலைப்பு</string>
     <string name="no_verse_pins">இங்கே பார்க்க வாசிப்பானில் ஓர் ஆயத்தைப் பின் செய்யுங்கள்.</string>
@@ -23,6 +25,7 @@
     <string name="translationCanBeFreedUp" formatted="false">%d பதிவிறக்கம் செய்யப்பட்ட மொழிபெயர்ப்புகளை விடுவிக்க முடியும்.</string>
     <string name="strTitleAppVersion">பயன்பாட்டு பதிப்பு</string>
     <string name="about_source_code">மூலக் குறியீடு</string>
+    <string name="about_privacy_policy">தனியுரிமைக் கொள்கை</string>
     <string name="strLabelClose">மூடு</string>
     <string name="strLabelGotIt">கிடைத்தது</string>
     <string name="strLabelCancel">ரத்துசெய்</string>
@@ -74,8 +77,7 @@
     <string name="strTitleVerseRecitation">உரையாடல் பாராயணம்</string>
     <string name="strTitleReaderVerseInformation" formatted="false">சூரா %1$s: %2$d</string>
     <string name="strTitleReaderTextSizeArabic">அரபு உரை அளவு</string>
-    <string name="strTitleReaderTextSizeTransl">மொழிபெயர்ப்பு உரை அளவு</string>
-    <string name="titleReaderTextSizeTafsir">தஃப்சிர் உரை அளவு</string>
+    <string name="strTitleReaderTextSizeTransl">மொழிபெயர்ப்பு மற்றும் தஃப்சிர் உரையின் அளவு</string>
     <string name="strTitleSettings">அமைப்புகள்</string>
     <string name="strTitleAboutUs">எங்களைப் பற்றி</string>
     <string name="strTitleBookmarks">புக்மார்க்குகள்</string>
@@ -120,6 +122,7 @@
     <string name="continue_reading_2">தொடர்ந்து படிக்க »</string>
     <string name="strLabelOrder">ஒழுங்கு</string>
     <string name="strLabelSelectedCount" formatted="false">%d தேர்ந்தெடுக்கப்பட்டது</string>
+    <string name="recitationDownloadedCount" formatted="false">%d பதிவிறக்கப்பட்டது</string>
     <string name="strLabelSelectVerse">வசனங்களைத் தேர்ந்தெடுக்கவும்</string>
     <string name="strLabelCurrentVerse">தற்போதைய உரையாடல்</string>
     <string name="strLabelVerseRange">உரையாடல் வரம்பு</string>
@@ -454,6 +457,21 @@
     <string name="recent_history">சமீபத்திய வரலாறு</string>
     <string name="set_as_active">செயலில் உள்ளதாக அமை</string>
     <string name="shareAsImage">படம் உருவாக்கு</string>
+    <string name="spotlight_export_title">ஸ்பாட்லைட் காணொளியை உருவாக்கு</string>
+    <string name="spotlight_export_first">முதல் ஆயத்து</string>
+    <string name="spotlight_export_last">கடைசி ஆயத்து</string>
+    <string name="spotlight_export_quality">காணொளித் தரம்</string>
+    <string name="spotlight_export_word_tracking">சொற்களைப் பின்தொடர்</string>
+    <string name="spotlight_export_orientation">காணொளியின் திசை</string>
+    <string name="spotlight_export_vertical">செங்குத்து</string>
+    <string name="spotlight_export_horizontal">கிடைமட்டம்</string>
+    <string name="spotlight_export_range" formatted="false">சூரா %1$s, ஆயத்துகள் %2$s</string>
+    <string name="spotlight_export_working">காணொளி தயாராகிறது…</string>
+    <string name="spotlight_export_source">இந்த ஓதுதல் மூலத்திலிருந்து காணொளியைப் பகிர முடியாது. ஓதுதல் அமைப்புகளில் QuranicAudio ஓதுநரைத் தேர்ந்தெடுக்கவும்.</string>
+    <string name="spotlight_export_download">இந்தச் சூராவிற்குத் தேர்ந்தெடுத்த ஓதுதலைப் பதிவிறக்கி மீண்டும் முயலவும்.</string>
+    <string name="spotlight_export_timing">இந்த வரம்பிற்கான ஆயத்து நேரத் தகவல் கிடைக்கவில்லை.</string>
+    <string name="spotlight_export_length">குறுகிய வரம்பைத் தேர்ந்தெடுக்கவும். துணுக்குகள் அதிகபட்சம் 60 வினாடிகள் நீளமாக இருக்கலாம்.</string>
+    <string name="spotlight_export_failed">காணொளியை உருவாக்க முடியவில்லை. குறுகிய வரம்பு அல்லது குறைந்த தரத்தை முயலவும்.</string>
     <string name="customize">தனிப்பயன்</string>
     <string name="templates">வார்ப்பு</string>
     <string name="image_saved">படம் சேமிக்கப்பட்டது</string>
@@ -468,6 +486,11 @@
     <string name="developer_mode_description">சொந்த மொழிபெயர்ப்புகளையும் தஃப்சீர்களையும் இறக்குமதி செய்ய உதவுகிறது.</string>
     <string name="content_import_format_guide">வடிவமைப்பு வழிகாட்டி</string>
     <string name="content_import_error_format">இந்தக் கோப்பு தேவையான வடிவத்தில் இல்லை.</string>
+    <string name="content_import_error_font">குர்ஆன் உரையின் அனைத்து எழுத்துகளையும் ஆதரிக்கும் செல்லுபடியான TTF அல்லது OTF எழுத்துருவைத் தேர்ந்தெடுக்கவும்.</string>
+    <string name="content_import_font_added">எழுத்துரு சேர்க்கப்பட்டது</string>
+    <string name="backupCustomFonts">தனிப்பயன் எழுத்துருக்கள்</string>
+    <string name="backupCustomTranslations">தனிப்பயன் மொழிபெயர்ப்புகள்</string>
+    <string name="backupCustomTafsirs">தனிப்பயன் தஃப்சீர்கள்</string>
     <string name="content_import_error_details">வடிவமைப்பு வழிகாட்டியின்படி நூலின் விவரங்களைச் சரிபார்க்கவும்.</string>
     <string name="content_import_error_reserved">இந்தத் தலைப்பு ஏற்கெனவே செயலியில் உள்ள ஒரு நூலுக்குப் பயன்படுத்தப்படுகிறது.</string>
     <string name="content_import_error_unreadable">இந்தக் கோப்பைப் படிக்க முடியவில்லை.</string>

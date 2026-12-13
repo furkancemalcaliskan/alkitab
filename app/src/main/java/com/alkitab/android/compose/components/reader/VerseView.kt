@@ -47,7 +47,6 @@ import com.alkitab.android.db.relations.VerseWithDetails
 import com.alkitab.android.utils.extensions.copyToClipboard
 import com.alkitab.android.utils.mediaplayer.RecitationController
 import com.alkitab.android.utils.reader.LocalVerseActions
-import com.alkitab.android.utils.reader.factory.ReaderFactory
 
 const val VERSE_HIGHLIGHT_ALPHA = 0.28f
 const val VERSE_WORD_HIGHLIGHT_ALPHA = 0.38f
@@ -123,7 +122,6 @@ private fun VerseActionBar(
     actionBarMode: VerseActionBarMode,
     onPlayClick: (() -> Unit)? = null,
 ) {
-    val context = LocalContext.current
     val verseActions = LocalVerseActions.current
     val recitationState = LocalRecitation.current
     val controller = recitationState.controller
@@ -155,16 +153,13 @@ private fun VerseActionBar(
 
             PlayControlButton(controller, isVersePlaying, iconTint, verse, onPlayClick)
 
-            VerseActionIconButton(
-                painter = painterResource(R.drawable.ic_book_open_text),
-                contentDescription = stringResource(R.string.strTitleTafsir),
-                tint = iconTint,
-            ) {
-                val openTafsir = verseActions.onOpenTafsir
-                if (openTafsir != null) {
+            verseActions.onOpenTafsir?.let { openTafsir ->
+                VerseActionIconButton(
+                    painter = painterResource(R.drawable.ic_book_open_text),
+                    contentDescription = stringResource(R.string.strTitleTafsir),
+                    tint = iconTint,
+                ) {
                     openTafsir(verse.chapterNo, verse.verseNo)
-                } else {
-                    ReaderFactory.startTafsir(context, verse.chapterNo, verse.verseNo)
                 }
             }
 

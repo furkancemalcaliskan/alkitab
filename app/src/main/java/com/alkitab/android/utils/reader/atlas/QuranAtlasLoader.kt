@@ -58,11 +58,7 @@ object QuranAtlasLoader {
                     try {
                         withContext(Dispatchers.Main) { isImporting.value = true }
 
-                        val assetPath = AtlasManager.getPrebuiltAtlasAssetPath(bundleKey)
-
-                        context.assets.open(assetPath).use {
-                            ent = AtlasManager.importAtlasFromZip(context, it, bundleKey, db)
-                        }
+                        ent = AtlasManager.importBundledAtlas(context, bundleKey, db)
                     } catch (e: Exception) {
                         e.printStackTrace()
                     } finally {
@@ -115,6 +111,12 @@ object QuranAtlasLoader {
                 }
             }
         }
+
+    suspend fun invalidateBundle(bundleKey: String) {
+        bundleMutex.withLock {
+            bundleCache.remove(bundleKey)?.clearTextureCache()
+        }
+    }
 
     fun clearCache() {
         bundleCache.values.forEach { it.clearTextureCache() }

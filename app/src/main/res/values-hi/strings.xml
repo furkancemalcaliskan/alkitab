@@ -4,11 +4,14 @@
   --><resources>
     <string name="verse_pins">पिन की गई आयतें</string>
     <string name="new_verse_pin">नया पिन</string>
+    <string name="new_collection">नया संग्रह</string>
+    <string name="verse_pin_unlinked">कोई आयत जुड़ी नहीं है</string>
     <string name="add_verse_bookmark">बुकमार्क जोड़ें</string>
     <string name="verse_pin_title">पिन का शीर्षक</string>
     <string name="no_verse_pins">यहाँ देखने के लिए रीडर में कोई आयत पिन करें।</string>
     <string name="strTitleAppVersion">ऐप संस्करण</string>
     <string name="about_source_code">स्रोत कोड</string>
+    <string name="about_privacy_policy">गोपनीयता नीति</string>
     <string name="strLabelClose">बंद करें</string>
     <string name="strLabelGotIt">समझ गए</string>
     <string name="strLabelCancel">रद्द करें</string>
@@ -60,7 +63,7 @@
     <string name="strTitleVerseRecitation">आयत की तिलावत</string>
     <string name="strTitleReaderVerseInformation" formatted="false">सूरह %1$s : %2$d</string>
     <string name="strTitleReaderTextSizeArabic">अरबी का आकार</string>
-    <string name="strTitleReaderTextSizeTransl">अनुवाद का आकार</string>
+    <string name="strTitleReaderTextSizeTransl">अनुवाद और तफ़सीर के पाठ का आकार</string>
     <string name="strTitleSettings">सेटिंग्स</string>
     <string name="strTitleAboutUs">हमारे बारे में</string>
     <string name="strTitleBookmarks">बुकमार्क</string>
@@ -94,6 +97,7 @@
     <string name="continue_reading_2">पढ़ना जारी करें »</string>
     <string name="strLabelOrder">क्रम</string>
     <string name="strLabelSelectedCount" formatted="false">%d चुना गया</string>
+    <string name="recitationDownloadedCount" formatted="false">%d डाउनलोड किए गए</string>
     <string name="strLabelSelectVerse">आयत चुनें</string>
     <string name="strLabelCurrentVerse">वर्तमान आयत</string>
     <string name="strLabelVerseRange">आयत रेंज</string>
@@ -187,7 +191,6 @@
     <string name="onboardDescTranslations">आप इसे बाद में कभी भी बदल सकते हैं। आप सेटिंग से और अनुवाद डाउनलोड कर सकते हैं।</string>
     <string name="noFootnotesForThisVerse">इस आयत के लिए कोई पादटिप्पणी नहीं है।</string>
     <string name="strTitleSelectTafsir">तफ़सीर का चयन करें</string>
-    <string name="titleReaderTextSizeTafsir">तफ़सीर टेक्स्ट साइज</string>
     <string name="labelArabic">अरबी</string>
     <string name="labelTranslation">अनुवाद</string>
     <string name="playbackSpeed">प्लेबैक गति</string>
@@ -461,6 +464,21 @@
     <string name="recent_history">हाल का इतिहास</string>
     <string name="set_as_active">सक्रिय के रूप में सेट करें</string>
     <string name="shareAsImage">इमेज बनाएँ</string>
+    <string name="spotlight_export_title">स्पॉटलाइट वीडियो बनाएँ</string>
+    <string name="spotlight_export_first">पहली आयत</string>
+    <string name="spotlight_export_last">आखिरी आयत</string>
+    <string name="spotlight_export_quality">वीडियो की गुणवत्ता</string>
+    <string name="spotlight_export_word_tracking">शब्द अनुसरण</string>
+    <string name="spotlight_export_orientation">वीडियो की दिशा</string>
+    <string name="spotlight_export_vertical">लंबवत</string>
+    <string name="spotlight_export_horizontal">क्षैतिज</string>
+    <string name="spotlight_export_range" formatted="false">सूरह %1$s, आयतें %2$s</string>
+    <string name="spotlight_export_working">वीडियो तैयार हो रहा है…</string>
+    <string name="spotlight_export_source">इस तिलावत स्रोत से वीडियो साझा नहीं किया जा सकता। तिलावत सेटिंग में QuranicAudio के किसी क़ारी को चुनें।</string>
+    <string name="spotlight_export_download">इस सूरह की चुनी हुई तिलावत डाउनलोड करके फिर कोशिश करें।</string>
+    <string name="spotlight_export_timing">इस सीमा में आयतों की समय जानकारी उपलब्ध नहीं है।</string>
+    <string name="spotlight_export_length">छोटी सीमा चुनें। क्लिप अधिकतम 60 सेकंड की हो सकती है।</string>
+    <string name="spotlight_export_failed">वीडियो नहीं बन सका। छोटी सीमा या कम गुणवत्ता आज़माएँ।</string>
     <string name="customize">कस्टमाइज़</string>
     <string name="templates">टेम्पलेट</string>
     <string name="image_saved">इमेज सेव हो गई</string>
@@ -475,6 +493,11 @@
     <string name="developer_mode_description">अपने अनुवाद और तफ़सीर आयात करने की सुविधा देता है।</string>
     <string name="content_import_format_guide">प्रारूप मार्गदर्शिका</string>
     <string name="content_import_error_format">यह फ़ाइल ज़रूरी प्रारूप से मेल नहीं खाती।</string>
+    <string name="content_import_error_font">ऐसा मान्य TTF या OTF फ़ॉन्ट चुनें जो क़ुरआन के पाठ के सभी अक्षरों का समर्थन करता हो।</string>
+    <string name="content_import_font_added">फ़ॉन्ट जोड़ा गया</string>
+    <string name="backupCustomFonts">कस्टम फ़ॉन्ट</string>
+    <string name="backupCustomTranslations">कस्टम अनुवाद</string>
+    <string name="backupCustomTafsirs">कस्टम तफ़सीर</string>
     <string name="content_import_error_details">प्रारूप मार्गदर्शिका के अनुसार किताब की जानकारी जाँचें।</string>
     <string name="content_import_error_reserved">इस नाम की एक किताब पहले से ऐप में शामिल है।</string>
     <string name="content_import_error_unreadable">यह फ़ाइल पढ़ी नहीं जा सकी।</string>

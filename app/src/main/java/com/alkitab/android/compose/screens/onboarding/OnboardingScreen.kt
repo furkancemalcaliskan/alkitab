@@ -65,6 +65,11 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.alkitab.android.R
+import com.alkitab.android.compose.navigation.screenNavigationSpec
+import com.alkitab.android.compose.screens.settings.LanguageSelectionScreen
+import com.alkitab.android.compose.screens.settings.TranslationSelectionScreen
+import com.alkitab.android.compose.screens.settings.TafsirSelectionScreen
+import com.alkitab.android.compose.screens.settings.SettingsThemeScreen
 import com.alkitab.android.compose.theme.alpha
 import com.alkitab.android.compose.theme.type
 import com.alkitab.android.compose.utils.LocalAppLocale
@@ -108,17 +113,17 @@ fun OnboardingScreen(onComplete: () -> Unit) {
 
     BackHandler {
         if (pagerState.currentPage > 0) {
-            scope.launch { pagerState.animateScrollToPage(pagerState.currentPage - 1) }
+            scope.launch { pagerState.animateScrollToPage(pagerState.currentPage - 1, animationSpec = screenNavigationSpec()) }
         } else {
             activity?.finish()
         }
     }
 
     val onNext: () -> Unit = {
-        scope.launch { pagerState.animateScrollToPage(pagerState.currentPage + 1) }
+        scope.launch { pagerState.animateScrollToPage(pagerState.currentPage + 1, animationSpec = screenNavigationSpec()) }
     }
     val onBack: () -> Unit = {
-        scope.launch { pagerState.animateScrollToPage(pagerState.currentPage - 1) }
+        scope.launch { pagerState.animateScrollToPage(pagerState.currentPage - 1, animationSpec = screenNavigationSpec()) }
     }
 
     Surface(
@@ -401,10 +406,10 @@ private fun OnboardingHero(
 @Composable
 private fun OnboardingPage(pageIndex: Int) {
     when (pageIndex) {
-        0 -> OnboardingLanguagePage()
-        1 -> OnboardingThemePage()
-        2 -> OnboardingTranslationsPage()
-        3 -> OnboardingTafsirPage()
+        0 -> LanguageSelectionScreen(embedded = true)
+        1 -> SettingsThemeScreen(embedded = true)
+        2 -> TranslationSelectionScreen(embedded = true)
+        3 -> TafsirSelectionScreen(embedded = true)
     }
 }
 

@@ -7,6 +7,7 @@ import android.graphics.Bitmap
 import android.graphics.Canvas
 import android.graphics.Color
 import android.graphics.Paint
+import android.graphics.Path
 import android.graphics.PorterDuff
 import android.graphics.PorterDuffColorFilter
 import android.graphics.Rect
@@ -85,6 +86,7 @@ internal sealed interface PreparedFlowBlock {
         override val topY: Float,
         val leftX: Float,
         val staticLayout: StaticLayout,
+        val wordRanges: List<IntRange> = emptyList(),
     ) : PreparedFlowBlock
 
     class AtlasArabic(
@@ -93,6 +95,7 @@ internal sealed interface PreparedFlowBlock {
         val color: Int,
         val glyphs: Array<AtlasGlyphJson>,
         val dstCoords: FloatArray, // 4 floats per glyph: left, top, right, bottom
+        val wordBounds: List<RectF>,
     ) : PreparedFlowBlock
 }
 
@@ -130,12 +133,17 @@ class PreparedVerseScene internal constructor(
         canvas: Canvas,
         bgBitmap: Bitmap?,
         allowBlockingTextureLoad: Boolean = false,
+        drawBackground: Boolean = true,
+        highlightedWord: Int? = null,
+        highlightColor: Int = Color.TRANSPARENT,
     ) {
         val cw = canvasWidth.toFloat()
         val ch = canvasHeight.toFloat()
 
         // 1. Background (object-fit: cover)
-        if (bgBitmap != null && !bgBitmap.isRecycled && bgBitmap.width > 0 && bgBitmap.height > 0) {
+        if (!drawBackground) {
+            // The caller has already drawn the shared video background.
+        } else if (bgBitmap != null && !bgBitmap.isRecycled && bgBitmap.width > 0 && bgBitmap.height > 0) {
             computeCenterCropSrcRect(
                 srcWidth = bgBitmap.width,
                 srcHeight = bgBitmap.height,
@@ -167,11 +175,27 @@ class PreparedVerseScene internal constructor(
                         is PreparedFlowBlock.StaticText -> {
                             canvas.withSave {
                                 translate(block.leftX, block.topY)
+                                val range = highlightedWord?.let(block.wordRanges::getOrNull)
+                                if (range != null) {
+                                    val path = Path()
+                                    block.staticLayout.getSelectionPath(range.first, range.last + 1, path)
+                                    fallbackPaint.color = highlightColor
+                                    drawPath(path, fallbackPaint)
+                                }
                                 block.staticLayout.draw(this)
                             }
                         }
 
                         is PreparedFlowBlock.AtlasArabic -> {
+                            val bounds = highlightedWord?.let(block.wordBounds::getOrNull)
+                            if (bounds != null) {
+                                fallbackPaint.color = highlightColor
+                                val radius = bounds.height() * 0.14f
+                                canvas.withSave {
+                                    translate(0f, block.topY)
+                                    drawRoundRect(bounds, radius, radius, fallbackPaint)
+                                }
+                            }
                             drawAtlasBlock(canvas, block, allowBlockingTextureLoad)
                         }
                     }
@@ -506,6 +530,13 @@ object VerseTemplateRenderer {
                             topY = cursorY,
                             leftX = fitResult.safeLeftPx,
                             staticLayout = sl,
+                            wordRanges = buildList {
+                                var offset = 0
+                                for (word in input.arabicWords) {
+                                    add(offset until (offset + word.text.length))
+                                    offset += word.text.length + 1
+                                }
+                            },
                         )
                     }
                 }
@@ -862,6 +893,7 @@ object VerseTemplateRenderer {
 
         val glyphList = ArrayList<AtlasGlyphJson>(totalGlyphCount)
         val coords = FloatArray(totalGlyphCount * 4)
+        val wordBounds = ArrayList<RectF>(atlas.words.size)
         var glyphIdx = 0
 
         for ((lineIdx, line) in lines.withIndex()) {
@@ -885,6 +917,7 @@ object VerseTemplateRenderer {
             for ((wordIdx, w) in line.withIndex()) {
                 val wordW = w.unitWidth * fs
                 val wordLeftX = cursorRightX - wordW
+                wordBounds.add(RectF(wordLeftX, baselineY - atlas.unitAscent * fs, cursorRightX, baselineY + atlas.unitDescent * fs))
 
                 for (ug in w.glyphs) {
                     val dstLeft = wordLeftX + ug.unitX * fs
@@ -911,6 +944,7 @@ object VerseTemplateRenderer {
             color = color,
             glyphs = glyphList.toTypedArray(),
             dstCoords = coords,
+            wordBounds = wordBounds,
         )
     }
 

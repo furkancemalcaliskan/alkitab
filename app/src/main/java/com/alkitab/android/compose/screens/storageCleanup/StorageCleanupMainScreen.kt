@@ -69,7 +69,7 @@ fun StorageCleanupMainScreen(
                 it.getDownloadedBooks().size
             }
             val (recFiles, recReciters) = recitationManager.getDownloadedAudioStats()
-            val scripts = fileUtils.scriptFontDir.listFiles()?.count { it.isDirectory } ?: 0
+            val scripts = fileUtils.scriptFontDir?.listFiles()?.count { it.isDirectory } ?: 0
             val tafsirCount = run {
                 val helper = QuranTafsirDBHelper(context)
                 try {

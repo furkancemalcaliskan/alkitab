@@ -8,20 +8,21 @@ import androidx.compose.material3.Scaffold
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.alkitab.android.R
+import com.alkitab.android.activities.ActivitySettingsPage
 import com.alkitab.android.compose.components.common.AppBar
 import com.alkitab.android.compose.components.common.SwitchItem
 import com.alkitab.android.compose.components.settings.SettingsItem
 import com.alkitab.android.compose.navigation.SettingRoutes
-import com.alkitab.android.compose.screens.settings.LocalSettingsNavController
 import com.alkitab.android.compose.utils.preferences.AppPreferences
 import kotlinx.coroutines.launch
 
 @Composable
 fun AdvancedSettingsScreen() {
-    val navController = LocalSettingsNavController.current
+    val context = LocalContext.current
     val coroutineScope = rememberCoroutineScope()
 
     Scaffold(
@@ -40,7 +41,7 @@ fun AdvancedSettingsScreen() {
                 icon = R.drawable.dr_icon_bug,
                 subtitle = R.string.crashLogs,
             ) {
-                navController.navigate(SettingRoutes.APP_LOGS)
+                ActivitySettingsPage.open(context, SettingRoutes.APP_LOGS)
             }
 
             SwitchItem(

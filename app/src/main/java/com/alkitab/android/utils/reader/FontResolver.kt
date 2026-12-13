@@ -102,6 +102,8 @@ class FontResolver private constructor(val context: Context) {
             return file.inputStream()
         }
 
+        CustomQuranFonts.fontFile(script)?.let { return it.inputStream() }
+
         return context.resources.openRawResource(script.getQuranScriptFontRes(isDark))
     }
 
@@ -142,8 +144,10 @@ class FontResolver private constructor(val context: Context) {
         script: String,
         isDark: Boolean,
     ): TypefaceResult {
-        return context
-            .getFont(script.getQuranScriptFontRes(isDark))
+        val customTypeface = CustomQuranFonts.fontFile(script)?.let { file ->
+            runCatching { Typeface.createFromFile(file) }.getOrNull()
+        }
+        return (customTypeface ?: context.getFont(script.getQuranScriptFontRes(isDark)))
             .toTypefaceResult()
     }
 
@@ -187,6 +191,11 @@ class FontResolver private constructor(val context: Context) {
             .forEach { pageNo ->
                 getKfqpcFont(KfqpcFontKey(script, pageNo, isDark))
             }
+    }
+
+    fun clearCustomFont(script: String) {
+        scriptFontCache.remove(ScriptFontKey(script, false))
+        scriptFontCache.remove(ScriptFontKey(script, true))
     }
 
     companion object {

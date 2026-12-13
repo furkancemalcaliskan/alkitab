@@ -149,6 +149,10 @@ interface TranslationDao {
         ayahIds: List<Int>,
     ): List<TranslationFootnoteEntity>
 
+    @Transaction
+    suspend fun getBackupSlice(slug: String): TranslationSlice =
+        getRangeSlice(listOf(slug), 1, Int.MAX_VALUE)
+
     suspend fun getAyahSlice(slugs: List<String>, ayahId: Int): TranslationSlice {
         return TranslationSlice(
             verses = getVersesForAyah(slugs, ayahId),
@@ -190,6 +194,16 @@ interface TranslationDao {
         footnotes.chunked(INSERT_CHUNK).forEach { chunk ->
             insertFootnotes(chunk)
         }
+    }
+
+    @Transaction
+    suspend fun insertBackupSlug(
+        book: TranslationBookEntity,
+        slice: TranslationSlice,
+    ): Boolean {
+        if (bookExists(book.slug)) return false
+        replaceSlug(book, slice.verses, slice.footnotes)
+        return true
     }
 
     @Transaction

@@ -17,7 +17,10 @@ import com.alkitab.android.compose.utils.setAppLocale
 import com.alkitab.android.utils.Log
 import com.alkitab.android.utils.sharedPrefs.SPAppConfigs
 import com.alkitab.android.utils.univ.MessageUtils
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
+import java.io.File
+import java.io.IOException
 import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.withContext
 
@@ -38,9 +41,9 @@ internal fun readImportFileName(context: Context, uri: Uri): String {
 
 internal suspend fun importBackup(context: Context, uri: Uri, scopes: Map<String, Boolean>) {
     try {
-        val bytes = context.contentResolver.openInputStream(uri)?.use { BackupFiles.readLimited(it) }
-            ?: throw BackupReadException(BackupReadFailure.UNREADABLE)
-        val result = BackupImportService(context).import(bytes, scopes)
+        val result = context.contentResolver.openInputStream(uri)?.use {
+            BackupImportService(context).import(it, scopes)
+        } ?: throw BackupReadException(BackupReadFailure.UNREADABLE)
 
         withContext(Dispatchers.Main + NonCancellable) {
             val counts = result.counts
@@ -70,6 +73,8 @@ internal suspend fun importBackup(context: Context, uri: Uri, scopes: Map<String
                 context.findBaseActivity()?.restartMainActivity()
             }
         }
+    } catch (error: CancellationException) {
+        throw error
     } catch (error: Exception) {
         Log.saveError(error, "importData")
         withContext(Dispatchers.Main) {
@@ -78,10 +83,18 @@ internal suspend fun importBackup(context: Context, uri: Uri, scopes: Map<String
     }
 }
 
-internal suspend fun writeExport(context: Context, uri: Uri, bytes: ByteArray) {
-    if (bytes.isEmpty()) return
-
-    context.contentResolver.openOutputStream(uri)?.use { it.write(bytes) }
+internal suspend fun writeExport(context: Context, uri: Uri, scopes: Map<String, Boolean>) {
+    val temporary = File.createTempFile("export-", ".tmp", context.cacheDir)
+    try {
+        temporary.outputStream().buffered().use { BackupImportService(context).export(it, scopes) }
+        val destination = context.contentResolver.openOutputStream(uri, "wt")
+            ?: throw IOException("Could not open the backup document")
+        destination.use { output ->
+            temporary.inputStream().buffered().use { it.copyBackupTo(output, Long.MAX_VALUE) }
+        }
+    } finally {
+        temporary.delete()
+    }
 
     withContext(Dispatchers.Main) {
         MessageUtils.showRemovableToast(context, R.string.msgExportSuccess, Toast.LENGTH_LONG)

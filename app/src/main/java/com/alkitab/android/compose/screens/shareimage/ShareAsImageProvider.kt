@@ -30,6 +30,7 @@ import com.alkitab.android.db.DatabaseProvider
 import com.alkitab.android.db.relations.VerseWithDetails
 import com.alkitab.android.repository.TranslationRepository
 import com.alkitab.android.utils.reader.FontResolver
+import com.alkitab.android.utils.reader.CustomQuranFonts
 import com.alkitab.android.utils.reader.QuranScriptUtils
 import com.alkitab.android.utils.reader.atlas.AtlasGlyphPlacement
 import com.alkitab.android.utils.reader.atlas.QuranAtlasBundle
@@ -548,5 +549,5 @@ private suspend fun listAvailableScripts(context: Context): List<String> {
 
             else -> true
         }
-    }
+    } + CustomQuranFonts.installed().keys
 }

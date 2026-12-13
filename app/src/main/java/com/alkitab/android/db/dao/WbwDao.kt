@@ -7,6 +7,7 @@ import androidx.room3.Query
 import androidx.room3.Transaction
 import com.alkitab.android.db.entities.wbw.WbwAudioTimingEntity
 import com.alkitab.android.db.entities.wbw.WbwWordEntity
+import kotlinx.coroutines.flow.Flow
 
 @Dao
 interface WbwDao {
@@ -57,6 +58,9 @@ interface WbwDao {
         """
     )
     suspend fun getDownloadedWbwIds(wbwIds: List<String>): List<String>
+
+    @Query("SELECT EXISTS(SELECT 1 FROM wbw_words WHERE wbw_id = :wbwId)")
+    fun observeDownloadedWbw(wbwId: String): Flow<Boolean>
 
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun upsertTimings(timings: List<WbwAudioTimingEntity>)

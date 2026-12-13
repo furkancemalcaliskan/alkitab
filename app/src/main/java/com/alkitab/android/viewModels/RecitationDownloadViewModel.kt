@@ -471,12 +471,8 @@ class RecitationDownloadViewModel(application: Application) : AndroidViewModel(a
 
     private fun getDownloadedChapters(reciterId: String, forceRecheck: Boolean = false): Set<Int> {
         if (forceRecheck) {
-            val set = mutableSetOf<Int>()
-            for (chapterNo in QuranMeta.chapterRange) {
-                val f = modelManager.getRecitationAudioFile(reciterId, chapterNo)
-                if (f.exists() && f.length() > 0L) {
-                    set.add(chapterNo)
-                }
+            val set = QuranMeta.chapterRange.filterTo(mutableSetOf()) { chapterNo ->
+                modelManager.isChapterAudioDownloaded(reciterId, chapterNo)
             }
             downloadedCache[reciterId] = set
             return set

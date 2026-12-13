@@ -19,7 +19,6 @@ import androidx.compose.material3.MaterialTheme.typography
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -31,11 +30,8 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import androidx.lifecycle.viewmodel.compose.viewModel
 import com.alkitab.android.R
 import com.alkitab.android.activities.ActivityReadHistory
-import com.alkitab.android.activities.ActivityReader
 import com.alkitab.android.compose.components.reader.ReaderMode
 import com.alkitab.android.compose.screens.accentColor
 import com.alkitab.android.compose.screens.iconRes
@@ -45,13 +41,12 @@ import com.alkitab.android.compose.theme.alpha
 import com.alkitab.android.compose.theme.tightTextStyle
 import com.alkitab.android.db.entities.user.ReadHistoryEntity
 import com.alkitab.android.utils.reader.factory.ReaderFactory
-import com.alkitab.android.viewModels.ReadHistoryViewModel
 
 @Composable
-fun LibrarySectionReadHistory() {
-    val viewModel = viewModel<ReadHistoryViewModel>()
-    val chapterNames by viewModel.chapterNames.collectAsStateWithLifecycle()
-    val recentHistories by viewModel.recentHistories.collectAsStateWithLifecycle()
+fun LibrarySectionReadHistory(
+    recentHistories: List<ReadHistoryEntity>,
+    chapterNames: Map<Int, String>,
+) {
     val context = LocalContext.current
 
     Column(
@@ -81,12 +76,7 @@ fun LibrarySectionReadHistory() {
                     ItemCard(
                         history = history,
                         chapterName = chapterNames[history.chapterNo].orEmpty(),
-                        onOpen = {
-                            ReaderFactory.prepareHistoryIntent(history)?.let {
-                                it.setClass(context, ActivityReader::class.java)
-                                context.startActivity(it)
-                            }
-                        },
+                        onOpen = { ReaderFactory.startHistory(context, history) },
                     )
                 }
             }

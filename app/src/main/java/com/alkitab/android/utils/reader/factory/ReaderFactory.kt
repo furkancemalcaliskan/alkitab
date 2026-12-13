@@ -2,7 +2,7 @@ package com.alkitab.android.utils.reader.factory
 
 import android.content.Context
 import android.content.Intent
-import com.alkitab.android.activities.ActivityReader
+import com.alkitab.android.activities.ActivityReaderForNavigation
 import com.alkitab.android.activities.ActivityTafsir
 import com.alkitab.android.components.reader.ChapterVersePair
 import com.alkitab.android.compose.components.reader.ReaderMode
@@ -16,33 +16,28 @@ import com.alkitab.android.utils.reader.ReaderLaunchParams
 import com.alkitab.android.utils.univ.Keys
 
 object ReaderFactory {
+    private fun startReader(context: Context, intent: Intent) {
+        context.startActivity(intent.setClass(context, ActivityReaderForNavigation::class.java))
+    }
+
     fun startEmptyReader(context: Context) {
-        context.startActivity(Intent().setClass(context, ActivityReader::class.java))
+        startReader(context, Intent())
     }
 
     fun startJuz(context: Context, juzNo: Int) {
-        context.startActivity(
-            prepareJuzIntent(juzNo).setClass(
-                context,
-                ActivityReader::class.java
-            )
-        )
+        startReader(context, prepareJuzIntent(juzNo))
     }
 
     fun startHizb(context: Context, hizbNo: Int) {
-        context.startActivity(
-            prepareHizbIntent(hizbNo).setClass(
-                context,
-                ActivityReader::class.java
-            )
-        )
+        startReader(context, prepareHizbIntent(hizbNo))
     }
 
     suspend fun startMushafPage(context: Context, pageNo: Int) {
         val mushafCode = ReaderPreferences.getQuranScript()
         val variant = ReaderPreferences.getQuranScriptVariant()
 
-        context.startActivity(
+        startReader(
+            context,
             ReaderLaunchParams(
                 data = ReaderIntentData.MushafPage(
                     mushafCode = mushafCode,
@@ -50,14 +45,12 @@ object ReaderFactory {
                     pageNo = pageNo,
                 ),
                 readerMode = ReaderMode.Reading,
-            ).toIntent().setClass(context, ActivityReader::class.java)
+            ).toIntent(),
         )
     }
 
     fun startChapter(context: Context, chapterNo: Int) {
-        context.startActivity(
-            prepareChapterIntent(chapterNo).setClass(context, ActivityReader::class.java)
-        )
+        startReader(context, prepareChapterIntent(chapterNo))
     }
 
     @JvmStatic
@@ -71,24 +64,16 @@ object ReaderFactory {
             data = ReaderIntentData.FullChapter(chapterNo),
             slugs = translSlugs.toSet(),
         )
-        context.startActivity(
-            params.toIntent().setClass(context, ActivityReader::class.java)
-        )
+        startReader(context, params.toIntent())
     }
 
     @JvmStatic
     fun startVerse(context: Context, chapterNo: Int, verseNo: Int) {
-        context.startActivity(
-            prepareSingleVerseIntent(chapterNo, verseNo)
-                .setClass(context, ActivityReader::class.java)
-        )
+        startReader(context, prepareSingleVerseIntent(chapterNo, verseNo))
     }
 
     fun startVerseRange(context: Context, chapterNo: Int, fromVerse: Int, toVerse: Int) {
-        context.startActivity(
-            prepareVerseRangeIntent(chapterNo, fromVerse, toVerse)
-                .setClass(context, ActivityReader::class.java)
-        )
+        startReader(context, prepareVerseRangeIntent(chapterNo, fromVerse, toVerse))
     }
 
     @JvmStatic
@@ -156,7 +141,11 @@ object ReaderFactory {
         return ReaderLaunchParams(data = data, readerMode = readerMode).toIntent()
     }
 
-    fun prepareHistoryIntent(entity: ReadHistoryEntity): Intent? {
+    fun startHistory(context: Context, entity: ReadHistoryEntity) {
+        prepareHistoryIntent(entity)?.let { startReader(context, it) }
+    }
+
+    private fun prepareHistoryIntent(entity: ReadHistoryEntity): Intent? {
         val readType = ReadType.fromValue(entity.readType)
         val readerMode = ReaderMode.fromValue(entity.readerMode)
         val pageNo = entity.pageNo

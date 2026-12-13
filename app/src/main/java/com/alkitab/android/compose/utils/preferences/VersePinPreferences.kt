@@ -4,6 +4,7 @@ import androidx.datastore.preferences.core.stringPreferencesKey
 import com.alkitab.android.api.JsonHelper
 import com.alkitab.android.backup.MergeCounts
 import com.alkitab.android.backup.mergeBackupPins
+import com.alkitab.android.components.reader.ChapterVersePair
 import java.util.UUID
 import kotlinx.coroutines.flow.map
 import kotlinx.serialization.Serializable
@@ -14,11 +15,16 @@ import kotlinx.serialization.encodeToString
 data class VersePin(
     val id: String,
     val title: String,
-    val chapterNo: Int,
-    val verseNo: Int,
+    val chapterNo: Int? = null,
+    val verseNo: Int? = null,
     val color: String? = null,
     val icon: String? = null,
-)
+) {
+    val verse: ChapterVersePair?
+        get() = if (chapterNo != null && verseNo != null) ChapterVersePair(chapterNo, verseNo) else null
+
+    val isUnlinked: Boolean get() = chapterNo == null && verseNo == null
+}
 
 object VersePinPreferences {
     private val key = stringPreferencesKey("verse_pins")
@@ -32,8 +38,8 @@ object VersePinPreferences {
         }
     }
 
-    suspend fun create(title: String, chapterNo: Int, verseNo: Int, color: String?, icon: String?) {
-        val pin = VersePin(UUID.randomUUID().toString(), title.trim(), chapterNo, verseNo, color, icon)
+    suspend fun create(title: String, color: String?, icon: String?, verse: ChapterVersePair? = null) {
+        val pin = VersePin(UUID.randomUUID().toString(), title.trim(), verse?.chapterNo, verse?.verseNo, color, icon)
         update { it + pin }
     }
 

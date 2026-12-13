@@ -6,10 +6,14 @@ import androidx.compose.runtime.Composable
 import com.alkitab.android.R
 import com.alkitab.android.compose.utils.appFallbackLanguageCodes
 import com.alkitab.android.compose.utils.preferences.ReaderPreferences
+import com.alkitab.android.db.DatabaseProvider
+import com.alkitab.android.utils.reader.atlas.AtlasManager
 import com.alkitab.android.utils.app.AppUtils
 import com.alkitab.android.utils.reader.QuranScriptUtils.SCRIPT_NAMES
 import com.alkitab.android.utils.reader.QuranScriptUtils.VARIANT_NAMES
 import com.alkitab.android.utils.univ.FileUtils
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
 import java.io.File
 import java.util.Locale
 
@@ -131,11 +135,35 @@ object QuranScriptUtils {
     )
 
     fun validatePreferredScript(scriptCode: String): String {
-        if (!QuranScriptUtils.availableScripts().contains(scriptCode)) {
-            return QuranScriptUtils.SCRIPT_DEFAULT
+        return if (scriptCode in availableScripts() || CustomQuranFonts.fontFile(scriptCode) != null) {
+            scriptCode
+        } else {
+            SCRIPT_DEFAULT
         }
+    }
 
-        return scriptCode
+    suspend fun removeDownloadedScript(context: Context, script: String) {
+        require(!script.isPrebuiltAtlas())
+
+        withContext(Dispatchers.IO) {
+            if (ReaderPreferences.getQuranScript() == script) {
+                ReaderPreferences.setQuranScriptWithVariant(SCRIPT_DEFAULT, null)
+            }
+
+            if (CustomQuranFonts.isKey(script)) {
+                CustomQuranFonts.remove(script)
+                FontResolver.getInstance(context.applicationContext).clearCustomFont(script)
+            } else if (script.isQuranAtlasScript()) {
+                val db = DatabaseProvider.getExternalQuranDatabase(context)
+                AtlasManager.removeDownloadedBundle(context, script, db)
+            } else {
+                val files = FileUtils.newInstance(context)
+                val fontDirectory = files.getKFQPCScriptFontDir(script)
+                val scriptFile = files.getScriptFile(script)
+                if (fontDirectory.exists()) files.deleteRecursively(fontDirectory)
+                if (scriptFile.exists()) files.deleteRecursively(scriptFile)
+            }
+        }
     }
 
     data class DownloadedFontsInfo(
@@ -215,7 +243,12 @@ fun String.mushafShowsRuledPageDecoration(): Boolean = when (this) {
     else -> false
 }
 
+fun String.toQuranTextScriptCode(): String =
+    if (CustomQuranFonts.isKey(this)) QuranScriptUtils.SCRIPT_UTHMANI else this
+
 fun String.getQuranScriptName(): String {
+    if (CustomQuranFonts.isKey(this)) return CustomQuranFonts.name(this).orEmpty()
+
     val mapToQuery = SCRIPT_NAMES(this)
 
     return appFallbackLanguageCodes()
@@ -278,7 +311,7 @@ fun String.getQuranScriptFontHasDark(): Boolean = when (this) {
 
 fun String.toQuranMushafId(
     variant: QuranScriptVariant?
-): Int = when (this) {
+): Int = when (toQuranTextScriptCode()) {
     QuranScriptUtils.SCRIPT_NASTALEEQ_INDOPAK,
     QuranScriptUtils.SCRIPT_DK_INDOPAK -> {
         when (variant) {

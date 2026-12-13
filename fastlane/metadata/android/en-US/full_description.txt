@@ -1,1 +1,1 @@
-Al-Kitab: Quran & Tafsir is an offline-first Android app for reading, studying, and listening to the Quran. Read the bundled Arabic text, navigate by surah or ayah, save bookmarks, and download translations, tafsirs, and recitations for offline use.
+Al-Kitab is an offline-first Quran reader for Android. Read the bundled Arabic Quran verse by verse or in Mushaf view, follow translations and tafsirs, and listen to recitation. Download optional content for offline use. Save your place with bookmarks, verse pins, and collections.

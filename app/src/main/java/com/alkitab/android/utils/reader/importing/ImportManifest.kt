@@ -1,5 +1,6 @@
 package com.alkitab.android.utils.reader.importing
 
+@kotlinx.serialization.Serializable
 data class ImportManifest(
     val slug: String,
     val book: String,
@@ -23,6 +24,7 @@ enum class ImportFailure {
     UNREADABLE,
     TOO_LARGE,
     RESERVED,
+    FONT,
 }
 
 class ImportException(

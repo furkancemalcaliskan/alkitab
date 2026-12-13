@@ -38,21 +38,18 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import androidx.lifecycle.viewmodel.compose.viewModel
 import com.alkitab.android.R
 import com.alkitab.android.activities.ActivityBookmark
 import com.alkitab.android.compose.components.reader.dialogs.BookmarkViewerData
 import com.alkitab.android.compose.components.reader.dialogs.BookmarkViewerSheet
 import com.alkitab.android.compose.theme.alpha
 import com.alkitab.android.db.entities.user.BookmarkEntity
-import com.alkitab.android.viewModels.BookmarksViewModel
 
 @Composable
-fun LibrarySectionBookmarks() {
-    val viewModel = viewModel<BookmarksViewModel>()
-    val recentBookmarks by viewModel.recentBookmarks.collectAsStateWithLifecycle()
-    val chapterNames by viewModel.chapterNames.collectAsStateWithLifecycle()
+fun LibrarySectionBookmarks(
+    recentBookmarks: List<BookmarkEntity>,
+    chapterNames: Map<Int, String>,
+) {
 
     val context = LocalContext.current
     var viewerData by remember { mutableStateOf<BookmarkViewerData?>(null) }

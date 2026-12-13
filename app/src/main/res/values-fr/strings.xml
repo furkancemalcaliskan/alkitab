@@ -2,11 +2,14 @@
 <resources>
     <string name="verse_pins">Versets épinglés</string>
     <string name="new_verse_pin">Nouvelle épingle</string>
+    <string name="new_collection">Nouvelle collection</string>
+    <string name="verse_pin_unlinked">Aucun verset associé</string>
     <string name="add_verse_bookmark">Ajouter un marque-page</string>
     <string name="verse_pin_title">Titre de l’épingle</string>
     <string name="no_verse_pins">Épinglez un verset dans le lecteur pour le voir ici.</string>
     <string name="strTitleAppVersion">Version de l\'application</string>
     <string name="about_source_code">Code source</string>
+    <string name="about_privacy_policy">Politique de confidentialité</string>
     <string name="strLabelClose">Fermer</string>
     <string name="strLabelGotIt">J\'ai compris</string>
     <string name="strLabelCancel">Annuler</string>
@@ -52,7 +55,7 @@
     <string name="strTitleVerseOptions">Options de verset</string>
     <string name="strTitleVerseRecitation">Récitation de versets</string>
     <string name="strTitleReaderVerseInformation" formatted="false">Sourate %1$s : %2$d</string>
-    <string name="strTitleReaderTextSizeTransl">Taille du texte de traduction</string>
+    <string name="strTitleReaderTextSizeTransl">Taille du texte de la traduction et du tafsir</string>
     <string name="strTitleSettings">Paramètres</string>
     <string name="strTitleAboutUs">À propos de nous</string>
     <string name="strTitleBookmarks">Marques-pages</string>
@@ -83,6 +86,7 @@
     <string name="continue_reading_2">Continuer la lecture »</string>
     <string name="strLabelOrder">Ordre</string>
     <string name="strLabelSelectedCount" formatted="false">%d sélectionné</string>
+    <string name="recitationDownloadedCount" formatted="false">%d en local</string>
     <string name="strLabelSelectVerse">Sélectionner des versets</string>
     <string name="strLabelCurrentVerse">Verset actuel</string>
     <string name="strLabelWhatsappStyling">Style Whatsapp</string>
@@ -186,7 +190,6 @@
     <string name="onboardDescTheme">Tu peux modifier ça à tout moment.</string>
     <string name="noFootnotesForThisVerse">Il n\'y a pas de notes de bas de page pour ce verset.</string>
     <string name="onboardDescTranslations">Tu peux télécharger plus de traductions depuis les paramètres et en sélectionner une autre à tout moment.</string>
-    <string name="titleReaderTextSizeTafsir">Taille de la police du tafsir</string>
     <string name="titleRemoveFromFavourites">Supprimer des favoris</string>
     <string name="msgNoFavouriteChapters">Ajouter un chapitre aux favoris pour le voir ici.</string>
     <string name="msgChapterAddedToFavourites">Sourate ajoutée aux favoris.</string>
@@ -465,6 +468,21 @@
     <string name="recent_history">Historique récent</string>
     <string name="set_as_active">Définir comme actif</string>
     <string name="shareAsImage">Créer une image</string>
+    <string name="spotlight_export_title">Créer une vidéo Spotlight</string>
+    <string name="spotlight_export_first">Premier verset</string>
+    <string name="spotlight_export_last">Dernier verset</string>
+    <string name="spotlight_export_quality">Qualité vidéo</string>
+    <string name="spotlight_export_word_tracking">Suivi des mots</string>
+    <string name="spotlight_export_orientation">Orientation de la vidéo</string>
+    <string name="spotlight_export_vertical">Vertical</string>
+    <string name="spotlight_export_horizontal">Horizontal</string>
+    <string name="spotlight_export_range" formatted="false">Sourate %1$s, versets %2$s</string>
+    <string name="spotlight_export_working">Préparation de la vidéo…</string>
+    <string name="spotlight_export_source">Cette source de récitation ne permet pas le partage vidéo. Choisissez un récitateur de QuranicAudio dans les paramètres de récitation.</string>
+    <string name="spotlight_export_download">Téléchargez la récitation sélectionnée pour cette sourate, puis réessayez.</string>
+    <string name="spotlight_export_timing">Le minutage des versets de cette plage est indisponible.</string>
+    <string name="spotlight_export_length">Choisissez une plage plus courte. Un extrait peut durer jusqu’à 60 secondes.</string>
+    <string name="spotlight_export_failed">Impossible de créer la vidéo. Essayez une plage plus courte ou une qualité inférieure.</string>
     <string name="customize">Personnaliser</string>
     <string name="templates">Modèles</string>
     <string name="image_saved">Image enregistrée</string>
@@ -479,6 +497,11 @@
     <string name="developer_mode_description">Permet d’importer des traductions et des tafsirs personnalisés.</string>
     <string name="content_import_format_guide">Guide des formats</string>
     <string name="content_import_error_format">Ce fichier ne respecte pas le format requis.</string>
+    <string name="content_import_error_font">Choisissez une police TTF ou OTF valide qui prend en charge tous les caractères du texte coranique.</string>
+    <string name="content_import_font_added">Police ajoutée</string>
+    <string name="backupCustomFonts">Polices personnalisées</string>
+    <string name="backupCustomTranslations">Traductions personnalisées</string>
+    <string name="backupCustomTafsirs">Tafsirs personnalisés</string>
     <string name="content_import_error_details">Vérifiez les informations du livre à l’aide du guide des formats.</string>
     <string name="content_import_error_reserved">Ce titre est déjà utilisé par un livre intégré.</string>
     <string name="content_import_error_unreadable">Impossible de lire ce fichier.</string>

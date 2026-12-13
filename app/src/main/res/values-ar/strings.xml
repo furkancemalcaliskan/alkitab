@@ -2,6 +2,8 @@
 <resources>
     <string name="verse_pins">المثبّتات</string>
     <string name="new_verse_pin">تثبيت جديد</string>
+    <string name="new_collection">مجموعة جديدة</string>
+    <string name="verse_pin_unlinked">لا توجد آية مرتبطة</string>
     <string name="add_verse_bookmark">إضافة علامة مرجعية</string>
     <string name="verse_pin_title">عنوان التثبيت</string>
     <string name="no_verse_pins">ثبّت آية من القارئ لتظهر هنا.</string>
@@ -22,6 +24,7 @@
     <string name="strLabelVerseWithChapNameAndNo" formatted="false">سورة %1$s %2$d : آية %3$d</string>
     <string name="strTitleAppVersion">إصدار التطبيق</string>
     <string name="about_source_code">الشيفرة المصدرية</string>
+    <string name="about_privacy_policy">سياسة الخصوصية</string>
     <string name="strLabelClose">إغلاق</string>
     <string name="strLabelGotIt">فهمتها</string>
     <string name="strLabelCancel">إلغاء</string>
@@ -63,7 +66,7 @@
     <string name="strTitleVerseOptions">خيارات الآية</string>
     <string name="strTitleVerseRecitation">تلاوة الآية</string>
     <string name="strTitleAboutUs">معلومات عنا</string>
-    <string name="strTitleReaderTextSizeTransl">حجم خط الترجمة</string>
+    <string name="strTitleReaderTextSizeTransl">حجم خط الترجمة والتفسير</string>
     <string name="strLabelOn">مفعل</string>
     <string name="strTitleSettings">الإعدادات</string>
     <string name="strTitleAddNote">إضافة ملاحظة</string>
@@ -106,6 +109,7 @@
     <string name="strTitleFilters">تصفية</string>
     <string name="strLabelBookmark">الإشارة المرجعية</string>
     <string name="strLabelSelectedCount" formatted="false">%d تم تحديد</string>
+    <string name="recitationDownloadedCount" formatted="false">تم تنزيل %d</string>
     <string name="strLabelCurrentVerse">الآية الحالية</string>
     <string name="strLabelVerseRange">نطاق الآية</string>
     <string name="strLabelSelectVerse">اختيار الآيات</string>
@@ -185,7 +189,6 @@
     <string name="noItems">لا توجد عناصر</string>
     <string name="msgChapterRemovedFromFavourites">تم إزالة السورة من المفضلة.</string>
     <string name="msgChapterAddedToFavourites">تم إضافة السورة إلى المفضلة.</string>
-    <string name="titleReaderTextSizeTafsir">حجم خط التفسير</string>
     <string name="downloadRecitations">تنزيل التلاوات</string>
     <string name="audioOption">خيارات الصوت</string>
     <string name="playbackSpeed">سرعة التشغيل</string>
@@ -480,6 +483,21 @@
     <string name="recent_history">السجل الأخير</string>
     <string name="set_as_active">تعيين كنشط</string>
     <string name="shareAsImage">إنشاء صورة</string>
+    <string name="spotlight_export_title">إنشاء فيديو وضع التركيز</string>
+    <string name="spotlight_export_first">الآية الأولى</string>
+    <string name="spotlight_export_last">الآية الأخيرة</string>
+    <string name="spotlight_export_quality">جودة الفيديو</string>
+    <string name="spotlight_export_word_tracking">تتبّع الكلمات</string>
+    <string name="spotlight_export_orientation">اتجاه الفيديو</string>
+    <string name="spotlight_export_vertical">عمودي</string>
+    <string name="spotlight_export_horizontal">أفقي</string>
+    <string name="spotlight_export_range" formatted="false">سورة %1$s، الآيات %2$s</string>
+    <string name="spotlight_export_working">جارٍ إعداد الفيديو…</string>
+    <string name="spotlight_export_source">مصدر التلاوة هذا غير متاح لمشاركة الفيديو. اختر قارئًا من QuranicAudio في إعدادات التلاوة.</string>
+    <string name="spotlight_export_download">نزّل التلاوة المختارة لهذه السورة ثم حاول مجددًا.</string>
+    <string name="spotlight_export_timing">توقيت الآيات غير متاح لهذا النطاق.</string>
+    <string name="spotlight_export_length">اختر نطاقًا أقصر. الحد الأقصى للمقطع 60 ثانية.</string>
+    <string name="spotlight_export_failed">تعذّر إنشاء الفيديو. جرّب نطاقًا أقصر أو جودة أقل.</string>
     <string name="customize">تخصيص</string>
     <string name="templates">القوالب</string>
     <string name="image_saved">تم حفظ الصورة</string>
@@ -494,6 +512,11 @@
     <string name="developer_mode_description">يتيح استيراد الترجمات والتفاسير المخصصة.</string>
     <string name="content_import_format_guide">دليل التنسيق</string>
     <string name="content_import_error_format">هذا الملف لا يطابق التنسيق المطلوب.</string>
+    <string name="content_import_error_font">اختر خطًا صالحًا بصيغة TTF أو OTF يدعم جميع أحرف النص القرآني.</string>
+    <string name="content_import_font_added">تمت إضافة الخط</string>
+    <string name="backupCustomFonts">الخطوط المخصصة</string>
+    <string name="backupCustomTranslations">الترجمات المخصصة</string>
+    <string name="backupCustomTafsirs">التفاسير المخصصة</string>
     <string name="content_import_error_details">تحقّق من بيانات الكتاب بالرجوع إلى دليل التنسيق.</string>
     <string name="content_import_error_reserved">هذا الاسم مستخدم بالفعل لكتاب مضمّن.</string>
     <string name="content_import_error_unreadable">تعذّرت قراءة هذا الملف.</string>

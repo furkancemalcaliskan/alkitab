@@ -21,26 +21,25 @@ object ScriptFontsDownloadManager {
     private val downloadStates = MutableLiveData<Map<String, WorkInfo>>(emptyMap())
 
 
+    private val observedWork = mutableSetOf<UUID>()
+    private var initialized = false
+
     fun initialize(context: Context) {
-        val wm = WorkManager.getInstance(context)
-
-        wm.getWorkInfosByTagLiveData(TAG).observeForever { workInfos ->
-            val map = mutableMapOf<String, WorkInfo>()
-
-            for (info in workInfos) {
-                if (info.state.isFinished) {
-                    continue
-                }
-
-                val slugTag = info.tags.firstOrNull { it.startsWith(ITEM_TAG_PREFIX) }
-                if (slugTag != null) {
-                    val slug = slugTag.substringAfter(ITEM_TAG_PREFIX)
-                    map[slug] = info
+        if (initialized) return
+        initialized = true
+        val liveData = WorkManager.getInstance(context).getWorkInfosByTagLiveData(TAG)
+        val observer = object : Observer<List<WorkInfo>> {
+            override fun onChanged(value: List<WorkInfo>) {
+                liveData.removeObserver(this)
+                for (info in value) {
+                    if (info.state.isFinished) continue
+                    val key = info.tags.firstOrNull { it.startsWith(ITEM_TAG_PREFIX) }
+                        ?.removePrefix(ITEM_TAG_PREFIX) ?: continue
+                    observeWork(context, key, info.id)
                 }
             }
-
-            downloadStates.postValue(map)
         }
+        liveData.observeForever(observer)
     }
 
     fun startDownload(context: Context, script: String) {
@@ -71,6 +70,8 @@ object ScriptFontsDownloadManager {
     }
 
     private fun observeWork(context: Context, script: String, workId: UUID) {
+        if (!observedWork.add(workId)) return
+
         val wm = WorkManager.getInstance(context)
         val liveData = wm.getWorkInfoByIdLiveData(workId)
 
@@ -80,6 +81,7 @@ object ScriptFontsDownloadManager {
                     updateState(script, value)
 
                     if (value.state.isFinished) {
+                        observedWork.remove(workId)
                         liveData.removeObserver(this)
                     }
                 }
@@ -89,16 +91,12 @@ object ScriptFontsDownloadManager {
         liveData.observeForever(observer)
     }
 
-    private fun updateState(script: String, info: WorkInfo) {
-        val current = downloadStates.value?.toMutableMap() ?: mutableMapOf()
-        current[script] = info
-        downloadStates.postValue(current)
-    }
-
-    private fun removeState(tafsirKey: String) {
-        val current = downloadStates.value?.toMutableMap() ?: mutableMapOf()
-        current.remove(tafsirKey)
-        downloadStates.postValue(current)
+    private fun updateState(key: String, info: WorkInfo) {
+        val states = downloadStates.value.orEmpty()
+        downloadStates.value = states + (key to info)
+        if (info.state.isFinished) {
+            downloadStates.value = downloadStates.value.orEmpty() - key
+        }
     }
 
     fun observeDownloadsAsFlow(): Flow<Pair<String, ResourceDownloadStatus>> = callbackFlow {
@@ -114,21 +112,10 @@ object ScriptFontsDownloadManager {
                         ResourceDownloadStatus.InProgress(progress)
                     }
 
-                    WorkInfo.State.SUCCEEDED -> {
-                        removeState(tafsirKey)
-                        ResourceDownloadStatus.Completed
-                    }
-
-                    WorkInfo.State.FAILED -> {
-                        val error = workInfo.outputData.getString("error")
-                        removeState(tafsirKey)
-                        ResourceDownloadStatus.Failed(error)
-                    }
-
-                    WorkInfo.State.CANCELLED -> {
-                        removeState(tafsirKey)
-                        ResourceDownloadStatus.Cancelled
-                    }
+                    WorkInfo.State.SUCCEEDED -> ResourceDownloadStatus.Completed
+                    WorkInfo.State.FAILED ->
+                        ResourceDownloadStatus.Failed(workInfo.outputData.getString("error"))
+                    WorkInfo.State.CANCELLED -> ResourceDownloadStatus.Cancelled
 
                     else -> null
                 }

@@ -22,6 +22,7 @@ import com.alkitab.android.utils.app.NotificationUtils.createForegroundInfoFallb
 import com.alkitab.android.utils.reader.atlas.AtlasManager
 import com.alkitab.android.utils.reader.toAtlasBundleDownloadKey
 import com.alkitab.android.utils.univ.Keys
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import java.io.IOException
@@ -49,7 +50,10 @@ class AtlasDownloadWorker(
         return try {
             downloadAndStore(scriptKey, densityLevel)
             Result.success()
+        } catch (e: CancellationException) {
+            throw e
         } catch (e: Exception) {
+            Log.saveError(e, "AtlasDownloadWorker")
             val msg = e.message ?: if (e is IOException) {
                 "Atlas download failed"
             } else {
@@ -78,8 +82,6 @@ class AtlasDownloadWorker(
 
             val db = DatabaseProvider.getExternalQuranDatabase(ctx)
             AtlasManager.importAtlasFromZip(ctx, tmpFile, scriptKey, db)
-        } catch (e: Exception) {
-            Log.saveError(e, "AtlasDownloadWorker.downloadAndStore")
         } finally {
             if (tmpFile.exists()) {
                 tmpFile.delete()

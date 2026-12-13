@@ -1,6 +1,7 @@
 package com.alkitab.android.compose.screens.settings
 
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.items
@@ -10,6 +11,7 @@ import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
+import androidx.compose.material3.ScaffoldDefaults
 import androidx.compose.material3.Surface
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -51,7 +53,7 @@ data class ThemeItem(
 )
 
 @Composable
-fun themeColorItems(): List<ThemeItem> {
+private fun themeColorItems(): List<ThemeItem> {
     val context = LocalContext.current
     return listOf(
         ThemeItem(ThemeUtils.THEME_COLOR_DEFAULT, R.string.theme_default, ThemeDefaultColors(context)),
@@ -68,7 +70,7 @@ fun themeColorItems(): List<ThemeItem> {
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun SettingsThemeScreen() {
+fun SettingsThemeScreen(embedded: Boolean = false) {
     val themeItems = themeColorItems()
     val readerPalette = ReaderPreferences.observeReaderPalette()
     val appColors = MaterialTheme.colorScheme
@@ -81,7 +83,10 @@ fun SettingsThemeScreen() {
     var showThemeBottomSheet by rememberSaveable { mutableStateOf(false) }
 
     Scaffold(
-        topBar = { AppBar(title = stringResource(R.string.strTitleTheme)) },
+        contentWindowInsets = if (embedded) WindowInsets(0) else ScaffoldDefaults.contentWindowInsets,
+        topBar = {
+            if (!embedded) AppBar(title = stringResource(R.string.strTitleTheme))
+        },
     ) { paddingValues ->
         LazyColumn(
             modifier = Modifier.padding(paddingValues),

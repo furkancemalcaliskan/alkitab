@@ -53,6 +53,7 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.alkitab.android.R
+import com.alkitab.android.compose.navigation.screenNavigationSpec
 import com.alkitab.android.backup.ExportKeys
 import com.alkitab.android.backup.AutoBackup
 import com.alkitab.android.backup.BackupPreferences
@@ -103,6 +104,9 @@ internal fun dataOptions(forExport: Boolean) = listOf(
         if (forExport) R.string.msgExportCollections else R.string.msgImportCollections,
         R.drawable.ic_library,
     ),
+    ExportOption(ExportKeys.CUSTOM_FONTS, R.string.backupCustomFonts, null, R.drawable.dr_icon_quran_script),
+    ExportOption(ExportKeys.CUSTOM_TRANSLATIONS, R.string.backupCustomTranslations, null, R.drawable.dr_icon_translations),
+    ExportOption(ExportKeys.CUSTOM_TAFSIRS, R.string.backupCustomTafsirs, null, R.drawable.ic_library),
 )
 
 internal val exportSelectionSaver = listSaver<Set<String>, String>(
@@ -166,7 +170,7 @@ fun ExportImportScreen() {
                         selected = pagerState.currentPage == index,
                         onClick = {
                             coroutineScope.launch {
-                                pagerState.animateScrollToPage(index)
+                                pagerState.animateScrollToPage(index, animationSpec = screenNavigationSpec())
                             }
                         },
                         selectedContentColor = MaterialTheme.colorScheme.primary,

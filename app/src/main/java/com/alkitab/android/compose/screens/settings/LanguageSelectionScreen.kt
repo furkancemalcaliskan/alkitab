@@ -3,6 +3,7 @@ package com.alkitab.android.compose.screens.settings
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.FlowRow
@@ -19,6 +20,7 @@ import androidx.compose.material3.MaterialTheme.typography
 import androidx.compose.material3.RadioButton
 import androidx.compose.material3.RadioButtonDefaults
 import androidx.compose.material3.Scaffold
+import androidx.compose.material3.ScaffoldDefaults
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.derivedStateOf
@@ -55,7 +57,7 @@ data class LanguageModel(
 )
 
 @Composable
-fun LanguageSelectionScreen() {
+fun LanguageSelectionScreen(embedded: Boolean = false) {
     val context = LocalContext.current
     val platformLocale = LocalAppLocale.current.platformLocale
     val availableLocalesValues = context.getStringArray(R.array.availableLocalesValues)
@@ -120,12 +122,15 @@ fun LanguageSelectionScreen() {
     val selectedNumeral = committed.second
 
     Scaffold(
+        contentWindowInsets = if (embedded) WindowInsets(0) else ScaffoldDefaults.contentWindowInsets,
         modifier = Modifier
             .fillMaxSize()
             .background(colorScheme.background),
         topBar = {
             AppBar(
-                stringResource(R.string.strTitleAppLanguage),
+                title = if (embedded) null else stringResource(R.string.strTitleAppLanguage),
+                showNavigationIcon = !embedded,
+                windowInsets = if (embedded) WindowInsets(0) else null,
                 searchQuery = searchQuery,
                 onSearchQueryChange = { searchQuery = it },
             )
@@ -151,7 +156,9 @@ fun LanguageSelectionScreen() {
                             language = model,
                             isSelected = isSelected,
                             onSelect = {
-                                save(model.rawLanguageTag, numeralItems.firstOrNull()?.first)
+                                if (!isSelected) {
+                                    save(model.rawLanguageTag, numeralItems.firstOrNull()?.first)
+                                }
                             },
                         )
 
@@ -228,7 +235,7 @@ private fun LanguageItem(
 
 
 @Composable
-fun NumeralSystemChipRow(
+private fun NumeralSystemChipRow(
     numeralItems: List<Pair<NumeralSystem, String>>,
     selected: NumeralSystem?,
     onSelect: (NumeralSystem) -> Unit,

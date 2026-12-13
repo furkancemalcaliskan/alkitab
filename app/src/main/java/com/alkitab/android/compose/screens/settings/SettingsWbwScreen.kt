@@ -13,6 +13,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.ButtonDefaults
@@ -213,7 +214,7 @@ private fun WbwRow(
 ) {
     val appLocale = LocalAppLocale.current
     val isDownloaded = row.isDownloaded
-    val isSelected = row.info.id == uiState.selectedWbwId
+    val isSelected = isDownloaded && row.info.id == uiState.selectedWbwId
 
     val canSelect = isDownloaded
     val isDownloading = downloadStatus is ResourceDownloadStatus.Started ||
@@ -252,16 +253,26 @@ private fun WbwRow(
                 .weight(1f)
                 .padding(horizontal = 8.dp)
         ) {
-            Text(
-                text = row.info.langName,
-                style = MaterialTheme.typography.labelLarge,
-                fontWeight = FontWeight.SemiBold,
-                color = if (isSelected) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurface,
-                maxLines = 1,
-                overflow = TextOverflow.Ellipsis
-            )
-
-            Spacer(modifier = Modifier.height(2.dp))
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Text(
+                    text = row.info.langName,
+                    style = typography.labelLarge,
+                    fontWeight = FontWeight.SemiBold,
+                    color = if (isSelected) colorScheme.primary else colorScheme.onSurface,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                    modifier = Modifier.weight(1f, fill = false),
+                )
+                if (isDownloaded) {
+                    Spacer(modifier = Modifier.width(6.dp))
+                    Icon(
+                        painter = painterResource(R.drawable.dr_icon_check),
+                        contentDescription = stringResource(R.string.strLabelDownloaded),
+                        tint = colorScheme.primary,
+                        modifier = Modifier.size(14.dp),
+                    )
+                }
+            }
 
             val subtitle = when {
                 downloadStatus is ResourceDownloadStatus.InProgress -> String.format(
@@ -273,11 +284,11 @@ private fun WbwRow(
 
                 downloadStatus is ResourceDownloadStatus.Started -> stringResource(R.string.textDownloading)
                 row.isUpdateAvailable -> stringResource(R.string.updateAvailable)
-                isDownloaded -> stringResource(R.string.strLabelDownloaded)
                 else -> null
             }
 
             if (subtitle != null) {
+                Spacer(modifier = Modifier.height(2.dp))
                 Text(
                     text = subtitle,
                     style = MaterialTheme.typography.bodySmall,

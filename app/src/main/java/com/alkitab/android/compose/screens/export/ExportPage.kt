@@ -24,10 +24,13 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.alkitab.android.R
 import com.alkitab.android.backup.AutoBackup
-import com.alkitab.android.backup.BackupImportService
+import com.alkitab.android.backup.ExportKeys
+import com.alkitab.android.backup.ZIP_BACKUP_MIME
+import com.alkitab.android.backup.ZIP_BACKUP_NAME
 import com.alkitab.android.utils.Log
 import com.alkitab.android.backup.showBackupFailure
 import com.alkitab.android.backup.writeExport
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -36,15 +39,30 @@ import kotlinx.coroutines.withContext
 fun ExportPage() {
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
-    val exportBytes = remember { mutableStateOf(ByteArray(0)) }
+    var pendingItems by rememberSaveable(stateSaver = exportSelectionSaver) {
+        mutableStateOf(emptySet<String>())
+    }
+    var exporting by remember { mutableStateOf(false) }
 
     val exportLauncher = rememberLauncherForActivityResult(
         ActivityResultContracts.StartActivityForResult()
     ) { result ->
-        if (result.resultCode != Activity.RESULT_OK) return@rememberLauncherForActivityResult
-        val uri = result.data?.data ?: return@rememberLauncherForActivityResult
-        scope.launch(Dispatchers.IO) {
-            writeExport(context, uri, exportBytes.value)
+        val scopes = selectedScopes(pendingItems)
+        pendingItems = emptySet()
+        val uri = result.data?.data
+        if (result.resultCode != Activity.RESULT_OK || uri == null) return@rememberLauncherForActivityResult
+        scope.launch {
+            exporting = true
+            try {
+                withContext(Dispatchers.IO) { writeExport(context, uri, scopes) }
+            } catch (error: CancellationException) {
+                throw error
+            } catch (error: Exception) {
+                Log.saveError(error, "exportData")
+                showBackupFailure(context, error)
+            } finally {
+                exporting = false
+            }
         }
     }
 
@@ -75,29 +93,17 @@ fun ExportPage() {
         SelectedActionButton(
             text = stringResource(R.string.labelExportSelected, selectedCount),
             icon = R.drawable.ic_upload,
-            enabled = selectedCount > 0,
+            enabled = selectedCount > 0 && !exporting && pendingItems.isEmpty(),
             onClick = {
-                scope.launch(Dispatchers.IO) {
-                    try {
-                        exportBytes.value = BackupImportService(context).exportBytes(
-                            selectedScopes(selectedItems),
-                        )
-                        withContext(Dispatchers.Main) {
-                            exportLauncher.launch(
-                                Intent(Intent.ACTION_CREATE_DOCUMENT).apply {
-                                    addCategory(Intent.CATEGORY_OPENABLE)
-                                    type = "application/gzip"
-                                    putExtra(Intent.EXTRA_TITLE, AutoBackup.FILE_NAME)
-                                },
-                            )
-                        }
-                    } catch (error: Exception) {
-                        Log.saveError(error, "exportData")
-                        withContext(Dispatchers.Main) {
-                            showBackupFailure(context, error)
-                        }
-                    }
-                }
+                pendingItems = selectedItems
+                val zip = ExportKeys.includesCustom(selectedScopes(pendingItems))
+                exportLauncher.launch(
+                    Intent(Intent.ACTION_CREATE_DOCUMENT).apply {
+                        addCategory(Intent.CATEGORY_OPENABLE)
+                        type = if (zip) ZIP_BACKUP_MIME else "application/gzip"
+                        putExtra(Intent.EXTRA_TITLE, if (zip) ZIP_BACKUP_NAME else AutoBackup.FILE_NAME)
+                    },
+                )
             },
         )
     }

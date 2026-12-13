@@ -121,6 +121,6 @@ class UpdateManager private constructor(private val ctx: Context) {
     }
 
     fun openPlayStore() {
-        AppBridge.newOpener(ctx).openPlayStore(null)
+        AppBridge.openPlayStore(ctx)
     }
 }

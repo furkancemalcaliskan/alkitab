@@ -2,6 +2,8 @@
 <resources>
     <string name="verse_pins">پن ڪيل آيتون</string>
     <string name="new_verse_pin">نئون پن</string>
+    <string name="new_collection">نئون مجموعو</string>
+    <string name="verse_pin_unlinked">ڪابه آيت ڳنڍيل ناهي</string>
     <string name="add_verse_bookmark">بڪ مارڪ شامل ڪريو</string>
     <string name="verse_pin_title">پن جو عنوان</string>
     <string name="no_verse_pins">هتي ڏسڻ لاءِ پڙهندڙ مان ڪا آيت پن ڪريو.</string>
@@ -11,6 +13,7 @@
     <string name="strLabelThemeLight">روشنائي</string>
     <string name="strTitleAppVersion">ايپ جو ورزن</string>
     <string name="about_source_code">ماخذ ڪوڊ</string>
+    <string name="about_privacy_policy">رازداري جي پاليسي</string>
     <string name="strLabelClose">بند ڪريو</string>
     <string name="strLabelGotIt">اهو ملي ويو</string>
     <string name="strLabelCancel">رد ڪريو</string>
@@ -60,7 +63,6 @@
     <string name="strTitleVerseOptions">آيت جا اختيار</string>
     <string name="strTitleVerseRecitation">آيت جي تلاوت</string>
     <string name="strTitleReaderVerseInformation" formatted="false">سورة %1$s : %2$d</string>
-    <string name="titleReaderTextSizeTafsir">تفسير متن جي سائيز</string>
     <string name="strTitleSettings">سيٽنگون</string>
     <string name="strTitleAboutUs">اسان بابت</string>
     <string name="strTitleBookmarks">بُڪ مارڪَ</string>
@@ -99,6 +101,7 @@
     <string name="continue_reading_2">پڙهڻ جاري رکو »</string>
     <string name="strLabelOrder">سلسلو</string>
     <string name="strLabelSelectedCount" formatted="false">%d چونڊيل</string>
+    <string name="recitationDownloadedCount" formatted="false">%d ڊائونلوڊ ٿيل</string>
     <string name="strLabelCurrentVerse">روان آيت</string>
     <string name="strLabelVerseRange">آيت جي حد</string>
     <string name="strLabelSelectTranslations">ترجما چونڊيو</string>
@@ -229,7 +232,7 @@
     <string name="verseSyncOff">آيت جي هم وقت سازي: بند ڪريو</string>
     <string name="strPreviewTextTransl">الله ٻاجهاري مھربان جي نالي سان ( شروع )</string>
     <string name="strLabelIncludeArabic">عربي شامل ڪريو</string>
-    <string name="strTitleReaderTextSizeTransl">ترجمي جي متن جي سائيز</string>
+    <string name="strTitleReaderTextSizeTransl">ترجمي ۽ تفسير جي متن جي سائيز</string>
     <string name="strMsgTranslFailedToDownload" formatted="false">\"%s\" ڊائون لوڊ ڪرڻ ۾ ناڪام ٿيو.</string>
     <string name="titleDownloadScriptResources">هن اسڪرپٽ لاءِ وسيلا ڊائون لوڊ ڪريو؟</string>
     <string name="strTitleReaderTextSizeArabic">عربي متن جي سائيز</string>
@@ -454,6 +457,21 @@
     <string name="recent_history">تازو پڙهيل</string>
     <string name="set_as_active">فعال طور تي سيٽ ڪريو</string>
     <string name="shareAsImage">تصوير ٺاهيو</string>
+    <string name="spotlight_export_title">اسپاٽ لائيٽ وڊيو ٺاهيو</string>
+    <string name="spotlight_export_first">پهرين آيت</string>
+    <string name="spotlight_export_last">آخري آيت</string>
+    <string name="spotlight_export_quality">وڊيو جو معيار</string>
+    <string name="spotlight_export_word_tracking">لفظن جي پيروي</string>
+    <string name="spotlight_export_orientation">وڊيو جو رخ</string>
+    <string name="spotlight_export_vertical">عمودي</string>
+    <string name="spotlight_export_horizontal">افقي</string>
+    <string name="spotlight_export_range" formatted="false">سورت %1$s، آيتون %2$s</string>
+    <string name="spotlight_export_working">وڊيو تيار ٿي رهي آهي…</string>
+    <string name="spotlight_export_source">هي تلاوت جو ذريعو وڊيو شيئر ڪرڻ لاءِ موجود ناهي. تلاوت جي سيٽنگن ۾ QuranicAudio مان قاري چونڊيو.</string>
+    <string name="spotlight_export_download">هن سورت لاءِ چونڊيل تلاوت ڊائون لوڊ ڪري ٻيهر ڪوشش ڪريو.</string>
+    <string name="spotlight_export_timing">هن حد ۾ آيتن جا وقت موجود ناهن.</string>
+    <string name="spotlight_export_length">ننڍي حد چونڊيو. ڪلپ وڌ ۾ وڌ 60 سيڪنڊن جي ٿي سگهي ٿي.</string>
+    <string name="spotlight_export_failed">وڊيو ٺهي نه سگهي. ننڍي حد يا گهٽ معيار آزمائي ڏسو.</string>
     <string name="customize">ڪسٽمائيز</string>
     <string name="templates">ٽيمپليٽ</string>
     <string name="image_saved">تصوير محفوظ ٿي وئي</string>
@@ -468,6 +486,11 @@
     <string name="developer_mode_description">پنهنجا ترجما ۽ تفسير درآمد ڪرڻ جي سهولت ڏئي ٿو.</string>
     <string name="content_import_format_guide">فارميٽ جي رهنمائي</string>
     <string name="content_import_error_format">هيءَ فائل گهربل فارميٽ سان نٿي ملي.</string>
+    <string name="content_import_error_font">اهڙو صحيح TTF يا OTF فونٽ چونڊيو جيڪو قرآن جي متن جي سڀني اکرن کي سپورٽ ڪري.</string>
+    <string name="content_import_font_added">فونٽ شامل ڪيو ويو</string>
+    <string name="backupCustomFonts">ڪسٽم فونٽ</string>
+    <string name="backupCustomTranslations">ڪسٽم ترجما</string>
+    <string name="backupCustomTafsirs">ڪسٽم تفسير</string>
     <string name="content_import_error_details">فارميٽ جي رهنمائي مطابق ڪتاب جا تفصيل ڏسو.</string>
     <string name="content_import_error_reserved">هي نالو اڳ ۾ ئي ايپ ۾ شامل هڪ ڪتاب لاءِ استعمال ٿيل آهي.</string>
     <string name="content_import_error_unreadable">هيءَ فائل پڙهي نه سگهياسين.</string>

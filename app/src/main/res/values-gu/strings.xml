@@ -2,11 +2,14 @@
 <resources>
     <string name="verse_pins">પિન</string>
     <string name="new_verse_pin">નવો પિન</string>
+    <string name="new_collection">નવો સંગ્રહ</string>
+    <string name="verse_pin_unlinked">કોઈ આયત જોડાયેલી નથી</string>
     <string name="add_verse_bookmark">બુકમાર્ક ઉમેરો</string>
     <string name="verse_pin_title">પિનનું શીર્ષક</string>
     <string name="no_verse_pins">અહીં જોવા માટે વાચકમાં એક આયત પિન કરો.</string>
     <string name="strTitleAppVersion">એપ્લિકેશન સંસ્કરણ</string>
     <string name="about_source_code">સ્રોત કોડ</string>
+    <string name="about_privacy_policy">ગોપનીયતા નીતિ</string>
     <string name="strLabelClose">બંધ</string>
     <string name="strLabelGotIt">જાણ્યું</string>
     <string name="strLabelCancel">રદ કરો</string>
@@ -51,6 +54,7 @@
     <string name="strTitleVerseRecitation">આયત પઠન</string>
     <string name="strTitleReaderVerseInformation" formatted="false">સૂરહ %1$s : %2$d</string>
     <string name="strLabelSelectedCount" formatted="false">%d પસંદ કર્યું</string>
+    <string name="recitationDownloadedCount" formatted="false">%d ડાઉનલોડ થયા</string>
     <string name="strLabelSelectVerse">આયત પસંદ કરો</string>
     <string name="strLabelRemoveAll">બધા દૂર કરો</string>
     <string name="strLabelOpenInReader">રીડરમાં ખોલો</string>
@@ -145,8 +149,7 @@
     <string name="tafseerCanBeFreedUp" formatted="false">%d સાચવેલી તફસીરો સાફ કરી શકાય છે.</string>
     <string name="msgRecitationCleanup" formatted="false">%s ના બધા સંગ્રહિત પઠન કાઢી નાખવામાં આવશે. સુરાહ દ્વારા વ્યક્તિગત રીતે પઠન કાઢી નાખવા માટે, સેટિંગ્સમાં જાઓ.</string>
     <string name="strTitleReaderTextSizeArabic">અરબી ટેક્સ્ટનું કદ</string>
-    <string name="strTitleReaderTextSizeTransl">અનુવાદ ટેક્સ્ટનું કદ</string>
-    <string name="titleReaderTextSizeTafsir">તફસીર ટેક્સ્ટનું કદ</string>
+    <string name="strTitleReaderTextSizeTransl">અનુવાદ અને તફસીરના લખાણનું કદ</string>
     <string name="strTitleSettings">સેટિંગ્સ</string>
     <string name="strTitleAboutUs">અમારા વિશે</string>
     <string name="strTitleBookmarks">બુકમાર્ક્સ</string>
@@ -460,6 +463,21 @@
     <string name="recent_history">તાજેતરનો ઇતિહાસ</string>
     <string name="set_as_active">સક્રિય તરીકે સેટ કરો</string>
     <string name="shareAsImage">છબી બનાવો</string>
+    <string name="spotlight_export_title">સ્પોટલાઇટ વિડિઓ બનાવો</string>
+    <string name="spotlight_export_first">પ્રથમ આયત</string>
+    <string name="spotlight_export_last">છેલ્લી આયત</string>
+    <string name="spotlight_export_quality">વિડિઓની ગુણવત્તા</string>
+    <string name="spotlight_export_word_tracking">શબ્દ અનુસરણ</string>
+    <string name="spotlight_export_orientation">વિડિઓની દિશા</string>
+    <string name="spotlight_export_vertical">ઊભું</string>
+    <string name="spotlight_export_horizontal">આડું</string>
+    <string name="spotlight_export_range" formatted="false">સૂરહ %1$s, આયતો %2$s</string>
+    <string name="spotlight_export_working">વિડિઓ તૈયાર થઈ રહ્યો છે…</string>
+    <string name="spotlight_export_source">આ તિલાવત સ્રોત વિડિઓ શેર કરવા માટે ઉપલબ્ધ નથી. તિલાવત સેટિંગ્સમાં QuranicAudio ના કારીને પસંદ કરો.</string>
+    <string name="spotlight_export_download">આ સૂરા માટે પસંદ કરેલી તિલાવત ડાઉનલોડ કરીને ફરી પ્રયાસ કરો.</string>
+    <string name="spotlight_export_timing">આ શ્રેણીની આયતોનો સમય ઉપલબ્ધ નથી.</string>
+    <string name="spotlight_export_length">ટૂંકી શ્રેણી પસંદ કરો. ક્લિપ વધુમાં વધુ 60 સેકન્ડની હોઈ શકે છે.</string>
+    <string name="spotlight_export_failed">વિડિઓ બનાવી શકાયો નહીં. ટૂંકી શ્રેણી અથવા ઓછી ગુણવત્તા અજમાવો.</string>
     <string name="customize">કસ્ટમાઇઝ</string>
     <string name="templates">ટેમ્પલેટ</string>
     <string name="image_saved">છબી સાચવાઈ</string>
@@ -474,6 +492,11 @@
     <string name="developer_mode_description">પોતાની અનુવાદ અને તફસીરની ફાઇલો આયાત કરવાની સુવિધા આપે છે.</string>
     <string name="content_import_format_guide">ફોર્મેટ માર્ગદર્શિકા</string>
     <string name="content_import_error_format">આ ફાઇલ જરૂરી ફોર્મેટ સાથે મેળ ખાતી નથી.</string>
+    <string name="content_import_error_font">કુરાનના પાઠના બધા અક્ષરોને સમર્થન આપતો માન્ય TTF અથવા OTF ફોન્ટ પસંદ કરો.</string>
+    <string name="content_import_font_added">ફોન્ટ ઉમેરાયો</string>
+    <string name="backupCustomFonts">કસ્ટમ ફોન્ટ</string>
+    <string name="backupCustomTranslations">કસ્ટમ અનુવાદ</string>
+    <string name="backupCustomTafsirs">કસ્ટમ તફસીર</string>
     <string name="content_import_error_details">ફોર્મેટ માર્ગદર્શિકા મુજબ પુસ્તકની વિગતો તપાસો.</string>
     <string name="content_import_error_reserved">આ નામ પહેલેથી જ ઍપમાં સામેલ પુસ્તક માટે વપરાય છે.</string>
     <string name="content_import_error_unreadable">આ ફાઇલ વાંચી શકાઈ નથી.</string>

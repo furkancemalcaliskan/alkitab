@@ -11,11 +11,11 @@ import java.io.File
 object Log {
     private const val TAG = "AlKitabLogs"
     const val FILE_NAME_DATE_FORMAT = "yyyyMMddHHmmssSSS"
-    val CRASH_LOGS_DIR: File = FileUtils.makeAndGetAppResourceDir(
-        FileUtils.createPath(AppUtils.BASE_APP_LOG_DATA_DIR, "crashes")
+    val CRASH_LOGS_DIR: File = checkNotNull(
+        FileUtils.makeAndGetAppResourceDir(FileUtils.createPath(AppUtils.BASE_APP_LOG_DATA_DIR, "crashes"))
     )
-    val SUPPRESSED_LOGS_DIR: File = FileUtils.makeAndGetAppResourceDir(
-        FileUtils.createPath(AppUtils.BASE_APP_LOG_DATA_DIR, "suppressed_errors")
+    val SUPPRESSED_LOGS_DIR: File = checkNotNull(
+        FileUtils.makeAndGetAppResourceDir(FileUtils.createPath(AppUtils.BASE_APP_LOG_DATA_DIR, "suppressed_errors"))
     )
 
     fun getLastCrashLog(ctx: Context): String? {

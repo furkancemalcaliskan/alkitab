@@ -2,11 +2,14 @@
 <resources>
     <string name="verse_pins">Versículos fixados</string>
     <string name="new_verse_pin">Novo versículo fixado</string>
+    <string name="new_collection">Nova coleção</string>
+    <string name="verse_pin_unlinked">Nenhum versículo associado</string>
     <string name="add_verse_bookmark">Adicionar marcador</string>
     <string name="verse_pin_title">Título</string>
     <string name="no_verse_pins">Fixe um versículo no leitor para o ver aqui.</string>
     <string name="strTitleAppVersion">Versão do aplicativo</string>
     <string name="about_source_code">Código-fonte</string>
+    <string name="about_privacy_policy">Política de privacidade</string>
     <string name="strLabelClose">Fechar</string>
     <string name="strLabelCancel">Cancelar</string>
     <string name="strLabelRemoveAll">Remover todos</string>
@@ -85,6 +88,7 @@
     <string name="strMsgTranslDownloaded" formatted="false">Baixado: \"%s\".</string>
     <string name="strTitleReaderTextSizeArabic">Tamanho de texto árabe</string>
     <string name="strLabelSelectedCount" formatted="false">%d selecionado</string>
+    <string name="recitationDownloadedCount" formatted="false">%d transferidos</string>
     <string name="strLabelSelectTranslations">Selecionar traduções</string>
     <string name="strLabelIncludeArabic">Incluir árabe</string>
     <string name="strLabelIncludeFootnotes">Incluir notas de rodapé</string>
@@ -162,7 +166,7 @@
     <string name="msgArabicTextToggle">Se desativar esta funcionalidade, o texto dos versos em árabe ficará oculto em toda a aplicação.</string>
     <string name="titleKeepScreenOnWhileReading">Manter o ecrã ligado durante a leitura</string>
     <string name="msgKeepScreenOnWhileReading">Impede que o ecrã se desligue enquanto o leitor está aberto. Desative para poupar bateria.</string>
-    <string name="strTitleReaderTextSizeTransl">Tamanho do texto da tradução</string>
+    <string name="strTitleReaderTextSizeTransl">Tamanho do texto da tradução e do tafsir</string>
     <string name="strTitleChapInfoRevType">Tipo de Revelação</string>
     <string name="strLabelWhatsappStyling">Estilo Whatsapp</string>
     <string name="strMsgTranslSelectionLimit" formatted="false">Podem ser selecionadas no máximo %d traduções de uma só vez. Por favor, anule a seleção de uma antes de selecionar outra. Isto é para evitar perdas de desempenho.</string>
@@ -174,7 +178,6 @@
     <string name="msgRecitationCleanup" formatted="false">Todas as recitações guardadas de %s serão apagadas. Para apagar recitações individualmente por sura, vá às definições.</string>
     <string name="titleScriptCleanup">Eliminar o script?</string>
     <string name="msgScriptCleanup" formatted="false">O script %s e todas as suas fontes armazenadas serão eliminados. Terá de voltar a descarregar para as utilizar.</string>
-    <string name="titleReaderTextSizeTafsir">Tamanho do texto do Tafsir</string>
     <string name="downloadRecitations">Transferir recitações</string>
     <string name="audioOption">Opção de áudio</string>
     <string name="msgNoFavouriteChapters">Adicionar um capítulo aos favoritos para ver aqui.</string>
@@ -465,6 +468,21 @@
     <string name="recent_history">Histórico recente</string>
     <string name="set_as_active">Definir como ativo</string>
     <string name="shareAsImage">Criar imagem</string>
+    <string name="spotlight_export_title">Criar vídeo Spotlight</string>
+    <string name="spotlight_export_first">Primeiro versículo</string>
+    <string name="spotlight_export_last">Último versículo</string>
+    <string name="spotlight_export_quality">Qualidade do vídeo</string>
+    <string name="spotlight_export_word_tracking">Acompanhar palavras</string>
+    <string name="spotlight_export_orientation">Orientação do vídeo</string>
+    <string name="spotlight_export_vertical">Vertical</string>
+    <string name="spotlight_export_horizontal">Horizontal</string>
+    <string name="spotlight_export_range" formatted="false">Sura %1$s, versículos %2$s</string>
+    <string name="spotlight_export_working">A preparar o vídeo…</string>
+    <string name="spotlight_export_source">Esta fonte de recitação não está disponível para partilhar vídeos. Escolha um recitador do QuranicAudio nas definições de recitação.</string>
+    <string name="spotlight_export_download">Descarregue a recitação selecionada para esta sura e tente novamente.</string>
+    <string name="spotlight_export_timing">Os tempos dos versículos não estão disponíveis para este intervalo.</string>
+    <string name="spotlight_export_length">Escolha um intervalo mais curto. Os clipes podem durar até 60 segundos.</string>
+    <string name="spotlight_export_failed">Não foi possível criar o vídeo. Experimente um intervalo mais curto ou uma qualidade inferior.</string>
     <string name="customize">Personalizar</string>
     <string name="templates">Modelos</string>
     <string name="image_saved">Imagem salva</string>
@@ -479,6 +497,11 @@
     <string name="developer_mode_description">Permite importar traduções e tafsirs personalizados.</string>
     <string name="content_import_format_guide">Guia de formato</string>
     <string name="content_import_error_format">Este ficheiro não corresponde ao formato exigido.</string>
+    <string name="content_import_error_font">Escolha um tipo de letra TTF ou OTF válido que suporte todos os caracteres do texto do Alcorão.</string>
+    <string name="content_import_font_added">Tipo de letra adicionado</string>
+    <string name="backupCustomFonts">Tipos de letra personalizados</string>
+    <string name="backupCustomTranslations">Traduções personalizadas</string>
+    <string name="backupCustomTafsirs">Tafsirs personalizados</string>
     <string name="content_import_error_details">Verifique os dados do livro de acordo com o guia de formato.</string>
     <string name="content_import_error_reserved">Já existe um livro integrado com este título.</string>
     <string name="content_import_error_unreadable">Não foi possível ler este ficheiro.</string>

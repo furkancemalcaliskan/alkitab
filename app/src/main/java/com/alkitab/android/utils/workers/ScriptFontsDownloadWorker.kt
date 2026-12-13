@@ -18,17 +18,21 @@ import com.alkitab.android.api.RetrofitInstance
 import com.alkitab.android.compose.navigation.SettingRoutes
 import com.alkitab.android.compose.utils.appFallbackLanguageCodes
 import com.alkitab.android.utils.Log
-import com.alkitab.android.utils.Logger
 import com.alkitab.android.utils.app.NotificationUtils
 import com.alkitab.android.utils.app.NotificationUtils.createForegroundInfoFallback
 import com.alkitab.android.utils.reader.QuranScriptUtils
 import com.alkitab.android.utils.reader.getQuranScriptName
 import com.alkitab.android.utils.univ.FileUtils
 import com.alkitab.android.utils.univ.Keys
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.currentCoroutineContext
+import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.withContext
+import org.apache.commons.compress.archivers.tar.TarArchiveEntry
 import org.apache.commons.compress.archivers.tar.TarArchiveInputStream
 import java.io.File
+import java.io.IOException
 import java.util.zip.GZIPInputStream
 
 class ScriptFontsDownloadWorker(
@@ -49,29 +53,15 @@ class ScriptFontsDownloadWorker(
     override suspend fun doWork(): Result {
         val scriptKey = inputData.getString(KEY_SCRIPT) ?: return Result.failure()
 
-        updateProgres(scriptKey, 0)
-
         return try {
+            updateProgress(scriptKey, 0)
             downloadAndExtract(scriptKey)
-            // mockDownload(scriptKey)
             Result.success()
+        } catch (e: CancellationException) {
+            throw e
         } catch (e: Exception) {
-            Log.saveError(e, "KFQPCScriptFontsDownloadWorker")
+            Log.saveError(e, "ScriptFontsDownloadWorker")
             Result.failure()
-        }
-    }
-
-    private suspend fun mockDownload(
-        scriptKey: String
-    ) {
-        for (progress in 0..160 step 10) {
-            if (isStopped) break
-
-            Logger.d("Mock downloading ${scriptKey}: $progress%")
-
-            updateProgres(scriptKey, progress)
-
-            kotlinx.coroutines.delay(1000)
         }
     }
 
@@ -83,100 +73,89 @@ class ScriptFontsDownloadWorker(
             else -> throw IllegalArgumentException("Unknown script key: $scriptKey")
         }
 
-        val tempFile = File.createTempFile("tmp", fileName, ctx.filesDir)
+        val fontsDir = FileUtils.newInstance(ctx).getKFQPCScriptFontDir(scriptKey)
+        val stagingDir = fontsDir.resolveSibling(".${scriptKey}-$id")
+        val tempFile = File.createTempFile("script-fonts", ".tar.gz", ctx.cacheDir)
 
         try {
             val response = RetrofitInstance.any.downloadStreaming(
                 "${ApiConfig.CONTENT_RELEASES_BASE_URL}qpc/$fileName",
             )
-
-            if (!response.isSuccessful || response.body() == null) {
-                throw Error("Failed")
+            if (!response.isSuccessful) {
+                response.errorBody()?.close()
+                throw IOException("Script download failed (HTTP ${response.code()})")
             }
 
-            val body = response.body()!!
-            val totalBytes = body.contentLength()
+            val body = response.body() ?: throw IOException("Script download is empty")
+            body.use {
+                val totalBytes = it.contentLength()
+                it.byteStream().use { input ->
+                    tempFile.outputStream().buffered().use { output ->
+                        val buffer = ByteArray(DEFAULT_BUFFER_SIZE)
+                        var bytesCopied = 0L
+                        var previousProgress = 0
 
-            val input = body.byteStream()
-            val output = tempFile.outputStream()
-
-            val buffer = ByteArray(8 * 1024)
-            var bytesCopied = 0L
-            var bytes = input.read(buffer)
-
-            while (bytes >= 0) {
-                output.write(buffer, 0, bytes)
-                bytesCopied += bytes
-
-                val progress = if (totalBytes > 0) {
-                    ((bytesCopied * 100) / totalBytes).toInt()
-                } else -1
-
-                updateProgres(scriptKey, progress)
-
-                bytes = input.read(buffer)
+                        while (true) {
+                            ensureActive()
+                            val bytes = input.read(buffer)
+                            if (bytes == -1) break
+                            output.write(buffer, 0, bytes)
+                            bytesCopied += bytes
+                            val progress = if (totalBytes > 0) ((bytesCopied * 100) / totalBytes).toInt() else -1
+                            if (progress != previousProgress) {
+                                updateProgress(scriptKey, progress)
+                                previousProgress = progress
+                            }
+                        }
+                    }
+                }
             }
 
-            output.flush()
-            output.close()
-            input.close()
-
-
-            val fileUtils = FileUtils.newInstance(ctx)
-            val fontsDir = fileUtils.getKFQPCScriptFontDir(scriptKey)
-
-            extractFonts(scriptKey, tempFile, fontsDir)
+            updateProgress(scriptKey, 101)
+            extractFonts(tempFile, stagingDir)
+            ensureActive()
+            if (fontsDir.exists() && !fontsDir.deleteRecursively()) {
+                throw IOException("Could not replace script fonts")
+            }
+            if (!stagingDir.renameTo(fontsDir)) {
+                throw IOException("Could not install script fonts")
+            }
         } finally {
+            stagingDir.deleteRecursively()
             tempFile.delete()
         }
     }
 
-    private suspend fun extractFonts(scriptKey: String, tempFile: File, fontsDir: File) {
-        updateProgres(scriptKey, 101)
-
-        if (!fontsDir.exists()) {
-            fontsDir.mkdirs()
+    private suspend fun extractFonts(archive: File, stagingDir: File) {
+        if (!stagingDir.isDirectory && !stagingDir.mkdirs()) {
+            throw IOException("Could not create script font directory")
         }
 
-        val inputStream = tempFile.inputStream().buffered()
-        val tarIn = TarArchiveInputStream(GZIPInputStream(inputStream))
+        val root = stagingDir.canonicalPath + File.separator
+        archive.inputStream().buffered().use { input ->
+            TarArchiveInputStream(GZIPInputStream(input)).use { tar ->
+                while (true) {
+                    currentCoroutineContext().ensureActive()
+                    val entry = tar.nextEntry ?: break
+                    if (entry !is TarArchiveEntry || !entry.isFile || !tar.canReadEntryData(entry)) continue
 
-        var entry = tarIn.nextEntry
-        while (entry != null) {
-            if (!tarIn.canReadEntryData(entry)) {
-                entry = tarIn.nextEntry
-                continue
+                    val destination = File(stagingDir, entry.name).canonicalFile
+                    if (!destination.path.startsWith(root)) {
+                        throw IOException("Invalid script font path")
+                    }
+                    destination.parentFile?.mkdirs()
+                    destination.outputStream().buffered().use { output ->
+                        tar.copyTo(output)
+                    }
+                }
             }
-
-            val outFile = File(fontsDir, entry.name).apply {
-                parentFile?.mkdirs()
-            }
-
-            outFile.parentFile?.mkdirs()
-            outFile.outputStream().buffered().use { out ->
-                tarIn.copyTo(out)
-            }
-
-            entry = tarIn.nextEntry
         }
-
-        tarIn.close()
-
-        tempFile.delete()
     }
 
-    suspend fun updateProgres(
-        script: String,
-        progress: Int,
-    ) {
+    private suspend fun updateProgress(script: String, progress: Int) {
         setForeground(
-            createForegroundInfo(
-                script,
-                if (progress <= 100) null else progress,
-                progress > 100
-            )
+            createForegroundInfo(script, progress.takeIf { it in 0..100 }, progress > 100)
         )
-
         setProgress(workDataOf(KEY_PROGRESS to progress))
     }
 
