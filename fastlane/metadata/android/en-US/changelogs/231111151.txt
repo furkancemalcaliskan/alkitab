@@ -1,0 +1,5 @@
+- Share Spotlight clips with recitation and optional word tracking.
+- Add verse pins from the Library, even before choosing a verse.
+- Import custom Quran fonts and include them, custom translations, and tafsirs in backups.
+- Keep the current verse when switching reader modes.
+- Find reader settings during setup and use larger, shared reader and tafsir text sizes.

@@ -1,5 +1,7 @@
 # F-Droid release verification
 
+See the [inclusion review notes](inclusion.md) for the first submission's storefront and asset evidence.
+
 ## Build from the release commit
 
 Use a separate, clean Linux checkout for each rebuild. Both builds must use the same source commit, Gradle wrapper and Android SDK packages. The GitHub release workflow uses Temurin 17.0.21.1+2. Record the buildserver image digest and JDK used by F-Droid alongside the results.
