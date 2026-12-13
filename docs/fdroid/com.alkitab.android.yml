@@ -1,6 +1,9 @@
 Categories:
   - Reading
+  - Religion
 License: GPL-3.0-only
+AuthorName: Furkan Cemal Çalışkan
+AuthorWebSite: https://github.com/furkancemalcaliskan
 SourceCode: https://github.com/furkancemalcaliskan/alkitab
 IssueTracker: https://github.com/furkancemalcaliskan/alkitab/issues
 Changelog: https://github.com/furkancemalcaliskan/alkitab/releases
@@ -9,7 +12,8 @@ AutoName: Al-Kitab
 
 RepoType: git
 Repo: https://github.com/furkancemalcaliskan/alkitab.git
-Binaries: https://github.com/furkancemalcaliskan/alkitab/releases/download/v%v/Al-Kitab-v%v.apk
+Binaries: 
+  https://github.com/furkancemalcaliskan/alkitab/releases/download/v%v/Al-Kitab-v%v.apk
 
 Builds:
   - versionName: 1.1.0
@@ -21,7 +25,7 @@ Builds:
 
 AllowedAPKSigningKeys: 97abcd781d0e4ac55e4919f0e76c03d74b7249844e7c05fc897f5dcdcc597de0
 
-AutoUpdateMode: None
+AutoUpdateMode: Version
 UpdateCheckMode: Tags ^v[0-9]+\.[0-9]+\.[0-9]+$
 CurrentVersion: 1.1.0
 CurrentVersionCode: 231111149

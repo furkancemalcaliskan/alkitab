@@ -32,9 +32,30 @@ Confirm the signer matches `AllowedAPKSigningKeys` in the F-Droid recipe. Record
 
 ## Verify the F-Droid submission
 
-The [local recipe](com.alkitab.android.yml) records the v1.1.0 baseline. Once the verified release is public, update the existing F-Droid merge request with the new version, version code, full tag commit and signed APK URL. Run `fdroid lint com.alkitab.android` and `fdroid build com.alkitab.android:<versionCode>` against the updated recipe. Check the final GitLab pipeline, including `fdroid build` and `check apk`, before completing the submission checklist.
+The [local recipe](com.alkitab.android.yml) records the v1.1.0 baseline. Its tag-based update configuration uses `AutoUpdateMode: Version` and matches stable `vMAJOR.MINOR.PATCH` tags. The signed APK URL uses the version in the build entry.
+
+1. Resolve the public release tag to its full source commit with `git rev-parse 'v1.2.0^{commit}'`. Check the APK's package ID, version, and signer. Verify that the matching tag has the [Fastlane listing and changelog](inclusion.md#listing-and-eligibility).
+2. In `metadata/com.alkitab.android.yml` on the `com.alkitab.android` branch of the [fdroiddata fork](https://gitlab.com/furkanc.caliskan/fdroiddata), replace the existing build entry with the verified release. Set `versionName`, `versionCode`, `commit`, `CurrentVersion`, and `CurrentVersionCode` from that release.
+3. Run these commands in the fdroiddata checkout. Replace `231111151` if the released APK uses a different version code.
+
+```sh
+fdroid readmeta
+fdroid rewritemeta com.alkitab.android
+fdroid lint --format com.alkitab.android
+fdroid checkupdates --allow-dirty com.alkitab.android
+fdroid build --test --verbose com.alkitab.android:231111151
+```
+
+4. Update [MR !61760](https://gitlab.com/fdroid/fdroiddata/-/merge_requests/61760) from the `furkanc.caliskan` account with the release link and checklist evidence. Remove the empty RFP placeholder if there is no related RFP. Explain that the content catalog is a runtime data source, and document the measured size and ABI savings of the release APK when reviewing the universal APK.
+5. Verify that the F-Droid pipeline for the latest MR commit passes, including `fdroid build` and `check apk`. Review the Reports tab and account for every checklist item, including the evidence and outstanding questions in the [inclusion notes](inclusion.md).
 
 See the [F-Droid submission guide](https://f-droid.org/en/docs/Submitting_to_F-Droid_Quick_Start_Guide/) and [reproducible build documentation](https://f-droid.org/en/docs/Reproducible_Builds/).
+
+## F-Droid metadata preflight
+
+The local recipe matches the formatter output and passed `readmeta` and `lint --format` with the fdroiddata category configuration. On a scratch copy, `checkupdates --auto` discovered v1.1.1, read version code `231111150`, and generated the build entry with its full commit hash.
+
+A separate test recipe built commit `1eeaac8f9fbf2dec94f3d81d6a3ff5514878959e` with `fdroid build --test` in the buildserver-trixie image. The resulting unsigned APK passed `fdroid scanner --exit-code`. It was 29.2 MB, with approximately 3.6 to 3.8 MB of ZIP-compressed libraries for the other ABIs in a single-ABI comparison. Repeat the size check and verify the public signed APK in the final submission pipeline.
 
 ## M2 preflight
 
