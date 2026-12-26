@@ -1,0 +1,4 @@
+- Match the Arabic verse in tafsir cards to the reader theme, including Tajweed.
+- Fix extra space above the Quran player in Settings with three-button navigation.
+- Allow Arabic and Translation/Tafsir text sizes up to 300% on all screens.
+- Hide Translation mode until a translation is selected and downloaded.
