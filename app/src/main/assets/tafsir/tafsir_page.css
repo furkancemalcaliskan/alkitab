@@ -123,6 +123,10 @@ hr {
    text-align: right;
 }
 
+.verse-ref-card .arabic {
+   color: var(--on-surface);
+}
+
 .text_uthmani,
 .uthmani {
    font-family: uthmani;

@@ -6,9 +6,9 @@ import android.webkit.WebResourceResponse
 import android.webkit.WebView
 import androidx.webkit.WebViewClientCompat
 import com.alkitab.android.R
-import com.alkitab.android.compose.utils.ThemeUtils
 import com.alkitab.android.compose.utils.appPlatformLocale
 import com.alkitab.android.utils.reader.FontResolver
+import com.alkitab.android.utils.reader.QURAN_WEB_FONT_THEME_QUERY
 import com.alkitab.android.utils.reader.factory.ReaderFactory
 import java.io.ByteArrayInputStream
 import java.io.IOException
@@ -165,7 +165,7 @@ class TafsirWebViewClient(
                         .openQuranArabicFontInputStream(
                             quranArabicScriptCode,
                             pageNo,
-                            ThemeUtils.isDarkTheme(ctx),
+                            isDark = uri.getQueryParameter(QURAN_WEB_FONT_THEME_QUERY) == "dark",
                         )
                         ?: return null
                     headers["Access-Control-Allow-Origin"] = "*"

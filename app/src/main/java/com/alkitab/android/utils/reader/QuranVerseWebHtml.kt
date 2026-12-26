@@ -3,10 +3,12 @@ package com.alkitab.android.utils.reader
 import android.content.Context
 import android.graphics.BitmapFactory
 import androidx.compose.material3.ColorScheme
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.toArgb
 import androidx.core.net.toUri
 import androidx.core.text.HtmlCompat
 import com.alkitab.android.R
+import com.alkitab.android.compose.theme.toCssHex
 import com.alkitab.android.compose.utils.appPlatformLocale
 import com.alkitab.android.compose.utils.formatString
 import com.alkitab.android.compose.utils.preferences.ReaderPreferences
@@ -34,7 +36,7 @@ data class QuranVerseWebRequest(
 )
 
 data class QuranVerseArabicWebResult(
-    val css: String,
+    val fontPageNos: Set<Int>,
     val verseCardHtmlByRef: Map<Pair<Int, Int>, String>,
 )
 
@@ -142,7 +144,7 @@ suspend fun buildQuranVerseWebAssets(request: QuranVerseWebRequest): QuranVerseA
     }
 
     return QuranVerseArabicWebResult(
-        css = quranWebViewArabicFontFaceCss(isAtlas, isKFQPC, fontPageNos),
+        fontPageNos = fontPageNos,
         verseCardHtmlByRef = cardByRef,
     )
 }
@@ -202,21 +204,41 @@ private suspend fun verseWebAtlasRasterParams(
     )
 }
 
-private fun quranWebViewArabicFontFaceCss(
-    isAtlas: Boolean,
-    isKFQPC: Boolean,
+internal const val QURAN_WEB_FONT_THEME_QUERY = "theme"
+
+internal fun quranWebViewArabicFontFaceCss(
+    scriptCode: String,
     fontPageNos: Set<Int>,
-): String = buildString {
-    if (!isAtlas && isKFQPC) {
+    isDark: Boolean,
+    verseColor: Color,
+): String {
+    if (scriptCode.isQuranAtlasScript()) return ""
+
+    val fontUrl = "https://assets-font/quran-arabic"
+    val theme = if (isDark) "dark" else "light"
+    val query = "?$QURAN_WEB_FONT_THEME_QUERY=$theme"
+    if (!scriptCode.isKFQPCScript()) {
+        return "@font-face { font-family: quran-arabic; src: url('$fontUrl$query'); }"
+    }
+
+    val useTajweedPalette = scriptCode == QuranScriptUtils.SCRIPT_KFQPC_V4
+    val textColor = verseColor.toCssHex()
+
+    return buildString {
         fontPageNos.forEach { pageNo ->
-            append(
-                "@font-face { font-family: page_$pageNo; src: url('https://assets-font/quran-arabic/page_$pageNo'); }",
-            )
+            val fontFamily = "page_$pageNo"
+            append("@font-face { font-family: $fontFamily; src: url('$fontUrl/$fontFamily$query'); }")
+            if (useTajweedPalette) {
+                // Both distributed variants use CPAL entries 0 and 13 for neutral ink.
+                append(
+                    "@font-palette-values --reader-verse-ink { font-family: $fontFamily; " +
+                        "base-palette: 0; override-colors: 0 $textColor, 13 $textColor; }"
+                )
+            }
         }
-    } else if (!isAtlas) {
-        append(
-            "@font-face { font-family: quran-arabic; src: url('https://assets-font/quran-arabic'); }",
-        )
+        if (useTajweedPalette) {
+            append(".verse-ref-card .arabic { font-palette: --reader-verse-ink; }")
+        }
     }
 }
 
