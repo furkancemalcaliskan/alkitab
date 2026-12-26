@@ -5,11 +5,13 @@ import android.content.Intent
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Scaffold
+import androidx.compose.material3.ScaffoldDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
@@ -45,6 +47,7 @@ internal fun SettingsMainScreen(
     summary: SettingsSummary?,
     showReaderSettingsOnly: Boolean,
     showNavigationIcon: Boolean = true,
+    contentWindowInsets: WindowInsets = ScaffoldDefaults.contentWindowInsets,
 ) {
     val context = LocalContext.current
     val coroutineScope = rememberCoroutineScope()
@@ -71,7 +74,8 @@ internal fun SettingsMainScreen(
     val selectedScriptVariant = ReaderPreferences.observeQuranScriptVariant()
 
     Scaffold(
-        topBar = { AppBar(title = stringResource(R.string.strTitleSettings), showNavigationIcon = showNavigationIcon) }
+        topBar = { AppBar(title = stringResource(R.string.strTitleSettings), showNavigationIcon = showNavigationIcon) },
+        contentWindowInsets = contentWindowInsets,
     ) { paddingValues ->
         if (summary == null) {
             Box(Modifier.padding(paddingValues)) { Loader(fill = true) }
