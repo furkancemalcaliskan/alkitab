@@ -2,8 +2,11 @@ package com.alkitab.android.compose.screens.main
 
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.WindowInsetsSides
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.only
+import androidx.compose.material3.ScaffoldDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
@@ -51,7 +54,12 @@ fun MainScreen() {
                 }
                 composable(MainRoutes.LIBRARY) { LibraryScreen(libraryPreview) }
                 composable(MainRoutes.SETTINGS) {
-                    SettingsMainScreen(settingsSummary, showReaderSettingsOnly = false, showNavigationIcon = false)
+                    SettingsMainScreen(
+                        summary = settingsSummary,
+                        showReaderSettingsOnly = false,
+                        showNavigationIcon = false,
+                        contentWindowInsets = ScaffoldDefaults.contentWindowInsets.only(WindowInsetsSides.Horizontal),
+                    )
                 }
             }
 
