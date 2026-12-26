@@ -1,6 +1,7 @@
 package com.alkitab.android.viewModels
 
 import android.app.Application
+import androidx.compose.material3.ColorScheme
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
 import com.alkitab.android.api.models.tafsir.TafsirInfoModel
@@ -29,7 +30,6 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.flow.distinctUntilChanged
-import kotlinx.coroutines.flow.drop
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -40,7 +40,7 @@ sealed interface TafsirContentState {
     data class Success(
         val tafsir: TafsirModel,
         val verseHeaderHtml: String,
-        val extraHeadCss: String,
+        val verseFontPageNos: Set<Int>,
         val atlasAyahImageCache: ConcurrentHashMap<String, ByteArray>,
     ) : TafsirContentState
 
@@ -76,6 +76,7 @@ class TafsirReaderViewModel(application: Application) : AndroidViewModel(applica
     val repository get() = DatabaseProvider.getQuranRepository(context)
 
     private var contentLoadJob: Job? = null
+    private var verseCardColors: ColorScheme? = null
 
     init {
         viewModelScope.launch {
@@ -83,12 +84,13 @@ class TafsirReaderViewModel(application: Application) : AndroidViewModel(applica
                 .distinctUntilChanged()
                 .collectLatest { onEvent(TafsirReaderEvent.ChangeTafsir(it)) }
         }
-        viewModelScope.launch {
-            ReaderPreferences.readerPaletteFlow().distinctUntilChanged().drop(1).collectLatest {
-                if (_uiState.value.chapterNo > 0 && ReaderPreferences.getQuranScript().isQuranAtlasScript()) {
-                    loadTafsirContent()
-                }
-            }
+    }
+
+    suspend fun updateVerseCardColors(colors: ColorScheme) {
+        if (verseCardColors?.onSurface == colors.onSurface) return
+        verseCardColors = colors
+        if (_uiState.value.chapterNo > 0 && ReaderPreferences.getQuranScript().isQuranAtlasScript()) {
+            loadTafsirContent()
         }
     }
 
@@ -280,6 +282,7 @@ class TafsirReaderViewModel(application: Application) : AndroidViewModel(applica
         val chapterNo = state.chapterNo
         val verseNo = state.verseNo
         val verseKey = "$chapterNo:$verseNo"
+        val colors = verseCardColors
 
         contentLoadJob?.cancel()
         contentLoadJob = viewModelScope.launch {
@@ -295,6 +298,7 @@ class TafsirReaderViewModel(application: Application) : AndroidViewModel(applica
                                 model,
                                 chapterNo,
                                 verseNo,
+                                colors,
                             )
                         }
 
@@ -320,7 +324,7 @@ class TafsirReaderViewModel(application: Application) : AndroidViewModel(applica
                         }
 
                         if (match != null) {
-                            loadOutcomeSuccessWithHeader(match, chapterNo, verseNo)
+                            loadOutcomeSuccessWithHeader(match, chapterNo, verseNo, colors)
                         } else {
                             LoadOutcome.NotFound
                         }
@@ -340,7 +344,7 @@ class TafsirReaderViewModel(application: Application) : AndroidViewModel(applica
                         contentState = TafsirContentState.Success(
                             tafsir = outcome.model,
                             verseHeaderHtml = outcome.verseHeaderHtml,
-                            extraHeadCss = outcome.extraHeadCss,
+                            verseFontPageNos = outcome.verseFontPageNos,
                             atlasAyahImageCache = outcome.atlasAyahImageCache,
                         )
                     )
@@ -367,6 +371,7 @@ class TafsirReaderViewModel(application: Application) : AndroidViewModel(applica
         model: TafsirModel,
         chapterNo: Int,
         verseNo: Int,
+        colors: ColorScheme?,
     ): LoadOutcome {
         val atlasAyahImageCache = ConcurrentHashMap<String, ByteArray>()
 
@@ -383,7 +388,7 @@ class TafsirReaderViewModel(application: Application) : AndroidViewModel(applica
         val verseWeb = buildQuranVerseWebAssets(
             QuranVerseWebRequest(
                 context = context,
-                colorScheme = ReaderPreferences.getReaderPalette().colors
+                colorScheme = colors ?: ReaderPreferences.getReaderPalette().colors
                     ?: ThemeUtils.colorSchemeFromPreferences(context),
                 repository = repository,
                 scriptCode = scriptCode,
@@ -399,13 +404,10 @@ class TafsirReaderViewModel(application: Application) : AndroidViewModel(applica
 
         val verseHeaderHtml = verseWeb.verseCardHtmlByRef[chapterNo to verseNo].orEmpty()
 
-        val extraHeadCss = if (verseWeb.css.isNotEmpty()) "<style>${verseWeb.css}</style>"
-        else ""
-
         return LoadOutcome.Success(
             model = model,
             verseHeaderHtml = verseHeaderHtml,
-            extraHeadCss = extraHeadCss,
+            verseFontPageNos = verseWeb.fontPageNos,
             atlasAyahImageCache = atlasAyahImageCache,
         )
     }
@@ -414,7 +416,7 @@ class TafsirReaderViewModel(application: Application) : AndroidViewModel(applica
         data class Success(
             val model: TafsirModel,
             val verseHeaderHtml: String,
-            val extraHeadCss: String,
+            val verseFontPageNos: Set<Int>,
             val atlasAyahImageCache: ConcurrentHashMap<String, ByteArray>,
         ) : LoadOutcome
 

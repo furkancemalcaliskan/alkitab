@@ -3,7 +3,6 @@ package com.alkitab.android.compose.screens.settings
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
@@ -73,31 +72,25 @@ fun TextSizeScreen() {
     Scaffold(
         topBar = { AppBar(title = stringResource(R.string.textSizes)) },
     ) { insets ->
-        BoxWithConstraints(Modifier.padding(insets)) {
-            val maxProgress = if (maxWidth >= 600.dp) {
-                ReaderTextSizeUtils.TEXT_SIZE_MAX_WIDE_PROGRESS
-            } else {
-                TEXT_SIZE_MAX_PROGRESS
-            }
-            Column(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .verticalScroll(rememberScrollState())
-                    .padding(16.dp),
-            ) {
-                ArabicTextSizeSlider(maxProgress)
-                TranslationTextSizeSlider(maxProgress)
-            }
+        Column(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(insets)
+                .verticalScroll(rememberScrollState())
+                .padding(16.dp),
+        ) {
+            ArabicTextSizeSlider()
+            TranslationTextSizeSlider()
         }
     }
 }
 
 
 @Composable
-private fun ArabicTextSizeSlider(maxProgress: Int) {
+private fun ArabicTextSizeSlider() {
     val textSizeMult = ReaderPreferences.observeArabicTextSizeMultiplier()
     ListItemCategoryLabel(stringResource(R.string.strTitleReaderTextSizeArabic))
-    ReadingSizeSlider(textSizeMult, maxProgress, ReaderPreferences::setArabicTextSizeMultiplier)
+    ReadingSizeSlider(textSizeMult, ReaderPreferences::setArabicTextSizeMultiplier)
 
     Box(
         modifier = Modifier
@@ -218,10 +211,10 @@ private fun ArabicTextPreview(textSizeMult: Float) {
 }
 
 @Composable
-private fun TranslationTextSizeSlider(maxProgress: Int) {
+private fun TranslationTextSizeSlider() {
     val textSizeMult = ReaderPreferences.observeTranlationTextSizeMultiplier()
     ListItemCategoryLabel(stringResource(R.string.strTitleReaderTextSizeTransl))
-    ReadingSizeSlider(textSizeMult, maxProgress, ReaderPreferences::setTranslationTextSizeMultiplier)
+    ReadingSizeSlider(textSizeMult, ReaderPreferences::setTranslationTextSizeMultiplier)
 
     Box(
         modifier = Modifier
@@ -237,7 +230,6 @@ private fun TranslationTextSizeSlider(maxProgress: Int) {
 @Composable
 private fun ReadingSizeSlider(
     multiplier: Float,
-    maxProgress: Int,
     onChange: suspend (Float) -> Unit,
 ) {
     val scope = rememberCoroutineScope()
@@ -246,12 +238,12 @@ private fun ReadingSizeSlider(
     Row(verticalAlignment = Alignment.CenterVertically) {
         Slider(
             modifier = Modifier.weight(1f),
-            value = progress.coerceAtMost(maxProgress).toFloat(),
-            valueRange = TEXT_SIZE_MIN_PROGRESS.toFloat()..maxProgress.toFloat(),
-            steps = maxProgress - TEXT_SIZE_MIN_PROGRESS - 1,
+            value = progress.coerceIn(TEXT_SIZE_MIN_PROGRESS, TEXT_SIZE_MAX_PROGRESS).toFloat(),
+            valueRange = TEXT_SIZE_MIN_PROGRESS.toFloat()..TEXT_SIZE_MAX_PROGRESS.toFloat(),
+            steps = TEXT_SIZE_MAX_PROGRESS - TEXT_SIZE_MIN_PROGRESS - 1,
             onValueChange = { value ->
                 scope.launch {
-                    onChange(ReaderTextSizeUtils.calculateMultiplier(value.roundToInt(), max = maxProgress))
+                    onChange(ReaderTextSizeUtils.calculateMultiplier(value.roundToInt()))
                 }
             },
         )

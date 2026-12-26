@@ -38,6 +38,7 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
@@ -76,6 +77,7 @@ import com.alkitab.android.compose.utils.preferences.ReaderPreferences
 import com.alkitab.android.utils.quran.QuranMeta
 import com.alkitab.android.utils.quran.parser.ParserUtils.compressVerseRefsByChapter
 import com.alkitab.android.utils.reader.factory.ReaderFactory
+import com.alkitab.android.utils.reader.quranWebViewArabicFontFaceCss
 import com.alkitab.android.utils.tafsir.TafsirUtils
 import com.alkitab.android.utils.tafsir.TafsirWebViewClient
 import com.alkitab.android.utils.univ.Keys
@@ -103,6 +105,11 @@ fun TafsirReaderScreen(
     var quickRefData by remember { mutableStateOf<QuickReferenceData?>(null) }
     val translationSlugs = ReaderPreferences.observeTranslations()
     val readerPalette = ReaderPreferences.observeReaderPalette()
+
+    val verseCardColors = readerPalette.colors ?: MaterialTheme.colorScheme
+    LaunchedEffect(verseCardColors) {
+        viewModel.updateVerseCardColors(verseCardColors)
+    }
 
     Scaffold(
         modifier = modifier,
@@ -336,7 +343,7 @@ private fun TafsirWebViewContent(
     val text = contentState.tafsir.text
     val verses = contentState.tafsir.verses
     val verseHeaderHtml = contentState.verseHeaderHtml
-    val extraHeadCss = contentState.extraHeadCss
+    val verseFontPageNos = contentState.verseFontPageNos
     val langCode = uiState.tafsirInfo?.langCode
     val colors = MaterialTheme.colorScheme
 
@@ -345,19 +352,26 @@ private fun TafsirWebViewContent(
         text,
         verses,
         verseHeaderHtml,
-        extraHeadCss,
+        verseFontPageNos,
+        quranArabicScript,
         isDarkTheme,
         langCode,
         arabicReaderSizeMult,
         translationReaderSizeMult,
         colors,
     ) {
+        val verseFontCss = quranWebViewArabicFontFaceCss(
+            scriptCode = quranArabicScript,
+            fontPageNos = verseFontPageNos,
+            isDark = isDarkTheme,
+            verseColor = colors.onSurface,
+        )
         buildTafsirHtml(
             context = context,
             content = text,
             verses = verses,
             verseHeaderHtml = verseHeaderHtml,
-            extraHeadCss = extraHeadCss,
+            extraHeadCss = if (verseFontCss.isEmpty()) "" else "<style>$verseFontCss</style>",
             arabicReaderSizeMult = arabicReaderSizeMult,
             translationReaderSizeMult = translationReaderSizeMult,
             colorScheme = colors,
