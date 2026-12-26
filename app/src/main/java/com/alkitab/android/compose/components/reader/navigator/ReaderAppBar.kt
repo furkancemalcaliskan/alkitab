@@ -121,6 +121,7 @@ internal fun rememberAppBarDimensions(): ReaderAppBarDimensions {
 @Composable
 fun ReaderAppBar(
     readerVm: ReaderViewModel,
+    hasTranslation: Boolean,
     isWideScreen: Boolean,
     navigatorOpen: Boolean,
     onNavigatorOpenChange: (Boolean) -> Unit,
@@ -161,7 +162,7 @@ fun ReaderAppBar(
                         scrolledContainerColor = colorScheme.surfaceContainer,
                     ),
                     title = {
-                        ModeTabs(readerVm, readerMode)
+                        ModeTabs(readerMode, hasTranslation)
                     },
                     navigationIcon = {
                         SimpleTooltip(text = stringResource(R.string.strDescGoBack)) {
@@ -275,8 +276,8 @@ private fun Modifier.readerAppBarHeight(
 
 @Composable
 private fun ModeTabs(
-    readerVm: ReaderViewModel,
-    readerMode: ReaderMode?
+    readerMode: ReaderMode?,
+    hasTranslation: Boolean,
 ) {
     val scope = rememberCoroutineScope()
 
@@ -287,11 +288,12 @@ private fun ModeTabs(
             .padding(4.dp),
         horizontalArrangement = Arrangement.spacedBy(2.dp),
     ) {
-        listOf(
-            ReaderMode.VerseByVerse,
-            ReaderMode.Reading,
-            ReaderMode.Translation,
-        ).forEach { mode ->
+        val modes = buildList {
+            add(ReaderMode.VerseByVerse)
+            add(ReaderMode.Reading)
+            if (hasTranslation) add(ReaderMode.Translation)
+        }
+        modes.forEach { mode ->
             val isSelected = mode == readerMode
             val label = stringResource(
                 when (mode) {

@@ -21,6 +21,7 @@ import com.alkitab.android.compose.components.reader.ReadingFlowSection
 import com.alkitab.android.compose.components.reader.TranslationPageItem
 import com.alkitab.android.compose.components.reader.TranslationPageSection
 import com.alkitab.android.compose.utils.preferences.ReaderPreferences
+import com.alkitab.android.db.DatabaseProvider
 import com.alkitab.android.db.entities.quran.NavigationType
 import com.alkitab.android.db.entities.user.ReadHistoryEntity
 import com.alkitab.android.utils.Logger
@@ -37,6 +38,7 @@ import com.alkitab.android.utils.reader.ReaderItemsBuilder
 import com.alkitab.android.utils.reader.ReaderLaunchParams
 import com.alkitab.android.utils.reader.ReaderObserveAction
 import com.alkitab.android.utils.reader.TextBuilderParams
+import com.alkitab.android.utils.reader.TranslUtils
 import com.alkitab.android.utils.reader.TranslationPageBuilderParams
 import com.alkitab.android.utils.reader.VerseActions
 import kotlinx.coroutines.CoroutineScope
@@ -55,6 +57,7 @@ import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.filterNotNull
 import kotlinx.coroutines.flow.flatMapLatest
 import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.flow.mapLatest
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
@@ -118,6 +121,25 @@ class ReaderViewModel(application: Application) : ReaderProviderViewModel(applic
         started = SharingStarted.Eagerly,
         initialValue = null,
     )
+
+    val hasAvailableTranslation = ReaderPreferences.translationsFlow()
+        .mapLatest { slugs -> findAvailableTranslation(slugs) != null }
+        .stateIn(viewModelScope, SharingStarted.Eagerly, initialValue = null)
+
+    private suspend fun findAvailableTranslation(slugs: Set<String>): String? {
+        val candidates = slugs.filterNot(TranslUtils::isTransliteration)
+        if (candidates.isEmpty()) return null
+        val translationRepository = DatabaseProvider.getTranslationRepository(application)
+        return candidates.firstOrNull { slug -> translationRepository.isDownloaded(slug) }
+    }
+
+    suspend fun leaveUnavailableTranslationMode() {
+        if (ReaderPreferences.getReaderMode() == ReaderMode.Translation &&
+            findAvailableTranslation(ReaderPreferences.getTranslations()) == null
+        ) {
+            ReaderPreferences.setReaderMode(ReaderMode.Reading)
+        }
+    }
 
     var autoScrollSpeed = mutableStateOf<Float?>(null)
     var playerVerseSync = mutableStateOf(false)
@@ -363,14 +385,24 @@ class ReaderViewModel(application: Application) : ReaderProviderViewModel(applic
 
         playerVerseSync.value = true
 
-        // A mode change caused by init must not be treated as a user-driven mode switch, because
-        // handleModeTransition() would navigate using a stale lastKnownVerse.
-        pendingInitMode = params.readerMode?.takeIf { it != readerMode.value }
-        params.readerMode?.let { ReaderPreferences.setReaderMode(it) }
         params.slugs?.let { ReaderPreferences.setTranslations(it) }
+        val requestedMode = params.readerMode ?: ReaderPreferences.getReaderMode()
+        val effectiveReaderMode = if (requestedMode == ReaderMode.Translation &&
+            findAvailableTranslation(ReaderPreferences.getTranslations()) == null
+        ) {
+            ReaderMode.Reading
+        } else {
+            requestedMode
+        }
+
+        // Launch navigation already sets the reading position for this mode.
+        val modeOverride = effectiveReaderMode.takeIf {
+            params.readerMode != null || it != requestedMode
+        }
+        pendingInitMode = modeOverride?.takeIf { it != readerMode.value }
+        modeOverride?.let { ReaderPreferences.setReaderMode(it) }
 
         val data = params.data
-        val effectiveReaderMode = params.readerMode ?: ReaderPreferences.getReaderMode()
 
         consumePageNavigation()
         consumeVerseNavigation()
@@ -384,7 +416,7 @@ class ReaderViewModel(application: Application) : ReaderProviderViewModel(applic
 
         // Check if explicitly requested mushaf mode
         if (data is ReaderIntentData.MushafPage) {
-            initMushafPage(data, params.readerMode)
+            initMushafPage(data, modeOverride)
             return
         }
 
@@ -897,7 +929,7 @@ class ReaderViewModel(application: Application) : ReaderProviderViewModel(applic
 
         if (missing.isEmpty()) return
 
-        val slug = ReaderPreferences.primaryTranslationSlug()
+        val slug = findAvailableTranslation(ReaderPreferences.getTranslations()) ?: return
 
         val built = withContext(Dispatchers.IO) {
             ReaderItemsBuilder.buildTranslationPages(
