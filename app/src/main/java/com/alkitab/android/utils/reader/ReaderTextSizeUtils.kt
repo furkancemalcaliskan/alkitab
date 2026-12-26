@@ -9,8 +9,7 @@ object ReaderTextSizeUtils {
     const val KEY_TEXT_SIZE_MULT_WBW: String = "key.textsize.mult.wbw"
 
     const val TEXT_SIZE_MIN_PROGRESS: Int = 50
-    const val TEXT_SIZE_MAX_PROGRESS: Int = 200
-    const val TEXT_SIZE_MAX_WIDE_PROGRESS: Int = 300
+    const val TEXT_SIZE_MAX_PROGRESS: Int = 300
     const val TEXT_SIZE_DEFAULT_PROGRESS: Int = 100
     const val TEXT_SIZE_MULT_AR_DEFAULT: Float = 1.0f
     const val TEXT_SIZE_MULT_TRANSL_DEFAULT: Float = 1.0f
