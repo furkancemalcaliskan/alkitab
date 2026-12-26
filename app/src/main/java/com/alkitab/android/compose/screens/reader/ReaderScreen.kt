@@ -136,6 +136,12 @@ fun ReaderScreen(
     val syncIndicatorLocked = playerVerseSyncPref && isSyncing
 
     val readerMode by readerVm.readerMode.collectAsStateWithLifecycle()
+    val hasAvailableTranslation by readerVm.hasAvailableTranslation.collectAsStateWithLifecycle()
+    LaunchedEffect(readerMode, hasAvailableTranslation) {
+        if (readerMode == ReaderMode.Translation && hasAvailableTranslation == false) {
+            readerVm.leaveUnavailableTranslationMode()
+        }
+    }
     val readingLayout = ReaderPreferences.observeReadingLayout()
     val usesFlowingPages = readerMode == ReaderMode.Translation ||
             (readerMode == ReaderMode.Reading && readingLayout == ReadingLayout.Flow)
@@ -232,6 +238,7 @@ fun ReaderScreen(
                     if (!isFullscreen) {
                         ReaderAppBar(
                             readerVm = readerVm,
+                            hasTranslation = hasAvailableTranslation == true,
                             isWideScreen = showTwoPane,
                             navigatorOpen = navigatorOpen,
                             onNavigatorOpenChange = { navigatorOpen = it },
