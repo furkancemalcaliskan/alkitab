@@ -376,6 +376,7 @@
     <string name="searchTipTranslation">Rechercher dans les traductions</string>
     <string name="searchTipArabic">Rechercher dans le texte du Coran</string>
     <string name="enterFullscreen">Plein écran</string>
+    <string name="fullscreenHideReaderHeader">Masquer la barre supérieure du lecteur</string>
     <string name="exitFullscreen">Quitter le plein écran</string>
     <string name="belowWord">Sous le mot</string>
     <string name="inTooltip">Dans l\'infobulle</string>

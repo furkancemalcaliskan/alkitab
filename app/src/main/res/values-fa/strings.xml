@@ -376,6 +376,7 @@
     <string name="searchTipTranslation">جستجو در ترجمه‌ها</string>
     <string name="searchTipArabic">جستجو در متن قرآن</string>
     <string name="enterFullscreen">تمام‌صفحه</string>
+    <string name="fullscreenHideReaderHeader">پنهان کردن نوار بالای خوانشگر</string>
     <string name="exitFullscreen">خروج از تمام‌صفحه</string>
     <string name="belowWord">زیر کلمه</string>
     <string name="inTooltip">در راهنمای شناور</string>

@@ -374,6 +374,7 @@
     <string name="searchTipTranslation">Suche in den Übersetzungen</string>
     <string name="searchTipArabic">Suche im Koran Text</string>
     <string name="enterFullscreen">Vollbild</string>
+    <string name="fullscreenHideReaderHeader">Kopfzeile des Lesers ausblenden</string>
     <string name="exitFullscreen">Vollbild beenden</string>
     <string name="belowWord">Unter dem Wort</string>
     <string name="inTooltip">Im Tooltip</string>

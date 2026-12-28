@@ -372,6 +372,7 @@
     <string name="searchTipTranslation">Cari dalam terjemahan</string>
     <string name="searchTipArabic">Cari dalam teks Al Quran</string>
     <string name="enterFullscreen">Layar penuh</string>
+    <string name="fullscreenHideReaderHeader">Sembunyikan bilah atas pembaca</string>
     <string name="exitFullscreen">Keluar layar penuh</string>
     <string name="belowWord">Di bawah kata</string>
     <string name="inTooltip">Di tooltip</string>

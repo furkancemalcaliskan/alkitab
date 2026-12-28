@@ -376,6 +376,7 @@
     <string name="searchTipTranslation">Çevirilerde ara</string>
     <string name="searchTipArabic">Kur\'an metninde ara</string>
     <string name="enterFullscreen">Tam ekran</string>
+    <string name="fullscreenHideReaderHeader">Okuyucu üst çubuğunu gizle</string>
     <string name="exitFullscreen">Tam ekrandan çık</string>
     <string name="belowWord">Kelimenin altında</string>
     <string name="inTooltip">İpuçunda</string>

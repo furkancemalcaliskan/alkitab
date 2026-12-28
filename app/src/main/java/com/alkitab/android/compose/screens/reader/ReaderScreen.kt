@@ -69,6 +69,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.hideFromAccessibility
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.rememberTextMeasurer
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.Lifecycle
@@ -98,6 +99,7 @@ import com.alkitab.android.compose.components.reader.navigator.ReaderNavigator
 import com.alkitab.android.compose.components.reader.navigator.rememberAppBarDimensions
 import com.alkitab.android.compose.theme.alpha
 import com.alkitab.android.compose.utils.ThemeUtils
+import com.alkitab.android.compose.utils.formattedStringResource
 import com.alkitab.android.compose.utils.preferences.ReaderPreferences
 import com.alkitab.android.utils.reader.ComposeUiConfig
 import com.alkitab.android.utils.reader.LocalVerseActions
@@ -108,6 +110,18 @@ import com.alkitab.android.utils.univ.Keys
 import com.alkitab.android.viewModels.ReaderViewModel
 import kotlinx.coroutines.flow.filterNotNull
 import kotlinx.coroutines.launch
+
+private enum class ReaderFullscreenMode {
+    Off,
+    WithHeader,
+    WithoutHeader;
+
+    fun next(): ReaderFullscreenMode = when (this) {
+        Off -> WithHeader
+        WithHeader -> WithoutHeader
+        WithoutHeader -> Off
+    }
+}
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -146,7 +160,8 @@ fun ReaderScreen(
     val usesFlowingPages = readerMode == ReaderMode.Translation ||
             (readerMode == ReaderMode.Reading && readingLayout == ReadingLayout.Flow)
 
-    var isFullscreen by rememberSaveable { mutableStateOf(false) }
+    var fullscreenMode by rememberSaveable { mutableStateOf(ReaderFullscreenMode.Off) }
+    val isFullscreen = fullscreenMode != ReaderFullscreenMode.Off
     var tajweedBarVisible by rememberSaveable { mutableStateOf(false) }
 
     val playerVisibilityState = rememberMiniPlayerVisibilityState(
@@ -168,7 +183,7 @@ fun ReaderScreen(
     val wideNavigatorOpen = showTwoPane && !isFullscreen && navigatorOpen
 
     BackHandler(enabled = isFullscreen || wideNavigatorOpen) {
-        if (wideNavigatorOpen) navigatorOpen = false else isFullscreen = false
+        if (wideNavigatorOpen) navigatorOpen = false else fullscreenMode = ReaderFullscreenMode.Off
     }
 
     var tafsirReturnVerse by rememberSaveable { mutableStateOf<ChapterVersePair?>(null) }
@@ -270,7 +285,7 @@ fun ReaderScreen(
                                 if (wideNavigatorOpen) Modifier.semantics { hideFromAccessibility() }
                                 else Modifier
                             ),
-                        isFullscreen = isFullscreen,
+                        fullscreenMode = fullscreenMode,
                         readerPalette = readerPalette,
                         readerMode = readerMode,
                         readerVm = readerVm,
@@ -290,8 +305,8 @@ fun ReaderScreen(
                     readerVm = readerVm,
                     scrollBehavior = scrollBehavior,
                     miniPlayerHeight = miniPlayerHeight,
-                    isFullscreen = isFullscreen,
-                    onChangeFullscreen = { isFullscreen = it },
+                    fullscreenMode = fullscreenMode,
+                    onCycleFullscreen = { fullscreenMode = fullscreenMode.next() },
                     tajweedBarVisible = tajweedBarVisible,
                     onChangeTajweedBarVisible = { tajweedBarVisible = it },
                     playerVisibilityState = playerVisibilityState,
@@ -314,7 +329,7 @@ fun ReaderScreen(
 @Composable
 private fun ReaderContentColumn(
     modifier: Modifier,
-    isFullscreen: Boolean,
+    fullscreenMode: ReaderFullscreenMode,
     readerPalette: ReaderPalette,
     readerMode: ReaderMode?,
     readerVm: ReaderViewModel,
@@ -322,10 +337,21 @@ private fun ReaderContentColumn(
     onSyncStateChanged: (Boolean) -> Unit,
 ) {
     Column(modifier = modifier) {
-        if (isFullscreen && (readerMode == ReaderMode.Reading || readerMode == ReaderMode.Translation)) {
-            FullscreenReaderHeader(
-                readerVm = readerVm,
-            )
+        if (fullscreenMode == ReaderFullscreenMode.WithHeader) {
+            when (readerMode) {
+                ReaderMode.Reading, ReaderMode.Translation -> FullscreenReaderHeader(readerVm = readerVm)
+                ReaderMode.VerseByVerse, null -> {
+                    val verse = readerVm.lastKnownVerse
+                    Text(
+                        text = verse?.let {
+                            formattedStringResource(R.string.strLabelVerseWithChapNo, it.chapterNo, it.verseNo)
+                        }.orEmpty(),
+                        modifier = Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 8.dp),
+                        style = MaterialTheme.typography.titleSmall,
+                        textAlign = TextAlign.Center,
+                    )
+                }
+            }
             HorizontalDivider(
                 color = colorScheme.outlineVariant.copy(alpha = 0.4f),
             )
@@ -340,7 +366,8 @@ private fun ReaderContentColumn(
             Box(modifier = Modifier.fillMaxSize().then(backgroundModifier)) {
                 ReaderLayout(
                     readerVm = readerVm,
-                    nestedScrollConnection = if (!isFullscreen) scrollBehavior.nestedScrollConnection else null,
+                    nestedScrollConnection = scrollBehavior.nestedScrollConnection
+                        .takeIf { fullscreenMode == ReaderFullscreenMode.Off },
                     onSyncStateChanged = onSyncStateChanged,
                 )
             }
@@ -400,8 +427,8 @@ private fun BoxScope.ReaderCollapsedChrome(
     readerVm: ReaderViewModel,
     scrollBehavior: TopAppBarScrollBehavior,
     miniPlayerHeight: Dp,
-    isFullscreen: Boolean,
-    onChangeFullscreen: (Boolean) -> Unit,
+    fullscreenMode: ReaderFullscreenMode,
+    onCycleFullscreen: () -> Unit,
     tajweedBarVisible: Boolean,
     onChangeTajweedBarVisible: (Boolean) -> Unit,
     playerVisibilityState: RecitationPlayerVisibilityState,
@@ -414,8 +441,8 @@ private fun BoxScope.ReaderCollapsedChrome(
 
     FloatingBar(
         readerVm = readerVm,
-        isFullscreen = isFullscreen,
-        onChangeFullscreen = onChangeFullscreen,
+        fullscreenMode = fullscreenMode,
+        onCycleFullscreen = onCycleFullscreen,
         tajweedBarVisible = tajweedBarVisible,
         onChangeTajweedBarVisible = onChangeTajweedBarVisible,
         chromeCollapsedFraction = chromeCollapsedFraction,
@@ -438,8 +465,8 @@ private fun BoxScope.ReaderCollapsedChrome(
 @Composable
 private fun BoxScope.FloatingBar(
     readerVm: ReaderViewModel,
-    isFullscreen: Boolean,
-    onChangeFullscreen: (Boolean) -> Unit,
+    fullscreenMode: ReaderFullscreenMode,
+    onCycleFullscreen: () -> Unit,
     tajweedBarVisible: Boolean,
     onChangeTajweedBarVisible: (Boolean) -> Unit,
     chromeCollapsedFraction: Float,
@@ -450,6 +477,7 @@ private fun BoxScope.FloatingBar(
     var autoScrollSheetOpen by rememberSaveable { mutableStateOf(false) }
     var autoScrollSpeed by readerVm.autoScrollSpeed
 
+    val isFullscreen = fullscreenMode != ReaderFullscreenMode.Off
     val hideControls = isFullscreen && autoScrollSpeed != null
     val floatingButtonsAlpha = if (isFullscreen) {
         if (tajweedBarVisible) 1f else 0.65f
@@ -499,69 +527,66 @@ private fun BoxScope.FloatingBar(
                 vertical = 6.dp
             ),
     ) {
-        AnimatedVisibility(!hideControls) {
-            if (isFullscreen || floatingButtonsAlpha > 0.01f) {
-                Row(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .alpha(floatingButtonsAlpha),
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(8.dp),
-                ) {
-                    Box(Modifier.weight(1f)) {
-                        if (tajweedSupported) {
-                            FloatingPillButton(
-                                tooltip = stringResource(R.string.tajweedColors),
-                                onClick = {
-                                    onChangeTajweedBarVisible(!tajweedBarVisible)
-                                },
-                            ) {
-                                Text(stringResource(R.string.tajweedColors))
-                                Icon(
-                                    painterResource(R.drawable.dr_icon_chevron_down),
-                                    contentDescription = null,
-                                    modifier = Modifier
-                                        .rotate(if (tajweedBarVisible) 0f else 180f)
-                                        .size(16.dp),
-                                )
-                            }
-                        }
-                    }
-
-                    if (supportsAutoScroll) {
+        if (isFullscreen || floatingButtonsAlpha > 0.01f) {
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .alpha(floatingButtonsAlpha),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+            ) {
+                Box(Modifier.weight(1f)) {
+                    if (tajweedSupported && !hideControls) {
                         FloatingPillButton(
-                            tooltip = stringResource(R.string.autoScroll),
-                            onClick = { autoScrollSheetOpen = true },
+                            tooltip = stringResource(R.string.tajweedColors),
+                            onClick = {
+                                onChangeTajweedBarVisible(!tajweedBarVisible)
+                            },
                         ) {
+                            Text(stringResource(R.string.tajweedColors))
                             Icon(
-                                painter = painterResource(R.drawable.icon_scroll_down),
-                                contentDescription = stringResource(R.string.autoScroll),
-                                modifier = Modifier.size(16.dp),
+                                painterResource(R.drawable.dr_icon_chevron_down),
+                                contentDescription = null,
+                                modifier = Modifier
+                                    .rotate(if (tajweedBarVisible) 0f else 180f)
+                                    .size(16.dp),
                             )
                         }
                     }
+                }
 
+                if (supportsAutoScroll && !hideControls) {
                     FloatingPillButton(
-                        tooltip = stringResource(
-                            if (isFullscreen) R.string.exitFullscreen
-                            else R.string.enterFullscreen
-                        ),
-                        onClick = {
-                            onChangeFullscreen(!isFullscreen)
-                        },
+                        tooltip = stringResource(R.string.autoScroll),
+                        onClick = { autoScrollSheetOpen = true },
                     ) {
                         Icon(
-                            painter = painterResource(
-                                if (isFullscreen) R.drawable.ic_shrink
-                                else R.drawable.ic_expand
-                            ),
-                            contentDescription = stringResource(
-                                if (isFullscreen) R.string.exitFullscreen
-                                else R.string.enterFullscreen
-                            ),
+                            painter = painterResource(R.drawable.icon_scroll_down),
+                            contentDescription = stringResource(R.string.autoScroll),
                             modifier = Modifier.size(16.dp),
                         )
                     }
+                }
+
+                val fullscreenLabel = stringResource(
+                    when (fullscreenMode) {
+                        ReaderFullscreenMode.Off -> R.string.enterFullscreen
+                        ReaderFullscreenMode.WithHeader -> R.string.fullscreenHideReaderHeader
+                        ReaderFullscreenMode.WithoutHeader -> R.string.exitFullscreen
+                    }
+                )
+                FloatingPillButton(
+                    tooltip = fullscreenLabel,
+                    onClick = onCycleFullscreen,
+                ) {
+                    Icon(
+                        painter = painterResource(
+                            if (fullscreenMode == ReaderFullscreenMode.WithoutHeader) R.drawable.ic_shrink
+                            else R.drawable.ic_expand
+                        ),
+                        contentDescription = fullscreenLabel,
+                        modifier = Modifier.size(16.dp),
+                    )
                 }
             }
         }

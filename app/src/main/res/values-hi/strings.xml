@@ -377,6 +377,7 @@
     <string name="searchTipTranslation">अनुवादों में खोजें</string>
     <string name="searchTipArabic">कुरान में खोजें</string>
     <string name="enterFullscreen">पूर्ण स्क्रीन</string>
+    <string name="fullscreenHideReaderHeader">रीडर की ऊपरी पट्टी छिपाएँ</string>
     <string name="exitFullscreen">पूर्ण स्क्रीन बंद करें</string>
     <string name="belowWord">शब्द के नीचे</string>
     <string name="inTooltip">टूलटिप में</string>
