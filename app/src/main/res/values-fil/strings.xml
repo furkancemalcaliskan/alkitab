@@ -322,6 +322,7 @@
     <string name="expandedPlayerModeControls">Mga Kontrol</string>
     <string name="expandedPlayerModeSpotlight">Pokus</string>
     <string name="theme_default">Karaniwan</string>
+    <string name="theme_green">Berde</string>
     <string name="theme_blue">Asul</string>
     <string name="theme_red">Pula</string>
     <string name="theme_purple">Lila</string>
@@ -370,6 +371,7 @@
     <string name="searchTipTranslation">Maghanap sa mga pagsasalin</string>
     <string name="searchTipArabic">Maghanap sa teksto ng Quran</string>
     <string name="enterFullscreen">Buong screen</string>
+    <string name="fullscreenHideReaderHeader">Itago ang header ng mambabasa</string>
     <string name="exitFullscreen">Lumabas sa buong screen</string>
     <string name="belowWord">Sa ilalim ng salita</string>
     <string name="inTooltip">Sa tooltip</string>

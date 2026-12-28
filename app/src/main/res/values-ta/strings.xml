@@ -322,6 +322,7 @@
     <string name="expandedPlayerModeControls">கட்டுப்பாடுகள்</string>
     <string name="expandedPlayerModeSpotlight">முக்கிய அம்சம்</string>
     <string name="theme_default">இயல்பான</string>
+    <string name="theme_green">பச்சை</string>
     <string name="theme_blue">நீலம்</string>
     <string name="theme_red">சிவப்பு</string>
     <string name="theme_purple">ஊதா</string>
@@ -370,6 +371,7 @@
     <string name="searchTipTranslation">மொழிபெயர்ப்புகளில் தேடு</string>
     <string name="searchTipArabic">அரபு வசனங்களில் தேடு</string>
     <string name="enterFullscreen">முழுத்திரை</string>
+    <string name="fullscreenHideReaderHeader">வாசிப்பானின் மேல் பட்டையை மறை</string>
     <string name="exitFullscreen">முழுத்திரையிலிருந்து வெளியேறு</string>
     <string name="belowWord">சொல்லுக்குக் கீழே</string>
     <string name="inTooltip">குறிப்புப் பெட்டியில்</string>

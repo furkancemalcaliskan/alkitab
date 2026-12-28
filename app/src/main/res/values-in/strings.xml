@@ -303,6 +303,7 @@
     <string name="msgRecitationGroupSize">Pilih jumlah ayat Al Quran yang diputar sebelum terjemahan dimulai. Contoh: jika Anda memilih 3, maka 3 ayat Al Quran akan diputar kemudian dilanjut oleh terjemahannya.</string>
     <string name="onboardDescTafsir">Pilih komentar untuk dibaca bersamaan dengan ayat. Anda dapat mengunduh dan mengelola tafsir di dalam pengaturan.</string>
     <string name="theme_default">Standar</string>
+    <string name="theme_green">Hijau</string>
     <string name="playbackCount">Jumlah pemutaran</string>
     <string name="recitationDownloadWaitForOtherReciter">Sedang mengunduh murattal Qari lain. Tunggu hingga selesai atau batalkan sebelum memulai unduhan baru</string>
     <string name="modeVerseByVerse">Mode ayat per ayat</string>
@@ -372,6 +373,7 @@
     <string name="searchTipTranslation">Cari dalam terjemahan</string>
     <string name="searchTipArabic">Cari dalam teks Al Quran</string>
     <string name="enterFullscreen">Layar penuh</string>
+    <string name="fullscreenHideReaderHeader">Sembunyikan bilah atas pembaca</string>
     <string name="exitFullscreen">Keluar layar penuh</string>
     <string name="belowWord">Di bawah kata</string>
     <string name="inTooltip">Di tooltip</string>

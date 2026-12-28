@@ -1,7 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="theme_primary_default_light">#316B55</color>
-    <color name="theme_primary_default_dark">#C9F2DC</color>
+    <color name="theme_brand_gold">#C99D68</color>
+    <color name="theme_primary_default_light">#18543E</color>
+    <color name="theme_primary_default_dark">@color/theme_brand_gold</color>
+    <color name="theme_primary_green_light">#316B55</color>
+    <color name="theme_primary_green_dark">#C9F2DC</color>
     <color name="theme_primary_blue_light">#0058CB</color>
     <color name="theme_primary_blue_dark">#B0C6FF</color>
     <color name="theme_primary_red_light">#9F4034</color>

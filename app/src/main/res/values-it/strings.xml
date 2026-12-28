@@ -322,6 +322,7 @@
     <string name="expandedPlayerModeControls">Controlli</string>
     <string name="expandedPlayerModeSpotlight">Riflettore</string>
     <string name="theme_default">Predefinito</string>
+    <string name="theme_green">Verde</string>
     <string name="theme_blue">Blu</string>
     <string name="theme_red">Rosso</string>
     <string name="theme_purple">Viola</string>
@@ -370,6 +371,7 @@
     <string name="searchTipTranslation">Cerca nelle traduzioni</string>
     <string name="searchTipArabic">Cerca nel testo del Corano</string>
     <string name="enterFullscreen">Schermo intero</string>
+    <string name="fullscreenHideReaderHeader">Nascondi la barra superiore del lettore</string>
     <string name="exitFullscreen">Esci da schermo intero</string>
     <string name="belowWord">Sotto la parola</string>
     <string name="inTooltip">Nel tooltip</string>

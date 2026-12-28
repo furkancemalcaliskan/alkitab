@@ -291,6 +291,7 @@
     <string name="expandedPlayerModeControls">Bedienelemente</string>
     <string name="expandedPlayerModeSpotlight">Fokusiert</string>
     <string name="theme_default">Vorgabe</string>
+    <string name="theme_green">Grün</string>
     <string name="theme_blue">Blau</string>
     <string name="theme_red">Rot</string>
     <string name="theme_purple">Lila</string>
@@ -374,6 +375,7 @@
     <string name="searchTipTranslation">Suche in den Übersetzungen</string>
     <string name="searchTipArabic">Suche im Koran Text</string>
     <string name="enterFullscreen">Vollbild</string>
+    <string name="fullscreenHideReaderHeader">Kopfzeile des Lesers ausblenden</string>
     <string name="exitFullscreen">Vollbild beenden</string>
     <string name="belowWord">Unter dem Wort</string>
     <string name="inTooltip">Im Tooltip</string>

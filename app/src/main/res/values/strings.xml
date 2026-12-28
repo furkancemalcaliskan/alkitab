@@ -363,6 +363,7 @@
     <string name="expandedPlayerModeControls">Controls</string>
     <string name="expandedPlayerModeSpotlight">Spotlight</string>
     <string name="theme_default">Default</string>
+    <string name="theme_green">Green</string>
     <string name="theme_blue">Blue</string>
     <string name="theme_red">Red</string>
     <string name="theme_purple">Purple</string>
@@ -419,6 +420,7 @@
     <string name="searchTipTranslation">Search in the translations</string>
     <string name="searchTipArabic">Search in the Quran text</string>
     <string name="enterFullscreen">Enter fullscreen</string>
+    <string name="fullscreenHideReaderHeader">Hide the reader header</string>
     <string name="exitFullscreen">Exit fullscreen</string>
     <string name="belowWord">Below word</string>
     <string name="inTooltip">In tooltip</string>

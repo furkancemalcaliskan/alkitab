@@ -121,9 +121,14 @@ class MainActivity : BaseActivity() {
         }
     }
 
+    @Suppress("DEPRECATION")
     private fun showMainContent() {
+        when {
+            Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q -> window.isNavigationBarContrastEnforced = false
+            Build.VERSION.SDK_INT >= Build.VERSION_CODES.O -> window.navigationBarColor = android.graphics.Color.TRANSPARENT
+        }
         setContent {
-            AlKitabTheme {
+            AlKitabTheme(manageSystemBarIcons = false) {
                 MainScreen()
                 CrashLogDialog(this@MainActivity)
             }

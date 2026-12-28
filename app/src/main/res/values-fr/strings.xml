@@ -328,6 +328,7 @@
     <string name="expandedPlayerModeControls">Commandes</string>
     <string name="expandedPlayerModeSpotlight">Projecteur</string>
     <string name="theme_default">Par défaut</string>
+    <string name="theme_green">Vert</string>
     <string name="theme_blue">Bleu</string>
     <string name="theme_red">Rouge</string>
     <string name="theme_purple">Violet</string>
@@ -376,6 +377,7 @@
     <string name="searchTipTranslation">Rechercher dans les traductions</string>
     <string name="searchTipArabic">Rechercher dans le texte du Coran</string>
     <string name="enterFullscreen">Plein écran</string>
+    <string name="fullscreenHideReaderHeader">Masquer la barre supérieure du lecteur</string>
     <string name="exitFullscreen">Quitter le plein écran</string>
     <string name="belowWord">Sous le mot</string>
     <string name="inTooltip">Dans l\'infobulle</string>

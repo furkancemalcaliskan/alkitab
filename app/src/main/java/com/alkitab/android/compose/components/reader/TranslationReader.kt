@@ -80,7 +80,6 @@ import androidx.compose.ui.graphics.ColorFilter
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.isSpecified
 import com.alkitab.android.R
-import com.alkitab.android.compose.components.collections.collectionColor
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.alkitab.android.components.reader.ChapterVersePair
 import com.alkitab.android.compose.theme.tightTextStyle
@@ -539,32 +538,43 @@ private fun TranslationPageText(
                     placeholderVerticalAlign = PlaceholderVerticalAlign.Center,
                 ),
             ) {
-                val pin = LocalVersePinsByAyah.current[QuranMeta.getAyahId(verse.chapterNo, verseNo)]
-                val markerColor = pin?.let { collectionColor(it.color) }
-                    ?: colorScheme.onSurface.copy(alpha = 0.6f)
-                Box(
-                    modifier = Modifier.clickable {
+                VersePinMenu(
+                    chapterNo = verse.chapterNo,
+                    verseNo = verseNo,
+                    includeBookmark = true,
+                    includePlayback = true,
+                    onOpenReference = {
                         verseActions.onReferenceClick(setOf(translationSlug), verse.chapterNo, verseNo.toString())
                     },
-                    contentAlignment = Alignment.Center,
-                ) {
-                    Image(
-                        painter = painterResource(R.drawable.ic_circle),
-                        contentDescription = null,
-                        colorFilter = ColorFilter.tint(markerColor),
-                        modifier = Modifier.fillMaxSize(),
-                    )
-                    Text(
-                        text = verseNo.toString(),
-                        color = markerColor,
-                        fontSize = ayahCircleSize * when {
-                            verseNo >= 100 -> 0.39f
-                            verseNo >= 10 -> 0.48f
-                            else -> 0.58f
-                        },
-                        fontWeight = FontWeight.Bold,
-                        maxLines = 1,
-                    )
+                ) { onClick ->
+                    val pin = LocalVersePinsByAyah.current[QuranMeta.getAyahId(verse.chapterNo, verseNo)]
+                    Box(
+                        modifier = Modifier.fillMaxSize().clickable(onClick = onClick),
+                        contentAlignment = Alignment.Center,
+                    ) {
+                        if (pin != null) {
+                            PinnedVerseMarker(pin, verse.chapterNo, verseNo, Modifier.fillMaxSize())
+                        } else {
+                            val markerColor = colorScheme.onSurface.copy(alpha = 0.6f)
+                            Image(
+                                painter = painterResource(R.drawable.ic_circle),
+                                contentDescription = null,
+                                colorFilter = ColorFilter.tint(markerColor),
+                                modifier = Modifier.fillMaxSize(),
+                            )
+                            Text(
+                                text = verseNo.toString(),
+                                color = markerColor,
+                                fontSize = ayahCircleSize * when {
+                                    verseNo >= 100 -> 0.39f
+                                    verseNo >= 10 -> 0.48f
+                                    else -> 0.58f
+                                },
+                                fontWeight = FontWeight.Bold,
+                                maxLines = 1,
+                            )
+                        }
+                    }
                 }
             }
         }

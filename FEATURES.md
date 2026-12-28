@@ -25,7 +25,7 @@ An offline-first Quran reader for Android 7.0 and later.
 ## Tafsir
 
 - Choose from 6 tafsirs in 6 languages. Download a tafsir before selecting it during onboarding or in Settings.
-- Open verse references from the commentary and read passages that share a tafsir.
+- Open verse references from the commentary and read passages that share a tafsir. The Quran card shows every verse and its translation for the commentary group.
 - Import a custom tafsir from a file with Developer mode enabled.
 
 ## Word by word
@@ -46,13 +46,15 @@ An offline-first Quran reader for Android 7.0 and later.
 - Search the Arabic Quran or downloaded translations, use matching filters, and revisit previous searches. Voice search is available on devices with a compatible speech recognizer.
 - Resume reading, bookmark a verse or verse range, and organize verses and notes in collections.
 - Create a named pin in Library and attach it to a verse from the reader when ready. Linked pins show the full surah and verse reference. Long-press a pin to edit or delete it.
-- In the reader, pinned verses show their selected icon in verse-by-verse view and their selected color on verse numbers in Mushaf and translation views.
+- Pinned verses use the selected pin color and icon. In Mushaf, reading-flow and translation views, the colored badge replaces the verse number.
+- Tap a verse marker in Mushaf, reading-flow or translation view to play recitation from that verse.
 - Export and import bookmarks, verse pins, collections, and settings. Include custom fonts, translations, or tafsirs in a [ZIP backup](backup/README.md). Schedule automatic backups to a file you choose.
 
 ## Appearance and sharing
 
-- Choose light, dark, or system appearance, with eight built-in palettes including AMOLED. Dynamic color is available on supported Android versions.
+- Choose light, dark, or system appearance. Use the gold and forest-green default palette or select Green and other built-in palettes, including AMOLED. Dynamic color is available on supported Android versions.
 - Choose a separate reader palette or let the reader follow the app theme. Preview the choice with the Bismillah.
+- Cycle between the standard reader, fullscreen with the compact header, and fullscreen without the header.
 - Use the app interface in 23 languages.
 - Share verses as text or images. Copied text includes the localized surah and verse reference.
 - Preview and create vertical or horizontal Spotlight clips at 360p, 480p, 720p, or 1080p. Choose a range in one surah and optionally follow individual words. Clips run up to 60 seconds with a downloaded QuranicAudio recitation, and the final card shows the surah and verse range.

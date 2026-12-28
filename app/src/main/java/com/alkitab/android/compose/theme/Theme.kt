@@ -22,6 +22,7 @@ import com.alkitab.android.compose.utils.preferences.DataStoreManager
 
 @Composable
 fun AlKitabTheme(
+    manageSystemBarIcons: Boolean = true,
     content: @Composable () -> Unit
 ) {
     val view = LocalView.current
@@ -44,11 +45,13 @@ fun AlKitabTheme(
             }
         }
 
-        SideEffect {
-            val window = activity.window
-            WindowCompat.getInsetsController(window, view).apply {
-                isAppearanceLightStatusBars = !isDarkTheme
-                isAppearanceLightNavigationBars = !isDarkTheme
+        if (manageSystemBarIcons) {
+            SideEffect {
+                val window = activity.window
+                WindowCompat.getInsetsController(window, view).apply {
+                    isAppearanceLightStatusBars = !isDarkTheme
+                    isAppearanceLightNavigationBars = !isDarkTheme
+                }
             }
         }
     }

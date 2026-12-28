@@ -304,6 +304,7 @@
     <string name="dynamic_color_description">Теманын түсүн системанын түстөрүнө жараша өзгөртүү</string>
     <string name="expandedPlayerModeSpotlight">Ээрчүү</string>
     <string name="theme_default">Демейки</string>
+    <string name="theme_green">Жашыл</string>
     <string name="theme_blue">Көк</string>
     <string name="theme_red">Кызыл</string>
     <string name="theme_purple">Саргылт</string>
@@ -369,6 +370,7 @@
     <string name="searchTipTranslation">Котормолордун ичинен издөө</string>
     <string name="searchTipArabic">Арабча тексттен (түп нускадан) издөө</string>
     <string name="enterFullscreen">Толук экран</string>
+    <string name="fullscreenHideReaderHeader">Окугучтун үстүңкү тилкесин жашыруу</string>
     <string name="exitFullscreen">Толук экрандан чыгуу</string>
     <string name="belowWord">Сөздүн астында</string>
     <string name="inTooltip">Эскертүү терезесинде</string>

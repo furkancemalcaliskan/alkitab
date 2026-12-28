@@ -322,6 +322,7 @@
     <string name="expandedPlayerModeControls">控制</string>
     <string name="expandedPlayerModeSpotlight">聚光燈 (Spotlight)</string>
     <string name="theme_default">默認</string>
+    <string name="theme_green">綠色</string>
     <string name="theme_blue">藍色</string>
     <string name="theme_red">紅色</string>
     <string name="theme_purple">紫色</string>
@@ -370,6 +371,7 @@
     <string name="searchTipTranslation">在翻譯中搜索</string>
     <string name="searchTipArabic">在古蘭經正文中搜索</string>
     <string name="enterFullscreen">進入全螢幕</string>
+    <string name="fullscreenHideReaderHeader">隱藏閱讀器頂部列</string>
     <string name="exitFullscreen">離開全螢幕</string>
     <string name="belowWord">字詞下方</string>
     <string name="inTooltip">在提示框中</string>

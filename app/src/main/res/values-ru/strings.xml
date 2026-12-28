@@ -334,6 +334,7 @@
     <string name="expandedPlayerModeControls">Управление</string>
     <string name="expandedPlayerModeSpotlight">Фокус</string>
     <string name="theme_default">По умолчанию</string>
+    <string name="theme_green">Зелёный</string>
     <string name="theme_blue">Синяя</string>
     <string name="theme_red">Красная</string>
     <string name="theme_purple">Пурпурная</string>
@@ -382,6 +383,7 @@
     <string name="searchTipTranslation">Поиск в переводах</string>
     <string name="searchTipArabic">Поиск в тексте Корана</string>
     <string name="enterFullscreen">Полный экран</string>
+    <string name="fullscreenHideReaderHeader">Скрыть верхнюю панель чтения</string>
     <string name="exitFullscreen">Выйти из полного экрана</string>
     <string name="belowWord">Под словом</string>
     <string name="inTooltip">В подсказке</string>

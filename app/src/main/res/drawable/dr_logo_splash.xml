@@ -3,5 +3,5 @@
         android:width="144dp"
         android:height="144dp"
         android:gravity="center"
-        android:drawable="@drawable/dr_splash_glyph" />
+        android:drawable="@drawable/alkitab" />
 </layer-list>
