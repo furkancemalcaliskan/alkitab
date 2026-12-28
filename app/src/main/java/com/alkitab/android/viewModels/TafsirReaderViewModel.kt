@@ -11,9 +11,9 @@ import com.alkitab.android.compose.utils.ThemeUtils
 import com.alkitab.android.compose.utils.preferences.ReaderPreferences
 import com.alkitab.android.db.DatabaseProvider
 import com.alkitab.android.db.relations.SurahWithLocalizations
+import com.alkitab.android.db.relations.VerseWithDetails
 import com.alkitab.android.db.tafsir.QuranTafsirDBHelper
 import com.alkitab.android.utils.quran.QuranMeta
-import com.alkitab.android.utils.reader.QuranVerseWebItem
 import com.alkitab.android.utils.reader.QuranVerseWebRequest
 import com.alkitab.android.utils.reader.buildQuranVerseWebAssets
 import com.alkitab.android.utils.reader.isQuranAtlasScript
@@ -281,7 +281,6 @@ class TafsirReaderViewModel(application: Application) : AndroidViewModel(applica
         val tafsirKey = state.tafsirKey
         val chapterNo = state.chapterNo
         val verseNo = state.verseNo
-        val verseKey = "$chapterNo:$verseNo"
         val colors = verseCardColors
 
         contentLoadJob?.cancel()
@@ -319,9 +318,7 @@ class TafsirReaderViewModel(application: Application) : AndroidViewModel(applica
                             response.timestamp1
                         )
 
-                        val match = response.tafsirs.firstOrNull { t ->
-                            t.verseKey == verseKey || t.verses.contains(verseKey)
-                        }
+                        val match = dbHelper.getTafsirByVerse(tafsirKey, chapterNo, verseNo)
 
                         if (match != null) {
                             loadOutcomeSuccessWithHeader(match, chapterNo, verseNo, colors)
@@ -378,12 +375,25 @@ class TafsirReaderViewModel(application: Application) : AndroidViewModel(applica
         val scriptCode = ReaderPreferences.getQuranScript()
         val arabicEnabled = ReaderPreferences.getArabicTextEnabled()
 
-        val details = repository.getVerseWithDetails(
-            chapterNo,
-            verseNo,
-            scriptCode,
-            arabicEnabled,
+        val range = TafsirUtils.tafsirVerseRangeInChapter(model, chapterNo)
+            ?.takeIf { verseNo in it } ?: (verseNo..verseNo)
+        val batch = repository.loadVersesBatch(
+            chapterNo = chapterNo,
+            fromVerse = range.first.coerceAtLeast(1),
+            toVerse = range.last,
+            scriptCode = scriptCode,
+            arabicEnabled = arabicEnabled,
         ) ?: return LoadOutcome.Failed("Something went wrong!")
+
+        val verses = (range.first.coerceAtLeast(1)..minOf(range.last, batch.surah.surah.ayahCount))
+            .map { number ->
+                VerseWithDetails(
+                    words = batch.wordsByVerseNo[number].orEmpty(),
+                    pageNo = batch.pageByVerseNo[number] ?: 0,
+                    verse = batch.ayahByVerseNo[number] ?: return LoadOutcome.Failed("Something went wrong!"),
+                    chapter = batch.surah,
+                )
+            }
 
         val verseWeb = buildQuranVerseWebAssets(
             QuranVerseWebRequest(
@@ -393,20 +403,13 @@ class TafsirReaderViewModel(application: Application) : AndroidViewModel(applica
                 repository = repository,
                 scriptCode = scriptCode,
                 atlasAyahImageCache = atlasAyahImageCache,
-                includeOpenInReaderLink = false,
-                verses = listOf(
-                    QuranVerseWebItem(
-                        details = details,
-                    ),
-                ),
+                verses = verses,
             ),
         )
 
-        val verseHeaderHtml = verseWeb.verseCardHtmlByRef[chapterNo to verseNo].orEmpty()
-
         return LoadOutcome.Success(
             model = model,
-            verseHeaderHtml = verseHeaderHtml,
+            verseHeaderHtml = verseWeb.cardHtml,
             verseFontPageNos = verseWeb.fontPageNos,
             atlasAyahImageCache = atlasAyahImageCache,
         )

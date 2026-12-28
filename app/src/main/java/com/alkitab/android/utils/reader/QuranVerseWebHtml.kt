@@ -10,7 +10,7 @@ import androidx.core.text.HtmlCompat
 import com.alkitab.android.R
 import com.alkitab.android.compose.theme.toCssHex
 import com.alkitab.android.compose.utils.appPlatformLocale
-import com.alkitab.android.compose.utils.formatString
+import com.alkitab.android.compose.utils.formatStringResource
 import com.alkitab.android.compose.utils.preferences.ReaderPreferences
 import com.alkitab.android.db.DatabaseProvider
 import com.alkitab.android.db.relations.VerseWithDetails
@@ -19,11 +19,9 @@ import com.alkitab.android.utils.reader.atlas.AtlasAyahRasterizer
 import com.alkitab.android.utils.reader.atlas.QuranAtlasBundle
 import com.alkitab.android.utils.reader.atlas.QuranAtlasLoader
 import com.alkitab.android.utils.univ.StringUtils
+import kotlinx.coroutines.currentCoroutineContext
+import kotlinx.coroutines.ensureActive
 import kotlin.math.roundToInt
-
-data class QuranVerseWebItem(
-    val details: VerseWithDetails,
-)
 
 data class QuranVerseWebRequest(
     val context: Context,
@@ -31,16 +29,15 @@ data class QuranVerseWebRequest(
     val scriptCode: String,
     val repository: QuranRepository,
     val atlasAyahImageCache: MutableMap<String, ByteArray>,
-    val includeOpenInReaderLink: Boolean,
-    val verses: List<QuranVerseWebItem>,
+    val verses: List<VerseWithDetails>,
 )
 
-data class QuranVerseArabicWebResult(
+data class QuranVerseWebAssets(
     val fontPageNos: Set<Int>,
-    val verseCardHtmlByRef: Map<Pair<Int, Int>, String>,
+    val cardHtml: String,
 )
 
-suspend fun buildQuranVerseWebAssets(request: QuranVerseWebRequest): QuranVerseArabicWebResult {
+suspend fun buildQuranVerseWebAssets(request: QuranVerseWebRequest): QuranVerseWebAssets {
     val translationRepo = DatabaseProvider.getTranslationRepository(request.context)
     val isAtlas = request.scriptCode.isQuranAtlasScript()
     val isKFQPC = request.scriptCode.isKFQPCScript()
@@ -56,17 +53,13 @@ suspend fun buildQuranVerseWebAssets(request: QuranVerseWebRequest): QuranVerseA
     }
 
     val fontPageNos = HashSet<Int>()
-    val cardByRef = LinkedHashMap<Pair<Int, Int>, String>()
-
-    val chapterNames = request.repository.getChapterNames(request.verses.map {
-        it.details.chapterNo
-    })
-
-    val openLabelEscaped = if (request.includeOpenInReaderLink) {
-        escapePlainForHtml(request.context.getString(R.string.strLabelOpenInReader))
-    } else {
-        ""
-    }
+    val chapterNo = request.verses.first().chapterNo
+    val chapterName = request.repository.getChapterNames(listOf(chapterNo))[chapterNo].orEmpty()
+    val translations = translationRepo.getTranslationsByAyahId(
+        ReaderPreferences.getTranslations(),
+        request.verses.map { it.id },
+    )
+    val authorLabels = mutableMapOf<String, String>()
 
     val atlasRasterParams = if (isAtlas) verseWebAtlasRasterParams(
         request.context,
@@ -74,79 +67,54 @@ suspend fun buildQuranVerseWebAssets(request: QuranVerseWebRequest): QuranVerseA
         request.scriptCode,
     ) else null
 
-    for (item in request.verses) {
-        val vwd = item.details
-        val chapterNo = vwd.chapterNo
-        val verseNo = vwd.verseNo
-        val key = chapterNo to verseNo
-
-        if (isKFQPC) {
-            fontPageNos.add(vwd.pageNo)
-        }
-
-        val arabicHtml = buildVerseArabicParagraphHtml(
-            scriptCode = request.scriptCode,
-            isAtlas = isAtlas,
-            isKFQPC = isKFQPC,
-            atlasBundle = atlasBundle,
-            atlasAyahImageCache = request.atlasAyahImageCache,
-            atlasRasterParams = atlasRasterParams,
-            vwd = vwd,
+    val firstVerse = request.verses.first().verseNo
+    val lastVerse = request.verses.last().verseNo
+    val footer = if (firstVerse == lastVerse) {
+        formatStringResource(
+            request.context, R.string.strLabelVerseSerialWithChapter, chapterName, chapterNo, firstVerse,
         )
-
-        val translations = translationRepo.getTranslations(
-            ReaderPreferences.getTranslations(),
-            chapterNo,
-            verseNo,
-        )
-        
-        val primaryTransl = translations.firstOrNull()
-        val translationRaw = primaryTransl?.text.orEmpty()
-        val translationLanguage = if (primaryTransl?.isUrdu == true) " lang=\"ur\"" else ""
-
-        val translationEscaped = escapePlainForHtml(plainTranslationForWeb(translationRaw))
-
-        val authorAttributionHtml = primaryTransl?.bookSlug?.takeIf { it.isNotEmpty() }?.let { slug ->
-            val label = translationRepo.getBook(slug).getDisplayName(false).trim()
-            if (label.isEmpty()) null
-            else "<p class=\"translation-attribution\">${escapePlainForHtml(label)}</p>"
-        }.orEmpty()
-
-        val refName = formatString(
-            request.context,
-            $$"%1$s %2$d:%3$d",
-            chapterNames[chapterNo] ?: "",
-            chapterNo,
-            verseNo,
-        )
-
-        val refNameEscaped = escapePlainForHtml(refName)
-
-        val footerInner = buildString {
-            append("<span>").append(refNameEscaped).append("</span>")
-
-            if (request.includeOpenInReaderLink) {
-                append("<span class=\"sep\"></span><a href=\"https://alkitab.verse.reader/$chapterNo/$verseNo\">")
-                append(openLabelEscaped)
-                append("</a>")
-            }
-        }
-
-        cardByRef[key] =
-            "<div class=\"verse-ref-card verse-ref-card--embedded\">" +
-                arabicHtml +
-                "<p class=\"translation\"$translationLanguage>" +
-                translationEscaped.ifEmpty { "\u00A0" } +
-                "</p>" +
-                authorAttributionHtml +
-                "<div class=\"footer\">$footerInner</div>" +
-                "</div>"
+    } else {
+        val label = formatStringResource(request.context, R.string.strLabelVerses, firstVerse, lastVerse)
+        if (chapterName.isBlank()) label else "$chapterName · $label"
     }
 
-    return QuranVerseArabicWebResult(
-        fontPageNos = fontPageNos,
-        verseCardHtmlByRef = cardByRef,
-    )
+    val cardHtml = buildString {
+        append("<div class=\"verse-ref-card verse-ref-card--embedded\">")
+        for (verse in request.verses) {
+            currentCoroutineContext().ensureActive()
+            if (isKFQPC) fontPageNos.add(verse.pageNo)
+            val arabicHtml = buildVerseArabicParagraphHtml(
+                scriptCode = request.scriptCode,
+                isAtlas = isAtlas,
+                isKFQPC = isKFQPC,
+                atlasBundle = atlasBundle,
+                atlasAyahImageCache = request.atlasAyahImageCache,
+                atlasRasterParams = atlasRasterParams,
+                vwd = verse,
+            )
+            val translation = translations[verse.id]?.firstOrNull()
+            val translationHtml = escapePlainForHtml(plainTranslationForWeb(translation?.text.orEmpty()))
+            val author = translation?.bookSlug?.takeIf { it.isNotEmpty() }?.let { slug ->
+                authorLabels.getOrPut(slug) {
+                    escapePlainForHtml(translationRepo.getBook(slug).getDisplayName(false).trim())
+                }
+            }.orEmpty()
+
+            append("<div class=\"verse-card-ayah\">").append(arabicHtml)
+            append("<p class=\"translation\"")
+            if (translation?.isUrdu == true) append(" lang=\"ur\"")
+            append(">").append(translationHtml.ifEmpty { "\u00A0" }).append("</p>")
+            if (author.isNotEmpty()) {
+                append("<p class=\"translation-attribution\">").append(author).append("</p>")
+            }
+            append("</div>")
+        }
+        append("<div class=\"footer\"><span>")
+        append(escapePlainForHtml(footer))
+        append("</span></div></div>")
+    }
+
+    return QuranVerseWebAssets(fontPageNos, cardHtml)
 }
 
 private fun escapePlainForHtml(s: String): String =

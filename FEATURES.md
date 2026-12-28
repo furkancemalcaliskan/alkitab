@@ -25,7 +25,7 @@ An offline-first Quran reader for Android 7.0 and later.
 ## Tafsir
 
 - Choose from 6 tafsirs in 6 languages. Download a tafsir before selecting it during onboarding or in Settings.
-- Open verse references from the commentary and read passages that share a tafsir.
+- Open verse references from the commentary and read passages that share a tafsir. The Quran card shows every verse and its translation for the commentary group.
 - Import a custom tafsir from a file with Developer mode enabled.
 
 ## Word by word
