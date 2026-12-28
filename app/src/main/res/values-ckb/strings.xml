@@ -376,6 +376,7 @@
     <string name="searchTipTranslation">گەڕان لە وەرگێڕانەکاندا</string>
     <string name="searchTipArabic">گەڕان لە دەقی قورئاندا</string>
     <string name="enterFullscreen">پڕ بە شاشە</string>
+    <string name="fullscreenHideReaderHeader">شریتی سەرەوەی خوێنەر بشارەوە</string>
     <string name="exitFullscreen">دەرچوون لە پڕ بە شاشە</string>
     <string name="belowWord">ژێر وشە</string>
     <string name="inTooltip">لە زانیاریی دەربارەدا</string>

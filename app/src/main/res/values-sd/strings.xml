@@ -303,6 +303,7 @@
     <string name="searchInQuran">قرآن ۾ ڳولا ڪريو</string>
     <string name="searchTipArabic">قرآني متن ۾ ڳولا ڪريو</string>
     <string name="enterFullscreen">مڪمل اسڪرين</string>
+    <string name="fullscreenHideReaderHeader">پڙهندڙ جي مٿين پٽي لڪايو</string>
     <string name="exitFullscreen">مڪمل اسڪرين مان نڪريو</string>
     <string name="belowWord">لفظ جي هيٺان</string>
     <string name="inTooltip">ٽول ٽپ ۾</string>

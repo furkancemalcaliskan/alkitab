@@ -419,6 +419,7 @@
     <string name="searchTipTranslation">Search in the translations</string>
     <string name="searchTipArabic">Search in the Quran text</string>
     <string name="enterFullscreen">Enter fullscreen</string>
+    <string name="fullscreenHideReaderHeader">Hide the reader header</string>
     <string name="exitFullscreen">Exit fullscreen</string>
     <string name="belowWord">Below word</string>
     <string name="inTooltip">In tooltip</string>

@@ -369,6 +369,7 @@
     <string name="searchTipTranslation">অনুবাদসমূহের মধ্যে অনুসন্ধান করুন</string>
     <string name="searchTipArabic">কুরআনের মূল টেক্সটের মধ্যে অনুসন্ধান করুন</string>
     <string name="enterFullscreen">ফুলস্ক্রিন মোড চালু করুন</string>
+    <string name="fullscreenHideReaderHeader">পাঠকের উপরের বার লুকান</string>
     <string name="exitFullscreen">ফুলস্ক্রিন মোড বন্ধ করুন</string>
     <string name="belowWord">শব্দের নিচে</string>
     <string name="inTooltip">টুলটিপ-এর মাধ্যমে প্রদর্শন করুন</string>

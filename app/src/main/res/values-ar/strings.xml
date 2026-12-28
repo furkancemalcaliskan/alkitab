@@ -376,6 +376,7 @@
     <string name="searchTipTranslation">ابحث في التراجم</string>
     <string name="searchTipArabic">ابحث في نص القرآن</string>
     <string name="enterFullscreen">ملء الشاشة</string>
+    <string name="fullscreenHideReaderHeader">إخفاء شريط القراءة العلوي</string>
     <string name="exitFullscreen">الخروج من ملء الشاشة</string>
     <string name="belowWord">أسفل الكلمة</string>
     <string name="inTooltip">في التلميح</string>

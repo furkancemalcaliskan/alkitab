@@ -370,6 +370,7 @@
     <string name="searchTipTranslation">在翻譯中搜索</string>
     <string name="searchTipArabic">在古蘭經正文中搜索</string>
     <string name="enterFullscreen">進入全螢幕</string>
+    <string name="fullscreenHideReaderHeader">隱藏閱讀器頂部列</string>
     <string name="exitFullscreen">離開全螢幕</string>
     <string name="belowWord">字詞下方</string>
     <string name="inTooltip">在提示框中</string>

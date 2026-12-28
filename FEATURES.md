@@ -54,6 +54,7 @@ An offline-first Quran reader for Android 7.0 and later.
 
 - Choose light, dark, or system appearance, with eight built-in palettes including AMOLED. Dynamic color is available on supported Android versions.
 - Choose a separate reader palette or let the reader follow the app theme. Preview the choice with the Bismillah.
+- Cycle between the standard reader, fullscreen with the compact header, and fullscreen without the header.
 - Use the app interface in 23 languages.
 - Share verses as text or images. Copied text includes the localized surah and verse reference.
 - Preview and create vertical or horizontal Spotlight clips at 360p, 480p, 720p, or 1080p. Choose a range in one surah and optionally follow individual words. Clips run up to 60 seconds with a downloaded QuranicAudio recitation, and the final card shows the surah and verse range.

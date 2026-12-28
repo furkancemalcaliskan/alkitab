@@ -369,6 +369,7 @@
     <string name="searchTipTranslation">Котормолордун ичинен издөө</string>
     <string name="searchTipArabic">Арабча тексттен (түп нускадан) издөө</string>
     <string name="enterFullscreen">Толук экран</string>
+    <string name="fullscreenHideReaderHeader">Окугучтун үстүңкү тилкесин жашыруу</string>
     <string name="exitFullscreen">Толук экрандан чыгуу</string>
     <string name="belowWord">Сөздүн астында</string>
     <string name="inTooltip">Эскертүү терезесинде</string>
