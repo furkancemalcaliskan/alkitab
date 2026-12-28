@@ -328,6 +328,7 @@
     <string name="expandedPlayerModeControls">Controles</string>
     <string name="expandedPlayerModeSpotlight">Foco</string>
     <string name="theme_default">Predeterminado</string>
+    <string name="theme_green">Verde</string>
     <string name="theme_blue">Azul</string>
     <string name="theme_red">Rojo</string>
     <string name="theme_purple">Púrpura</string>

@@ -328,6 +328,7 @@
     <string name="expandedPlayerModeControls">Kontroller</string>
     <string name="expandedPlayerModeSpotlight">Spot ışığı</string>
     <string name="theme_default">Varsayılan</string>
+    <string name="theme_green">Yeşil</string>
     <string name="theme_blue">Mavi</string>
     <string name="theme_red">Kırmızı</string>
     <string name="theme_purple">Mor</string>

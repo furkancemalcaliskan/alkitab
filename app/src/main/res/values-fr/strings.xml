@@ -328,6 +328,7 @@
     <string name="expandedPlayerModeControls">Commandes</string>
     <string name="expandedPlayerModeSpotlight">Projecteur</string>
     <string name="theme_default">Par défaut</string>
+    <string name="theme_green">Vert</string>
     <string name="theme_blue">Bleu</string>
     <string name="theme_red">Rouge</string>
     <string name="theme_purple">Violet</string>

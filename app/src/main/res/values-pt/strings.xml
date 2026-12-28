@@ -328,6 +328,7 @@
     <string name="expandedPlayerModeControls">Controlos</string>
     <string name="expandedPlayerModeSpotlight">Destaque</string>
     <string name="theme_default">Padrão</string>
+    <string name="theme_green">Verde</string>
     <string name="theme_blue">Azul</string>
     <string name="theme_red">Vermelho</string>
     <string name="theme_purple">Roxo</string>

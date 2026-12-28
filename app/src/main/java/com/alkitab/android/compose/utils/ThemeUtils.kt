@@ -19,6 +19,7 @@ import com.alkitab.android.compose.theme.colors.BaseColors
 import com.alkitab.android.compose.theme.colors.ThemeAmoledColors
 import com.alkitab.android.compose.theme.colors.ThemeBlueColors
 import com.alkitab.android.compose.theme.colors.ThemeDefaultColors
+import com.alkitab.android.compose.theme.colors.ThemeGreenColors
 import com.alkitab.android.compose.theme.colors.ThemeMonoColors
 import com.alkitab.android.compose.theme.colors.ThemePurpleColors
 import com.alkitab.android.compose.theme.colors.ThemeRedColors
@@ -40,6 +41,7 @@ object ThemeUtils {
     private val KEY_THEME_DYNAMIC_COLOR = booleanPreferencesKey("v2.theme_dynamic_color")
 
     const val THEME_COLOR_DEFAULT = "default"
+    const val THEME_COLOR_GREEN = "green"
     const val THEME_COLOR_BLUE = "blue"
     const val THEME_COLOR_RED = "red"
     const val THEME_COLOR_PURPLE = "purple"
@@ -69,6 +71,7 @@ object ThemeUtils {
             }
 
             mode == THEME_MODE_LIGHT -> when (palette) {
+                THEME_COLOR_GREEN, THEME_COLOR_AMOLED -> R.style.Theme_AlKitab_Splash_Light_Green
                 THEME_COLOR_BLUE -> R.style.Theme_AlKitab_Splash_Light_Blue
                 THEME_COLOR_RED -> R.style.Theme_AlKitab_Splash_Light_Red
                 THEME_COLOR_PURPLE -> R.style.Theme_AlKitab_Splash_Light_Purple
@@ -79,6 +82,7 @@ object ThemeUtils {
             }
 
             mode == THEME_MODE_DARK -> when (palette) {
+                THEME_COLOR_GREEN -> R.style.Theme_AlKitab_Splash_Dark_Green
                 THEME_COLOR_BLUE -> R.style.Theme_AlKitab_Splash_Dark_Blue
                 THEME_COLOR_RED -> R.style.Theme_AlKitab_Splash_Dark_Red
                 THEME_COLOR_PURPLE -> R.style.Theme_AlKitab_Splash_Dark_Purple
@@ -90,6 +94,7 @@ object ThemeUtils {
             }
 
             else -> when (palette) {
+                THEME_COLOR_GREEN -> R.style.Theme_AlKitab_Splash_Green
                 THEME_COLOR_BLUE -> R.style.Theme_AlKitab_Splash_Blue
                 THEME_COLOR_RED -> R.style.Theme_AlKitab_Splash_Red
                 THEME_COLOR_PURPLE -> R.style.Theme_AlKitab_Splash_Purple
@@ -215,6 +220,7 @@ object ThemeUtils {
         }
 
         val preferredColor: BaseColors = when (themeColor) {
+            THEME_COLOR_GREEN -> ThemeGreenColors(context)
             THEME_COLOR_BLUE -> ThemeBlueColors(context)
             THEME_COLOR_RED -> ThemeRedColors(context)
             THEME_COLOR_PURPLE -> ThemePurpleColors(context)

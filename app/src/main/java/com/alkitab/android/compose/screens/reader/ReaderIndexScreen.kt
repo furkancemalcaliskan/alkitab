@@ -64,6 +64,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.ColorFilter
 import androidx.compose.ui.input.nestedscroll.NestedScrollConnection
 import androidx.compose.ui.input.nestedscroll.nestedScroll
@@ -117,7 +118,7 @@ private enum class ReaderIndexTab {
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun ReaderIndexScreen() {
+fun ReaderIndexScreen(useBookCover: Boolean, headerBackground: Color) {
     val context = LocalContext.current
     val density = LocalDensity.current
     val viewModel = viewModel<ReaderIndexViewModel>()
@@ -165,7 +166,7 @@ fun ReaderIndexScreen() {
         containerColor = colorScheme.background,
         contentWindowInsets = ScaffoldDefaults.contentWindowInsets.only(WindowInsetsSides.Horizontal),
         topBar = {
-            ReaderIndexTopBar(scrollBehavior)
+            ReaderIndexTopBar(scrollBehavior, useBookCover, headerBackground)
         },
         floatingActionButton = {
             FloatingActionButton(
@@ -260,7 +261,11 @@ fun ReaderIndexScreen() {
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-private fun ReaderIndexTopBar(scrollBehavior: TopAppBarScrollBehavior) {
+private fun ReaderIndexTopBar(
+    scrollBehavior: TopAppBarScrollBehavior,
+    useBookCover: Boolean,
+    background: Color,
+) {
     val collapsedFraction = scrollBehavior.state.collapsedFraction
 
     val appBarHeight = lerp(
@@ -281,16 +286,30 @@ private fun ReaderIndexTopBar(scrollBehavior: TopAppBarScrollBehavior) {
         fraction = collapsedFraction
     )
 
+    val gold = colorScheme.inversePrimary
+    val coverTrim = if (useBookCover) {
+        Modifier.drawBehind {
+            val thickness = 1.dp.toPx()
+            val y = size.height - thickness / 2
+            drawLine(gold, Offset(0f, y), Offset(size.width, y), strokeWidth = thickness)
+        }
+    } else {
+        Modifier
+    }
+
     Box(
         modifier = Modifier
             .fillMaxWidth()
             .height(appBarHeight)
-            .background(colorScheme.surfaceContainer)
-            .windowInsetsPadding(WindowInsets.statusBars),
+            .background(background)
+            .windowInsetsPadding(WindowInsets.statusBars)
+            .then(coverTrim),
     ) {
         ReaderIndexHeader(
             padding = padding,
-            iconBottomSpacing = iconBottomSpacing
+            iconBottomSpacing = iconBottomSpacing,
+            logoTint = if (useBookCover) gold else colorScheme.primary,
+            titleColor = if (useBookCover) colorScheme.inverseOnSurface else colorScheme.onSurface,
         )
     }
 }
@@ -298,7 +317,9 @@ private fun ReaderIndexTopBar(scrollBehavior: TopAppBarScrollBehavior) {
 @Composable
 private fun ReaderIndexHeader(
     padding: Dp,
-    iconBottomSpacing: Dp
+    iconBottomSpacing: Dp,
+    logoTint: Color,
+    titleColor: Color,
 ) {
     Column(
         modifier = Modifier
@@ -307,12 +328,12 @@ private fun ReaderIndexHeader(
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
         Image(
-            painter = painterResource(R.drawable.quran_kareem),
+            painter = painterResource(R.drawable.alkitab),
             contentDescription = stringResource(R.string.strTitleHolyQuran),
             modifier = Modifier
                 .height(100.dp),
             contentScale = ContentScale.Fit,
-            colorFilter = ColorFilter.tint(colorScheme.primary)
+            colorFilter = ColorFilter.tint(logoTint)
         )
 
         Spacer(modifier = Modifier.height(iconBottomSpacing))
@@ -320,7 +341,7 @@ private fun ReaderIndexHeader(
         Text(
             text = stringResource(R.string.strTitleHolyQuran),
             style = MaterialTheme.typography.titleSmall.merge(tightTextStyle),
-            color = colorScheme.onSurface
+            color = titleColor
         )
     }
 }

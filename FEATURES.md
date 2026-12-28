@@ -52,7 +52,7 @@ An offline-first Quran reader for Android 7.0 and later.
 
 ## Appearance and sharing
 
-- Choose light, dark, or system appearance, with eight built-in palettes including AMOLED. Dynamic color is available on supported Android versions.
+- Choose light, dark, or system appearance. Use the gold and forest-green default palette or select Green and other built-in palettes, including AMOLED. Dynamic color is available on supported Android versions.
 - Choose a separate reader palette or let the reader follow the app theme. Preview the choice with the Bismillah.
 - Cycle between the standard reader, fullscreen with the compact header, and fullscreen without the header.
 - Use the app interface in 23 languages.

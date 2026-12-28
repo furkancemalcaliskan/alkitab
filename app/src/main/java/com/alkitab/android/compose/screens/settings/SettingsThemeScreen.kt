@@ -27,6 +27,7 @@ import com.alkitab.android.compose.theme.colors.BaseColors
 import com.alkitab.android.compose.theme.colors.ThemeAmoledColors
 import com.alkitab.android.compose.theme.colors.ThemeBlueColors
 import com.alkitab.android.compose.theme.colors.ThemeDefaultColors
+import com.alkitab.android.compose.theme.colors.ThemeGreenColors
 import com.alkitab.android.compose.theme.colors.ThemeMonoColors
 import com.alkitab.android.compose.theme.colors.ThemePurpleColors
 import com.alkitab.android.compose.theme.colors.ThemeRedColors
@@ -57,6 +58,7 @@ private fun themeColorItems(): List<ThemeItem> {
     val context = LocalContext.current
     return listOf(
         ThemeItem(ThemeUtils.THEME_COLOR_DEFAULT, R.string.theme_default, ThemeDefaultColors(context)),
+        ThemeItem(ThemeUtils.THEME_COLOR_GREEN, R.string.theme_green, ThemeGreenColors(context)),
         ThemeItem(ThemeUtils.THEME_COLOR_AMOLED, R.string.theme_amoled, ThemeAmoledColors(context)),
         ThemeItem(ThemeUtils.THEME_COLOR_BLUE, R.string.theme_blue, ThemeBlueColors(context)),
         ThemeItem(ThemeUtils.THEME_COLOR_RED, R.string.theme_red, ThemeRedColors(context)),
