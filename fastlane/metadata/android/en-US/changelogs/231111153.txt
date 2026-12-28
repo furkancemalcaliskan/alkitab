@@ -1,0 +1,4 @@
+- Refreshed the Al-Kitab logo and default theme. The previous palette is available as Green.
+- Play recitation from verse menus and spot pinned verses by their badges.
+- Switch between three fullscreen states, including a headerless reader.
+- See every verse in the Quran card for grouped tafsir entries.
