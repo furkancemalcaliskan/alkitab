@@ -32,7 +32,12 @@ internal fun MushafVerseMarker(
 ) {
     val (chapterNo, verseNo) = QuranMeta.getVerseNoFromAyahId(word.ayahId)
     val pin = LocalVersePinsByAyah.current[word.ayahId]
-    VersePinMenu(chapterNo, verseNo, includeBookmark = true) { onClick ->
+    VersePinMenu(
+        chapterNo = chapterNo,
+        verseNo = verseNo,
+        includeBookmark = true,
+        includePlayback = true,
+    ) { onClick ->
         val markerModifier = modifier.clickable(onClick = onClick).padding(contentPadding)
         if (pin != null) {
             Box(modifier = markerModifier) {

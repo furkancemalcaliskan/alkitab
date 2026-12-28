@@ -83,6 +83,8 @@ fun VersePinMenu(
     chapterNo: Int,
     verseNo: Int,
     includeBookmark: Boolean = false,
+    includePlayback: Boolean = false,
+    onOpenReference: (() -> Unit)? = null,
     anchor: @Composable (onClick: () -> Unit) -> Unit,
 ) {
     var menuOpen by remember { mutableStateOf(false) }
@@ -124,6 +126,33 @@ fun VersePinMenu(
 
             CompositionLocalProvider(LocalLayoutDirection provides menuDirection) {
                 DropdownMenu(expanded = true, onDismissRequest = { menuOpen = false }) {
+                    if (includePlayback) {
+                        val recitation = LocalRecitation.current
+                        val isPlaying = recitation.isAnyPlayingState.value &&
+                            recitation.playingVerseState.value.doesEqual(chapterNo, verseNo)
+                        val label = if (isPlaying) R.string.strLabelPause else R.string.strLabelPlay
+                        val icon = if (isPlaying) R.drawable.ic_pause else R.drawable.ic_play
+                        DropdownMenuItem(
+                            text = { Text(stringResource(label)) },
+                            leadingIcon = { Icon(painterResource(icon), contentDescription = null) },
+                            onClick = {
+                                menuOpen = false
+                                recitation.controller.playControl(ChapterVersePair(chapterNo, verseNo))
+                            },
+                        )
+                    }
+                    if (onOpenReference != null) {
+                        DropdownMenuItem(
+                            text = { Text(stringResource(R.string.strLabelOpen)) },
+                            leadingIcon = {
+                                Icon(painterResource(R.drawable.dr_icon_open), contentDescription = null)
+                            },
+                            onClick = {
+                                menuOpen = false
+                                onOpenReference()
+                            },
+                        )
+                    }
                     if (includeBookmark && bookmark != null) {
                         DropdownMenuItem(
                             text = { Text(stringResource(R.string.add_verse_bookmark)) },
