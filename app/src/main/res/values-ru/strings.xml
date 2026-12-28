@@ -334,6 +334,7 @@
     <string name="expandedPlayerModeControls">Управление</string>
     <string name="expandedPlayerModeSpotlight">Фокус</string>
     <string name="theme_default">По умолчанию</string>
+    <string name="theme_green">Зелёный</string>
     <string name="theme_blue">Синяя</string>
     <string name="theme_red">Красная</string>
     <string name="theme_purple">Пурпурная</string>

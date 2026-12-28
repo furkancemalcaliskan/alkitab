@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <bool name="splash_light_bars">false</bool>
+    <color name="splash_green">@color/splash_dark_green</color>
     <color name="splash_default">@color/splash_dark_default</color>
     <color name="splash_blue">@color/splash_dark_blue</color>
     <color name="splash_red">@color/splash_dark_red</color>
@@ -9,6 +10,8 @@
     <color name="splash_yellow">@color/splash_dark_yellow</color>
     <color name="splash_mono">@color/splash_dark_mono</color>
     <color name="splash_amoled">@color/splash_dark_amoled</color>
+    <color name="splash_primary_green">@color/theme_primary_green_dark</color>
+    <color name="splash_primary_amoled">@color/theme_primary_green_dark</color>
     <color name="splash_primary_default">@color/theme_primary_default_dark</color>
     <color name="splash_primary_blue">@color/theme_primary_blue_dark</color>
     <color name="splash_primary_red">@color/theme_primary_red_dark</color>

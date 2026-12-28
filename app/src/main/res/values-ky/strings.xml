@@ -304,6 +304,7 @@
     <string name="dynamic_color_description">Теманын түсүн системанын түстөрүнө жараша өзгөртүү</string>
     <string name="expandedPlayerModeSpotlight">Ээрчүү</string>
     <string name="theme_default">Демейки</string>
+    <string name="theme_green">Жашыл</string>
     <string name="theme_blue">Көк</string>
     <string name="theme_red">Кызыл</string>
     <string name="theme_purple">Саргылт</string>

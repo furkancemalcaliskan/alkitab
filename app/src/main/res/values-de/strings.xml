@@ -291,6 +291,7 @@
     <string name="expandedPlayerModeControls">Bedienelemente</string>
     <string name="expandedPlayerModeSpotlight">Fokusiert</string>
     <string name="theme_default">Vorgabe</string>
+    <string name="theme_green">Grün</string>
     <string name="theme_blue">Blau</string>
     <string name="theme_red">Rot</string>
     <string name="theme_purple">Lila</string>

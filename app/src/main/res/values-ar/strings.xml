@@ -328,6 +328,7 @@
     <string name="expandedPlayerModeControls">عناصر التحكم</string>
     <string name="expandedPlayerModeSpotlight">وضع التركيز</string>
     <string name="theme_default">الافتراضي</string>
+    <string name="theme_green">أخضر</string>
     <string name="theme_blue">أزرق</string>
     <string name="theme_red">أحمر</string>
     <string name="theme_purple">أرجواني</string>

@@ -5,12 +5,12 @@ import androidx.compose.material3.ColorScheme
 import androidx.compose.ui.graphics.Color
 
 class ThemeAmoledColors(context: Context) : BaseColors() {
-    private val defaultColors = ThemeDefaultColors(context)
+    private val greenColors = ThemeGreenColors(context)
 
-    override fun lightColors(): ColorScheme = defaultColors.lightColors()
+    override fun lightColors(): ColorScheme = greenColors.lightColors()
 
     override fun darkColors(): ColorScheme {
-        return defaultColors.darkColors().copy(
+        return greenColors.darkColors().copy(
             background = Color.Black,
             surface = Color.Black,
             surfaceDim = Color.Black,

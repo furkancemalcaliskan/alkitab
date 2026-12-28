@@ -322,6 +322,7 @@
     <string name="expandedPlayerModeControls">控制</string>
     <string name="expandedPlayerModeSpotlight">聚光燈 (Spotlight)</string>
     <string name="theme_default">默認</string>
+    <string name="theme_green">綠色</string>
     <string name="theme_blue">藍色</string>
     <string name="theme_red">紅色</string>
     <string name="theme_purple">紫色</string>

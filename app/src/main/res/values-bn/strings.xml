@@ -321,6 +321,7 @@
     <string name="expandedPlayerModeControls">নিয়ন্ত্রণ প্যানেল</string>
     <string name="expandedPlayerModeSpotlight">এক নজরে দেখে নিন</string>
     <string name="theme_default">মূল সেটিংস</string>
+    <string name="theme_green">সবুজ</string>
     <string name="theme_blue">নীল</string>
     <string name="theme_red">লাল</string>
     <string name="theme_purple">বেগুনি</string>
