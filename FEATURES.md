@@ -47,6 +47,7 @@ An offline-first Quran reader for Android 7.0 and later.
 - Resume reading, bookmark a verse or verse range, and organize verses and notes in collections.
 - Create a named pin in Library and attach it to a verse from the reader when ready. Linked pins show the full surah and verse reference. Long-press a pin to edit or delete it.
 - Pinned verses use the selected pin color and icon. In Mushaf, reading-flow and translation views, the colored badge replaces the verse number.
+- Tap a verse marker in Mushaf, reading-flow or translation view to play recitation from that verse.
 - Export and import bookmarks, verse pins, collections, and settings. Include custom fonts, translations, or tafsirs in a [ZIP backup](backup/README.md). Schedule automatic backups to a file you choose.
 
 ## Appearance and sharing
