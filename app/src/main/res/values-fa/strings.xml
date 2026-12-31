@@ -511,4 +511,9 @@
     <string name="content_import_tafsir_added">تفسیر اضافه شد</string>
     <string name="content_import_replace_translation">این ترجمه از قبل وجود دارد و جایگزین خواهد شد.</string>
     <string name="content_import_replace_tafsir">این تفسیر از قبل وجود دارد و جایگزین خواهد شد.</string>
+    <string name="onboardAutoResourcesTitle">منابع مطالعه به‌طور خودکار تنظیم شوند؟</string>
+    <string name="onboardAutoResourcesDescription">یک ترجمه و یک تفسیر قرآن به زبان برنامه برای مطالعهٔ آفلاین بارگیری و انتخاب کنید.</string>
+    <string name="onboardAutoResourcesDownload">بارگیری خودکار</string>
+    <string name="onboardAutoResourcesManual">انتخاب دستی</string>
+    <string name="onboardAutoResourcesUnavailable">راه‌اندازی خودکار در دسترس نیست. می‌توانید منابع را دستی انتخاب کنید.</string>
 </resources>

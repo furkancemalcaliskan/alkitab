@@ -505,4 +505,9 @@
     <string name="content_import_tafsir_added">تفسير شامل ڪيو ويو</string>
     <string name="content_import_replace_translation">هي ترجمو اڳ ۾ موجود آهي ۽ مٽايو ويندو.</string>
     <string name="content_import_replace_tafsir">هي تفسير اڳ ۾ موجود آهي ۽ مٽايو ويندو.</string>
+    <string name="onboardAutoResourcesTitle">پڙهڻ جا وسيلا پاڻمرادو ترتيب ڏجن؟</string>
+    <string name="onboardAutoResourcesDescription">انٽرنيٽ کان سواءِ پڙهڻ لاءِ ايپ جي ٻوليءَ ۾ قرآن جو ترجمو ۽ تفسير ڊائونلوڊ ڪري چونڊيو.</string>
+    <string name="onboardAutoResourcesDownload">پاڻمرادو ڊائونلوڊ ڪريو</string>
+    <string name="onboardAutoResourcesManual">پاڻ چونڊيو</string>
+    <string name="onboardAutoResourcesUnavailable">پاڻمرادو ترتيب ڏيڻ ممڪن ناهي. توهان وسيلا پاڻ چونڊي سگهو ٿا.</string>
 </resources>

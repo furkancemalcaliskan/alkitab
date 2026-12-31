@@ -5,9 +5,8 @@ import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.application
 import androidx.lifecycle.viewModelScope
 import com.alkitab.android.R
-import com.alkitab.android.api.JsonHelper
 import com.alkitab.android.api.RetrofitInstance
-import com.alkitab.android.api.models.translation.TranslationBookInfoModel
+import com.alkitab.android.api.models.translation.parseTranslationCatalog
 import com.alkitab.android.components.transls.TranslModel
 import com.alkitab.android.components.transls.TranslationGroupModel
 import com.alkitab.android.compose.utils.DataLoadError
@@ -26,11 +25,6 @@ import kotlinx.coroutines.flow.asSharedFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
-import kotlinx.serialization.json.JsonObject
-import kotlinx.serialization.json.contentOrNull
-import kotlinx.serialization.json.jsonObject
-import kotlinx.serialization.json.jsonPrimitive
-import kotlinx.serialization.json.longOrNull
 import java.util.LinkedList
 
 data class TranslationDownloadUiState(
@@ -131,65 +125,26 @@ class TranslationDownloadViewModel(application: Application) : AndroidViewModel(
     private fun parseAvailableTranslations(data: String): List<TranslationGroupModel> {
         val translationGroups = LinkedList<TranslationGroupModel>()
 
-        val obj = JsonHelper.json.parseToJsonElement(data).jsonObject
-        obj["translations"]?.jsonObject?.let { translations ->
+        val isAnyDownloadInProgress = TranslationDownloadManager.isAnyDownloading()
 
-            val isAnyDownloadInProgress = TranslationDownloadManager.isAnyDownloading()
+        for ((langCode, books) in parseTranslationCatalog(data)) {
+            if (books.isEmpty()) continue
 
-            for (langCode in translations.keys) {
-                val translationsForLanguageCode = translations[langCode]?.jsonObject
-                val slugs = translationsForLanguageCode?.keys ?: continue
-
-                val groupModel = TranslationGroupModel(langCode)
-                val translationItems = ArrayList<TranslModel>()
-
-                for (slug in slugs) {
-                    val model = readTranslInfo(
-                        langCode,
-                        slug,
-                        translationsForLanguageCode[slug]!!.jsonObject
-                    )
-
-                    if (isAnyDownloadInProgress) {
-                        model.isDownloadingDisabled = true
-                    }
-
-                    model.isDownloading = TranslationDownloadManager.isDownloading(slug)
-
-                    groupModel.langName = model.bookInfo.langName
-                    groupModel.isExpanded = groupModel.isExpanded || model.isDownloading
-
-                    translationItems.add(model)
+            val group = TranslationGroupModel(langCode)
+            val items = books.mapTo(ArrayList(books.size)) { book ->
+                TranslModel(book).apply {
+                    isDownloadingDisabled = isAnyDownloadInProgress
+                    isDownloading = TranslationDownloadManager.isDownloading(book.slug)
                 }
-
-                // If no translation was added in this language category, skip
-                if (translationItems.isEmpty()) continue
-
-                groupModel.translations = translationItems
-                translationGroups.add(groupModel)
             }
+            group.langName = books.last().langName
+            group.isExpanded = items.any { it.isDownloading }
+            group.translations = items
+            translationGroups.add(group)
         }
 
         SPAppActions.setFetchTranslationsForce(context, false)
         return translationGroups
-    }
-
-    private fun readTranslInfo(
-        langCode: String,
-        slug: String,
-        translObject: JsonObject
-    ): TranslModel {
-        val bookInfo = TranslationBookInfoModel(slug)
-        bookInfo.langCode = langCode
-        bookInfo.bookName = translObject["book"]?.jsonPrimitive?.contentOrNull ?: ""
-        bookInfo.authorName = translObject["author"]?.jsonPrimitive?.contentOrNull ?: ""
-        bookInfo.displayName = translObject["displayName"]?.jsonPrimitive?.contentOrNull ?: ""
-        bookInfo.langName = translObject["langName"]?.jsonPrimitive?.contentOrNull ?: ""
-        bookInfo.version = translObject["version"]?.jsonPrimitive?.longOrNull
-            ?: 1L
-        bookInfo.lastUpdated = bookInfo.version
-        bookInfo.downloadPath = translObject["downloadPath"]?.jsonPrimitive?.contentOrNull ?: ""
-        return TranslModel(bookInfo)
     }
 
     private fun downloadTranslation(slug: String) {

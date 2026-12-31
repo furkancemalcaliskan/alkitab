@@ -531,4 +531,9 @@
     <string name="content_import_tafsir_added">تمت إضافة التفسير</string>
     <string name="content_import_replace_translation">هذه الترجمة موجودة بالفعل وسيتم استبدالها.</string>
     <string name="content_import_replace_tafsir">هذا التفسير موجود بالفعل وسيتم استبداله.</string>
+    <string name="onboardAutoResourcesTitle">هل تريد إعداد موارد القراءة تلقائيًا؟</string>
+    <string name="onboardAutoResourcesDescription">نزّل ترجمة لمعاني القرآن وتفسيرًا بلغة التطبيق واخترهما للقراءة دون اتصال.</string>
+    <string name="onboardAutoResourcesDownload">التنزيل تلقائيًا</string>
+    <string name="onboardAutoResourcesManual">الاختيار يدويًا</string>
+    <string name="onboardAutoResourcesUnavailable">الإعداد التلقائي غير متاح. يمكنك اختيار الموارد يدويًا.</string>
 </resources>

@@ -502,4 +502,9 @@
     <string name="content_import_tafsir_added">Tafsir ditambahkan</string>
     <string name="content_import_replace_translation">Terjemahan ini sudah ada dan akan diganti.</string>
     <string name="content_import_replace_tafsir">Tafsir ini sudah ada dan akan diganti.</string>
+    <string name="onboardAutoResourcesTitle">Siapkan sumber bacaan secara otomatis?</string>
+    <string name="onboardAutoResourcesDescription">Unduh dan pilih terjemahan Al-Qur’an dan tafsir dalam bahasa aplikasi untuk dibaca secara luring.</string>
+    <string name="onboardAutoResourcesDownload">Unduh otomatis</string>
+    <string name="onboardAutoResourcesManual">Pilih secara manual</string>
+    <string name="onboardAutoResourcesUnavailable">Penyiapan otomatis tidak tersedia. Anda dapat memilih sumber bacaan secara manual.</string>
 </resources>

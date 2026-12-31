@@ -47,25 +47,24 @@ object TafsirDownloadManager {
     }
 
     fun startDownload(context: Context, bookInfo: TafsirInfoModel) {
-        val data = workDataOf("bookInfo" to Json.encodeToString(bookInfo))
-        val itemTag = "${ITEM_TAG_PREFIX}${bookInfo.key}"
+        val itemTag = "$ITEM_TAG_PREFIX${bookInfo.key}"
+        val request = downloadRequest(bookInfo, itemTag)
+        WorkManager.getInstance(context).enqueueUniqueWork(itemTag, ExistingWorkPolicy.KEEP, request)
+        observeWork(context, bookInfo.key, request.id)
+    }
 
-        val request = OneTimeWorkRequestBuilder<TafsirDownloadWorker>()
-            .setInputData(data)
+    internal suspend fun awaitDownload(context: Context, bookInfo: TafsirInfoModel) {
+        val itemTag = "$ITEM_TAG_PREFIX${bookInfo.key}"
+        WorkManager.getInstance(context)
+            .awaitResourceDownload(itemTag, downloadRequest(bookInfo, itemTag))
+    }
+
+    private fun downloadRequest(bookInfo: TafsirInfoModel, itemTag: String) =
+        OneTimeWorkRequestBuilder<TafsirDownloadWorker>()
+            .setInputData(workDataOf("bookInfo" to Json.encodeToString(bookInfo)))
             .addTag(TAG)
             .addTag(itemTag)
             .build()
-
-        val wm = WorkManager.getInstance(context)
-
-        wm.enqueueUniqueWork(
-            itemTag,
-            ExistingWorkPolicy.KEEP,
-            request
-        )
-
-        observeWork(context, bookInfo.key, request.id)
-    }
 
     fun stopDownload(context: Context, slug: String) {
         val itemTag = "${ITEM_TAG_PREFIX}$slug"
