@@ -1,7 +1,6 @@
 package com.alkitab.android.backup
 
 import com.alkitab.android.compose.components.player.dialogs.AudioEndBehaviour
-import com.alkitab.android.compose.components.player.dialogs.AudioOption
 import com.alkitab.android.compose.components.reader.ReaderMode
 import com.alkitab.android.compose.components.reader.ReadingLayout
 import com.alkitab.android.compose.theme.ReaderPalette
@@ -57,12 +56,9 @@ object SettingsContract {
     const val READING_LAYOUT = "reader.display.layoutId"
     const val READER_PALETTE = "reader.display.paletteId"
     const val PLAYBACK_SPEED = "audio.playback.speed"
-    const val AUDIO_MODE = "audio.playback.mode"
     const val END_BEHAVIOUR = "audio.playback.endBehaviour"
     const val REPEAT_COUNT = "audio.playback.repeatCount"
-    const val VERSE_GROUP_SIZE = "audio.playback.verseGroupSize"
     const val RECITER = "audio.recitation.reciterId"
-    const val VOICE = "audio.translation.voiceId"
     const val TAFSIR_SCALE = "reader.text.tafsir.scale"
     const val ARABIC_SCALE = "reader.text.arabic.scale"
     const val TRANSLATION_SCALE = "reader.text.translation.scale"
@@ -154,16 +150,7 @@ object SettingsContract {
             v1Key = "rec.speed"
         ),
         SettingSpec(REPEAT_COUNT, SettingKind.NUMBER, true, range = 0.0..9.0),
-        SettingSpec(VERSE_GROUP_SIZE, SettingKind.NUMBER, true, range = 1.0..10.0),
         SettingSpec(RECITER, SettingKind.TEXT, true, v1Key = "rec.reciter"),
-        SettingSpec(VOICE, SettingKind.TEXT, true, v1Key = "rec.reciter_translation"),
-        SettingSpec(
-            AUDIO_MODE,
-            SettingKind.TEXT,
-            true,
-            allowed = AudioOption.entries.map { it.value }.toSet(),
-            v1Key = "rec.option_audio",
-        ),
         SettingSpec(
             END_BEHAVIOUR,
             SettingKind.TEXT,
@@ -214,8 +201,11 @@ object SettingsContract {
     private val byPath = specs.associateBy { it.path }
     private val byV1Key = specs.mapNotNull { spec -> spec.v1Key?.let { it to spec } }.toMap()
     private val styleKey = "reader.mode"
-    private val objectPaths: Set<String> = specs.flatMap { spec ->
-        val parts = spec.path.split('.')
+    // Older settings backups can contain the retired translation playback options.
+    private val retiredPaths = setOf("audio.playback.mode", "audio.playback.verseGroupSize", "audio.translation.voiceId")
+    private val retiredV1Keys = setOf("rec.option_audio", "rec.reciter_translation")
+    private val objectPaths: Set<String> = (specs.map { it.path } + retiredPaths).flatMap { path ->
+        val parts = path.split('.')
         (1 until parts.size).map { index -> parts.take(index).joinToString(".") }
     }.toSet()
 
@@ -255,7 +245,7 @@ object SettingsContract {
         flat[styleKey]?.let { put(byPath.getValue(STYLE), it, styleKey) }
 
         for ((key, element) in flat) {
-            if (key == styleKey) continue
+            if (key == styleKey || key in retiredV1Keys) continue
             val spec = byV1Key[key]
 
             if (spec == null) {
@@ -298,6 +288,7 @@ object SettingsContract {
 
             when {
                 spec != null -> accept(spec, value, accepted, issues)
+                path in retiredPaths -> Unit
                 path in objectPaths && value is JsonObject -> walk(value, path, accepted, issues)
                 else -> issues += path
             }
@@ -365,12 +356,6 @@ object SettingsContract {
                 else -> text
             }
             return JsonPrimitive(value)
-        }
-
-        if (spec.path == AUDIO_MODE) {
-            val primitive = element as? JsonPrimitive ?: return null
-            if (!primitive.isString) return null
-            return primitive
         }
 
         return element

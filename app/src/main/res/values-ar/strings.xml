@@ -190,9 +190,7 @@
     <string name="msgChapterRemovedFromFavourites">تم إزالة السورة من المفضلة.</string>
     <string name="msgChapterAddedToFavourites">تم إضافة السورة إلى المفضلة.</string>
     <string name="downloadRecitations">تنزيل التلاوات</string>
-    <string name="audioOption">خيارات الصوت</string>
     <string name="playbackSpeed">سرعة التشغيل</string>
-    <string name="audioOnlyArabic">تشغيل القرآن فقط</string>
     <string name="logRemoved">تم إزالة السجل</string>
     <string name="labelTranslation">الترجمة</string>
     <string name="titleRemoveFromFavourites">إزالة من المفضلة</string>
@@ -202,9 +200,7 @@
     <string name="appLogs">سجلات التطبيق</string>
     <string name="crashLogs">سجلات الأعطال</string>
     <string name="labelArabic">العربية</string>
-    <string name="audioOnlyTranslation">تشغيل الترجمات فقط</string>
     <string name="titleOtherSettings">إعدادات اخرى</string>
-    <string name="audioBothArabicTranslation">تشغيل القرآن والترجمات</string>
     <string name="strHintSearchQuran">ابحث باسم السورة أو الرقم</string>
     <string name="nScriptsAndFonts" formatted="false">%1$d من الرسم و%2$d من الخطوط</string>
     <string name="verseSyncOn">متابعة الآية: مفعل</string>
@@ -293,8 +289,6 @@
     <string name="recitationDownloadConfirmMessage">هل تريد تنزيل جميع السور لهذا القارئ؟ قد يستهلك هذا مساحة تخزين وبيانات كبيرة.</string>
     <string name="recitationDownloadWaitForOtherReciter">هناك قارئ آخر قيد التنزيل حالياً. انتظر حتى ينتهي أو قم بإلغائه قبل بدء تنزيل جديد.</string>
     <string name="playbackCount">عدد المرات</string>
-    <string name="titleRecitationGroupSize">حجم مجموعة الآيات</string>
-    <string name="msgRecitationGroupSize">اختر عدد الآيات التي يتم تشغيلها قبل بدء الترجمة. مثال: إذا اخترت 3، فسيتم تشغيل 3 آيات قرآنية متبوعة بتراجمها.</string>
     <string name="modeVerseByVerse">وضع آية بآية</string>
     <string name="modeMushaf">وضع المصحف</string>
     <string name="readingLayoutFlow">تمرير</string>

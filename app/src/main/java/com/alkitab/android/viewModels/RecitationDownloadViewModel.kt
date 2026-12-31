@@ -8,10 +8,8 @@ import androidx.work.ExistingWorkPolicy
 import androidx.work.WorkInfo
 import androidx.work.WorkManager
 import com.alkitab.android.R
-import com.alkitab.android.api.models.mediaplayer.RecitationAudioKind
 import com.alkitab.android.api.models.recitation2.RecitationModelBase
 import com.alkitab.android.api.models.recitation2.RecitationQuranModel
-import com.alkitab.android.api.models.recitation2.RecitationTranslationModel
 import com.alkitab.android.compose.utils.DataLoadError
 import com.alkitab.android.utils.Log
 import com.alkitab.android.utils.mediaplayer.RecitationAudioRepository
@@ -63,6 +61,11 @@ private class ParsedWorkState(val infos: List<WorkInfo>) {
     init {
         for (info in infos) {
             if (info.state !in WORK_ACTIVE_STATES) continue
+            if (RecitationAudioDownloadWorker.TAG in info.tags &&
+                info.tags.none { it.startsWith(RecitationAudioDownloadWorker.QURAN_RECITER_TAG_PREFIX) }
+            ) {
+                continue
+            }
 
             var reciterId: String? = null
             var chapterNo: Int? = null
@@ -80,7 +83,7 @@ private class ParsedWorkState(val infos: List<WorkInfo>) {
                 }
 
                 RecitationBulkDownloadWorker.parseBulkReciterTag(tag)?.let {
-                    reciterId = it.second
+                    reciterId = it
                     isBulk = true
                 }
             }
@@ -119,7 +122,6 @@ data class RecitationBatchDownloadState(
 }
 
 data class RecitationSelectedReciter(
-    val kind: RecitationAudioKind,
     val id: String,
     val name: String,
 )
@@ -134,7 +136,6 @@ data class RecitationChapterSheetData(
 data class RecitationDownloadUiState(
     val isLoading: Boolean = true,
     val quranReciters: List<RecitationQuranModel> = emptyList(),
-    val translationReciters: List<RecitationTranslationModel> = emptyList(),
     val error: DataLoadError? = null,
     val downloadStates: Map<String, RecitationBatchDownloadState> = emptyMap(),
     val chapterSheet: RecitationChapterSheetData? = null,
@@ -142,17 +143,16 @@ data class RecitationDownloadUiState(
 
 sealed interface RecitationDownloadEvent {
     object Refresh : RecitationDownloadEvent
-    data class StartDownload(val kind: RecitationAudioKind, val reciterId: String) :
+    data class StartDownload(val reciterId: String) :
         RecitationDownloadEvent
 
-    data class CancelDownload(val kind: RecitationAudioKind, val reciterId: String) :
+    data class CancelDownload(val reciterId: String) :
         RecitationDownloadEvent
 
-    data class UpdateReciter(val kind: RecitationAudioKind, val reciterId: String) :
+    data class UpdateReciter(val reciterId: String) :
         RecitationDownloadEvent
 
     data class OpenChapterSheet(
-        val kind: RecitationAudioKind,
         val reciterId: String,
         val name: String,
     ) : RecitationDownloadEvent
@@ -160,7 +160,6 @@ sealed interface RecitationDownloadEvent {
     object CloseChapterSheet : RecitationDownloadEvent
 
     data class DownloadChapter(
-        val kind: RecitationAudioKind,
         val reciterId: String,
         val chapterNo: Int,
     ) : RecitationDownloadEvent
@@ -168,7 +167,6 @@ sealed interface RecitationDownloadEvent {
     data class CancelChapter(val reciterId: String, val chapterNo: Int) : RecitationDownloadEvent
 
     data class DeleteChapter(
-        val kind: RecitationAudioKind,
         val reciterId: String,
         val chapterNo: Int,
     ) : RecitationDownloadEvent
@@ -232,20 +230,19 @@ class RecitationDownloadViewModel(application: Application) : AndroidViewModel(a
             }
 
             is RecitationDownloadEvent.StartDownload ->
-                startBatchDownload(event.kind, event.reciterId)
+                startBatchDownload(event.reciterId)
 
             is RecitationDownloadEvent.CancelDownload ->
-                cancelBatchDownload(event.kind, event.reciterId)
+                cancelBatchDownload(event.reciterId)
 
             is RecitationDownloadEvent.UpdateReciter ->
-                updateReciter(event.kind, event.reciterId)
+                updateReciter(event.reciterId)
 
             is RecitationDownloadEvent.OpenChapterSheet -> {
                 _uiState.update {
                     it.copy(
                         chapterSheet = RecitationChapterSheetData(
                             reciter = RecitationSelectedReciter(
-                                kind = event.kind,
                                 id = event.reciterId,
                                 name = event.name,
                             ),
@@ -262,13 +259,13 @@ class RecitationDownloadViewModel(application: Application) : AndroidViewModel(a
             }
 
             is RecitationDownloadEvent.DownloadChapter ->
-                downloadChapter(event.kind, event.reciterId, event.chapterNo)
+                downloadChapter(event.reciterId, event.chapterNo)
 
             is RecitationDownloadEvent.CancelChapter ->
                 cancelChapterDownload(event.reciterId, event.chapterNo)
 
             is RecitationDownloadEvent.DeleteChapter ->
-                deleteChapter(event.kind, event.reciterId, event.chapterNo)
+                deleteChapter(event.reciterId, event.chapterNo)
         }
     }
 
@@ -283,21 +280,20 @@ class RecitationDownloadViewModel(application: Application) : AndroidViewModel(a
         try {
             if (forceRefresh) {
                 modelManager.forceRefreshQuran = true
-                modelManager.forceRefreshTranslation = true
             }
 
             val quran = modelManager.getAllQuranModel(forceRefresh = forceRefresh)
-            val translation = modelManager.getAllTranslationModel(forceRefresh = forceRefresh)
+
 
             val qList = quran?.reciters.orEmpty()
-            val tList = translation?.reciters.orEmpty()
+
 
             _uiState.update {
                 it.copy(
                     isLoading = false,
                     quranReciters = qList,
-                    translationReciters = tList,
-                    error = if (qList.isEmpty() && tList.isEmpty()) DataLoadError.Failed else null,
+
+                    error = if (qList.isEmpty()) DataLoadError.Failed else null,
                 )
             }
 
@@ -315,7 +311,7 @@ class RecitationDownloadViewModel(application: Application) : AndroidViewModel(a
             recomputeMutex.withLock {
                 val state = _uiState.value
 
-                if (state.quranReciters.isEmpty() && state.translationReciters.isEmpty()) {
+                if (state.quranReciters.isEmpty()) {
                     return@withLock
                 }
 
@@ -330,35 +326,13 @@ class RecitationDownloadViewModel(application: Application) : AndroidViewModel(a
                 coroutineScope {
                     val quranPairs = state.quranReciters.map { model ->
                         async(io) {
-                            val key = stateKey(RecitationAudioKind.QURAN, model.id)
-
-                            key to computeStateForReciter(
-                                model.id,
-                                key,
-                                parsedState,
-                            )
-                        }
-                    }
-
-                    val transPairs = state.translationReciters.map { model ->
-                        async(io) {
-                            val key = stateKey(RecitationAudioKind.TRANSLATION, model.id)
-                            key to computeStateForReciter(
-                                model.id,
-                                key,
-                                parsedState,
-                            )
+                            model.id to computeStateForReciter(model.id, parsedState)
                         }
                     }
 
                     val newMap = mutableMapOf<String, RecitationBatchDownloadState>()
 
                     quranPairs.forEach { deferred ->
-                        val (k, v) = deferred.await()
-                        newMap[k] = v
-                    }
-
-                    transPairs.forEach { deferred ->
                         val (k, v) = deferred.await()
                         newMap[k] = v
                     }
@@ -370,7 +344,7 @@ class RecitationDownloadViewModel(application: Application) : AndroidViewModel(a
                             !current.hasActiveWork &&
                             current.isComplete
                         ) {
-                            completedReciters.add(reciterIdFromStateKey(key))
+                            completedReciters.add(key)
                         }
                     }
 
@@ -449,12 +423,11 @@ class RecitationDownloadViewModel(application: Application) : AndroidViewModel(a
 
     private fun computeStateForReciter(
         reciterId: String,
-        stateKey: String,
         parsedState: ParsedWorkState,
     ): RecitationBatchDownloadState {
         val inProgress = parsedState.inProgressCounts[reciterId] ?: 0
 
-        val prevState = _uiState.value.downloadStates[stateKey]
+        val prevState = _uiState.value.downloadStates[reciterId]
         val hadActiveWork = prevState?.hasActiveWork == true
 
         val forceRecheckDisk =
@@ -482,8 +455,8 @@ class RecitationDownloadViewModel(application: Application) : AndroidViewModel(a
         }
     }
 
-    private fun downloadChapter(kind: RecitationAudioKind, reciterId: String, chapterNo: Int) {
-        val model = findModel(kind, reciterId) ?: return
+    private fun downloadChapter(reciterId: String, chapterNo: Int) {
+        val model = findModel(reciterId) ?: return
 
         if (!NetworkStateReceiver.canProceed(context)) {
             return
@@ -521,7 +494,6 @@ class RecitationDownloadViewModel(application: Application) : AndroidViewModel(a
                     title = model.getReciterName(),
                     subtitle = context.getString(R.string.strTitleChapInfoChapterNo) + " $chapterNo",
                     reciterId = reciterId,
-                    audioKind = kind,
                     chapterNo = chapterNo,
                 )
 
@@ -559,7 +531,6 @@ class RecitationDownloadViewModel(application: Application) : AndroidViewModel(a
     }
 
     private fun deleteChapter(
-        @Suppress("UNUSED_PARAMETER") kind: RecitationAudioKind,
         reciterId: String,
         chapterNo: Int
     ) {
@@ -578,8 +549,8 @@ class RecitationDownloadViewModel(application: Application) : AndroidViewModel(a
         }
     }
 
-    private fun startBatchDownload(kind: RecitationAudioKind, reciterId: String) {
-        val model = findModel(kind, reciterId) ?: return
+    private fun startBatchDownload(reciterId: String) {
+        val model = findModel(reciterId) ?: return
 
         if (!NetworkStateReceiver.canProceed(context)) {
             return
@@ -590,8 +561,7 @@ class RecitationDownloadViewModel(application: Application) : AndroidViewModel(a
                 val infos = getMergedWorkInfos()
 
                 val parsedState = ParsedWorkState(infos)
-                val stateKey = stateKey(kind, reciterId)
-                val myState = computeStateForReciter(reciterId, stateKey, parsedState)
+                val myState = computeStateForReciter(reciterId, parsedState)
                 if (myState.hasActiveWork) return@launch
 
                 if (hasAnotherReciterActiveDownload(parsedState, reciterId)) {
@@ -604,7 +574,7 @@ class RecitationDownloadViewModel(application: Application) : AndroidViewModel(a
                     return@launch
                 }
 
-                enqueueBatchDownload(kind, reciterId, model)
+                enqueueBatchDownload(reciterId, model)
             } catch (e: Exception) {
                 Log.saveError(e, "RecitationDownloadViewModel.startBatchDownload")
 
@@ -620,8 +590,8 @@ class RecitationDownloadViewModel(application: Application) : AndroidViewModel(a
         }
     }
 
-    private fun updateReciter(kind: RecitationAudioKind, reciterId: String) {
-        val model = findModel(kind, reciterId) ?: return
+    private fun updateReciter(reciterId: String) {
+        val model = findModel(reciterId) ?: return
 
         if (!NetworkStateReceiver.canProceed(context)) {
             return
@@ -642,25 +612,23 @@ class RecitationDownloadViewModel(application: Application) : AndroidViewModel(a
                 }
 
                 workManager.cancelUniqueWork(
-                    RecitationBulkDownloadWorker.uniqueWorkName(reciterId, kind),
+                    RecitationBulkDownloadWorker.uniqueWorkName(reciterId),
                 )
                 workManager.cancelAllWorkByTag(
                     RecitationAudioDownloadWorker.reciterTag(
                         reciterId,
-                        kind
                     )
                 )
                 workManager.cancelAllWorkByTag(
                     RecitationBulkDownloadWorker.reciterTag(
                         reciterId,
-                        kind
                     )
                 )
 
                 modelManager.deleteReciterAudioDirectory(reciterId)
                 downloadedCache.remove(reciterId)
 
-                enqueueBatchDownload(kind, reciterId, model)
+                enqueueBatchDownload(reciterId, model)
                 triggerRecompute()
             } catch (e: Exception) {
                 Log.saveError(e, "RecitationDownloadViewModel.updateReciter")
@@ -668,25 +636,22 @@ class RecitationDownloadViewModel(application: Application) : AndroidViewModel(a
         }
     }
 
-    private fun cancelBatchDownload(kind: RecitationAudioKind, reciterId: String) {
+    private fun cancelBatchDownload(reciterId: String) {
         viewModelScope.launch(Dispatchers.IO) {
             try {
                 workManager.cancelUniqueWork(
                     RecitationBulkDownloadWorker.uniqueWorkName(
                         reciterId,
-                        kind
                     )
                 )
                 workManager.cancelAllWorkByTag(
                     RecitationAudioDownloadWorker.reciterTag(
                         reciterId,
-                        kind
                     )
                 )
                 workManager.cancelAllWorkByTag(
                     RecitationBulkDownloadWorker.reciterTag(
                         reciterId,
-                        kind
                     )
                 )
 
@@ -697,15 +662,8 @@ class RecitationDownloadViewModel(application: Application) : AndroidViewModel(a
         }
     }
 
-    private fun findModel(kind: RecitationAudioKind, reciterId: String): RecitationModelBase? {
-        return when (kind) {
-            RecitationAudioKind.QURAN ->
-                _uiState.value.quranReciters.find { it.id == reciterId }
-
-            RecitationAudioKind.TRANSLATION ->
-                _uiState.value.translationReciters.find { it.id == reciterId }
-        }
-    }
+    private fun findModel(reciterId: String): RecitationQuranModel? =
+        _uiState.value.quranReciters.find { it.id == reciterId }
 
     private suspend fun getMergedWorkInfos(): List<WorkInfo> {
         val audio = workManager.getWorkInfosByTagFlow(RecitationAudioDownloadWorker.TAG).first()
@@ -719,36 +677,20 @@ class RecitationDownloadViewModel(application: Application) : AndroidViewModel(a
     }
 
     private fun enqueueBatchDownload(
-        kind: RecitationAudioKind,
         reciterId: String,
         model: RecitationModelBase,
     ) {
         val request = RecitationBulkDownloadWorker.oneTimeRequest(
             reciterId = reciterId,
-            kind = kind,
             urlTemplate = model.urlTemplate,
             displayTitle = model.getReciterName(),
         )
 
         workManager.enqueueUniqueWork(
-            RecitationBulkDownloadWorker.uniqueWorkName(reciterId, kind),
+            RecitationBulkDownloadWorker.uniqueWorkName(reciterId),
             ExistingWorkPolicy.KEEP,
             request,
         )
-    }
-
-    companion object {
-        fun stateKey(kind: RecitationAudioKind, reciterId: String): String =
-            "${kind.name}:$reciterId"
-
-        private fun reciterIdFromStateKey(stateKey: String): String {
-            val idx = stateKey.indexOf(':')
-            return if (idx >= 0 && idx < stateKey.length - 1) {
-                stateKey.substring(idx + 1)
-            } else {
-                stateKey
-            }
-        }
     }
 }
 

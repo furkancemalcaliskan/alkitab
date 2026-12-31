@@ -199,14 +199,10 @@
     <string name="labelTranslation">Traduction</string>
     <string name="textNoLogsFound">Aucun journal trouvé</string>
     <string name="playbackSpeed">Vitesse de lecture</string>
-    <string name="audioOnlyTranslation">Lire la traduction uniquement</string>
     <string name="downloadRecitations">Télécharger des récitations</string>
     <string name="titleOtherSettings">Autres paramètres</string>
     <string name="appLogs">Journaux de l\'application</string>
     <string name="suppressedLogs">Journaux supprimés</string>
-    <string name="audioOption">Options du son</string>
-    <string name="audioOnlyArabic">Lire en arabe uniquement</string>
-    <string name="audioBothArabicTranslation">Lire l\'arabe et la traduction</string>
     <string name="crashLogs">Journaux de plantage</string>
     <string name="logRemoved">Journal supprimé</string>
     <string name="labelPreviousTafsir">Tafsir précédent</string>
@@ -289,8 +285,6 @@
     <string name="recitationDownloadConfirmMessage">Télécharger toutes les sourates pour ce récitateur ? Cela peut consommer beaucoup d\'espace et de données.</string>
     <string name="recitationDownloadWaitForOtherReciter">Un autre récitateur est déjà en cours de téléchargement. Attendez qu\'il se termine ou annulez-le avant d\'en commencer un nouveau.</string>
     <string name="playbackCount">Nombre de lectures</string>
-    <string name="titleRecitationGroupSize">Taille du groupe de versets du Coran</string>
-    <string name="msgRecitationGroupSize">Choisissez le nombre de versets du Coran à lire avant le début de la traduction. Exemple : si vous sélectionnez 3, cela lit 3 versets du Coran suivis de leurs traductions.</string>
     <string name="modeVerseByVerse">Mode verset par verset</string>
     <string name="modeMushaf">Mode Mushaf</string>
     <string name="readingLayoutFlow">Défilement</string>

@@ -184,13 +184,7 @@ data class AudioTimingMetadata(
     val chapters: List<ChapterTimingMetadata> = emptyList()
 ) {}
 
-enum class RecitationAudioKind(val type: String) {
-    QURAN("quran"),
-    TRANSLATION("transl"),
-}
-
 class RecitationAudioTrack(
-    val kind: RecitationAudioKind,
     val chapterNo: Int,
     val reciterId: String,
     val audioUri: Uri,
@@ -200,22 +194,15 @@ class RecitationAudioTrack(
         get() =
             timingMetadata?.hasVerseTiming ?: false
 
-    suspend fun getReciterName(manager: RecitationModelManager): String {
-        if (kind == RecitationAudioKind.QURAN) {
-            return manager.getQuranModel(reciterId)?.getReciterName() ?: ""
-        } else {
-            return manager.getTranslationModel(reciterId)?.getReciterName() ?: ""
-        }
-    }
+    suspend fun getReciterName(manager: RecitationModelManager): String =
+        manager.getQuranModel(reciterId)?.getReciterName().orEmpty()
 
 }
 
 
 sealed class ResolvedAudioResult {
     data class Resoved(
-        val chapter: Int,
-        val quran: RecitationAudioTrack?,
-        val translation: RecitationAudioTrack?,
+        val track: RecitationAudioTrack,
     ) : ResolvedAudioResult()
 
     /** [progress] 0–100 from the download worker; negative values are internal signals (e.g. clear UI). */

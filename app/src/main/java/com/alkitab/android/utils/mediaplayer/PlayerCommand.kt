@@ -1,13 +1,10 @@
 package com.alkitab.android.utils.mediaplayer
 
 import android.os.Bundle
-import com.alkitab.android.api.models.mediaplayer.RecitationAudioKind
 import com.alkitab.android.components.reader.ChapterVersePair
 import com.alkitab.android.compose.components.player.dialogs.AudioEndBehaviour
-import com.alkitab.android.compose.components.player.dialogs.AudioOption
 import com.alkitab.android.compose.utils.preferences.RecitationPreferences.RECITATION_DEFAULT_REPEAT_COUNT
 import com.alkitab.android.compose.utils.preferences.RecitationPreferences.RECITATION_MIN_REPEAT_COUNT
-import com.alkitab.android.utils.extensions.serializableExtra
 
 
 sealed class BasePlayerCommand(
@@ -73,44 +70,6 @@ data class StartCommand(
     }
 }
 
-data class SetAudioOptionCommand(
-    val audioOption: AudioOption
-) : BasePlayerCommand(ACTION) {
-    override fun toBundle(): Bundle = Bundle().apply {
-        putString("audioOption", audioOption.value)
-    }
-
-    companion object {
-        const val ACTION = "SET_AUDIO_OPTION"
-
-        fun fromBundle(bundle: Bundle): SetAudioOptionCommand? {
-            val audioOption = bundle.getString("audioOption")
-            if (audioOption == null) return null
-
-            return SetAudioOptionCommand(AudioOption.fromValue(audioOption))
-        }
-    }
-}
-
-data class SetVerseGroupSizeCommand(
-    val verseGroupSize: Int
-) : BasePlayerCommand(ACTION) {
-    override fun toBundle(): Bundle = Bundle().apply {
-        putInt("verseGroupSize", verseGroupSize)
-    }
-
-    companion object {
-        const val ACTION = "SET_VERSE_GROUP_SIZE"
-
-        fun fromBundle(bundle: Bundle): SetVerseGroupSizeCommand? {
-            val verseGroupSize = bundle.getInt("verseGroupSize", -1)
-            if (verseGroupSize < 1) return null
-
-            return SetVerseGroupSizeCommand(verseGroupSize)
-        }
-    }
-}
-
 data class SetPlaybackSpeedCommand(
     val speed: Float
 ) : BasePlayerCommand(ACTION) {
@@ -152,11 +111,9 @@ data class SetRepeatCommand(
 
 data class SetReciterCommand(
     val reciter: String,
-    val kind: RecitationAudioKind
 ) : BasePlayerCommand(ACTION) {
     override fun toBundle(): Bundle = Bundle().apply {
         putString("reciter", reciter)
-        putSerializable("kind", kind)
     }
 
     companion object {
@@ -164,11 +121,7 @@ data class SetReciterCommand(
 
         fun fromBundle(bundle: Bundle): SetReciterCommand? {
             val reciter = bundle.getString("reciter") ?: return null
-            val kind = bundle.serializableExtra<RecitationAudioKind>(
-                "kind",
-            ) ?: return null
-
-            return SetReciterCommand(reciter, kind)
+            return SetReciterCommand(reciter)
         }
     }
 }
@@ -228,9 +181,7 @@ object ClearModeCommand : BasePlayerCommand("CLEAR_MODE") {
 
 val ALL_PLAYER_ACTIONS = arrayOf(
     StartCommand.ACTION,
-    SetAudioOptionCommand.ACTION,
     SetPlaybackSpeedCommand.ACTION,
-    SetVerseGroupSizeCommand.ACTION,
     SetRepeatCommand.ACTION,
     SetAudioEndBehaviourCommand.ACTION,
     SetReciterCommand.ACTION,

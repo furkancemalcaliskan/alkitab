@@ -179,13 +179,9 @@
     <string name="titleScriptCleanup">Eliminar o script?</string>
     <string name="msgScriptCleanup" formatted="false">O script %s e todas as suas fontes armazenadas serão eliminados. Terá de voltar a descarregar para as utilizar.</string>
     <string name="downloadRecitations">Transferir recitações</string>
-    <string name="audioOption">Opção de áudio</string>
     <string name="msgNoFavouriteChapters">Adicionar um capítulo aos favoritos para ver aqui.</string>
     <string name="msgChapterAddedToFavourites">Surah adicionada aos favoritos.</string>
     <string name="playbackSpeed">Velocidade de reprodução</string>
-    <string name="audioOnlyArabic">Reproduzir apenas árabe</string>
-    <string name="audioOnlyTranslation">Reproduzir apenas a tradução</string>
-    <string name="audioBothArabicTranslation">Reproduzir tanto o árabe como a tradução</string>
     <string name="titleOtherSettings">Outras definições</string>
     <string name="appLogs">Registos de aplicações</string>
     <string name="suppressedLogs">Registos suprimidos</string>
@@ -289,8 +285,6 @@
     <string name="recitationDownloadConfirmMessage">Descarregar todos os capítulos deste recitador? Isto pode ocupar espaço e dados significativos.</string>
     <string name="recitationDownloadWaitForOtherReciter">Outro recitador já está a descarregar. Aguarde que termine ou cancele-o antes de iniciar um novo descarregamento.</string>
     <string name="playbackCount">Contagem de reprodução</string>
-    <string name="titleRecitationGroupSize">Tamanho do grupo de versículos do Alcorão</string>
-    <string name="msgRecitationGroupSize">Escolha quantos versículos do Alcorão são reproduzidos antes de a tradução começar. Exemplo: se selecionar 3, reproduz 3 versículos do Alcorão seguidos das suas traduções.</string>
     <string name="modeVerseByVerse">Modo versículo por versículo</string>
     <string name="modeMushaf">Modo Mushaf</string>
     <string name="readingLayoutFlow">Rolagem</string>

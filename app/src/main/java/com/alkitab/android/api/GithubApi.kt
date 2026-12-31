@@ -34,9 +34,6 @@ interface GithubApi {
     @GET("inventory/recitations/available_recitations_info_v2.json")
     suspend fun getAvailableRecitations(): ResponseBody
 
-    @GET("inventory/recitations/available_recitation_translations_info_v2.json")
-    suspend fun getAvailableRecitationTranslations(): ResponseBody
-
     @GET("inventory/wbw/available_wbw_info_v2.json")
     suspend fun getAvailableWbwInfo(): AvailableWbwInfoModel
 

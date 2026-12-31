@@ -15,8 +15,6 @@ object SPAppActions {
     // Fetch translations forced in ActivityTranslationDownload.
     private const val KEY_TRANSLATIONS_FETCH_FORCE = "app.action.translations.fetch_force"
     private const val KEY_RECITATIONS_FETCH_FORCE = "app.action.recitations.fetch_force"
-    private const val KEY_RECITATION_TRANSLATIONS_FETCH_FORCE =
-        "app.action.recitation_translations.fetch_force"
     private const val KEY_TAFSIRS_FETCH_FORCE = "app.action.tafsirs.fetch_force"
     private const val KEY_URLS_FETCH_FORCE = "app.action.urls.fetch_force"
     private const val KEY_APP_ACTION_SP_PENDING = "app.action.pending"
@@ -47,19 +45,6 @@ object SPAppActions {
     @JvmStatic
     fun getFetchRecitationsForce(ctx: Context): Boolean = sp(ctx).getBoolean(
         KEY_RECITATIONS_FETCH_FORCE,
-        false
-    )
-
-    @JvmStatic
-    fun setFetchRecitationTranslationsForce(ctx: Context, fetchForce: Boolean) {
-        sp(ctx).edit() {
-            putBoolean(KEY_RECITATION_TRANSLATIONS_FETCH_FORCE, fetchForce)
-        }
-    }
-
-    @JvmStatic
-    fun getFetchRecitationTranslationsForce(ctx: Context): Boolean = sp(ctx).getBoolean(
-        KEY_RECITATION_TRANSLATIONS_FETCH_FORCE,
         false
     )
 

@@ -13,7 +13,7 @@ import androidx.work.WorkManager
 import androidx.work.WorkerParameters
 import androidx.work.workDataOf
 import com.alkitab.android.R
-import com.alkitab.android.api.models.mediaplayer.RecitationAudioKind
+import com.alkitab.android.utils.workers.RecitationAudioDownloadWorker.Companion.QURAN_WORK_KIND
 import com.alkitab.android.utils.Log
 import com.alkitab.android.utils.app.NotificationUtils
 import com.alkitab.android.utils.app.NotificationUtils.createForegroundInfoFallback
@@ -41,14 +41,8 @@ class RecitationBulkDownloadWorker(
 
     override suspend fun getForegroundInfo(): ForegroundInfo {
         val reciterId = inputData.getString(KEY_RECITER_ID)
-        val kindName = inputData.getString(KEY_KIND)
-        val kind = try {
-            RecitationAudioKind.valueOf(kindName ?: "")
-        } catch (_: Exception) {
-            null
-        }
 
-        if (reciterId == null || kind == null) {
+        if (reciterId == null || inputData.getString(KEY_KIND) != QURAN_WORK_KIND) {
             return createForegroundInfoFallback(ctx)
         }
 
@@ -61,17 +55,11 @@ class RecitationBulkDownloadWorker(
 
     override suspend fun doWork(): Result {
         val reciterId = inputData.getString(KEY_RECITER_ID)
-        val kindName = inputData.getString(KEY_KIND)
-        val kind = try {
-            RecitationAudioKind.valueOf(kindName ?: "")
-        } catch (_: Exception) {
-            null
-        }
 
         val urlTemplate = inputData.getString(KEY_URL_TEMPLATE)
         val displayTitle = inputData.getString(KEY_DISPLAY_TITLE).orEmpty().ifBlank { "Recitation" }
 
-        if (reciterId == null || kind == null || urlTemplate == null) {
+        if (reciterId == null || inputData.getString(KEY_KIND) != QURAN_WORK_KIND || urlTemplate == null) {
             return Result.failure()
         }
 
@@ -221,7 +209,7 @@ class RecitationBulkDownloadWorker(
 
     companion object {
         const val TAG = "recitation_bulk_download"
-        private const val BULK_TAG_PREFIX = "recitation_bulk_reciter:"
+        private const val BULK_TAG_PREFIX = "recitation_bulk_reciter:$QURAN_WORK_KIND:"
 
         private const val MAX_PARALLEL_DOWNLOADS = 6
 
@@ -233,42 +221,27 @@ class RecitationBulkDownloadWorker(
         const val KEY_BULK_PROGRESS_CHAPTER_NO = "bulk_progress_chapter_no"
         const val KEY_BULK_PROGRESS_RECITER_ID = "bulk_progress_reciter_id"
 
-        fun uniqueWorkName(reciterId: String, kind: RecitationAudioKind): String {
-            return "recitation-bulk:$reciterId:${kind.name}"
+        fun uniqueWorkName(reciterId: String): String {
+            return "recitation-bulk:$reciterId:$QURAN_WORK_KIND"
         }
 
-        fun reciterTag(reciterId: String, kind: RecitationAudioKind): String {
-            return "$BULK_TAG_PREFIX${kind.name}:$reciterId"
+        fun reciterTag(reciterId: String): String {
+            return "$BULK_TAG_PREFIX$reciterId"
         }
 
-        fun parseBulkReciterTag(tag: String): Pair<RecitationAudioKind, String>? {
-            if (!tag.startsWith(BULK_TAG_PREFIX)) return null
-
-            val rest = tag.removePrefix(BULK_TAG_PREFIX)
-            val idx = rest.indexOf(':')
-
-            if (idx <= 0 || idx >= rest.length - 1) return null
-            val kindName = rest.substring(0, idx)
-            val reciterId = rest.substring(idx + 1)
-
-            val kind = try {
-                RecitationAudioKind.valueOf(kindName)
-            } catch (_: Exception) {
-                return null
-            }
-
-            return kind to reciterId
-        }
+        fun parseBulkReciterTag(tag: String): String? =
+            tag.takeIf { it.startsWith(BULK_TAG_PREFIX) }
+                ?.removePrefix(BULK_TAG_PREFIX)
+                ?.takeIf { it.isNotEmpty() }
 
         fun inputData(
             reciterId: String,
-            kind: RecitationAudioKind,
             urlTemplate: String,
             displayTitle: String,
         ): Data {
             return workDataOf(
                 KEY_RECITER_ID to reciterId,
-                KEY_KIND to kind.name,
+                KEY_KIND to QURAN_WORK_KIND,
                 KEY_URL_TEMPLATE to urlTemplate,
                 KEY_DISPLAY_TITLE to displayTitle,
             )
@@ -276,18 +249,17 @@ class RecitationBulkDownloadWorker(
 
         fun oneTimeRequest(
             reciterId: String,
-            kind: RecitationAudioKind,
             urlTemplate: String,
             displayTitle: String,
         ) = OneTimeWorkRequestBuilder<RecitationBulkDownloadWorker>()
-            .setInputData(inputData(reciterId, kind, urlTemplate, displayTitle))
+            .setInputData(inputData(reciterId, urlTemplate, displayTitle))
             .setConstraints(
                 Constraints.Builder()
                     .setRequiredNetworkType(NetworkType.CONNECTED)
                     .build()
             )
             .addTag(TAG)
-            .addTag(reciterTag(reciterId, kind))
+            .addTag(reciterTag(reciterId))
             .build()
     }
 }

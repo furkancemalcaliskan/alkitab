@@ -109,13 +109,9 @@
     <string name="strTitleRecitations">Mga Recitation</string>
     <string name="strTitleFilters">Mga filter</string>
     <string name="strTitleTafsir">Tafsir</string>
-    <string name="audioOnlyArabic">I-play lamang sa Arabic</string>
     <string name="strTitleSelectReciter">Pumili Ng Reciter</string>
-    <string name="audioOnlyTranslation">I-play lamang ang translation</string>
-    <string name="audioBothArabicTranslation">I-play ang Arabic At ang Translation</string>
     <string name="downloadRecitations">I-download ang Recitations</string>
     <string name="strTitleScripts">Mga script</string>
-    <string name="audioOption">Opsyon sa Audio</string>
     <string name="playbackSpeed">Bilis ng Playback</string>
     <string name="strTitleBookmarkDeleteAll">Aalisin lahat ng bookmarks\?</string>
     <string name="strTitleBookmarkDeleteThis">Aalisin ang bookmark na to\?</string>
@@ -253,8 +249,6 @@
     <string name="recitationDownloadConfirmMessage">I-download ang lahat ng kabanata para sa reciter na ito? Maaari itong gumamit ng malaking storage at data.</string>
     <string name="recitationDownloadWaitForOtherReciter">May isa pang reciter na kasalukuyang nag-o-download. Maghintay hanggang matapos ito o i-cancel ito bago magsimula ng bagong download.</string>
     <string name="playbackCount">Bilang ng pag-playback</string>
-    <string name="titleRecitationGroupSize">Sukat ng Grupo ng Bersikulo ng Quran</string>
-    <string name="msgRecitationGroupSize">Piliin kung gaano karaming bersikulo ng Quran ang tutugtog bago magsimula ang pagsasalin. Halimbawa: kung pipiliin mo ang 3, tutugtog ito ng 3 bersikulo ng Quran na susundan ng kanilang mga pagsasalin.</string>
     <string name="modeVerseByVerse">Bersikulo-por-bersikulo na mode</string>
     <string name="modeMushaf">Mode ng Mushaf</string>
     <string name="readingLayoutFlow">Pag-scroll</string>

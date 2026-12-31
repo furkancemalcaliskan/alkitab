@@ -7,7 +7,6 @@ import kotlinx.serialization.Serializable
 data class ResourcesVersions(
     @SerialName("translations") val translationsVersion: Long,
     @SerialName("recitations") val recitationsVersion: Long,
-    @SerialName("recitationTranslations") val recitationTranslationsVersion: Long,
     @SerialName("tafsirs") val tafsirsVersion: Long,
     @SerialName("wbw") val wbwVersion: Long,
     @SerialName("wbw_audio") val wbwAudioVersion: Long = 0L,

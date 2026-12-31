@@ -79,11 +79,7 @@
     <string name="strTitleRecitations">朗誦</string>
     <string name="strTitleSelectReciter">選擇朗誦者</string>
     <string name="downloadRecitations">下載朗誦</string>
-    <string name="audioOption">音訊選項</string>
     <string name="playbackSpeed">播放速度</string>
-    <string name="audioOnlyArabic">僅播放阿拉伯語</string>
-    <string name="audioOnlyTranslation">僅播放翻譯</string>
-    <string name="audioBothArabicTranslation">播放阿拉伯語與翻譯</string>
     <string name="strTitleScripts">版本</string>
     <string name="strTitleBookmarkDeleteThis">刪除此書籤？</string>
     <string name="strTitleBookmarkDeleteAll">刪除所有書籤？</string>
@@ -287,8 +283,6 @@
     <string name="recitationDownloadConfirmMessage">下載此誦讀者的所有章節？這可能會消耗大量的存儲空間和數據。</string>
     <string name="recitationDownloadWaitForOtherReciter">另一個誦讀者正在下載。請等待其完成或取消後再開始新的下載。</string>
     <string name="playbackCount">播放次數</string>
-    <string name="titleRecitationGroupSize">古蘭經節分組大小</string>
-    <string name="msgRecitationGroupSize">選擇在翻譯開始前播放多少節古蘭經經文。例如：如果您選擇 3，它將播放 3 節古蘭經經文，然後是它們的翻譯。</string>
     <string name="modeVerseByVerse">逐節模式</string>
     <string name="modeMushaf">穆斯哈夫模式</string>
     <string name="readingLayoutFlow">捲動</string>

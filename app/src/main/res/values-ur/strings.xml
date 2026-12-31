@@ -204,10 +204,6 @@
     <string name="labelTranslation">ترجمہ</string>
     <string name="titleRemoveFromFavourites">پسندیدہ سے ہٹا دیں</string>
     <string name="playbackSpeed">پلے بیک کی رفتار</string>
-    <string name="audioOnlyTranslation">صرف ترجمہ کی تلاوت کریں</string>
-    <string name="audioOption">آڈیو آپشن</string>
-    <string name="audioOnlyArabic">صرف قرآن کی تلاوت کریں</string>
-    <string name="audioBothArabicTranslation">قرآن اور ترجمہ دونوں کی تلاوت کریں</string>
     <string name="logRemoved">لاگ ہٹا دیا گیا</string>
     <string name="labelPreviousTafsir">پچھلی تفسیر</string>
     <string name="labelNextTafsir">اگلی تفسیر</string>
@@ -269,8 +265,6 @@
     <string name="recitationDownloadConfirmMessage">اس قاری کے لیے تمام سورتوں کی تلاوت ڈاؤن لوڈ کریں؟ یہ اہم اسٹوریج اور ڈیٹا استعمال کر سکتا ہے۔</string>
     <string name="recitationDownloadWaitForOtherReciter">دوسرے قاری کی تلاوت پہلے ہی ڈاؤن لوڈ ہو رہی ہے۔ نیا ڈاؤن لوڈ شروع کرنے سے پہلے اس کے مکمل ہونے یا منسوخ ہونے کا انتظار کریں۔</string>
     <string name="playbackCount">پلے بیک کی گنتی</string>
-    <string name="titleRecitationGroupSize">قرآنی آیات کا گروپ سائز</string>
-    <string name="msgRecitationGroupSize">ترجمہ شروع ہونے سے پہلے منتخب کریں کہ قرآن کی کتنی آیات چلیں۔ مثال: اگر آپ 3 کو منتخب کرتے ہیں، تو یہ 3 قرآنی آیات چلاتا ہے اور اس کے بعد ان کا ترجمہ ہوتا ہے۔</string>
     <string name="modeVerseByVerse">آیت بہ آیت موڈ</string>
     <string name="modeMushaf">صفحہ موڈ</string>
     <string name="readingLayoutFlow">سکرول</string>

@@ -1,17 +1,14 @@
 package com.alkitab.android.utils.mediaplayer
 
 import android.content.Context
-import android.net.Uri
 import androidx.core.net.toUri
 import androidx.work.WorkManager
 import com.alkitab.android.api.JsonHelper
 import com.alkitab.android.api.fetchInventoryStreamingResponse
 import com.alkitab.android.api.models.mediaplayer.ChapterTimingMetadata
-import com.alkitab.android.api.models.mediaplayer.RecitationAudioKind
 import com.alkitab.android.api.models.mediaplayer.RecitationAudioTrack
 import com.alkitab.android.api.models.mediaplayer.ResolvedAudioResult
 import com.alkitab.android.api.models.recitation2.RecitationModelBase
-import com.alkitab.android.compose.components.player.dialogs.AudioOption
 import com.alkitab.android.compose.utils.preferences.RecitationPreferences
 import com.alkitab.android.utils.Log
 import com.alkitab.android.utils.exceptions.HttpNotFoundException
@@ -24,8 +21,6 @@ import com.alkitab.android.utils.univ.StringUtils
 import com.alkitab.android.utils.workers.RecitationAudioDownloadWorker
 import com.alkitab.android.utils.workers.RecitationBulkDownloadWorker
 import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.async
-import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.distinctUntilChanged
@@ -115,115 +110,31 @@ class RecitationAudioRepository(private val context: Context) {
         chapterNo: Int,
         settings: PlayerSettings
     ): Flow<ResolvedAudioResult> = flow {
-        val (quranModel, translationModel) = modelManager.resolveModels(settings)
-
-        val audioOption = settings.audioOption
-
-        val shouldPlayArabic = audioOption != AudioOption.ONLY_TRANSLATION
-        val shouldPlayTranslation = audioOption != AudioOption.ONLY_QURAN
-
-        val failed = when {
-            shouldPlayArabic && quranModel == null -> true
-            shouldPlayTranslation && translationModel == null -> true
-            else -> false
-        }
-
-        if (failed) {
-            emit(ResolvedAudioResult.Error(IllegalStateException("Failed to obtain recitation models")))
+        val reciter = settings.reciter?.takeIf { it.isNotBlank() }
+            ?.let { modelManager.getQuranModel(it) }
+            ?: modelManager.getSelectedQuranModel()
+        if (reciter == null) {
+            emit(ResolvedAudioResult.Error(IllegalStateException("Failed to obtain Quran recitation")))
             return@flow
         }
 
-        val quranFile = quranModel?.let {
-            modelManager.getRecitationAudioFile(it.id, chapterNo)
-        }
-        val translationFile = translationModel?.let {
-            modelManager.getRecitationAudioFile(it.id, chapterNo)
-        }
-
-        val quranNeedsStream =
-            shouldPlayArabic && quranFile != null && quranFile.length() == 0L
-        val translationNeedsStream =
-            shouldPlayTranslation && translationFile != null && translationFile.length() == 0L
-
         try {
-            coroutineScope {
-                val quranTimingDeferred = async {
-                    quranModel?.let { resolveChapterTimingMetadata(it, chapterNo) }
-                }
-
-                val translationTimingDeferred = async {
-                    translationModel?.let { resolveChapterTimingMetadata(it, chapterNo) }
-                }
-
-                if (quranNeedsStream || translationNeedsStream) {
-                    if (!NetworkStateReceiver.isNetworkConnected(context)) {
-                        throw NoInternetException()
-                    }
-                }
-
-                val quranTiming = quranTimingDeferred.await()
-                val translationTiming = translationTimingDeferred.await()
-
-                Log.d(
-                    "ChapterTiming",
-                    "Resolved timings for chapter $chapterNo - quran: $quranTiming, translation: $translationTiming"
-                )
-
-                fun resolveTrackUri(
-                    needsStream: Boolean,
-                    file: File?,
-                    urlTemplate: String,
-                ): Uri {
-                    if (file == null) {
-                        throw IllegalStateException("Missing audio file path")
-                    }
-
-                    if (!needsStream) {
-                        return file.toUri()
-                    }
-
-                    val url = prepareAudioUrl(urlTemplate, chapterNo)
-                        ?: throw IllegalStateException("Failed to prepare audio URL")
-
-                    return url.toUri()
-                }
-
-                emit(
-                    ResolvedAudioResult.Resoved(
-                        chapter = chapterNo,
-                        quran = if (shouldPlayArabic && quranModel != null && quranFile != null) {
-                            RecitationAudioTrack(
-                                kind = RecitationAudioKind.QURAN,
-                                chapterNo = chapterNo,
-                                reciterId = quranModel.id,
-                                audioUri = resolveTrackUri(
-                                    needsStream = quranNeedsStream,
-                                    file = quranFile,
-                                    urlTemplate = quranModel.urlTemplate,
-                                ),
-                                timingMetadata = quranTiming,
-                            )
-                        } else {
-                            null
-                        },
-                        translation = if (shouldPlayTranslation && translationModel != null && translationFile != null) {
-                            RecitationAudioTrack(
-                                kind = RecitationAudioKind.TRANSLATION,
-                                chapterNo = chapterNo,
-                                reciterId = translationModel.id,
-                                audioUri = resolveTrackUri(
-                                    needsStream = translationNeedsStream,
-                                    file = translationFile,
-                                    urlTemplate = translationModel.urlTemplate,
-                                ),
-                                timingMetadata = translationTiming,
-                            )
-                        } else {
-                            null
-                        },
-                    ),
-                )
+            val file = modelManager.getRecitationAudioFile(reciter.id, chapterNo)
+            val uri = if (file.length() > 0L) {
+                file.toUri()
+            } else {
+                if (!NetworkStateReceiver.isNetworkConnected(context)) throw NoInternetException()
+                val url = prepareAudioUrl(reciter.urlTemplate, chapterNo)
+                    ?: throw IllegalStateException("Failed to prepare audio URL")
+                url.toUri()
             }
+            val track = RecitationAudioTrack(
+                chapterNo = chapterNo,
+                reciterId = reciter.id,
+                audioUri = uri,
+                timingMetadata = resolveChapterTimingMetadata(reciter, chapterNo),
+            )
+            emit(ResolvedAudioResult.Resoved(track))
         } catch (e: Exception) {
             Log.saveError(e, "RecitationAudioRepository.resolveAudioUris")
             emit(ResolvedAudioResult.Error(e))

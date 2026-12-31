@@ -2,7 +2,6 @@ package com.alkitab.android.backup
 
 import android.content.Context
 import com.alkitab.android.compose.components.player.dialogs.AudioEndBehaviour
-import com.alkitab.android.compose.components.player.dialogs.AudioOption
 import com.alkitab.android.compose.components.reader.ReaderMode
 import com.alkitab.android.compose.components.reader.ReadingLayout
 import com.alkitab.android.compose.theme.ReaderPalette
@@ -179,17 +178,9 @@ class BackupImportService(private val context: Context) {
         values[SettingsContract.REPEAT_COUNT] = JsonPrimitive(
             RecitationPreferences.getRepeatCount().coerceIn(0, 9)
         )
-        values[SettingsContract.VERSE_GROUP_SIZE] = JsonPrimitive(
-            RecitationPreferences.getVerseGroupSize().coerceIn(1, 10)
-        )
         RecitationPreferences.getReciterId()?.takeIf { it.isNotBlank() }?.let {
             values[SettingsContract.RECITER] = JsonPrimitive(it)
         }
-        RecitationPreferences.getTranslationReciterId()?.takeIf { it.isNotBlank() }?.let {
-            values[SettingsContract.VOICE] = JsonPrimitive(it)
-        }
-        values[SettingsContract.AUDIO_MODE] =
-            JsonPrimitive(RecitationPreferences.getAudioOption().value)
         values[SettingsContract.END_BEHAVIOUR] =
             JsonPrimitive(RecitationPreferences.getAudioEndBehaviour().value)
         values[SettingsContract.ARABIC_SCALE] =
@@ -296,22 +287,8 @@ class BackupImportService(private val context: Context) {
                 RecitationPreferences.setRepeatCount((setting.value as SettingValue.Num).value.toInt())
             }
 
-            SettingsContract.VERSE_GROUP_SIZE -> {
-                RecitationPreferences.setVerseGroupSize((setting.value as SettingValue.Num).value.toInt())
-            }
-
             SettingsContract.RECITER -> {
                 RecitationPreferences.setReciterId((setting.value as SettingValue.Text).value)
-            }
-
-            SettingsContract.VOICE -> {
-                RecitationPreferences.setTranslationReciterId((setting.value as SettingValue.Text).value)
-            }
-
-            SettingsContract.AUDIO_MODE -> {
-                RecitationPreferences.setAudioOption(
-                    AudioOption.entries.first { it.value == (setting.value as SettingValue.Text).value }
-                )
             }
 
             SettingsContract.END_BEHAVIOUR -> {

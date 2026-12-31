@@ -177,10 +177,6 @@ class RecitationVersionManager private constructor(context: Context) {
             snapshots[model.id] = model.toManifestSnapshot()
         }
 
-        modelManager.getAllTranslationModel()?.reciters.orEmpty().forEach { model ->
-            snapshots[model.id] = model.toManifestSnapshot()
-        }
-
         return snapshots
     }
 
