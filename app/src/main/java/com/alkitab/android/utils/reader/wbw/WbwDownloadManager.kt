@@ -10,6 +10,7 @@ import androidx.work.WorkManager
 import androidx.work.workDataOf
 import com.alkitab.android.api.models.wbw.WbwLanguageInfo
 import com.alkitab.android.utils.managers.ResourceDownloadStatus
+import com.alkitab.android.utils.managers.awaitResourceDownload
 import com.alkitab.android.utils.workers.WbwDownloadWorker
 import kotlinx.coroutines.channels.awaitClose
 import kotlinx.coroutines.flow.Flow
@@ -40,24 +41,25 @@ object WbwDownloadManager {
     }
 
     fun startDownload(context: Context, info: WbwLanguageInfo) {
-        val data = workDataOf("wbwInfo" to Json.Default.encodeToString(info))
-        val itemTag = "${ITEM_TAG_PREFIX}${info.id}"
+        val itemTag = "$ITEM_TAG_PREFIX${info.id}"
+        val request = downloadRequest(info, itemTag)
+        WorkManager.getInstance(context)
+            .enqueueUniqueWork(itemTag, ExistingWorkPolicy.REPLACE, request)
+        observeWork(context, info.id, request.id)
+    }
 
-        val request = OneTimeWorkRequestBuilder<WbwDownloadWorker>()
-            .setInputData(data)
+    internal suspend fun awaitDownload(context: Context, info: WbwLanguageInfo) {
+        val itemTag = "$ITEM_TAG_PREFIX${info.id}"
+        WorkManager.getInstance(context)
+            .awaitResourceDownload(itemTag, downloadRequest(info, itemTag))
+    }
+
+    private fun downloadRequest(info: WbwLanguageInfo, itemTag: String) =
+        OneTimeWorkRequestBuilder<WbwDownloadWorker>()
+            .setInputData(workDataOf("wbwInfo" to Json.Default.encodeToString(info)))
             .addTag(TAG)
             .addTag(itemTag)
             .build()
-
-        val wm = WorkManager.getInstance(context)
-        wm.enqueueUniqueWork(
-            itemTag,
-            ExistingWorkPolicy.REPLACE,
-            request
-        )
-
-        observeWork(context, info.id, request.id)
-    }
 
     fun stopDownload(context: Context, id: String) {
         WorkManager.getInstance(context).cancelUniqueWork("${ITEM_TAG_PREFIX}$id")

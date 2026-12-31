@@ -505,7 +505,7 @@
     <string name="content_import_replace_translation">ഈ പരിഭാഷ ഇതിനകം ലഭ്യമാണ്. അത് മാറ്റിസ്ഥാപിക്കും.</string>
     <string name="content_import_replace_tafsir">ഈ തഫ്‌സീർ ഇതിനകം ലഭ്യമാണ്. അത് മാറ്റിസ്ഥാപിക്കും.</string>
     <string name="onboardAutoResourcesTitle">വായനാ വിഭവങ്ങൾ സ്വയമേവ സജ്ജമാക്കണോ?</string>
-    <string name="onboardAutoResourcesDescription">ഓഫ്‌ലൈനായി വായിക്കാൻ ആപ്പിന്റെ ഭാഷയിലുള്ള ഖുർആൻ പരിഭാഷയും തഫ്സീറും ഡൗൺലോഡ് ചെയ്ത് തിരഞ്ഞെടുക്കുക.</string>
+    <string name="onboardAutoResourcesDescription">ഓഫ്‌ലൈനായി വായിക്കാൻ ആപ്പിന്റെ ഭാഷയിലുള്ള ഖുർആൻ പരിഭാഷയും തഫ്സീറും ഡൗൺലോഡ് ചെയ്ത് തിരഞ്ഞെടുക്കുക. ആ ഭാഷയിൽ ഓരോ വാക്കിന്റെയും അർത്ഥം നൽകുന്ന പാക്ക് ലഭ്യമാണെങ്കിൽ അതും ഡൗൺലോഡ് ചെയ്ത് തിരഞ്ഞെടുക്കും.</string>
     <string name="onboardAutoResourcesDownload">സ്വയമേവ ഡൗൺലോഡ് ചെയ്യുക</string>
     <string name="onboardAutoResourcesManual">സ്വയം തിരഞ്ഞെടുക്കുക</string>
     <string name="onboardAutoResourcesUnavailable">സ്വയമേവ സജ്ജമാക്കൽ ലഭ്യമല്ല. വിഭവങ്ങൾ നിങ്ങൾക്ക് സ്വയം തിരഞ്ഞെടുക്കാം.</string>

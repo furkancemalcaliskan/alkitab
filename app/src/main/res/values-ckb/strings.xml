@@ -506,7 +506,7 @@
     <string name="content_import_replace_translation">ئەم وەرگێڕانە پێشتر هەیە و جێگۆڕکێی پێ دەکرێت.</string>
     <string name="content_import_replace_tafsir">ئەم تەفسیرە پێشتر هەیە و جێگۆڕکێی پێ دەکرێت.</string>
     <string name="onboardAutoResourcesTitle">سەرچاوەکانی خوێندنەوە خۆکارانە ئامادە بکرێن؟</string>
-    <string name="onboardAutoResourcesDescription">وەرگێڕان و تەفسیرێکی قورئان بە زمانی بەرنامەکە دابەزێنە و هەڵبژێرە بۆ خوێندنەوە بەبێ ئینتەرنێت.</string>
+    <string name="onboardAutoResourcesDescription">وەرگێڕان و تەفسیرێکی قورئان بە زمانی بەرنامەکە دابەزێنە و هەڵبژێرە بۆ خوێندنەوە بەبێ ئینتەرنێت. ئەگەر مانای وشە بە وشە بەو زمانە بەردەست بێت، ئەویش دادەگیرێت و هەڵدەبژێردرێت.</string>
     <string name="onboardAutoResourcesDownload">داگرتنی خۆکار</string>
     <string name="onboardAutoResourcesManual">هەڵبژاردنی دەستی</string>
     <string name="onboardAutoResourcesUnavailable">ڕێکخستنی خۆکار بەردەست نییە. دەتوانیت سەرچاوەکان بەدەستی هەڵبژێریت.</string>

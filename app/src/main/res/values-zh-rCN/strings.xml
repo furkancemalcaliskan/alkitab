@@ -495,7 +495,7 @@
     <string name="content_import_replace_translation">此译文已存在，将被替换。</string>
     <string name="content_import_replace_tafsir">此经注已存在，将被替换。</string>
     <string name="onboardAutoResourcesTitle">自动设置阅读资源？</string>
-    <string name="onboardAutoResourcesDescription">下载并选用应用语言的《古兰经》译本和注释，以便离线阅读。</string>
+    <string name="onboardAutoResourcesDescription">下载并选用应用语言的《古兰经》译本和注释，以便离线阅读。 如果该语言有逐字释义包，也会下载并选用。</string>
     <string name="onboardAutoResourcesDownload">自动下载</string>
     <string name="onboardAutoResourcesManual">手动选择</string>
     <string name="onboardAutoResourcesUnavailable">暂时无法自动设置。您可以手动选择资源。</string>
