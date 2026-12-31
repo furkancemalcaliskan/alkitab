@@ -505,4 +505,9 @@
     <string name="content_import_tafsir_added">Nagdagdag ng tafsir</string>
     <string name="content_import_replace_translation">Mayroon nang ganitong salin at papalitan ito.</string>
     <string name="content_import_replace_tafsir">Mayroon nang ganitong tafsir at papalitan ito.</string>
+    <string name="onboardAutoResourcesTitle">Awtomatikong i-set up ang mga babasahin?</string>
+    <string name="onboardAutoResourcesDescription">Mag-download at pumili ng salin ng Quran at tafsir sa wika ng app para makapagbasa offline.</string>
+    <string name="onboardAutoResourcesDownload">Awtomatikong i-download</string>
+    <string name="onboardAutoResourcesManual">Pumili nang manu-mano</string>
+    <string name="onboardAutoResourcesUnavailable">Hindi magagamit ang awtomatikong setup. Maaari kang pumili ng mga babasahin nang manu-mano.</string>
 </resources>

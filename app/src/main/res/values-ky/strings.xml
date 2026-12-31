@@ -505,4 +505,9 @@
     <string name="content_import_tafsir_added">Тафсир кошулду</string>
     <string name="content_import_replace_translation">Бул котормо мурунтан эле бар жана алмаштырылат.</string>
     <string name="content_import_replace_tafsir">Бул тафсир мурунтан эле бар жана алмаштырылат.</string>
+    <string name="onboardAutoResourcesTitle">Окуу материалдары автоматтык түрдө жөндөлсүнбү?</string>
+    <string name="onboardAutoResourcesDescription">Интернетсиз окуу үчүн колдонмонун тилиндеги Курандын котормосун жана тафсирин жүктөп, тандаңыз.</string>
+    <string name="onboardAutoResourcesDownload">Автоматтык түрдө жүктөө</string>
+    <string name="onboardAutoResourcesManual">Кол менен тандоо</string>
+    <string name="onboardAutoResourcesUnavailable">Автоматтык жөндөө жеткиликтүү эмес. Материалдарды кол менен тандай аласыз.</string>
 </resources>

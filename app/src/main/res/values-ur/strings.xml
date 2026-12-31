@@ -511,4 +511,9 @@
     <string name="content_import_tafsir_added">تفسیر شامل ہو گئی</string>
     <string name="content_import_replace_translation">یہ ترجمہ پہلے سے موجود ہے اور اسے بدل دیا جائے گا۔</string>
     <string name="content_import_replace_tafsir">یہ تفسیر پہلے سے موجود ہے اور اسے بدل دیا جائے گا۔</string>
+    <string name="onboardAutoResourcesTitle">مطالعے کے وسائل خودکار طور پر ترتیب دیں؟</string>
+    <string name="onboardAutoResourcesDescription">آف لائن پڑھنے کے لیے ایپ کی زبان میں قرآن کا ایک ترجمہ اور ایک تفسیر ڈاؤن لوڈ کر کے منتخب کریں۔</string>
+    <string name="onboardAutoResourcesDownload">خودکار ڈاؤن لوڈ</string>
+    <string name="onboardAutoResourcesManual">خود منتخب کریں</string>
+    <string name="onboardAutoResourcesUnavailable">خودکار سیٹ اپ دستیاب نہیں۔ آپ وسائل خود منتخب کر سکتے ہیں۔</string>
 </resources>

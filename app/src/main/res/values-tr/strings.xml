@@ -511,4 +511,9 @@
     <string name="content_import_tafsir_added">Tefsir eklendi</string>
     <string name="content_import_replace_translation">Bu meal zaten var ve yenisiyle değiştirilecek.</string>
     <string name="content_import_replace_tafsir">Bu tefsir zaten var ve yenisiyle değiştirilecek.</string>
+    <string name="onboardAutoResourcesTitle">Okuma kaynakları otomatik kurulsun mu?</string>
+    <string name="onboardAutoResourcesDescription">Çevrimdışı okumak için uygulama dilinde bir meal ve bir tefsir indirilip seçilecek.</string>
+    <string name="onboardAutoResourcesDownload">Otomatik indir</string>
+    <string name="onboardAutoResourcesManual">Kendim seçeyim</string>
+    <string name="onboardAutoResourcesUnavailable">Otomatik kurulum yapılamadı. Kaynakları kendiniz seçebilirsiniz.</string>
 </resources>

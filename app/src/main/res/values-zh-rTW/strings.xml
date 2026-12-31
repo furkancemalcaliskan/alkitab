@@ -500,4 +500,9 @@
     <string name="content_import_tafsir_added">已加入經註</string>
     <string name="content_import_replace_translation">此譯文已存在，將被取代。</string>
     <string name="content_import_replace_tafsir">此經註已存在，將被取代。</string>
+    <string name="onboardAutoResourcesTitle">自動設定閱讀資源？</string>
+    <string name="onboardAutoResourcesDescription">下載並選用應用程式語言的《古蘭經》譯本和註釋，以便離線閱讀。</string>
+    <string name="onboardAutoResourcesDownload">自動下載</string>
+    <string name="onboardAutoResourcesManual">手動選擇</string>
+    <string name="onboardAutoResourcesUnavailable">目前無法自動設定。您可以手動選擇資源。</string>
 </resources>
