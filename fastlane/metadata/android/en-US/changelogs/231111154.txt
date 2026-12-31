@@ -1,0 +1,2 @@
+- Automatically download a translation, tafsir, and available word-by-word meanings in your app language during setup.
+- Find and download Quran recitations in a single list.
