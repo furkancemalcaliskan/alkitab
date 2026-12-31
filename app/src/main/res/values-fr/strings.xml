@@ -511,7 +511,7 @@
     <string name="content_import_replace_translation">Cette traduction existe déjà et sera remplacée.</string>
     <string name="content_import_replace_tafsir">Ce tafsir existe déjà et sera remplacé.</string>
     <string name="onboardAutoResourcesTitle">Configurer automatiquement les ressources de lecture ?</string>
-    <string name="onboardAutoResourcesDescription">Téléchargez et sélectionnez une traduction du Coran et un tafsir dans la langue de l’application pour les lire hors connexion.</string>
+    <string name="onboardAutoResourcesDescription">Téléchargez et sélectionnez une traduction du Coran et un tafsir dans la langue de l’application pour les lire hors connexion. Si un pack de traduction mot à mot existe dans cette langue, il sera aussi téléchargé et sélectionné.</string>
     <string name="onboardAutoResourcesDownload">Télécharger automatiquement</string>
     <string name="onboardAutoResourcesManual">Choisir manuellement</string>
     <string name="onboardAutoResourcesUnavailable">La configuration automatique est indisponible. Vous pouvez choisir vos ressources manuellement.</string>

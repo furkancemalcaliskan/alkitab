@@ -1,5 +1,6 @@
 package com.alkitab.android.viewModels
 
+import com.alkitab.android.api.models.wbw.WbwLanguageInfo
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
 import org.junit.Test
@@ -46,4 +47,23 @@ class AutomaticResourceSelectionTest {
 
         assertEquals("first", catalog.firstSetupResource(listOf("tr")) { it != "unavailable" })
     }
+
+    @Test
+    fun wordByWordUsesTheSameLanguageAndRequiresWordMeanings() {
+        val languages = setupLanguageCodes(Locale.forLanguageTag("tr-TR"), supported)
+        val translation = wbw("wbw_tr", "tr")
+
+        val catalog = listOf(
+            wbw("wbw_en", "en"),
+            wbw("transliteration_tr", "tr", hasTranslation = false),
+            wbw("unavailable_tr", "tr").copy(url = ""),
+            translation,
+        )
+
+        assertEquals(translation, catalog.findSetupWbw(languages))
+        assertNull(catalog.dropLast(1).findSetupWbw(languages))
+    }
+
+    private fun wbw(id: String, language: String, hasTranslation: Boolean = true) =
+        WbwLanguageInfo(id, language, language, hasTranslation, false, "inventory/wbw/$id.json", 1)
 }

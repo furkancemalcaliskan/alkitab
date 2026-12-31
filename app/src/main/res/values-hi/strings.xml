@@ -507,7 +507,7 @@
     <string name="content_import_replace_translation">यह अनुवाद पहले से मौजूद है और बदल दिया जाएगा।</string>
     <string name="content_import_replace_tafsir">यह तफ़सीर पहले से मौजूद है और बदल दी जाएगी।</string>
     <string name="onboardAutoResourcesTitle">पढ़ने की सामग्री अपने आप सेट करें?</string>
-    <string name="onboardAutoResourcesDescription">ऑफ़लाइन पढ़ने के लिए ऐप की भाषा में क़ुरआन का एक अनुवाद और एक तफ़सीर डाउनलोड करके चुनें।</string>
+    <string name="onboardAutoResourcesDescription">ऑफ़लाइन पढ़ने के लिए ऐप की भाषा में क़ुरआन का एक अनुवाद और एक तफ़सीर डाउनलोड करके चुनें। अगर उस भाषा में शब्द-दर-शब्द अर्थ का पैकेज उपलब्ध है, तो उसे भी डाउनलोड करके चुना जाएगा।</string>
     <string name="onboardAutoResourcesDownload">अपने आप डाउनलोड करें</string>
     <string name="onboardAutoResourcesManual">ख़ुद चुनें</string>
     <string name="onboardAutoResourcesUnavailable">अपने आप सेटअप उपलब्ध नहीं है। आप सामग्री ख़ुद चुन सकते हैं।</string>

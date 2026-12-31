@@ -500,7 +500,7 @@
     <string name="content_import_replace_translation">இந்த மொழிபெயர்ப்பு ஏற்கெனவே உள்ளது. அது மாற்றப்படும்.</string>
     <string name="content_import_replace_tafsir">இந்தத் தஃப்சீர் ஏற்கெனவே உள்ளது. அது மாற்றப்படும்.</string>
     <string name="onboardAutoResourcesTitle">வாசிப்பு வளங்களைத் தானாக அமைக்கவா?</string>
-    <string name="onboardAutoResourcesDescription">இணையம் இல்லாமல் வாசிக்க, செயலியின் மொழியில் குர்ஆன் மொழிபெயர்ப்பையும் தஃப்ஸீரையும் பதிவிறக்கித் தேர்ந்தெடுக்கவும்.</string>
+    <string name="onboardAutoResourcesDescription">இணையம் இல்லாமல் வாசிக்க, செயலியின் மொழியில் குர்ஆன் மொழிபெயர்ப்பையும் தஃப்ஸீரையும் பதிவிறக்கித் தேர்ந்தெடுக்கவும். அந்த மொழியில் சொல் வாரிப் பொருள் தொகுப்பு கிடைத்தால், அதுவும் பதிவிறக்கித் தேர்ந்தெடுக்கப்படும்.</string>
     <string name="onboardAutoResourcesDownload">தானாகப் பதிவிறக்கவும்</string>
     <string name="onboardAutoResourcesManual">நீங்களே தேர்ந்தெடுக்கவும்</string>
     <string name="onboardAutoResourcesUnavailable">தானியங்கி அமைப்பு கிடைக்கவில்லை. வளங்களை நீங்களே தேர்ந்தெடுக்கலாம்.</string>

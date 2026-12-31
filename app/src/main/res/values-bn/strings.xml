@@ -499,7 +499,7 @@
     <string name="content_import_replace_translation">এই অনুবাদটি ইতিমধ্যেই আছে এবং প্রতিস্থাপন করা হবে।</string>
     <string name="content_import_replace_tafsir">এই তাফসিরটি ইতিমধ্যেই আছে এবং প্রতিস্থাপন করা হবে।</string>
     <string name="onboardAutoResourcesTitle">পাঠের উপকরণ স্বয়ংক্রিয়ভাবে সেট আপ করবেন?</string>
-    <string name="onboardAutoResourcesDescription">অফলাইনে পড়ার জন্য অ্যাপের ভাষায় কুরআনের একটি অনুবাদ ও তাফসির ডাউনলোড করে নির্বাচন করুন।</string>
+    <string name="onboardAutoResourcesDescription">অফলাইনে পড়ার জন্য অ্যাপের ভাষায় কুরআনের একটি অনুবাদ ও তাফসির ডাউনলোড করে নির্বাচন করুন। ওই ভাষায় শব্দে শব্দে অর্থের প্যাকেজ থাকলে সেটিও ডাউনলোড করে নির্বাচন করা হবে।</string>
     <string name="onboardAutoResourcesDownload">স্বয়ংক্রিয়ভাবে ডাউনলোড করুন</string>
     <string name="onboardAutoResourcesManual">নিজে বেছে নিন</string>
     <string name="onboardAutoResourcesUnavailable">স্বয়ংক্রিয় সেটআপ এখন করা যাচ্ছে না। আপনি নিজেই উপকরণ বেছে নিতে পারেন।</string>

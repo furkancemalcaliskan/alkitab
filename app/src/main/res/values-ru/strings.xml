@@ -520,7 +520,7 @@
     <string name="content_import_replace_translation">Этот перевод уже существует и будет заменён.</string>
     <string name="content_import_replace_tafsir">Этот тафсир уже существует и будет заменён.</string>
     <string name="onboardAutoResourcesTitle">Настроить материалы для чтения автоматически?</string>
-    <string name="onboardAutoResourcesDescription">Скачайте и выберите перевод Корана и тафсир на языке приложения для чтения без интернета.</string>
+    <string name="onboardAutoResourcesDescription">Скачайте и выберите перевод Корана и тафсир на языке приложения для чтения без интернета. Если на этом языке доступен пословный перевод, он также будет скачан и выбран.</string>
     <string name="onboardAutoResourcesDownload">Скачать автоматически</string>
     <string name="onboardAutoResourcesManual">Выбрать вручную</string>
     <string name="onboardAutoResourcesUnavailable">Автоматическая настройка недоступна. Вы можете выбрать материалы вручную.</string>

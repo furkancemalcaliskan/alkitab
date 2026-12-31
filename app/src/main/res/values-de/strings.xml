@@ -506,7 +506,7 @@
     <string name="content_import_replace_translation">Diese Übersetzung ist bereits vorhanden und wird ersetzt.</string>
     <string name="content_import_replace_tafsir">Dieser Tafsir ist bereits vorhanden und wird ersetzt.</string>
     <string name="onboardAutoResourcesTitle">Leseressourcen automatisch einrichten?</string>
-    <string name="onboardAutoResourcesDescription">Lade eine Koranübersetzung und einen Tafsir in deiner App-Sprache herunter und wähle sie zum Offline-Lesen aus.</string>
+    <string name="onboardAutoResourcesDescription">Lade eine Koranübersetzung und einen Tafsir in deiner App-Sprache herunter und wähle sie zum Offline-Lesen aus. Wenn in dieser Sprache eine Wort-für-Wort-Übersetzung verfügbar ist, wird sie ebenfalls heruntergeladen und ausgewählt.</string>
     <string name="onboardAutoResourcesDownload">Automatisch herunterladen</string>
     <string name="onboardAutoResourcesManual">Manuell auswählen</string>
     <string name="onboardAutoResourcesUnavailable">Die automatische Einrichtung ist nicht verfügbar. Du kannst deine Ressourcen manuell auswählen.</string>

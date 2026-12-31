@@ -506,7 +506,7 @@
     <string name="content_import_replace_translation">આ અનુવાદ પહેલેથી જ છે અને તેને બદલવામાં આવશે.</string>
     <string name="content_import_replace_tafsir">આ તફસીર પહેલેથી જ છે અને તેને બદલવામાં આવશે.</string>
     <string name="onboardAutoResourcesTitle">વાંચન માટેનાં સંસાધનો આપમેળે સેટ કરવા છે?</string>
-    <string name="onboardAutoResourcesDescription">ઑફલાઇન વાંચવા માટે એપની ભાષામાં કુરઆનનો એક અનુવાદ અને એક તફસીર ડાઉનલોડ કરીને પસંદ કરો.</string>
+    <string name="onboardAutoResourcesDescription">ઑફલાઇન વાંચવા માટે એપની ભાષામાં કુરઆનનો એક અનુવાદ અને એક તફસીર ડાઉનલોડ કરીને પસંદ કરો. એ ભાષામાં શબ્દ-દર-શબ્દ અર્થનું પૅક ઉપલબ્ધ હશે તો તે પણ ડાઉનલોડ કરીને પસંદ થશે.</string>
     <string name="onboardAutoResourcesDownload">આપમેળે ડાઉનલોડ કરો</string>
     <string name="onboardAutoResourcesManual">જાતે પસંદ કરો</string>
     <string name="onboardAutoResourcesUnavailable">આપમેળે સેટઅપ ઉપલબ્ધ નથી. તમે સંસાધનો જાતે પસંદ કરી શકો છો.</string>
