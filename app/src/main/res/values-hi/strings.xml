@@ -194,17 +194,13 @@
     <string name="labelArabic">अरबी</string>
     <string name="labelTranslation">अनुवाद</string>
     <string name="playbackSpeed">प्लेबैक गति</string>
-    <string name="audioOnlyTranslation">केवल अनुवाद चलायें</string>
     <string name="noItems">कोई आइटम नहीं</string>
     <string name="titleOtherSettings">अन्य सेटिंग</string>
     <string name="appLogs">ऐप लॉग</string>
     <string name="suppressedLogs">दबा हुआ लॉग</string>
-    <string name="audioBothArabicTranslation">क़ुरान और अनुवाद, दोनों चलायें</string>
     <string name="crashLogs">क्रैश लॉग</string>
     <string name="logRemoved">लॉग हटा दिया गया</string>
     <string name="downloadRecitations">तिलावत डाउनलोड करें</string>
-    <string name="audioOption">ऑडियो का विकल्प</string>
-    <string name="audioOnlyArabic">केवल कुरान चलायें</string>
     <string name="msgChapterRemovedFromFavourites">सूरत को पसंदीदा से हटा दिया गया।</string>
     <string name="titleRemoveFromFavourites">पसंदीदा से हटाएं</string>
     <string name="msgNoFavouriteChapters">यहां देखने के लिए पसंदीदा में कोई सूरत जोड़ें।</string>
@@ -270,8 +266,6 @@
     <string name="recitationDownloadConfirmMessage">क्या आप इस कारी के सभी अध्याय डाउनलोड करना चाहते हैं? इसमें काफी स्टोरेज और डेटा इस्तेमाल हो सकता है।</string>
     <string name="recitationDownloadWaitForOtherReciter">एक दूसरा कारी पहले से ही डाउनलोड हो रहा है। नया डाउनलोड शुरू करने से पहले, उसके पूरा होने का इंतज़ार करें या उसे रद्द कर दें।</string>
     <string name="playbackCount">प्लेबैक गिनती</string>
-    <string name="titleRecitationGroupSize">कुरान की आयतों के समूह का आकार</string>
-    <string name="msgRecitationGroupSize">चुनें कि अनुवाद शुरू होने से पहले कुरान की कितनी आयतें चलेंगी। उदाहरण: यदि आप 3 चुनते हैं, तो कुरान की 3 आयतें बजेंगी, और उसके बाद उनका अनुवाद होगा।</string>
     <string name="modeVerseByVerse">आयत-दर-आयत मोड</string>
     <string name="modeMushaf">पृष्ठ मोड</string>
     <string name="readingLayoutFlow">स्क्रॉल</string>

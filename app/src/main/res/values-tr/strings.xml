@@ -198,14 +198,10 @@
     <string name="crashLogs">Çökme Günlükleri</string>
     <string name="textNoLogsFound">Günlük Dosyası Bulunamadı</string>
     <string name="playbackSpeed">Oynatma hızı</string>
-    <string name="audioOnlyTranslation">Sadece meal</string>
     <string name="noItems">Öğe Yok</string>
     <string name="downloadRecitations">Tilavet indir</string>
     <string name="titleOtherSettings">Diğer ayarlar</string>
     <string name="suppressedLogs">Gizli Günlükler</string>
-    <string name="audioOption">Ses ayarı</string>
-    <string name="audioOnlyArabic">Sadece Arapça</string>
-    <string name="audioBothArabicTranslation">Her ikisi</string>
     <string name="logRemoved">Günlük Kaldırıldı</string>
     <string name="labelArabic">Arapça</string>
     <string name="labelTranslation">Meal</string>
@@ -294,8 +290,6 @@
     <string name="recitationDownloadConfirmMessage">Bu kâri için tüm sureler indirilsin mi? Bu işlem önemli miktarda depolama alanı ve veri kullanabilir.</string>
     <string name="recitationDownloadWaitForOtherReciter">Başka bir kâri zaten indiriliyor. Yeni bir indirme başlatmadan önce bitmesini bekleyin veya iptal edin.</string>
     <string name="playbackCount">Oynatma sayısı</string>
-    <string name="titleRecitationGroupSize">Kur\'an Ayet Grubu Boyutu</string>
-    <string name="msgRecitationGroupSize">Çeviri başlamadan önce kaç Kur\'an ayetinin oynatılacağını seçin. Örnek: Eğer 3\'ü seçerseniz, 3 Kur\'an ayetini ve ardından bunların çevirilerini oynatır.</string>
     <string name="modeVerseByVerse">Ayet ayet modu</string>
     <string name="modeMushaf">Mushaf modu</string>
     <string name="readingLayoutFlow">Kaydırma</string>

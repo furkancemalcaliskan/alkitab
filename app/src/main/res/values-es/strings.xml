@@ -198,13 +198,9 @@
     <string name="titleRemoveFromFavourites">Quitar de favoritos</string>
     <string name="textNoLogsFound">No se encontraron registros</string>
     <string name="playbackSpeed">Velocidad de la reproducción</string>
-    <string name="audioOnlyTranslation">Reproducir sólo la traducción</string>
     <string name="labelTranslation">Traducción</string>
     <string name="downloadRecitations">Descargar las Recitaciones</string>
     <string name="titleOtherSettings">Otros Ajustes</string>
-    <string name="audioOption">Opciones del audio</string>
-    <string name="audioOnlyArabic">Reproducir sólo en árabe</string>
-    <string name="audioBothArabicTranslation">Reproducir tanto en árabe como la traducción</string>
     <string name="msgNoFavouriteChapters">Añade un capítulo a favoritos para verlo aquí.</string>
     <string name="msgChapterRemovedFromFavourites">Surah eliminado de favoritos.</string>
     <string name="labelArabic">Árabe</string>
@@ -294,8 +290,6 @@
     <string name="recitationDownloadConfirmMessage">¿Descargar todas las suras de este recitador? Esto podría usar mucho espacio y datos.</string>
     <string name="recitationDownloadWaitForOtherReciter">Otro recitador ya se está descargando. Espera a que termine o cancélarlo antes de iniciar una nueva descarga.</string>
     <string name="playbackCount">Número de reproducciones</string>
-    <string name="titleRecitationGroupSize">Tamaño del grupo de versículos</string>
-    <string name="msgRecitationGroupSize">Elige cuántos versículos del Corán se reproducen antes de que comience la traducción. Ejemplo: si seleccionas 3, se reproducen 3 versículos seguidos de sus traducciones.</string>
     <string name="modeVerseByVerse">Modo versículo por versículo</string>
     <string name="modeMushaf">Modo Mushaf</string>
     <string name="readingLayoutFlow">Desplazamiento</string>

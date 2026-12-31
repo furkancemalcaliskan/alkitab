@@ -361,7 +361,7 @@ private suspend fun buildRecitationPlayerWidgetState(
 
             val reciterDeferred = async {
                 RecitationModelManager.get(context)
-                    .getCurrentReciterNameForAudioOption()
+                    .getCurrentReciterName()
                     .ifBlank { context.getString(R.string.strTitleVerseRecitation) }
             }
 

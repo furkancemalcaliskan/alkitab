@@ -73,8 +73,6 @@ import com.alkitab.android.compose.navigation.screenNavigationSpec
 import com.alkitab.android.compose.components.dialogs.SimpleTooltip
 import com.alkitab.android.compose.components.player.dialogs.AudioEndBehaviour
 import com.alkitab.android.compose.components.player.dialogs.AudioEndBehaviourSheet
-import com.alkitab.android.compose.components.player.dialogs.AudioOption
-import com.alkitab.android.compose.components.player.dialogs.AudioOptionsSheet
 import com.alkitab.android.compose.components.player.dialogs.PlaybackSpeedSheet
 import com.alkitab.android.compose.components.player.dialogs.ReciterSelectorSheet
 import com.alkitab.android.compose.components.player.dialogs.RepeatOptionsSheet
@@ -163,7 +161,6 @@ fun ExpandedPlayer(
 
 
     val showReciterSelector = rememberSaveable { mutableStateOf(false) }
-    val showAudioOptions = rememberSaveable { mutableStateOf(false) }
     val showRepeatOptions = rememberSaveable { mutableStateOf(false) }
     val showMoreMenu = rememberSaveable { mutableStateOf(false) }
 
@@ -228,7 +225,6 @@ fun ExpandedPlayer(
                                     PlayerConfigurations(
                                         controller = controller,
                                         showReciterSelector = showReciterSelector,
-                                        showAudioOptions = showAudioOptions,
                                         showRepeatOptions = showRepeatOptions,
                                         showMoreMenu = showMoreMenu,
                                         showPlaybackSpeedOptions = showPlaybackSpeedOptions,
@@ -331,7 +327,6 @@ fun ExpandedPlayer(
                                     PlayerConfigurations(
                                         controller = controller,
                                         showReciterSelector = showReciterSelector,
-                                        showAudioOptions = showAudioOptions,
                                         showRepeatOptions = showRepeatOptions,
                                         showMoreMenu = showMoreMenu,
                                         showPlaybackSpeedOptions = showPlaybackSpeedOptions,
@@ -485,7 +480,6 @@ private fun ModeTabs(
 private fun PlayerConfigurations(
     controller: RecitationController,
     showReciterSelector: MutableState<Boolean>,
-    showAudioOptions: MutableState<Boolean>,
     showRepeatOptions: MutableState<Boolean>,
     showMoreMenu: MutableState<Boolean>,
     showPlaybackSpeedOptions: MutableState<Boolean>,
@@ -496,20 +490,12 @@ private fun PlayerConfigurations(
 ) {
     val appLocale = LocalAppLocale.current
     val context = LocalContext.current
-    val audioOption = RecitationPreferences.observeAudioOption();
     val speed = RecitationPreferences.observeSpeed();
     val audioEndBehaviour = RecitationPreferences.observeAudioEndBehaviour()
     val repeatCount = RecitationPreferences.observeRepeatCount()
     val reciterNames =
-        RecitationModelManager.get(context).rememberCurrentReciterNameForAudioOption()
+        RecitationModelManager.get(context).rememberCurrentReciterName()
 
-    val audioOptionTextId = when (audioOption) {
-        AudioOption.ONLY_TRANSLATION -> R.string.audioOnlyTranslation
-        AudioOption.BOTH -> R.string.audioBothArabicTranslation
-        else -> R.string.audioOnlyArabic
-    }
-
-    val repeatSupported = audioOption == AudioOption.ONLY_QURAN
     val speedSubtext = String.format(appLocale.platformLocale, "%.1fx", speed)
     val audioEndBehaviourSubtextId = when (audioEndBehaviour) {
         AudioEndBehaviour.STOP_PLAYBACK -> R.string.stopPlayback
@@ -534,36 +520,14 @@ private fun PlayerConfigurations(
                 text = stringResource(R.string.strTitleSelectReciter),
                 icon = painterResource(R.drawable.ic_mic),
                 subtext = reciterNames,
-                onClick = {
-                    showReciterSelector.value = true
-                },
+                onClick = { showReciterSelector.value = true },
                 modifier = Modifier.weight(1f),
             )
 
-            PlayerConfigButton(
-                text = stringResource(R.string.audioOption),
-                subtext = stringResource(audioOptionTextId),
-                icon = painterResource(R.drawable.dr_icon_settings),
-                onClick = {
-                    showAudioOptions.value = true
-                },
-                modifier = Modifier.weight(1f),
-            )
-        }
-
-        Row(
-            horizontalArrangement = Arrangement.spacedBy(gap, Alignment.CenterHorizontally),
-            verticalAlignment = Alignment.CenterVertically,
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(horizontal = horizontalPadding),
-        ) {
             PlayerConfigButton(
                 text = stringResource(R.string.playbackCount),
                 icon = painterResource(R.drawable.ic_repeat),
-                enabled = repeatSupported,
                 subtext = when {
-                    !repeatSupported -> stringResource(R.string.notSupported)
                     repeatCount == 0 -> stringResource(R.string.once)
                     repeatCount == 1 -> stringResource(R.string.twice)
                     else -> formattedStringResource(R.string.nTimes, repeatCount + 1)
@@ -653,13 +617,6 @@ private fun PlayerConfigurations(
         isOpen = showReciterSelector.value,
     ) {
         showReciterSelector.value = false
-    }
-
-    AudioOptionsSheet(
-        controller = controller,
-        isOpen = showAudioOptions.value,
-    ) {
-        showAudioOptions.value = false
     }
 
     RepeatOptionsSheet(

@@ -67,10 +67,7 @@
     <string name="strTitleDownloadTranslations">Жүктөө</string>
     <string name="strTitleRecitations">Куран окуу</string>
     <string name="strTitleSelectReciter">Куран окуучуну тандаңыз</string>
-    <string name="audioOption">Үн параметри</string>
     <string name="playbackSpeed">Ылдамдык</string>
-    <string name="audioBothArabicTranslation">Арабча жана котормо</string>
-    <string name="msgRecitationGroupSize">Котормо башталганга чейин канча Куран аяты ойнотуларын тандаңыз. Мисалы: эгер 3тү тандасаңыз, 3 Куран аяты ойнотулуп, андан кийин алардын котормосу берилет.</string>
     <string name="strTitleScripts">Шрифттер</string>
     <string name="strTitleBookmarkDeleteThis">Кыстырманы өчүрөсүзбү?</string>
     <string name="strTitleBookmarkDeleteCount" formatted="false">%d кыстарма өчүрүлсүнбү?</string>
@@ -184,9 +181,7 @@
     <string name="downloadRecitations">Куран окууларды жүктөө</string>
     <string name="strTitleShareVerse">Аятты бөлүшүү</string>
     <string name="strLabelNext">Кийинки</string>
-    <string name="audioOnlyTranslation">Бир гана котормо</string>
     <string name="playbackCount">Кайра ойнотуу саны</string>
-    <string name="audioOnlyArabic">Бир гана арабча</string>
     <string name="strLabelRead">Окуу »</string>
     <string name="strLabelStart">Баштоо</string>
     <string name="strTitleChapInfoChapterNo">Бөлүм номери</string>
@@ -273,7 +268,6 @@
     <string name="recitationDownloadConfirmTitle">Кырааттарды жүктөө</string>
     <string name="recitationDownloadConfirmMessage">Бул карынын бардык сүрөлөрүн жүктөө керекпи? Бул көп эс тутумду жана интернетти колдонушу мүмкүн.</string>
     <string name="recitationDownloadWaitForOtherReciter">Башка карынын кырааты жүктөлүп жатат. Ал бүткүчө күтө туруңуз же жаңы жүктөө баштоодон мурун аны токтотуңуз.</string>
-    <string name="titleRecitationGroupSize">Куран аяттарынын топтук өлчөмү</string>
     <string name="modeVerseByVerse">Аят-аят режими</string>
     <string name="strHintSearchBy">Жүз же сүрө издөө</string>
     <string name="strHintSearchHizb">Хизб же сүрө издөө</string>

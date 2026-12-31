@@ -35,12 +35,10 @@ import com.google.common.util.concurrent.SettableFuture
 import com.alkitab.android.R
 import com.alkitab.android.activities.ActivityReader
 import com.alkitab.android.api.models.mediaplayer.ChapterTimingMetadata
-import com.alkitab.android.api.models.mediaplayer.RecitationAudioKind
 import com.alkitab.android.api.models.mediaplayer.RecitationAudioTrack
 import com.alkitab.android.api.models.mediaplayer.ResolvedAudioResult
 import com.alkitab.android.components.reader.ChapterVersePair
 import com.alkitab.android.compose.components.player.dialogs.AudioEndBehaviour
-import com.alkitab.android.compose.components.player.dialogs.AudioOption
 import com.alkitab.android.compose.utils.appLocale
 import com.alkitab.android.compose.utils.formatString
 import com.alkitab.android.compose.utils.preferences.RecitationPreferences
@@ -321,9 +319,7 @@ class RecitationService : MediaLibraryService() {
             speed = RecitationPreferences.getSpeed(),
             repeatCount = RecitationPreferences.getRepeatCount(),
             audioEndBehaviour = RecitationPreferences.getAudioEndBehaviour(),
-            audioOption = RecitationPreferences.getAudioOption(),
             reciter = RecitationPreferences.getReciterId(),
-            translationReciter = RecitationPreferences.getTranslationReciterId(),
         )
 
         val lastVerse = RecitationPreferences.getLastPlayedVerse() ?: ChapterVersePair(1, 1)
@@ -735,17 +731,10 @@ class RecitationService : MediaLibraryService() {
             boundedVerses = boundedVersesInChapter,
         )
 
-        val fallbackTrack = if (plan == null) result.quran ?: result.translation else null
-        if (plan == null && fallbackTrack == null) return null
-
+        val track = result.track
         _verseClipPlan.value = plan
         isRangeClipPlanLoaded = plan != null && boundedVersesInChapter != null
-        _singleTrackTimingMetadata.value = if (plan != null) {
-            // Verse boundaries come from clip transitions; retain Quran timing for word highlighting.
-            result.quran?.timingMetadata
-        } else {
-            fallbackTrack!!.timingMetadata
-        }
+        _singleTrackTimingMetadata.value = track.timingMetadata
 
         val queue = if (plan != null) {
             MediaSession.MediaItemsWithStartPosition(
@@ -754,8 +743,8 @@ class RecitationService : MediaLibraryService() {
                 0L,
             )
         } else {
-            val item = buildFullChapterMediaItem(fallbackTrack!!, chapterNo, startVerse)
-            val seekMs = fallbackTrack.timingMetadata?.getVerseTiming(startVerse)?.startMs ?: 0L
+            val item = buildFullChapterMediaItem(track, chapterNo, startVerse)
+            val seekMs = track.timingMetadata?.getVerseTiming(startVerse)?.startMs ?: 0L
             MediaSession.MediaItemsWithStartPosition(listOf(item), 0, seekMs)
         }
 
@@ -766,10 +755,7 @@ class RecitationService : MediaLibraryService() {
 
         updateState {
             copy(
-                settings = settings.copy(
-                    reciter = result.quran?.reciterId,
-                    translationReciter = result.translation?.reciterId,
-                ),
+                settings = settings.copy(reciter = track.reciterId),
                 currentVerse = ChapterVersePair(chapterNo, startVerse),
                 pausedByHeadset = false,
             )
@@ -801,127 +787,39 @@ class RecitationService : MediaLibraryService() {
         }
     }
 
-    // ==================== Playlist building ====================
-    /**
-     * Determines which audio sources to include as separate tracks in the clipped playlist.
-     * Result already contains resolved URIs and timing metadata based on current settings,
-     * so this just maps to internal TrackSource objects.
-     */
-    private suspend fun resolveTrackSources(
-        result: ResolvedAudioResult.Resoved,
-    ): List<RecitationAudioTrack>? {
-        val sources = mutableListOf<RecitationAudioTrack>()
-
-        if (result.quran != null) {
-            if (result.quran.hasVerseTiming) {
-                sources.add(result.quran)
-            } else {
-                emitEvent(
-                    ErrorEvent(
-                        getString(
-                            R.string.missingTimingData, result.quran.getReciterName(
-                                RecitationModelManager.get(this)
-                            )
-                        )
-                    )
-                )
-            }
-        }
-
-        if (result.translation != null) {
-            if (result.translation.hasVerseTiming) {
-                sources.add(result.translation)
-            } else {
-                emitEvent(
-                    ErrorEvent(
-                        getString(
-                            R.string.missingTimingData, result.translation.getReciterName(
-                                RecitationModelManager.get(this)
-                            )
-                        )
-                    )
-                )
-            }
-        }
-
-        return if (sources.isEmpty()) {
-            null
-        } else {
-            sources.sortedBy { track ->
-                when (track.kind) {
-                    RecitationAudioKind.QURAN -> 0
-                    RecitationAudioKind.TRANSLATION -> 1
-                }
-            }
-        }
-    }
-
-    /**
-     * Builds a clipped playlist for verse-level playback.
-     * In continuous mode this is only built for multi-track (Quran + translation) playback;
-     * single-track continuous playback falls back to the unclipped chapter file.
-     * In bounded mode ([boundedVerses] != null), this is built whenever verse timing is available
-     * so only the requested verses are played.
-     */
+    // Continuous recitation uses the chapter file. A bounded range uses verse clips when timed.
     private suspend fun buildVerseClipPlan(
         chapterNo: Int,
         result: ResolvedAudioResult.Resoved,
-        boundedVerses: List<Int>? = null,
+        boundedVerses: List<Int>?,
     ): VerseClipPlan? {
-        val tracks = resolveTrackSources(result) ?: return null
-
-        if (boundedVerses == null && tracks.size < 2) {
-            // In continuous mode, not worth building a playlist for a single track.
-            // Caller can just play the single file and seek to verse timing.
+        val track = result.track
+        val timing = track.timingMetadata
+        if (timing == null || !track.hasVerseTiming) {
+            val reciterName = track.getReciterName(RecitationModelManager.get(this))
+            emitEvent(ErrorEvent(getString(R.string.missingTimingData, reciterName)))
             return null
         }
-
-        val verses = boundedVerses ?: run {
-            val verseCount = repository().getChapterVerseCount(chapterNo)
-            (1..verseCount).toList()
-        }
-
-        if (verses.isEmpty()) return null
-
-        val trackCount = tracks.size
-        val items = ArrayList<MediaItem>(verses.size * trackCount)
+        val verses = boundedVerses?.takeIf { it.isNotEmpty() } ?: return null
         val metadataBuilder = buildMediaMetadata(chapterNo, verses.first())
-        val chunkSize = if (trackCount > 1) RecitationPreferences.getVerseGroupSize() else 1
-        var index = 0
+        val items = ArrayList<MediaItem>(verses.size)
 
-        while (index < verses.size) {
-            val endIndex = minOf(index + chunkSize, verses.size)
-            for (track in tracks) {
-                for (i in index until endIndex) {
-                    val verseNo = verses[i]
-                    val vt = track.timingMetadata!!.getVerseTiming(verseNo) ?: return null
-                    if (!isValidTimingWindow(vt.startMs, vt.endMs)) continue
-
-                    items.add(
-                        MediaItem.Builder()
-                            .setMediaId(
-                                "${
-                                    if (track.kind == RecitationAudioKind.QURAN) RecitationAudioKind.QURAN.type
-                                    else RecitationAudioKind.TRANSLATION.type
-                                }:$chapterNo:$verseNo"
-                            )
-                            .setUri(track.audioUri)
-                            .setMediaMetadata(
-                                metadataBuilder
-                                    .setTitle(buildTitle(chapterNo, verseNo))
-                                    .build()
-                            )
-                            .setClippingConfiguration(
-                                MediaItem.ClippingConfiguration.Builder()
-                                    .setStartPositionMs(vt.startMs)
-                                    .setEndPositionMs(vt.endMs)
-                                    .build(),
-                            )
+        for (verseNo in verses) {
+            val time = timing.getVerseTiming(verseNo) ?: return null
+            if (!isValidTimingWindow(time.startMs, time.endMs)) continue
+            items.add(
+                MediaItem.Builder()
+                    .setMediaId("quran:$chapterNo:$verseNo")
+                    .setUri(track.audioUri)
+                    .setMediaMetadata(metadataBuilder.setTitle(buildTitle(chapterNo, verseNo)).build())
+                    .setClippingConfiguration(
+                        MediaItem.ClippingConfiguration.Builder()
+                            .setStartPositionMs(time.startMs)
+                            .setEndPositionMs(time.endMs)
                             .build(),
                     )
-                }
-            }
-            index = endIndex
+                    .build(),
+            )
         }
 
         return if (items.isEmpty()) null else VerseClipPlan.from(items)
@@ -973,7 +871,7 @@ class RecitationService : MediaLibraryService() {
 
     private suspend fun buildArtist(): String? {
         val manager = RecitationModelManager.get(this)
-        return manager.getCurrentReciterNameForAudioOption()
+        return manager.getCurrentReciterName()
     }
 
     private suspend fun buildMediaMetadata(
@@ -1027,21 +925,9 @@ class RecitationService : MediaLibraryService() {
             rescheduleRepeatForCurrentPosition()
         }
 
-        val quranClipPrefix = "${RecitationAudioKind.QURAN.type}:"
-
         verseTrackingJob = serviceScope.launch {
             while (isActive && player.isPlaying) {
                 val current = state.value.currentVerse
-                val isQuranClip = !isClippedPlaylist ||
-                        player.exoPlayer.currentMediaItem?.mediaId?.startsWith(quranClipPrefix) == true
-
-                if (isClippedPlaylist && !isQuranClip) {
-                    if (sharedWordIndex.value != -1) {
-                        sharedWordIndex.value = -1
-                    }
-                    break
-                }
-
                 val currentVt =
                     if (isClippedPlaylist) timing.getVerseTiming(current.verseNo) else null
                 val position = if (isClippedPlaylist && currentVt != null) {
@@ -1250,15 +1136,13 @@ class RecitationService : MediaLibraryService() {
     }
 
     private fun isSingleTrackRepeatEligible(): Boolean {
-        return state.value.settings.audioOption == AudioOption.ONLY_QURAN &&
-                repeatRemainingPlaysForCurrentItem > 0 &&
+        return repeatRemainingPlaysForCurrentItem > 0 &&
                 _verseClipPlan.value == null &&
                 singleTrackTimingMetadata != null
     }
 
     private fun isClipPlanRepeatEligible(): Boolean {
-        return state.value.settings.audioOption == AudioOption.ONLY_QURAN &&
-                repeatRemainingPlaysForCurrentItem > 0 &&
+        return repeatRemainingPlaysForCurrentItem > 0 &&
                 _verseClipPlan.value != null
     }
 
@@ -1291,21 +1175,18 @@ class RecitationService : MediaLibraryService() {
         if (firstColon <= 0 || firstColon >= mediaId.lastIndex) return
 
         val secondColon = mediaId.indexOf(':', firstColon + 1)
-        val isQuranClip: Boolean
         val chapter: Int
         val verse: Int
 
         if (secondColon == -1) {
             // Supports an already-built legacy clip queue ("chapter:verse").
-            isQuranClip = true
             chapter = mediaId.substring(0, firstColon).toIntOrNull() ?: return
             verse = mediaId.substring(firstColon + 1).toIntOrNull() ?: return
         } else {
             if (secondColon >= mediaId.lastIndex || mediaId.indexOf(':', secondColon + 1) != -1) {
                 return
             }
-            isQuranClip = mediaId.startsWith(RecitationAudioKind.QURAN.type) &&
-                    firstColon == RecitationAudioKind.QURAN.type.length
+            if (!mediaId.startsWith("quran:")) return
             chapter = mediaId.substring(firstColon + 1, secondColon).toIntOrNull() ?: return
             verse = mediaId.substring(secondColon + 1).toIntOrNull() ?: return
         }
@@ -1321,8 +1202,6 @@ class RecitationService : MediaLibraryService() {
             if (_verseClipPlan.value == null) {
                 updateNotificationMetadata(chapter, verse)
             }
-        } else if (!isQuranClip && sharedWordIndex.value != -1) {
-            sharedWordIndex.value = -1
         }
     }
 
@@ -1658,14 +1537,10 @@ class RecitationService : MediaLibraryService() {
 
                         if (reciterId != null) {
                             RecitationPreferences.setReciterId(reciterId)
-                            RecitationPreferences.setAudioOption(AudioOption.ONLY_QURAN)
 
                             updateState {
                                 copy(
-                                    settings = settings.copy(
-                                        reciter = reciterId,
-                                        audioOption = AudioOption.ONLY_QURAN
-                                    )
+                                    settings = settings.copy(reciter = reciterId)
                                 )
                             }
                         }
@@ -1743,12 +1618,6 @@ class RecitationService : MediaLibraryService() {
         when (action) {
             StartCommand.ACTION -> StartCommand.fromBundle(args)?.let { reduce(it) }
 
-            SetAudioOptionCommand.ACTION -> SetAudioOptionCommand.fromBundle(args)
-                ?.let { reduce(it) }
-
-            SetVerseGroupSizeCommand.ACTION -> SetVerseGroupSizeCommand.fromBundle(args)
-                ?.let { reduce(it) }
-
             SetPlaybackSpeedCommand.ACTION -> SetPlaybackSpeedCommand.fromBundle(args)
                 ?.let { reduce(it) }
 
@@ -1773,16 +1642,6 @@ class RecitationService : MediaLibraryService() {
         when (cmd) {
             is StartCommand -> {
                 startWithMode(cmd.verse, cmd.mode)
-            }
-
-            is SetAudioOptionCommand -> {
-                updateState { copy(settings = settings.copy(audioOption = cmd.audioOption)) }
-                invalidateChapterPlayback()
-                refreshLibrary()
-            }
-
-            is SetVerseGroupSizeCommand -> {
-                invalidateChapterPlayback()
             }
 
             is SetPlaybackSpeedCommand -> {
@@ -1816,10 +1675,7 @@ class RecitationService : MediaLibraryService() {
             is SetReciterCommand -> {
                 updateState {
                     copy(
-                        settings = settings.copy(
-                            reciter = if (cmd.kind == RecitationAudioKind.QURAN) cmd.reciter else settings.reciter,
-                            translationReciter = if (cmd.kind == RecitationAudioKind.TRANSLATION) cmd.reciter else settings.translationReciter,
-                        )
+                        settings = settings.copy(reciter = cmd.reciter)
                     )
                 }
 

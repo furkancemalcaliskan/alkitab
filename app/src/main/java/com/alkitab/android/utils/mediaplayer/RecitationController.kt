@@ -17,10 +17,8 @@ import androidx.media3.session.SessionResult
 import androidx.media3.session.SessionToken
 import com.google.common.util.concurrent.ListenableFuture
 import com.google.common.util.concurrent.MoreExecutors
-import com.alkitab.android.api.models.mediaplayer.RecitationAudioKind
 import com.alkitab.android.components.reader.ChapterVersePair
 import com.alkitab.android.compose.components.player.dialogs.AudioEndBehaviour
-import com.alkitab.android.compose.components.player.dialogs.AudioOption
 import com.alkitab.android.compose.utils.preferences.RecitationPreferences.RECITATION_MIN_REPEAT_COUNT
 import com.alkitab.android.utils.Log
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -365,21 +363,9 @@ class RecitationController private constructor(private val appContext: Context) 
         )
     }
 
-    fun setAudioOption(option: AudioOption) {
+    fun setReciter(id: String) {
         ensureConnectedAndSend(
-            SetAudioOptionCommand(audioOption = option)
-        )
-    }
-
-    fun setVerseGroupSize(size: Int) {
-        ensureConnectedAndSend(
-            SetVerseGroupSizeCommand(verseGroupSize = size.coerceAtLeast(1))
-        )
-    }
-
-    fun setReciter(id: String, kind: RecitationAudioKind) {
-        ensureConnectedAndSend(
-            SetReciterCommand(reciter = id, kind = kind)
+            SetReciterCommand(reciter = id)
         )
     }
 

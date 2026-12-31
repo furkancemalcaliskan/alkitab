@@ -3,7 +3,6 @@ package com.alkitab.android.utils.mediaplayer
 import android.os.Bundle
 import com.alkitab.android.components.reader.ChapterVersePair
 import com.alkitab.android.compose.components.player.dialogs.AudioEndBehaviour
-import com.alkitab.android.compose.components.player.dialogs.AudioOption
 import com.alkitab.android.repository.QuranRepository
 import com.alkitab.android.utils.quran.QuranMeta
 
@@ -16,9 +15,7 @@ data class PlayerSettings(
     val speed: Float = 1.0f,
     val repeatCount: Int = 1,
     val audioEndBehaviour: AudioEndBehaviour = AudioEndBehaviour.DEFAULT,
-    val audioOption: AudioOption = AudioOption.DEFAULT,
     val reciter: String? = null,
-    val translationReciter: String? = null
 )
 
 
@@ -119,18 +116,15 @@ data class RecitationServiceState(
         putString(KEY_PLAYBACK_SCOPE, playbackScope.value)
         putBoolean(KEY_PAUSED_BY_HEADSET, pausedByHeadset)
         putString(KEY_CURRENT_RECITER, settings.reciter)
-        putString(KEY_CURRENT_TRANSLATION_RECITER, settings.translationReciter)
         putFloat(KEY_PLAYBACK_SPEED, settings.speed)
         putInt(KEY_REPEAT_COUNT, settings.repeatCount)
         putString(KEY_AUDIO_END_BEHAVIOUR, settings.audioEndBehaviour.value)
-        putString(KEY_AUDIO_OPTION, settings.audioOption.value)
     }
 
     companion object {
         private const val KEY_CURRENT_CHAPTER = "state_current_chapter"
         private const val KEY_CURRENT_VERSE = "state_current_verse"
         private const val KEY_CURRENT_RECITER = "state_current_reciter"
-        private const val KEY_CURRENT_TRANSLATION_RECITER = "state_current_translation_reciter"
         private const val KEY_RESOLVING_CHAPTER_NO = "state_resolving_chapter_no"
         private const val KEY_AUDIO_DOWNLOAD_PROGRESS = "state_audio_download_progress"
         private const val KEY_IS_PLAYING = "state_is_playing"
@@ -141,7 +135,6 @@ data class RecitationServiceState(
         private const val KEY_PLAYBACK_SPEED = "state_playback_speed"
         private const val KEY_REPEAT_COUNT = "state_repeat_count"
         private const val KEY_AUDIO_END_BEHAVIOUR = "state_audio_end_behaviour"
-        private const val KEY_AUDIO_OPTION = "state_audio_option"
         val EMPTY = RecitationServiceState()
 
         fun fromBundle(bundle: Bundle): RecitationServiceState {
@@ -166,11 +159,7 @@ data class RecitationServiceState(
                     audioEndBehaviour = bundle.getString(
                         KEY_AUDIO_END_BEHAVIOUR,
                     )?.let { AudioEndBehaviour.fromValue(it) } ?: AudioEndBehaviour.DEFAULT,
-                    audioOption = bundle.getString(
-                        KEY_AUDIO_OPTION
-                    )?.let { AudioOption.fromValue(it) } ?: AudioOption.DEFAULT,
                     reciter = bundle.getString(KEY_CURRENT_RECITER),
-                    translationReciter = bundle.getString(KEY_CURRENT_TRANSLATION_RECITER)
                 ),
             )
         }

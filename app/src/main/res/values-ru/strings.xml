@@ -80,11 +80,7 @@
     <string name="strTitleDownloadTranslations">Загрузить</string>
     <string name="strTitleRecitations">Чтения</string>
     <string name="strTitleSelectReciter">Выбрать чтеца</string>
-    <string name="audioOption">Настройки аудио</string>
     <string name="playbackSpeed">Скорость воспроизведения</string>
-    <string name="audioOnlyArabic">Проигрывать только арабский</string>
-    <string name="audioOnlyTranslation">Проигрывать только перевод</string>
-    <string name="audioBothArabicTranslation">Проигрывать и арабский текст и перевод</string>
     <string name="strTitleBookmarkDeleteThis">Удалить эту закладку?</string>
     <string name="strTitleBookmarkDeleteAll">Удалить все закладки?</string>
     <string name="strTitleBookmarkDeleteCount" formatted="false">Удалить%d закладок?</string>
@@ -295,10 +291,6 @@
     <string name="recitationDownloadConfirmMessage">Скачать все суры этого чтеца? Это может занять значительный объем памяти и трафика.</string>
     <string name="recitationDownloadWaitForOtherReciter">Уже идет загрузка другого чтеца. Дождитесь окончания или отмените её перед началом новой.</string>
     <string name="playbackCount">Количество повторов</string>
-    <string name="titleRecitationGroupSize">Размер группы аятов</string>
-    <string name="msgRecitationGroupSize">
-        Выберите, сколько аятов Корана будет воспроизводиться перед началом перевода. Например: если вы выберете 3, прозвучат 3 аята Корана, а затем их переводы.
-    </string>
     <string name="modeVerseByVerse">Поаятный режим</string>
     <string name="modeMushaf">Режим Мусхафа</string>
     <string name="readingLayoutFlow">Прокрутка</string>

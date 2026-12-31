@@ -29,11 +29,35 @@ class BackupContractTest {
         assertEquals("mode_vbv", text(read, SettingsContract.STYLE))
         assertEquals("abdul-basit", text(read, SettingsContract.RECITER))
         assertEquals(listOf("en_102_the-clear-quran"), texts(read, SettingsContract.TRANSLATIONS))
-        assertTrue(issues.contains("rec.option_audio"))
+        assertTrue("rec.option_audio" !in issues)
         assertTrue(issues.contains("rec.repeat"))
         assertTrue(issues.contains("rec.scroll_sync"))
         assertTrue(issues.contains("rec.continue_chapter"))
-        assertTrue(read.accepted.none { it.path == SettingsContract.AUDIO_MODE })
+        assertTrue(read.accepted.none { it.path == "audio.playback.mode" })
+    }
+
+    @Test
+    fun olderSettingsKeepQuranReciterAndSkipRetiredPlaybackOptions() {
+        val settings = Json.parseToJsonElement(
+            """
+            {"audio":{
+                "playback":{"mode":"only_translation","verseGroupSize":3,"speed":1.25},
+                "translation":{"voiceId":"old-translation-voice"},
+                "recitation":{"reciterId":"quran-reciter"}
+            }}
+            """.trimIndent(),
+        ).jsonObject
+
+        val result = SettingsContract.read(settings)
+
+        assertTrue(result.issues.isEmpty())
+        assertEquals(
+            listOf(
+                AcceptedSetting(SettingsContract.PLAYBACK_SPEED, SettingValue.Num(1.25)),
+                AcceptedSetting(SettingsContract.RECITER, SettingValue.Text("quran-reciter")),
+            ),
+            result.accepted,
+        )
     }
 
     @Test
@@ -210,10 +234,7 @@ class BackupContractTest {
                 SettingsContract.DEVELOPER_MODE to JsonPrimitive(true),
                 SettingsContract.PLAYBACK_SPEED to JsonPrimitive(1.0),
                 SettingsContract.REPEAT_COUNT to JsonPrimitive(0),
-                SettingsContract.VERSE_GROUP_SIZE to JsonPrimitive(1),
                 SettingsContract.RECITER to JsonPrimitive("abdul-basit"),
-                SettingsContract.VOICE to JsonPrimitive("ibrahim-walk"),
-                SettingsContract.AUDIO_MODE to JsonPrimitive("only_quran"),
                 SettingsContract.END_BEHAVIOUR to JsonPrimitive("stop_playback"),
                 SettingsContract.TAFSIR_SCALE to JsonPrimitive(1.03),
                 SettingsContract.ARABIC_SCALE to JsonPrimitive(3.0),

@@ -18,8 +18,8 @@ An offline-first Quran reader for Android 7.0 and later.
 
 ## Recitations
 
-- Choose from 22 Quran recitations and 11 audio translations in 11 languages.
-- Play Quran recitation, translation audio, or both. Adjust playback speed, repeat passages, and follow the current verse with auto-scroll.
+- Choose from 22 Quran recitations and download them for offline playback.
+- Adjust recitation playback speed, repeat passages, and follow the current verse with auto-scroll.
 - Use Spotlight mode, background playback, and the home-screen recitation player widget.
 
 ## Tafsir

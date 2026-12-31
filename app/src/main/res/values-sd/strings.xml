@@ -75,10 +75,7 @@
     <string name="strTitleDownloadTranslations">ڊائون لوڊ</string>
     <string name="strTitleRecitations">تلاوتون</string>
     <string name="strTitleSelectReciter">تلاوت ڪندڙ چونڊيو</string>
-    <string name="audioOption">آواز لاءِ آپشن</string>
     <string name="playbackSpeed">هلندڙ آواز جي رفتار</string>
-    <string name="audioOnlyArabic">صرف عربي ۾ هلايو</string>
-    <string name="audioBothArabicTranslation">عربي ۽ ترجمو ٻئي هلايو</string>
     <string name="strTitleScripts">رسم الخط</string>
     <string name="strTitleBookmarkDeleteThis">هي بُڪ مارڪ ڊاهيون؟</string>
     <string name="strTitleBookmarkDeleteAll">سڀ بُڪ مارڪ ڊاهيون؟</string>
@@ -239,7 +236,6 @@
     <string name="strMsgThemeDark">اونداهو روپ بجلي جي استعمال کي گھٽائي ٿو.</string>
     <string name="verses">آيتون</string>
     <string name="strTitleChapInfoRukus">رڪوع</string>
-    <string name="audioOnlyTranslation">صرف ترجمو هلايو</string>
     <string name="strLabelSelectVerse">آيَتُون چونڊيو</string>
     <string name="strHintFromVerse">آيت منجهان</string>
     <string name="strMsgInvalidChapterNo" formatted="false">%d سورت جو درست نمبر نه آهي.</string>
@@ -271,7 +267,6 @@
     <string name="readingLayoutFlow">اسڪرول</string>
     <string name="readingLayoutPage">مصحف جو صفحو</string>
     <string name="modeVerseByVerse">آيت به آيت موڊ</string>
-    <string name="msgRecitationGroupSize">چونڊيو ته ترجمو شروع ٿيڻ کان اڳ ڪيتريون قرآني آيتون هلن. مثال طور: جيڪڏهن توهان 3 چونڊيندا آهيو، ته اها 3 قرآني آيتون هلائيندي ۽ پوءِ انهن جا ترجما.</string>
     <string name="msgRepeat">سيٽ ڪريو ته هر آيت ايندڙ آيت ڏانهن وڃڻ کان اڳ ڪيترا ڀيرا هلڻ گهرجي. صرف تڏهن دستياب هوندو جڏهن آڊيو آپشنز ۾ \"صرف قرآن هلايو\" فعال هجي.</string>
     <string name="nTimes">%d ڀيرا</string>
     <string name="nextChapter">اڳين سورت</string>
@@ -362,7 +357,6 @@
     <string name="search_match_exact_phrase">بلڪل ساڳيو جملو</string>
     <string name="search_match_exact_phrase_desc">لفظن کي ساڳئي ترتيب ۾ ڳوليو، مثال طور ”قيامت جو ڏينهن“.</string>
     <string name="titleRecentSearches">تازيون ڳولائون</string>
-    <string name="titleRecitationGroupSize">قرآني آيتن جي گروپ جي سائيز</string>
     <string name="twice">ٻه ڀيرا</string>
     <string name="wbwRecitation">تلاوت</string>
     <string name="wbwRecitationMsg">جڏهن ڪنهن لفظ تي ڪلڪ ڪيو وڃي ته آڊيو هلايو</string>

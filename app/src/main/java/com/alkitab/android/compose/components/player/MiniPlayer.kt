@@ -87,7 +87,7 @@ fun MiniPlayer(
     }
 
     val reciterNames = RecitationModelManager.get(context)
-        .rememberCurrentReciterNameForAudioOption()
+        .rememberCurrentReciterName()
     val (positionMs, durationMs) = rememberTimestamp(isPlaying, controller)
 
     Column(

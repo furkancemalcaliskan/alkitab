@@ -156,7 +156,6 @@
     <string name="strTitleSelectTafsir">Seleziona Tafsir</string>
     <string name="strTitleRecitations">Seleziona Recitatore</string>
     <string name="downloadRecitations">Scarica Recitazioni</string>
-    <string name="audioOption">Opzioni audio</string>
     <string name="playbackSpeed">Velocità di riproduzione</string>
     <string name="titleOtherSettings">Altre impostazioni</string>
     <string name="msgDownloadingFonts">Scaricamento dei font</string>
@@ -171,9 +170,6 @@
     <string name="titleExportData">Export e Import</string>
     <string name="storageCleanupMessage">Libera spazio rimuovendo risorse inutilizzate. Questo non rimuoverà nessun segnalibro o impostazioni.\n\nLe risorse seguenti possono essere rimosse:</string>
     <string name="translationCanBeFreedUp" formatted="false">%d Delle traduzioni possono essere rimosse.</string>
-    <string name="audioOnlyArabic">Riproduci solo Arabo</string>
-    <string name="audioOnlyTranslation">Riproduci solo traduzioni</string>
-    <string name="audioBothArabicTranslation">Riproduci sia Arabo che Traduzioni</string>
     <string name="titleDownloadScriptResources">Scaricare le risorse per questo script?</string>
     <string name="msgDownloadKFQPCResources">Le risorse seguenti hanno bisogno di essere scaricate prima di poter usare questo script:</string>
     <string name="msgDownloadFontsSize" formatted="false">Dimensione download: ~%1$dMB\nDopo il download, l\'app userà ~%2$dMB.</string>
@@ -262,8 +258,6 @@
     <string name="recitationDownloadConfirmMessage">Scaricare tutti i capitoli per questo recitatore? Questo potrebbe consumare molto spazio e dati.</string>
     <string name="recitationDownloadWaitForOtherReciter">Un altro recitatore sta già scaricando. Attendi che finisca o cancellalo prima di iniziare un nuovo download.</string>
     <string name="playbackCount">Conteggio riproduzioni</string>
-    <string name="titleRecitationGroupSize">Dimensione gruppo versetti Corano</string>
-    <string name="msgRecitationGroupSize">Scegli quanti versetti del Corano riprodurre prima che inizi la traduzione. Esempio: se selezioni 3, riproduce 3 versetti del Corano seguiti dalle loro traduzioni.</string>
     <string name="modeVerseByVerse">Modalità versetto per versetto</string>
     <string name="modeMushaf">Modalità Mushaf</string>
     <string name="readingLayoutFlow">Scorrimento</string>

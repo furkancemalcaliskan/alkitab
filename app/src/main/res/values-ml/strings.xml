@@ -224,14 +224,8 @@
     <string name="recitationDownloadConfirmTitle">പാരായണങ്ങൾ ഡൗൺലോഡ് ചെയ്യുക</string>
     <string name="recitationDownloadConfirmMessage">ഈ ഖാരിഇൻ്റെ എല്ലാ അധ്യായങ്ങളും ഡൗൺലോഡ് ചെയ്യണോ? ഇത് വലിയ അളവിൽ സ്റ്റോറേജും ഡാറ്റയും ഉപയോഗിച്ചേക്കാം.</string>
     <string name="recitationDownloadWaitForOtherReciter">മറ്റൊരു പാരായണം നിലവിൽ ഡൗൺലോഡ് ചെയ്തുകൊണ്ടിരിക്കുന്നു. പുതിയത് തുടങ്ങുന്നതിന് മുമ്പ് അത് പൂർത്തിയാകുന്നത് വരെ കാത്തിരിക്കുക അല്ലെങ്കിൽ അത് റദ്ദാക്കുക.</string>
-    <string name="audioOption">ഓഡിയോ ഓപ്ഷൻ</string>
     <string name="playbackSpeed">വേഗത</string>
     <string name="playbackCount">എത്ര തവണ കേൾക്കണം</string>
-    <string name="audioOnlyArabic">ഖുർആൻ മാത്രം കേൾക്കുക</string>
-    <string name="audioOnlyTranslation">പരിഭാഷ മാത്രം കേൾക്കുക</string>
-    <string name="audioBothArabicTranslation">ഖുർആനും പരിഭാഷയും കേൾക്കുക</string>
-    <string name="titleRecitationGroupSize">ഖുർആൻ വചനങ്ങളുടെ ഗ്രൂപ്പ് വലുപ്പം</string>
-    <string name="msgRecitationGroupSize">പരിഭാഷ തുടങ്ങുന്നതിന് മുമ്പ് എത്ര ഖുർആൻ വചനങ്ങൾ കേൾക്കണമെന്ന് തിരഞ്ഞെടുക്കുക. ഉദാഹരണത്തിന്: നിങ്ങൾ 3 തിരഞ്ഞെടുത്താൽ, അത് 3 ഖുർആൻ വചനങ്ങൾ കേൾപ്പിക്കുകയും അതിനുശേഷം അവയുടെ പരിഭാഷ കേൾപ്പിക്കുകയും ചെയ്യും.</string>
     <string name="titleOtherSettings">മറ്റ് ക്രമീകരണങ്ങൾ</string>
     <string name="modeVerseByVerse">വചനം തിരിച്ച്</string>
     <string name="modeMushaf">മുസ്ഹഫ് രീതി</string>

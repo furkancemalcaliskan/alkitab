@@ -201,13 +201,9 @@
     <string name="labelArabic">عەرەبی</string>
     <string name="labelTranslation">وەرگێڕان</string>
     <string name="playbackSpeed">خێرایی لێدان</string>
-    <string name="audioOnlyTranslation">تەنیا وەرگێڕان</string>
     <string name="noItems">هیچ شتێک نییە</string>
     <string name="downloadRecitations">داگرتنی دەنگی قورئانخوێن</string>
     <string name="suppressedLogs">تۆماری گشتی</string>
-    <string name="audioOption">ڕێکخستنی لێدان</string>
-    <string name="audioOnlyArabic">تەنیا قورئانی پیرۆز</string>
-    <string name="audioBothArabicTranslation">لێدانی هەردووکیان پێکەوە</string>
     <string name="logRemoved">تۆمار لابرا</string>
     <string name="labelPreviousTafsir">تەفسیری پێشوو</string>
     <string name="labelNextTafsir">تەفسیری دواتر</string>
@@ -293,8 +289,6 @@
     <string name="recitationDownloadConfirmMessage">ئایا هەموو سورەتەکان بۆ ئەم قورئانخوێنە دابەزێنرێن؟ ئەمە بڕێکی زۆر لە بیرگە و داتا بەکاردەهێنێت.</string>
     <string name="recitationDownloadWaitForOtherReciter">قورئانخوێنێکی تر لە حاڵەتی دابەزاندندایە. چاوەڕێ بکە تا تەواو دەبێت یان هەڵیبوەشێنەرەوە پێش دەستپێکردنی دابەزاندنێکی نوێ.</string>
     <string name="playbackCount">ژمارەی کارپێکردن</string>
-    <string name="titleRecitationGroupSize">قەبارەی کۆمەڵە ئایەتی قورئان</string>
-    <string name="msgRecitationGroupSize">هەڵبژێرە چەند ئایەتی قورئان بخوێنرێت پێش ئەوەی وەرگێڕان دەستپێبکات. نموونە: ئەگەر ٣ هەڵبژێریت، ٣ ئایەتی قورئان دەخوێنرێت و پاشان وەرگێڕانەکانیان.</string>
     <string name="modeVerseByVerse">شێوازی ئایەت بە ئایەت</string>
     <string name="modeMushaf">شێوازی مۆسحەف</string>
     <string name="readingLayoutFlow">سکرۆڵ</string>

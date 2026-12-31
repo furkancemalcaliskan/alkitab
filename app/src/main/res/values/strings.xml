@@ -120,16 +120,8 @@
     <string name="recitationDownloadUpdateConfirmTitle">Update recitations</string>
     <string name="recitationDownloadUpdateConfirmMessage">A newer audio version is available for this reciter. Updating will replace the downloaded chapters.</string>
     <string name="recitationDownloadWaitForOtherReciter">Another reciter is already downloading. Wait for it to finish or cancel it before starting a new download.</string>
-    <string name="audioOption">Audio option</string>
     <string name="playbackSpeed">Playback speed</string>
     <string name="playbackCount">Playback count</string>
-    <string name="audioOnlyArabic">Play only Quran</string>
-    <string name="audioOnlyTranslation">Play only translation</string>
-    <string name="audioBothArabicTranslation">Play both Quran and translation</string>
-    <string name="titleRecitationGroupSize">Quran Verse Group Size</string>
-    <string name="msgRecitationGroupSize">
-        Choose how many Quran verses play before translation starts. Example: if you select 3, it plays 3 Quran verses followed by their translations.
-    </string>
     <string name="strTitleScripts">Scripts</string>
     <string name="strTitleBookmarkDeleteThis">Remove this bookmark?</string>
     <string name="strTitleBookmarkDeleteAll">Remove all bookmarks?</string>

@@ -16,7 +16,6 @@ import androidx.work.WorkManager
 import androidx.work.WorkerParameters
 import androidx.work.workDataOf
 import com.alkitab.android.R
-import com.alkitab.android.api.models.mediaplayer.RecitationAudioKind
 import com.alkitab.android.utils.Log
 import com.alkitab.android.utils.app.NotificationUtils
 import com.alkitab.android.utils.mediaplayer.RecitationAudioFileDownloader
@@ -51,15 +50,7 @@ class RecitationAudioDownloadWorker(
         val subtitle = inputData.getString(KEY_SUBTITLE)
         val reciterId = inputData.getString(KEY_RECITER_ID)
         val chapterNo = inputData.getInt(KEY_CHAPTER_NO, -1)
-        val kind = inputData.getString(KEY_KIND)?.let {
-            try {
-                RecitationAudioKind.valueOf(it)
-            } catch (_: Exception) {
-                null
-            }
-        }
-
-        if (downloadUrl == null || outputPath == null) {
+        if (inputData.getString(KEY_KIND) != QURAN_WORK_KIND || downloadUrl == null || outputPath == null) {
             return Result.failure()
         }
 
@@ -75,7 +66,7 @@ class RecitationAudioDownloadWorker(
         }
 
         val trackProgress =
-            reciterId != null && chapterNo > 0 && kind != null
+            reciterId != null && chapterNo > 0
 
         if (trackProgress) {
             RecitationDownloadProgressBus.set(reciterId, chapterNo, 0L, -1L)
@@ -210,6 +201,9 @@ class RecitationAudioDownloadWorker(
     }
 
     companion object {
+        // Persisted by released versions in WorkManager data, tags and unique work IDs.
+        internal const val QURAN_WORK_KIND = "QURAN"
+        internal const val QURAN_RECITER_TAG_PREFIX = "recitation_reciter:$QURAN_WORK_KIND:"
         const val TAG = "recitation_audio_download"
 
         private const val CHAPTER_TAG_PREFIX = "recitation_audio_chapter|"
@@ -229,9 +223,9 @@ class RecitationAudioDownloadWorker(
             return "recitation-audio:$reciterId:$chapterNo"
         }
 
-        /** Tag so batch UI and player share the same WorkManager work for a reciter + kind. */
-        fun reciterTag(reciterId: String, kind: RecitationAudioKind): String {
-            return "recitation_reciter:${kind.name}:$reciterId"
+        /** Tag so batch UI and player share the same WorkManager work for a Quran reciter. */
+        fun reciterTag(reciterId: String): String {
+            return "$QURAN_RECITER_TAG_PREFIX$reciterId"
         }
 
         fun chapterWorkTag(reciterId: String, chapterNo: Int): String {
@@ -258,7 +252,6 @@ class RecitationAudioDownloadWorker(
             title: String,
             subtitle: String?,
             reciterId: String,
-            audioKind: RecitationAudioKind,
             chapterNo: Int,
         ): OneTimeWorkRequest {
             val inputData = Data.Builder()
@@ -268,7 +261,7 @@ class RecitationAudioDownloadWorker(
                 .putString(KEY_SUBTITLE, subtitle)
                 .putString(KEY_RECITER_ID, reciterId)
                 .putInt(KEY_CHAPTER_NO, chapterNo)
-                .putString(KEY_KIND, audioKind.name)
+                .putString(KEY_KIND, QURAN_WORK_KIND)
                 .build()
 
             return OneTimeWorkRequestBuilder<RecitationAudioDownloadWorker>()
@@ -279,7 +272,7 @@ class RecitationAudioDownloadWorker(
                         .build()
                 )
                 .addTag(TAG)
-                .addTag(reciterTag(reciterId, audioKind))
+                .addTag(reciterTag(reciterId))
                 .addTag(chapterWorkTag(reciterId, chapterNo))
                 .build()
         }
