@@ -14,7 +14,7 @@ import com.alkitab.android.components.reader.ChapterVersePair
 import com.alkitab.android.compose.components.reader.ReaderMode
 import com.alkitab.android.db.entities.user.ReadHistoryEntity
 import com.alkitab.android.utils.Log
-import com.alkitab.android.utils.reader.ReadType
+import com.alkitab.core.quran.ReadType
 import com.alkitab.android.utils.reader.factory.ReaderFactory
 
 object ShortcutUtils {

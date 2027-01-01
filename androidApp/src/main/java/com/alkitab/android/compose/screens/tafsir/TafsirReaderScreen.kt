@@ -74,7 +74,7 @@ import com.alkitab.android.compose.theme.toCssVariables
 import com.alkitab.android.compose.utils.LocalAppLocale
 import com.alkitab.android.compose.utils.ThemeUtils
 import com.alkitab.android.compose.utils.preferences.ReaderPreferences
-import com.alkitab.android.utils.quran.QuranMeta
+import com.alkitab.core.quran.QuranMeta
 import com.alkitab.android.utils.quran.parser.ParserUtils.compressVerseRefsByChapter
 import com.alkitab.android.utils.reader.factory.ReaderFactory
 import com.alkitab.android.utils.reader.quranWebViewArabicFontFaceCss

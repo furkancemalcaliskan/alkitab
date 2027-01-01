@@ -31,7 +31,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.util.fastCoerceIn
 import com.alkitab.android.R
 import com.alkitab.android.compose.utils.formattedStringResource
-import com.alkitab.android.utils.quran.QuranMeta
+import com.alkitab.core.quran.QuranMeta
 import com.alkitab.android.viewModels.ReaderViewModel
 import com.alkitab.android.viewModels.ReaderViewType
 import kotlinx.coroutines.launch

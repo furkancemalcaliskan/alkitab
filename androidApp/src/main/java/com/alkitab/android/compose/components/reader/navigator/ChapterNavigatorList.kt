@@ -53,7 +53,7 @@ import com.alkitab.android.compose.theme.alpha
 import com.alkitab.android.compose.utils.formattedStringResource
 import com.alkitab.android.db.entities.quran.SurahEntity
 import com.alkitab.android.db.relations.SurahWithLocalizations
-import com.alkitab.android.utils.quran.QuranMeta
+import com.alkitab.core.quran.QuranMeta
 import com.alkitab.android.viewModels.ReaderViewModel
 import com.alkitab.android.viewModels.ReaderViewType
 import verticalFadingEdge

@@ -8,7 +8,7 @@ import com.alkitab.android.activities.base.BaseActivity
 import com.alkitab.android.compose.components.reader.dialogs.QuickReference
 import com.alkitab.android.compose.components.reader.dialogs.QuickReferenceData
 import com.alkitab.android.compose.theme.AlKitabTheme
-import com.alkitab.android.utils.quran.QuranMeta
+import com.alkitab.core.quran.QuranMeta
 import com.alkitab.android.utils.reader.factory.ReaderFactory
 
 class PopupQuranActivity : BaseActivity() {

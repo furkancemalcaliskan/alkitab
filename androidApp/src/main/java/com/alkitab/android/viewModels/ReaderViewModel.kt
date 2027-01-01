@@ -26,12 +26,12 @@ import com.alkitab.android.db.entities.quran.NavigationType
 import com.alkitab.android.db.entities.user.ReadHistoryEntity
 import com.alkitab.android.utils.Logger
 import com.alkitab.android.utils.others.ShortcutUtils
-import com.alkitab.android.utils.quran.QuranMeta
+import com.alkitab.core.quran.QuranMeta
 import com.alkitab.android.utils.reader.ComposeUiConfig
 import com.alkitab.android.utils.reader.PageBuilderParams
 import com.alkitab.android.utils.reader.QuranScript
 import com.alkitab.android.utils.reader.QuranScriptUtils
-import com.alkitab.android.utils.reader.ReadType
+import com.alkitab.core.quran.ReadType
 import com.alkitab.android.utils.reader.ReaderChangeManager
 import com.alkitab.android.utils.reader.ReaderIntentData
 import com.alkitab.android.utils.reader.ReaderItemsBuilder

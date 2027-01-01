@@ -1,7 +1,7 @@
 package com.alkitab.android.components.reader
 
 import com.alkitab.android.db.relations.VerseWithDetails
-import com.alkitab.android.utils.quran.QuranMeta
+import com.alkitab.core.quran.QuranMeta
 import java.io.Serializable
 
 data class ChapterVersePair(val chapterNo: Int, val verseNo: Int) : Serializable {

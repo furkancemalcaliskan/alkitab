@@ -45,7 +45,7 @@ import com.alkitab.android.compose.components.dialogs.BottomSheet
 import com.alkitab.android.compose.utils.LocalAppLocale
 import com.alkitab.android.compose.utils.preferences.VersePin
 import com.alkitab.android.compose.utils.preferences.VersePinPreferences
-import com.alkitab.android.utils.quran.QuranMeta
+import com.alkitab.core.quran.QuranMeta
 import com.alkitab.android.utils.reader.LocalVerseActions
 import com.alkitab.android.utils.univ.MessageUtils
 import java.io.IOException

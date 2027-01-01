@@ -6,7 +6,7 @@ import com.alkitab.android.db.ExternalQuranDatabase
 import com.alkitab.android.db.entities.translation.TranslationBookEntity
 import com.alkitab.android.db.entities.translation.TranslationFootnoteEntity
 import com.alkitab.android.db.entities.translation.TranslationVerseEntity
-import com.alkitab.android.utils.quran.QuranMeta
+import com.alkitab.core.quran.QuranMeta
 import org.json.JSONArray
 import java.io.File
 

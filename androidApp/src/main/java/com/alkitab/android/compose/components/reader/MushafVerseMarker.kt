@@ -19,7 +19,7 @@ import com.alkitab.android.compose.components.collections.CollectionStyleBadge
 import com.alkitab.android.compose.utils.formattedStringResource
 import com.alkitab.android.compose.utils.preferences.VersePin
 import com.alkitab.android.db.entities.quran.AyahWordEntity
-import com.alkitab.android.utils.quran.QuranMeta
+import com.alkitab.core.quran.QuranMeta
 import com.alkitab.android.utils.reader.atlas.AtlasGlyphPlacement
 
 @Composable

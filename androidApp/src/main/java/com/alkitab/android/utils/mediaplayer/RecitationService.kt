@@ -45,7 +45,7 @@ import com.alkitab.android.compose.utils.preferences.RecitationPreferences
 import com.alkitab.android.compose.utils.preferences.RecitationPreferences.RECITATION_MIN_REPEAT_COUNT
 import com.alkitab.android.db.DatabaseProvider
 import com.alkitab.android.utils.Log
-import com.alkitab.android.utils.quran.QuranMeta
+import com.alkitab.core.quran.QuranMeta
 import com.alkitab.android.utils.reader.factory.ReaderFactory
 import com.alkitab.android.utils.univ.ErrorEvent
 import com.alkitab.android.utils.univ.EventBus

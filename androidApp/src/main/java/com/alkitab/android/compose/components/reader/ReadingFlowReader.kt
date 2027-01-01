@@ -56,7 +56,8 @@ import com.alkitab.android.compose.utils.preferences.ReaderPreferences
 import com.alkitab.android.components.reader.ChapterVersePair
 import com.alkitab.android.db.entities.quran.AyahWordEntity
 import com.alkitab.android.db.relations.SurahWithLocalizations
-import com.alkitab.android.utils.quran.QuranMeta
+import com.alkitab.core.quran.QuranMeta
+import com.alkitab.core.quran.QuranNavigation
 import com.alkitab.android.utils.reader.QuranTextStyleParams
 import com.alkitab.android.utils.reader.atlas.AtlasGlyphPlacement
 import com.alkitab.android.utils.reader.atlas.getForWord
@@ -121,7 +122,7 @@ fun ReaderLayoutReadingFlow(
         if (pageCount <= 0) return@LaunchedEffect
 
         val pageNo = mushafSession.currentPageNo ?: return@LaunchedEffect
-        val idx = pageNo.coerceIn(1, pageCount) - 1
+        val idx = QuranNavigation.clampPage(pageNo, pageCount) - 1
 
         if (listState.firstVisibleItemIndex != idx) {
             listState.scrollToItem(idx)
@@ -179,7 +180,7 @@ fun ReaderLayoutReadingFlow(
         val targetPage = navigateToPage ?: return@LaunchedEffect
         if (pageCount <= 0) return@LaunchedEffect
 
-        val clamped = targetPage.coerceIn(1, pageCount)
+        val clamped = QuranNavigation.clampPage(targetPage, pageCount)
 
         try {
             listState.scrollToItem(clamped - 1)
@@ -203,7 +204,7 @@ fun ReaderLayoutReadingFlow(
 
         verseAnchor.beginTarget()
 
-        val clampedPage = targetPage.coerceIn(1, pageCount)
+        val clampedPage = QuranNavigation.clampPage(targetPage, pageCount)
 
         val targetIndex = clampedPage - 1
 
@@ -253,7 +254,7 @@ fun ReaderLayoutReadingFlow(
 
                 val targetPage = readerVm.resolvePageNo(playingVerse.chapterNo, playingVerse.verseNo)
                     ?: return@collectLatest
-                if (targetPage !in 1..pageCount) return@collectLatest
+                if (!QuranNavigation.isPageValid(targetPage, pageCount)) return@collectLatest
 
                 readerVm.requestVerseNavigation(
                     playingVerse.chapterNo,
@@ -279,7 +280,7 @@ fun ReaderLayoutReadingFlow(
 
                 val expectedPage = readerVm.resolvePageNo(playingVerse.chapterNo, playingVerse.verseNo)
 
-                if (expectedPage == null || expectedPage !in 1..pageCount) {
+                if (expectedPage == null || !QuranNavigation.isPageValid(expectedPage, pageCount)) {
                     onSyncStateChanged(false)
                     return@collectLatest
                 }

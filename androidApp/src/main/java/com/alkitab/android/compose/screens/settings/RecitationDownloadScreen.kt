@@ -65,7 +65,7 @@ import com.alkitab.android.compose.components.reader.navigator.FilterField
 import com.alkitab.android.compose.theme.alpha
 import com.alkitab.android.db.DatabaseProvider
 import com.alkitab.android.utils.mediaplayer.RecitationDownloadProgressBus
-import com.alkitab.android.utils.quran.QuranMeta
+import com.alkitab.core.quran.QuranMeta
 import com.alkitab.android.viewModels.RecitationBatchDownloadState
 import com.alkitab.android.viewModels.RecitationDownloadEvent
 import com.alkitab.android.viewModels.RecitationDownloadUiEvent

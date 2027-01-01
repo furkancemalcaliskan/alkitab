@@ -74,7 +74,7 @@ import com.alkitab.android.db.entities.wbw.WbwWordEntity
 import com.alkitab.android.repository.QuranRepository
 import com.alkitab.android.repository.UserRepository
 import com.alkitab.android.utils.extensions.copyToClipboard
-import com.alkitab.android.utils.quran.QuranMeta
+import com.alkitab.core.quran.QuranMeta
 import com.alkitab.android.utils.reader.ComposeUiConfig
 import com.alkitab.android.utils.reader.LocalVerseActions
 import com.alkitab.android.utils.reader.QuranScriptUtils

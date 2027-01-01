@@ -13,7 +13,7 @@ import com.alkitab.android.db.DatabaseProvider
 import com.alkitab.android.db.relations.SurahWithLocalizations
 import com.alkitab.android.db.relations.VerseWithDetails
 import com.alkitab.android.db.tafsir.QuranTafsirDBHelper
-import com.alkitab.android.utils.quran.QuranMeta
+import com.alkitab.core.quran.QuranMeta
 import com.alkitab.android.utils.reader.QuranVerseWebRequest
 import com.alkitab.android.utils.reader.buildQuranVerseWebAssets
 import com.alkitab.android.utils.reader.isQuranAtlasScript

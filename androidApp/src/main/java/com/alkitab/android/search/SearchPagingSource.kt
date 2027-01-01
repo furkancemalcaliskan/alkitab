@@ -5,7 +5,7 @@ import androidx.compose.ui.text.AnnotatedString
 import androidx.paging.PagingSource
 import androidx.paging.PagingState
 import com.alkitab.android.db.DatabaseProvider
-import com.alkitab.android.utils.quran.QuranMeta
+import com.alkitab.core.quran.QuranMeta
 import com.alkitab.android.repository.TranslationRepository
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext

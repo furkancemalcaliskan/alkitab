@@ -61,7 +61,8 @@ import com.alkitab.android.components.reader.ChapterVersePair
 import com.alkitab.android.compose.theme.alpha
 import com.alkitab.android.compose.utils.ThemeUtils
 import com.alkitab.android.db.entities.quran.AyahWordEntity
-import com.alkitab.android.utils.quran.QuranMeta
+import com.alkitab.core.quran.QuranMeta
+import com.alkitab.core.quran.QuranNavigation
 import com.alkitab.android.utils.reader.ComposeUiConfig
 import com.alkitab.android.utils.reader.MUSHAF_PAGE_HORIZONTAL_PADDING
 import com.alkitab.android.utils.reader.PageBuilderParams
@@ -228,7 +229,7 @@ fun ReaderLayoutPageMode(
 
         if (pageCount <= 0) return@LaunchedEffect
 
-        val clamped = targetPage.coerceIn(1, pageCount)
+        val clamped = QuranNavigation.clampPage(targetPage, pageCount)
 
         try {
             pagerState.scrollToPage(clamped - 1)
@@ -255,7 +256,7 @@ fun ReaderLayoutPageMode(
 
         verseAnchor.beginTarget()
 
-        val clampedPage = targetPage.coerceIn(1, pageCount)
+        val clampedPage = QuranNavigation.clampPage(targetPage, pageCount)
 
         if (pagerState.settledPage != clampedPage - 1) {
             pagerState.scrollToPage(clampedPage - 1)
@@ -297,7 +298,7 @@ fun ReaderLayoutPageMode(
                 val targetPage =
                     readerVm.resolvePageNo(playingVerseMushaf.chapterNo, playingVerseMushaf.verseNo)
                         ?: return@collectLatest
-                if (targetPage !in 1..pageCount) return@collectLatest
+                if (!QuranNavigation.isPageValid(targetPage, pageCount)) return@collectLatest
 
                 readerVm.requestVerseNavigation(
                     playingVerseMushaf.chapterNo,
@@ -324,7 +325,7 @@ fun ReaderLayoutPageMode(
                 val expectedPage =
                     readerVm.resolvePageNo(playingVerseMushaf.chapterNo, playingVerseMushaf.verseNo)
 
-                if (expectedPage == null || expectedPage !in 1..pageCount) {
+                if (expectedPage == null || !QuranNavigation.isPageValid(expectedPage, pageCount)) {
                     onSyncStateChanged(false)
                     return@collectLatest
                 }

@@ -8,9 +8,9 @@ import com.alkitab.android.components.reader.ChapterVersePair
 import com.alkitab.android.compose.components.reader.ReaderMode
 import com.alkitab.android.compose.utils.preferences.ReaderPreferences
 import com.alkitab.android.db.entities.user.ReadHistoryEntity
-import com.alkitab.android.utils.quran.QuranMeta
+import com.alkitab.core.quran.QuranMeta
 import com.alkitab.android.utils.reader.QuranScriptVariant
-import com.alkitab.android.utils.reader.ReadType
+import com.alkitab.core.quran.ReadType
 import com.alkitab.android.utils.reader.ReaderIntentData
 import com.alkitab.android.utils.reader.ReaderLaunchParams
 import com.alkitab.android.utils.univ.Keys

@@ -11,7 +11,7 @@ import com.alkitab.android.R
 import com.alkitab.android.utils.Log
 import com.alkitab.android.utils.mediaplayer.WbwAudioDownloadProgressBus
 import com.alkitab.android.utils.mediaplayer.WbwAudioRepository
-import com.alkitab.android.utils.quran.QuranMeta
+import com.alkitab.core.quran.QuranMeta
 import com.alkitab.android.utils.receivers.NetworkStateReceiver
 import com.alkitab.android.utils.workers.WbwAudioBulkDownloadWorker
 import com.alkitab.android.utils.workers.WbwAudioDownloadWorker

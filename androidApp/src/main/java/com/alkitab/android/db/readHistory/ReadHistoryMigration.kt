@@ -6,7 +6,7 @@ import com.alkitab.android.compose.components.reader.ReaderMode
 import com.alkitab.android.db.UserDatabase
 import com.alkitab.android.db.entities.user.ReadHistoryEntity
 import com.alkitab.android.utils.Log
-import com.alkitab.android.utils.reader.ReadType
+import com.alkitab.core.quran.ReadType
 import java.io.File
 
 object ReadHistoryMigration {

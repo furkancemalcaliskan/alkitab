@@ -18,10 +18,13 @@ import com.alkitab.android.db.relations.NavigationUnitRange
 import com.alkitab.android.db.relations.SurahWithLocalizations
 import com.alkitab.android.db.relations.VerseWithDetails
 import com.alkitab.android.search.SearchNormalizer
-import com.alkitab.android.utils.quran.QuranMeta
 import com.alkitab.android.utils.reader.QuranScriptUtils
 import com.alkitab.android.utils.reader.toQuranMushafId
 import com.alkitab.android.utils.reader.toQuranTextScriptCode
+import com.alkitab.core.quran.DivisionVerseRange
+import com.alkitab.core.quran.QuranMeta
+import com.alkitab.core.quran.QuranNavigation
+import com.alkitab.core.quran.VerseReference
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.combine
 
@@ -73,11 +76,9 @@ class QuranRepository(
     ): Map<Int, List<Int>> {
         if (mushafId <= 0 || pageNumbers.isEmpty()) return emptyMap()
 
-        return mushafDao.getHizbForPages(mushafId, pageNumbers)
-            .groupBy { it.pageNumber }
-            .mapValues { (_, rows) ->
-                rows.map { it.hizbNo }.distinct().sorted()
-            }
+        return QuranNavigation.hizbsByPage(
+            mushafDao.getHizbForPages(mushafId, pageNumbers).map { it.pageNumber to it.hizbNo }
+        )
     }
 
 
@@ -430,18 +431,9 @@ class QuranRepository(
     suspend fun getChapterVerseRangesInJuz(juzNo: Int): List<Pair<Int, IntRange>> {
         if (juzNo <= 0) return emptyList()
 
-        val ayahs = ayahDao.getAyahsByJuz(juzNo)
-
-        if (ayahs.isEmpty()) return emptyList()
-
-        return ayahs.groupBy { it.surahNo }
-            .entries
-            .sortedBy { it.key }
-            .map { (surahNo, list) ->
-                val minAyah = list.minOf { it.ayahNo }
-                val maxAyah = list.maxOf { it.ayahNo }
-                surahNo to (minAyah..maxAyah)
-            }
+        return QuranNavigation.chapterRanges(
+            ayahDao.getAyahsByJuz(juzNo).map { VerseReference(it.surahNo, it.ayahNo) }
+        )
     }
 
     suspend fun getOrderedSurahNosOnMushafPage(mushafId: Int, pageNo: Int): List<Int> {
@@ -635,27 +627,19 @@ class QuranRepository(
             surahDao.getAllSurahsWithLocalizations()
         ) { ranges, surahs ->
             val surahsByNo = surahs.associateBy { it.surah.surahNo }
-            ranges.groupBy { it.type to it.unitNo }
-                .map { (key, ranges) ->
-                    val (type, unitNo) = key
-
-                    NavigationUnit(
-                        type = type,
-                        unitNo = unitNo,
-                        ranges = ranges
-                            .sortedBy { it.surahNo }
-                            .mapNotNull { range ->
-                                surahsByNo[range.surahNo]?.let { surah ->
-                                    NavigationUnitRange(
-                                        surah = surah,
-                                        startAyah = range.startAyah,
-                                        endAyah = range.endAyah
-                                    )
-                                }
-                            }
-                    )
-                }
-                .sortedWith(compareBy<NavigationUnit> { it.type.name }.thenBy { it.unitNo })
+            val index = QuranNavigation.divisionIndex(
+                ranges.map { DivisionVerseRange(it.unitNo, it.surahNo, it.startAyah, it.endAyah) }
+            )
+            index.map { (unitNo, ranges) ->
+                NavigationUnit(
+                    type = type,
+                    unitNo = unitNo,
+                    ranges = ranges.mapNotNull { range ->
+                        val surah = surahsByNo[range.chapterNo] ?: return@mapNotNull null
+                        NavigationUnitRange(surah, range.startAyah, range.endAyah)
+                    }
+                )
+            }
         }
     }
 
@@ -775,17 +759,9 @@ class QuranRepository(
     suspend fun getChapterVerseRangesInHizb(hizbNo: Int): List<Pair<Int, IntRange>> {
         if (hizbNo <= 0) return emptyList()
 
-        val ayahs = ayahDao.getAyahsByHizb(hizbNo)
-        if (ayahs.isEmpty()) return emptyList()
-
-        return ayahs.groupBy { it.surahNo }
-            .entries
-            .sortedBy { it.key }
-            .map { (surahNo, list) ->
-                val minAyah = list.minOf { it.ayahNo }
-                val maxAyah = list.maxOf { it.ayahNo }
-                surahNo to (minAyah..maxAyah)
-            }
+        return QuranNavigation.chapterRanges(
+            ayahDao.getAyahsByHizb(hizbNo).map { VerseReference(it.surahNo, it.ayahNo) }
+        )
     }
 
     suspend fun getFirstAyahIdOnPage(pageNo: Int): Int? {

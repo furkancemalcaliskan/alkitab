@@ -10,7 +10,7 @@ import com.alkitab.android.utils.quran.QuranConstants.KEY_FOOTNOTE_SINGLE_TEXT
 import com.alkitab.android.utils.quran.QuranConstants.KEY_NUMBER
 import com.alkitab.android.utils.quran.QuranConstants.KEY_TRANSLATION_TEXT
 import com.alkitab.android.utils.quran.QuranConstants.KEY_VERSE_LIST
-import com.alkitab.android.utils.quran.QuranMeta
+import com.alkitab.core.quran.QuranMeta
 import com.alkitab.android.utils.reader.CustomQuranFonts
 import com.alkitab.android.utils.reader.importing.ImportException
 import com.alkitab.android.utils.reader.importing.ImportManifest

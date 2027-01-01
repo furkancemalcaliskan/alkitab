@@ -6,7 +6,7 @@ import com.alkitab.android.api.models.translation.TranslationBookInfoModel
 import com.alkitab.android.search.SearchIndexScheduler
 import com.alkitab.android.utils.Log
 import com.alkitab.android.utils.quran.QuranConstants
-import com.alkitab.android.utils.quran.QuranMeta
+import com.alkitab.core.quran.QuranMeta
 import com.alkitab.android.db.DatabaseProvider
 import com.alkitab.android.utils.reader.importing.ImportException
 import com.alkitab.android.utils.reader.importing.ImportFailure
