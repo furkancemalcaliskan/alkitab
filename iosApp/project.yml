@@ -1,0 +1,35 @@
+name: AlKitab
+options:
+  deploymentTarget:
+    iOS: "16.0"
+targets:
+  AlKitab:
+    type: application
+    platform: iOS
+    sources:
+      - AlKitabApp.swift
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.alkitab.ios
+        PRODUCT_MODULE_NAME: AlKitabIOS
+        MARKETING_VERSION: "1.2.5"
+        CURRENT_PROJECT_VERSION: "231111154"
+        GENERATE_INFOPLIST_FILE: YES
+        INFOPLIST_KEY_CFBundleDisplayName: Al-Kitab
+        INFOPLIST_KEY_UILaunchScreen_Generation: YES
+        ENABLE_USER_SCRIPT_SANDBOXING: NO
+        FRAMEWORK_SEARCH_PATHS: "$(inherited) $(SRCROOT)/../shared/build/xcode-frameworks/$(CONFIGURATION)/$(SDK_NAME)"
+        OTHER_LDFLAGS: "$(inherited) -framework AlKitab"
+    preBuildScripts:
+      - name: Build Kotlin framework
+        shell: /bin/bash
+        script: |
+          if [ "$OVERRIDE_KOTLIN_BUILD_IDE_SUPPORTED" = YES ]; then exit 0; fi
+          cd "$SRCROOT/.."
+          bash ./gradlew -PalkitabPlatform=ios :shared:embedAndSignAppleFrameworkForXcode
+        basedOnDependencyAnalysis: false
+schemes:
+  AlKitab:
+    build:
+      targets:
+        AlKitab: all
