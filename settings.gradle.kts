@@ -2,7 +2,7 @@ rootProject.name = "Al-Kitab"
 
 include(":shared")
 if (providers.gradleProperty("alkitabPlatform").orNull != "ios") {
-    include(":app")
+    include(":androidApp")
     include(":peacedesign")
 }
 

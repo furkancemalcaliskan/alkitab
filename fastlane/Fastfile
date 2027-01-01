@@ -8,12 +8,12 @@ platform :android do
     wrapper = Gem.win_platform? ? "gradlew.bat" : "gradlew"
 
     gradle(
-      task: ":app:bundleRelease",
+      task: ":androidApp:bundleRelease",
       project_dir: project_dir,
       gradle_path: wrapper
     )
 
-    bundle_path = File.join(project_dir, "app/build/outputs/bundle/release/app-release.aab")
+    bundle_path = File.join(project_dir, "androidApp/build/outputs/bundle/release/androidApp-release.aab")
     UI.user_error!("Release app bundle is missing: #{bundle_path}") unless File.size?(bundle_path)
     UI.success("Release app bundle: #{bundle_path}")
   end
@@ -22,7 +22,7 @@ platform :android do
   lane :validate_play_internal do |options|
     project_dir = File.expand_path("..", __dir__)
     bundle_path = File.expand_path(
-      options[:aab] || "app/build/outputs/bundle/release/app-release.aab",
+      options[:aab] || "androidApp/build/outputs/bundle/release/androidApp-release.aab",
       project_dir
     )
     credentials = ENV.fetch("GOOGLE_APPLICATION_CREDENTIALS", "")

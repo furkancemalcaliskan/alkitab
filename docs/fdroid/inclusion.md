@@ -6,11 +6,15 @@ The fork adds independent reader themes, named verse pins, and backup and restor
 
 ## Bundled and downloaded resources
 
-- The Android app source tree contains the [Arabic Quran database](../../app/src/main/assets/db/alkitab.db) and the default Uthmani Mushaf glyph atlas. Both are available on a fresh offline install. The database lineage goes back to [the inherited Mushaf database import](https://github.com/furkancemalcaliskan/alkitab/commit/ce720b7bfe6fe7a8771fa75f940727e66ea654e5). The [atlas history and packaging notes](README.md#bundled-mushaf-atlas) identify the inherited revision and the four original entries.
+- The Android app source tree contains the [Arabic Quran database](../../androidApp/src/main/assets/db/alkitab.db) and the default Uthmani Mushaf glyph atlas. Both are available on a fresh offline install. The database lineage goes back to [the inherited Mushaf database import](https://github.com/furkancemalcaliskan/alkitab/commit/ce720b7bfe6fe7a8771fa75f940727e66ea654e5). The [atlas history and packaging notes](README.md#bundled-mushaf-atlas) identify the inherited revision and the four original entries.
 - The [Al-Kitab Content catalog](https://github.com/furkancemalcaliskan/alkitab-content) is used at runtime for optional resources, including translations, tafsirs, and fonts. Recitation audio is downloaded from the providers listed in the catalog. Downloaded resources are stored on the device for offline use. The APK builds from the application repository alone.
 - The [third-party notices](../third-party.md) identify the UI and reading font licenses. The bundled `uthmanic_hafs.ttf` carries a King Fahd Glorious Quran Printing Complex copyright notice and an embedded license permitting use, copying, and distribution subject to conditions. The license restricts sale and modification of the font software.
 - The four bundled atlas files match the inherited archive entries byte for byte. The font and text inputs, generator revision, and redistribution terms for that atlas still need confirmation. The bundled database also contains word data, navigation and Mushaf layouts, localized surah names, search indexes, and related-verse data. Its repository history identifies the imported database but leaves some source datasets and terms unidentified.
 - The bundled `quran_common.ttf` names QUL in its font metadata. QUL documents its [Juz name font as `quran-common.ttf`](https://qul.tarteel.ai/resources/font/juz-name-font?tab=licence) and marks its license as unconfirmed. The published TTF checksum differs from the bundled file, so the exact revision and its terms still need confirmation. The inherited `suracon.ttf` identifies its family and version but has no copyright or license entry in its font metadata. Its attribution and terms still need confirmation.
+
+## Build directory for KMP releases
+
+For the first release containing the Android module move, set `subdir: androidApp` on its new F-Droid build entry and verify the generated recipe before submission. The existing build entries use the `app` directory in their tagged source revisions.
 
 ## Listing and eligibility
 
