@@ -119,8 +119,6 @@
     <string name="msgNoFavouriteChapters">અહીં જોવા માટે મનપસંદમાં એક પ્રકરણ ઉમેરો.</string>
     <string name="strTitleBookmarkDeleteAll">બધા બુકમાર્ક્સ દૂર કરીએ\?</string>
     <string name="strTitleScripts">સ્ક્રિપ્ટો</string>
-    <string name="audioOnlyArabic">ફક્ત અરબી રમો</string>
-    <string name="audioOnlyTranslation">ફક્ત અનુવાદ ચલાવો</string>
     <string name="strTitleBookmarkDeleteCount" formatted="false">%d બુકમાર્ક્સ દૂર કરીએ\?</string>
     <string name="strTitleFailed">નિષ્ફળ</string>
     <string name="strTitleChapInfoRukus">રુકૂઅ</string>
@@ -163,9 +161,7 @@
     <string name="strTitleRecitations">પઠન</string>
     <string name="strTitleSelectReciter">રીસીટર પસંદ કરો</string>
     <string name="downloadRecitations">પઠન ડાઉનલોડ કરો</string>
-    <string name="audioOption">ઓડિયો વિકલ્પ</string>
     <string name="playbackSpeed">પ્લેબેક ઝડપ</string>
-    <string name="audioBothArabicTranslation">અરબી અને અનુવાદ બંને ચલાવો</string>
     <string name="strTitleBookmarkDeleteThis">આ બુકમાર્ક દૂર કરીએ\?</string>
     <string name="strTitleTranslDelete">અનુવાદ કાઢી નાખીએ\?</string>
     <string name="strTitleShareVerse">આયત શેર કરો</string>
@@ -248,8 +244,6 @@
     <string name="recitationDownloadConfirmMessage">આ કારી માટે બધી સુરાહ ડાઉનલોડ કરવી છે? આમાં ઘણું સ્ટોરેજ અને ડેટા વપરાઈ શકે છે.</string>
     <string name="recitationDownloadWaitForOtherReciter">અન્ય કારી પહેલેથી જ ડાઉનલોડ થઈ રહ્યા છે. નવું ડાઉનલોડ શરૂ કરતા પહેલા તે પૂર્ણ થાય તેની રાહ જુઓ અથવા તેને રદ કરો.</string>
     <string name="playbackCount">પ્લેબેક ગણતરી</string>
-    <string name="titleRecitationGroupSize">કુરાન આયત જૂથ કદ</string>
-    <string name="msgRecitationGroupSize">અનુવાદ શરૂ થાય તે પહેલા કેટલી કુરાન આયતો વગાડવી તે પસંદ કરો. ઉદાહરણ: જો તમે 3 પસંદ કરો છો, તો તે 3 કુરાન આયતો અને ત્યારબાદ તેમના અનુવાદો વગાડે છે.</string>
     <string name="modeVerseByVerse">આયત-દર-આયત મોડ</string>
     <string name="modeMushaf">મુસહફ મોડ</string>
     <string name="readingLayoutFlow">સ્ક્રોલ</string>
@@ -511,4 +505,9 @@
     <string name="content_import_tafsir_added">તફસીર ઉમેરાઈ</string>
     <string name="content_import_replace_translation">આ અનુવાદ પહેલેથી જ છે અને તેને બદલવામાં આવશે.</string>
     <string name="content_import_replace_tafsir">આ તફસીર પહેલેથી જ છે અને તેને બદલવામાં આવશે.</string>
+    <string name="onboardAutoResourcesTitle">વાંચન માટેનાં સંસાધનો આપમેળે સેટ કરવા છે?</string>
+    <string name="onboardAutoResourcesDescription">ઑફલાઇન વાંચવા માટે એપની ભાષામાં કુરઆનનો એક અનુવાદ અને એક તફસીર ડાઉનલોડ કરીને પસંદ કરો. એ ભાષામાં શબ્દ-દર-શબ્દ અર્થનું પૅક ઉપલબ્ધ હશે તો તે પણ ડાઉનલોડ કરીને પસંદ થશે.</string>
+    <string name="onboardAutoResourcesDownload">આપમેળે ડાઉનલોડ કરો</string>
+    <string name="onboardAutoResourcesManual">જાતે પસંદ કરો</string>
+    <string name="onboardAutoResourcesUnavailable">આપમેળે સેટઅપ ઉપલબ્ધ નથી. તમે સંસાધનો જાતે પસંદ કરી શકો છો.</string>
 </resources>

@@ -21,8 +21,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
-import androidx.compose.foundation.pager.HorizontalPager
-import androidx.compose.foundation.pager.rememberPagerState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
@@ -31,8 +29,6 @@ import androidx.compose.material3.MaterialTheme.colorScheme
 import androidx.compose.material3.MaterialTheme.shapes
 import androidx.compose.material3.MaterialTheme.typography
 import androidx.compose.material3.Scaffold
-import androidx.compose.material3.SecondaryTabRow
-import androidx.compose.material3.Tab
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -41,7 +37,6 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -55,11 +50,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.alkitab.android.R
-import com.alkitab.android.compose.navigation.screenNavigationSpec
-import com.alkitab.android.api.models.mediaplayer.RecitationAudioKind
-import com.alkitab.android.api.models.recitation2.RecitationModelBase
 import com.alkitab.android.api.models.recitation2.RecitationQuranModel
-import com.alkitab.android.api.models.recitation2.RecitationTranslationModel
 import com.alkitab.android.compose.components.common.AlertCard
 import com.alkitab.android.compose.components.common.AppBar
 import com.alkitab.android.compose.components.common.ErrorMessageCard
@@ -80,30 +71,25 @@ import com.alkitab.android.viewModels.RecitationDownloadEvent
 import com.alkitab.android.viewModels.RecitationDownloadUiEvent
 import com.alkitab.android.viewModels.RecitationDownloadViewModel
 import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
 private sealed class RecitationPendingDialog {
     data class ConfirmDownload(
-        val kind: RecitationAudioKind,
         val reciterId: String,
         val name: String,
     ) : RecitationPendingDialog()
 
     data class ConfirmCancelDownload(
-        val kind: RecitationAudioKind,
         val reciterId: String,
         val name: String,
     ) : RecitationPendingDialog()
 
     data class ConfirmUpdateDownload(
-        val kind: RecitationAudioKind,
         val reciterId: String,
         val name: String,
     ) : RecitationPendingDialog()
 
     data class ConfirmDeleteChapter(
-        val kind: RecitationAudioKind,
         val reciterId: String,
         val chapterNo: Int,
         val label: String,
@@ -162,27 +148,27 @@ fun RecitationDownloadScreen() {
                     onRetry = { viewModel.onEvent(RecitationDownloadEvent.Refresh) },
                 )
 
-                else -> RecitationDownloadContent(
-                    quranReciters = uiState.quranReciters,
-                    translationReciters = uiState.translationReciters,
+                else -> ReciterList(
+                    reciters = uiState.quranReciters,
+
                     downloadStates = uiState.downloadStates,
                     busyDownloadKey = uiState.downloadStates.entries
                         .firstOrNull { it.value.hasActiveWork }
                         ?.key,
-                    onDownloadRequested = { kind, id, name ->
-                        pendingDialog = RecitationPendingDialog.ConfirmDownload(kind, id, name)
+                    onDownload = { id, name ->
+                        pendingDialog = RecitationPendingDialog.ConfirmDownload(id, name)
                     },
-                    onCancelRequested = { kind, id, name ->
+                    onCancel = { id, name ->
                         pendingDialog =
-                            RecitationPendingDialog.ConfirmCancelDownload(kind, id, name)
+                            RecitationPendingDialog.ConfirmCancelDownload(id, name)
                     },
-                    onUpdateRequested = { kind, id, name ->
+                    onUpdate = { id, name ->
                         pendingDialog =
-                            RecitationPendingDialog.ConfirmUpdateDownload(kind, id, name)
+                            RecitationPendingDialog.ConfirmUpdateDownload(id, name)
                     },
-                    onOpenChapterSheet = { kind, id, name ->
+                    onOpenChapterSheet = { id, name ->
                         viewModel.onEvent(
-                            RecitationDownloadEvent.OpenChapterSheet(kind, id, name),
+                            RecitationDownloadEvent.OpenChapterSheet(id, name),
                         )
                     },
                 )
@@ -196,7 +182,6 @@ fun RecitationDownloadScreen() {
             val selected = uiState.chapterSheet?.reciter ?: return@ChapterDownloadsSheet
 
             pendingDialog = RecitationPendingDialog.ConfirmDeleteChapter(
-                kind = selected.kind,
                 reciterId = selected.id,
                 chapterNo = chapterNo,
                 label = label,
@@ -222,7 +207,6 @@ fun RecitationDownloadScreen() {
                         onClick = {
                             viewModel.onEvent(
                                 RecitationDownloadEvent.StartDownload(
-                                    dialog.kind,
                                     dialog.reciterId
                                 ),
                             )
@@ -256,7 +240,6 @@ fun RecitationDownloadScreen() {
                         onClick = {
                             viewModel.onEvent(
                                 RecitationDownloadEvent.CancelDownload(
-                                    dialog.kind,
                                     dialog.reciterId
                                 ),
                             )
@@ -289,7 +272,6 @@ fun RecitationDownloadScreen() {
                         onClick = {
                             viewModel.onEvent(
                                 RecitationDownloadEvent.UpdateReciter(
-                                    dialog.kind,
                                     dialog.reciterId,
                                 ),
                             )
@@ -315,7 +297,6 @@ fun RecitationDownloadScreen() {
                 onConfirm = {
                     viewModel.onEvent(
                         RecitationDownloadEvent.DeleteChapter(
-                            dialog.kind,
                             dialog.reciterId,
                             dialog.chapterNo,
                         ),
@@ -336,101 +317,8 @@ fun RecitationDownloadScreen() {
 }
 
 @Composable
-private fun RecitationDownloadContent(
-    quranReciters: List<RecitationQuranModel>,
-    translationReciters: List<RecitationTranslationModel>,
-    downloadStates: Map<String, RecitationBatchDownloadState>,
-    busyDownloadKey: String?,
-    onDownloadRequested: (RecitationAudioKind, String, String) -> Unit,
-    onCancelRequested: (RecitationAudioKind, String, String) -> Unit,
-    onUpdateRequested: (RecitationAudioKind, String, String) -> Unit,
-    onOpenChapterSheet: (RecitationAudioKind, String, String) -> Unit,
-) {
-    val tabs = listOf(
-        R.string.strTitleQuran,
-        R.string.labelTranslation,
-    )
-    val pagerState = rememberPagerState(
-        initialPage = 0,
-        pageCount = { tabs.size },
-    )
-    val scope = rememberCoroutineScope()
-
-    Column(Modifier.fillMaxSize()) {
-        SecondaryTabRow(
-            selectedTabIndex = pagerState.currentPage,
-            containerColor = colorScheme.surfaceContainer
-        ) {
-            tabs.forEachIndexed { index, titleRes ->
-                Tab(
-                    selected = pagerState.currentPage == index,
-                    onClick = {
-                        scope.launch {
-                            pagerState.animateScrollToPage(index, animationSpec = screenNavigationSpec())
-                        }
-                    },
-                    text = { Text(stringResource(titleRes), style = typography.labelLarge) },
-                    unselectedContentColor = colorScheme.onSurface.alpha(0.8f),
-                )
-            }
-        }
-
-        HorizontalPager(
-            state = pagerState,
-            modifier = Modifier
-                .fillMaxWidth()
-                .weight(1f),
-        ) { page ->
-            when (page) {
-                0 -> ReciterList(
-                    reciters = quranReciters,
-                    audioKind = RecitationAudioKind.QURAN,
-                    getSubtitle = { it.getStyleName() },
-                    downloadStates = downloadStates,
-                    busyDownloadKey = busyDownloadKey,
-                    onDownload = { id, name ->
-                        onDownloadRequested(RecitationAudioKind.QURAN, id, name)
-                    },
-                    onCancel = { id, name ->
-                        onCancelRequested(RecitationAudioKind.QURAN, id, name)
-                    },
-                    onUpdate = { id, name ->
-                        onUpdateRequested(RecitationAudioKind.QURAN, id, name)
-                    },
-                    onOpenChapterSheet = { id, name ->
-                        onOpenChapterSheet(RecitationAudioKind.QURAN, id, name)
-                    },
-                )
-
-                else -> ReciterList(
-                    reciters = translationReciters,
-                    audioKind = RecitationAudioKind.TRANSLATION,
-                    getSubtitle = { it.langName + if (it.book.isNullOrEmpty()) "" else " - ${it.book}" },
-                    downloadStates = downloadStates,
-                    busyDownloadKey = busyDownloadKey,
-                    onDownload = { id, name ->
-                        onDownloadRequested(RecitationAudioKind.TRANSLATION, id, name)
-                    },
-                    onCancel = { id, name ->
-                        onCancelRequested(RecitationAudioKind.TRANSLATION, id, name)
-                    },
-                    onUpdate = { id, name ->
-                        onUpdateRequested(RecitationAudioKind.TRANSLATION, id, name)
-                    },
-                    onOpenChapterSheet = { id, name ->
-                        onOpenChapterSheet(RecitationAudioKind.TRANSLATION, id, name)
-                    },
-                )
-            }
-        }
-    }
-}
-
-@Composable
-private fun <T : RecitationModelBase> ReciterList(
-    reciters: List<T>,
-    audioKind: RecitationAudioKind,
-    getSubtitle: (T) -> String?,
+private fun ReciterList(
+    reciters: List<RecitationQuranModel>,
     downloadStates: Map<String, RecitationBatchDownloadState>,
     busyDownloadKey: String?,
     onDownload: (String, String) -> Unit,
@@ -453,7 +341,7 @@ private fun <T : RecitationModelBase> ReciterList(
         }
 
         items(reciters, key = { it.id }) { reciter ->
-            val key = RecitationDownloadViewModel.stateKey(audioKind, reciter.id)
+            val key = reciter.id
             val state = downloadStates[key] ?: RecitationBatchDownloadState(
                 downloadedCount = 0,
                 inProgressCount = 0,
@@ -463,7 +351,7 @@ private fun <T : RecitationModelBase> ReciterList(
 
             ReciterDownloadCard(
                 title = reciter.getReciterName(),
-                subtitle = getSubtitle(reciter),
+                subtitle = reciter.getStyleName(),
                 state = state,
                 downloadBlockedByOther = downloadBlockedByOther,
                 onOpenChapters = {
@@ -724,7 +612,7 @@ private fun ChapterDownloadsSheet(
         ?.key
 
     val progressMap by RecitationDownloadProgressBus.state.collectAsState()
-    val sheetKey = RecitationDownloadViewModel.stateKey(selected.kind, selected.id)
+    val sheetKey = selected.id
     val reciterState = downloadStates[sheetKey]
     val reciterWorkActive = reciterState?.hasActiveWork == true
     val downloadBlockedByOther = busyDownloadKey != null && busyDownloadKey != sheetKey
@@ -964,7 +852,6 @@ private fun ChapterDownloadsSheet(
                                 onClick = {
                                     viewModel.onEvent(
                                         RecitationDownloadEvent.DownloadChapter(
-                                            selected.kind,
                                             selected.id,
                                             chapterNo,
                                         ),

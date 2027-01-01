@@ -192,9 +192,6 @@
     <string name="strTitleSelectTafsir">Erläuterung auswählen</string>
     <string name="noItems">keine Einträge</string>
     <string name="titleRemoveFromFavourites">Aus Favoriten entfernen</string>
-    <string name="audioOnlyArabic">Nur Koran abspielen</string>
-    <string name="audioOnlyTranslation">Nur Übersetzung abspielen</string>
-    <string name="audioBothArabicTranslation">Koran und Übersetzung abspielen</string>
     <string name="titleOtherSettings">Weitere Einstellungen</string>
     <string name="appLogs">App-Protokolle</string>
     <string name="logRemoved">Log entfernt</string>
@@ -202,7 +199,6 @@
     <string name="labelTranslation">Übersetzung</string>
     <string name="labelPreviousTafsir">Vorheriger Tafsir</string>
     <string name="labelNextTafsir">Nächster Tafsir</string>
-    <string name="audioOption">Audio-Option</string>
     <string name="suppressedLogs">Unterdrückte Protokolle</string>
     <string name="downloadRecitations">Rezitationen herunterladen</string>
     <string name="playbackSpeed">Wiedergabegeschwindigkeit</string>
@@ -270,8 +266,6 @@
     <string name="recitationDownloadConfirmTitle">Rezitationen herunterladen</string>
     <string name="recitationDownloadConfirmMessage">Alle Kapitel für diesen Rezitator herunterladen? Dies kann erhebliche Speicher- und Datenmengen beanspruchen.</string>
     <string name="recitationDownloadWaitForOtherReciter">Ein anderer Rezitator lädt bereits herunter. Warte bis der Vorgang abgeschlossen ist, oder breche ihn ab bevor ein neuer Download gestartet wird.</string>
-    <string name="titleRecitationGroupSize">Größe der Koranversgruppe</string>
-    <string name="msgRecitationGroupSize">Wählen aus, wie viele Koranverse abgespielt werden sollen, bevor die Übersetzung beginnt. Beispiel: Wenn 3 ausgewählt, werden 3 Koranverse abgespielt, gefolgt von deren Übersetzungen.</string>
     <string name="modeVerseByVerse">Vers für Vers Modus</string>
     <string name="modeMushaf">Kodex Stil</string>
     <string name="readingLayoutFlow">Scrollen</string>
@@ -511,4 +505,9 @@
     <string name="content_import_tafsir_added">Tafsir hinzugefügt</string>
     <string name="content_import_replace_translation">Diese Übersetzung ist bereits vorhanden und wird ersetzt.</string>
     <string name="content_import_replace_tafsir">Dieser Tafsir ist bereits vorhanden und wird ersetzt.</string>
+    <string name="onboardAutoResourcesTitle">Leseressourcen automatisch einrichten?</string>
+    <string name="onboardAutoResourcesDescription">Lade eine Koranübersetzung und einen Tafsir in deiner App-Sprache herunter und wähle sie zum Offline-Lesen aus. Wenn in dieser Sprache eine Wort-für-Wort-Übersetzung verfügbar ist, wird sie ebenfalls heruntergeladen und ausgewählt.</string>
+    <string name="onboardAutoResourcesDownload">Automatisch herunterladen</string>
+    <string name="onboardAutoResourcesManual">Manuell auswählen</string>
+    <string name="onboardAutoResourcesUnavailable">Die automatische Einrichtung ist nicht verfügbar. Du kannst deine Ressourcen manuell auswählen.</string>
 </resources>

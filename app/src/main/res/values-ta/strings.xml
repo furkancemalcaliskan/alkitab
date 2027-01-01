@@ -91,11 +91,7 @@
     <string name="strTitleRecitations">பாராயணங்கள்</string>
     <string name="strTitleSelectReciter">ரிப்பிட்டரைத் தேர்ந்தெடுக்கவும்</string>
     <string name="downloadRecitations">பாராய்ப்புகளைப் பதிவிறக்கவும்</string>
-    <string name="audioOption">ஆடியோ விருப்பம்</string>
     <string name="playbackSpeed">பின்னணி விரைவு</string>
-    <string name="audioOnlyTranslation">மொழிபெயர்ப்பை மட்டும் விளையாடுங்கள்</string>
-    <string name="audioOnlyArabic">அரபு மட்டுமே விளையாடுங்கள்</string>
-    <string name="audioBothArabicTranslation">அரபு மற்றும் மொழிபெயர்ப்பு இரண்டையும் விளையாடுங்கள்</string>
     <string name="strTitleScripts">ச்கிரிப்ட்கள்</string>
     <string name="strTitleBookmarkDeleteThis">இந்த புத்தகக்குறியை அகற்றவா?</string>
     <string name="strTitleBookmarkDeleteAll">அனைத்து புக்மார்க்குகளையும் அகற்றவா?</string>
@@ -247,8 +243,6 @@
     <string name="recitationDownloadConfirmMessage">இந்த ஓதுகருக்கான அனைத்து அத்தியாயங்களையும் பதிவிறக்கவா? இதற்கு அதிக சேமிப்புத்திறனும் தரவுகளும் தேவைப்படலாம்.</string>
     <string name="recitationDownloadWaitForOtherReciter">மற்றொரு ஓதுதலின் பதிவிறக்கம் நடைபெற்றுக் கொண்டிருக்கிறது. அது முடியும் வரை காத்திருக்கவும்.</string>
     <string name="playbackCount">மீண்டும் ஒலிக்கும் எண்ணிக்கை</string>
-    <string name="titleRecitationGroupSize">குர்ஆன் வசனக் குழு அளவு</string>
-    <string name="msgRecitationGroupSize">மொழிபெயர்ப்பு தொடங்குவதற்கு முன் எத்தனை வசனங்கள் ஒலிக்க வேண்டும் என்பதைத் தேர்ந்தெடுக்கவும். உதாரணமாக: 3-ஐத் தேர்ந்தெடுத்தால், 3 அரபு வசனங்களுக்குப் பிறகு அவற்றின் மொழிபெயர்ப்பு ஒலிக்கும்.</string>
     <string name="modeVerseByVerse">வசனம் வாரியாக</string>
     <string name="modeMushaf">முஸஹஃப் முறை</string>
     <string name="readingLayoutFlow">உருட்டு</string>
@@ -505,4 +499,9 @@
     <string name="content_import_tafsir_added">தஃப்சீர் சேர்க்கப்பட்டது</string>
     <string name="content_import_replace_translation">இந்த மொழிபெயர்ப்பு ஏற்கெனவே உள்ளது. அது மாற்றப்படும்.</string>
     <string name="content_import_replace_tafsir">இந்தத் தஃப்சீர் ஏற்கெனவே உள்ளது. அது மாற்றப்படும்.</string>
+    <string name="onboardAutoResourcesTitle">வாசிப்பு வளங்களைத் தானாக அமைக்கவா?</string>
+    <string name="onboardAutoResourcesDescription">இணையம் இல்லாமல் வாசிக்க, செயலியின் மொழியில் குர்ஆன் மொழிபெயர்ப்பையும் தஃப்ஸீரையும் பதிவிறக்கித் தேர்ந்தெடுக்கவும். அந்த மொழியில் சொல் வாரிப் பொருள் தொகுப்பு கிடைத்தால், அதுவும் பதிவிறக்கித் தேர்ந்தெடுக்கப்படும்.</string>
+    <string name="onboardAutoResourcesDownload">தானாகப் பதிவிறக்கவும்</string>
+    <string name="onboardAutoResourcesManual">நீங்களே தேர்ந்தெடுக்கவும்</string>
+    <string name="onboardAutoResourcesUnavailable">தானியங்கி அமைப்பு கிடைக்கவில்லை. வளங்களை நீங்களே தேர்ந்தெடுக்கலாம்.</string>
 </resources>

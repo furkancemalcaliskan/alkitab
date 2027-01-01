@@ -190,14 +190,10 @@
     <string name="titleRemoveFromFavourites">Hapus dari favorit</string>
     <string name="textNoLogsFound">Log tidak ditemukan</string>
     <string name="playbackSpeed">Kecepatan pemutaran</string>
-    <string name="audioOnlyTranslation">Hanya putar terjemahan</string>
     <string name="downloadRecitations">Unduh Murattal</string>
     <string name="titleOtherSettings">Pengaturan Lainnya</string>
     <string name="appLogs">Log aplikasi</string>
     <string name="suppressedLogs">Log yang ditekan</string>
-    <string name="audioOption">Pilihan audio</string>
-    <string name="audioOnlyArabic">Hanya putar Al Quran</string>
-    <string name="audioBothArabicTranslation">Putar Al Quran dan terjemahan</string>
     <string name="crashLogs">Log error</string>
     <string name="msgNoFavouriteChapters">Tambah sebuah ayat ke favorit untuk melihat disini.</string>
     <string name="msgChapterRemovedFromFavourites">Surah telah dihapus dari favorit.</string>
@@ -300,7 +296,6 @@
     <string name="theme_amoled">Amoled</string>
     <string name="strHintSearchHizb">Cari hizb atau surah</string>
     <string name="strMsgNoVerseTiming">Memutar seluruh audio surah tanpa sinkronisasi ayat</string>
-    <string name="msgRecitationGroupSize">Pilih jumlah ayat Al Quran yang diputar sebelum terjemahan dimulai. Contoh: jika Anda memilih 3, maka 3 ayat Al Quran akan diputar kemudian dilanjut oleh terjemahannya.</string>
     <string name="onboardDescTafsir">Pilih komentar untuk dibaca bersamaan dengan ayat. Anda dapat mengunduh dan mengelola tafsir di dalam pengaturan.</string>
     <string name="theme_default">Standar</string>
     <string name="theme_green">Hijau</string>
@@ -333,7 +328,6 @@
     <string name="chapterFilters">Filter surah</string>
     <string name="strMsgReciterDownloadHint">Unduh audio murattal untuk mendengarkan secara offline dan pemutaran yang lebih lancar.</string>
     <string name="recitationDownloadConfirmMessage">Unduh seluruh murattal oleh Qari ini? Ini mungkin menggunakan penyimpanan dan data yang signifikan.</string>
-    <string name="titleRecitationGroupSize">Ukuran Grup Ayat Al Quran</string>
     <string name="titleGlobalSearch">Pencarian Global</string>
     <string name="searchIndexingInProgress">Menyiapkan pencarian. Beberapa hasil mungkin belum muncul hingga proses pengindeksan selesai.</string>
     <string name="search_match">Jenis kecocokan</string>
@@ -502,4 +496,9 @@
     <string name="content_import_tafsir_added">Tafsir ditambahkan</string>
     <string name="content_import_replace_translation">Terjemahan ini sudah ada dan akan diganti.</string>
     <string name="content_import_replace_tafsir">Tafsir ini sudah ada dan akan diganti.</string>
+    <string name="onboardAutoResourcesTitle">Siapkan sumber bacaan secara otomatis?</string>
+    <string name="onboardAutoResourcesDescription">Unduh dan pilih terjemahan Al-Qur’an dan tafsir dalam bahasa aplikasi untuk dibaca secara luring. Jika paket makna kata per kata tersedia dalam bahasa tersebut, paket itu juga akan diunduh dan dipilih.</string>
+    <string name="onboardAutoResourcesDownload">Unduh otomatis</string>
+    <string name="onboardAutoResourcesManual">Pilih secara manual</string>
+    <string name="onboardAutoResourcesUnavailable">Penyiapan otomatis tidak tersedia. Anda dapat memilih sumber bacaan secara manual.</string>
 </resources>

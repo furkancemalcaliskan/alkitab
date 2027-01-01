@@ -41,6 +41,7 @@ import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.IconButtonDefaults
+import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.MaterialTheme.colorScheme
 import androidx.compose.material3.Surface
@@ -50,6 +51,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
@@ -64,7 +66,13 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.window.DialogProperties
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.lifecycle.viewmodel.compose.viewModel
 import com.alkitab.android.R
+import com.alkitab.android.compose.components.dialogs.AlertDialog
+import com.alkitab.android.compose.components.dialogs.AlertDialogAction
+import com.alkitab.android.compose.components.dialogs.AlertDialogActionStyle
 import com.alkitab.android.compose.navigation.screenNavigationSpec
 import com.alkitab.android.compose.screens.settings.LanguageSelectionScreen
 import com.alkitab.android.compose.screens.settings.TranslationSelectionScreen
@@ -76,8 +84,13 @@ import com.alkitab.android.compose.utils.LocalAppLocale
 import com.alkitab.android.compose.utils.formatString
 import com.alkitab.android.compose.utils.formattedStringResource
 import com.alkitab.android.utils.reader.ReaderTextSizeUtils
+import com.alkitab.android.viewModels.AutomaticResourceSetupState
+import com.alkitab.android.viewModels.AutomaticResourceSetupViewModel
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.launch
+
+private const val THEME_PAGE = 1
+private const val TRANSLATIONS_PAGE = 2
 
 private val onboardingIcons = listOf(
     R.drawable.dr_icon_language,
@@ -100,6 +113,13 @@ fun OnboardingScreen(onComplete: () -> Unit) {
     val activity = context as? Activity
     val scope = rememberCoroutineScope()
     val pageCount = onboardingItems.size
+    val resourceSetup: AutomaticResourceSetupViewModel = viewModel()
+    val setupState by resourceSetup.state.collectAsStateWithLifecycle()
+    var showAutomaticSetupOffer by rememberSaveable { mutableStateOf(false) }
+
+    LaunchedEffect(setupState) {
+        if (setupState == AutomaticResourceSetupState.Done) onComplete()
+    }
 
     var savedPage by rememberSaveable { mutableIntStateOf(0) }
     val pagerState = rememberPagerState(
@@ -119,8 +139,19 @@ fun OnboardingScreen(onComplete: () -> Unit) {
         }
     }
 
+    val openManualSetup: () -> Unit = {
+        showAutomaticSetupOffer = false
+        resourceSetup.cancel()
+        scope.launch {
+            pagerState.animateScrollToPage(TRANSLATIONS_PAGE, animationSpec = screenNavigationSpec())
+        }
+    }
     val onNext: () -> Unit = {
-        scope.launch { pagerState.animateScrollToPage(pagerState.currentPage + 1, animationSpec = screenNavigationSpec()) }
+        if (pagerState.currentPage == THEME_PAGE) {
+            showAutomaticSetupOffer = true
+        } else {
+            scope.launch { pagerState.animateScrollToPage(pagerState.currentPage + 1, animationSpec = screenNavigationSpec()) }
+        }
     }
     val onBack: () -> Unit = {
         scope.launch { pagerState.animateScrollToPage(pagerState.currentPage - 1, animationSpec = screenNavigationSpec()) }
@@ -140,6 +171,41 @@ fun OnboardingScreen(onComplete: () -> Unit) {
                 OnboardingPortraitLayout(pagerState, maxHeight < 700.dp, onComplete, onNext, onBack)
             }
         }
+    }
+
+    when {
+        showAutomaticSetupOffer -> AlertDialog(
+            isOpen = true,
+            onClose = { showAutomaticSetupOffer = false },
+            title = stringResource(R.string.onboardAutoResourcesTitle),
+            actions = listOf(
+                AlertDialogAction(
+                    text = stringResource(R.string.onboardAutoResourcesManual),
+                    onClick = openManualSetup,
+                ),
+                AlertDialogAction(
+                    text = stringResource(R.string.onboardAutoResourcesDownload),
+                    style = AlertDialogActionStyle.Primary,
+                    onClick = resourceSetup::start,
+                ),
+            ),
+            content = { Text(stringResource(R.string.onboardAutoResourcesDescription)) },
+        )
+        setupState == AutomaticResourceSetupState.Downloading -> AlertDialog(
+            isOpen = true,
+            onClose = openManualSetup,
+            title = stringResource(R.string.textDownloading),
+            properties = DialogProperties(dismissOnClickOutside = false),
+            actions = listOf(AlertDialogAction(stringResource(R.string.onboardAutoResourcesManual))),
+            content = { LinearProgressIndicator(Modifier.fillMaxWidth()) },
+        )
+        setupState == AutomaticResourceSetupState.Unavailable -> AlertDialog(
+            isOpen = true,
+            onClose = openManualSetup,
+            title = stringResource(R.string.onboardAutoResourcesTitle),
+            actions = listOf(AlertDialogAction(stringResource(R.string.onboardAutoResourcesManual))),
+            content = { Text(stringResource(R.string.onboardAutoResourcesUnavailable)) },
+        )
     }
 }
 
@@ -407,8 +473,8 @@ private fun OnboardingHero(
 private fun OnboardingPage(pageIndex: Int) {
     when (pageIndex) {
         0 -> LanguageSelectionScreen(embedded = true)
-        1 -> SettingsThemeScreen(embedded = true)
-        2 -> TranslationSelectionScreen(embedded = true)
+        THEME_PAGE -> SettingsThemeScreen(embedded = true)
+        TRANSLATIONS_PAGE -> TranslationSelectionScreen(embedded = true)
         3 -> TafsirSelectionScreen(embedded = true)
     }
 }

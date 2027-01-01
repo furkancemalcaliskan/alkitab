@@ -87,7 +87,6 @@ class ResourceUpdateManager private constructor(private val ctx: Context) {
     private fun isAnyUpdateAvailable(local: ResourcesVersions, remote: ResourcesVersions): Boolean {
         return remote.translationsVersion > local.translationsVersion ||
                 remote.recitationsVersion > local.recitationsVersion ||
-                remote.recitationTranslationsVersion > local.recitationTranslationsVersion ||
                 remote.tafsirsVersion > local.tafsirsVersion ||
                 remote.wbwVersion > local.wbwVersion ||
                 remote.wbwAudioVersion > local.wbwAudioVersion ||
@@ -102,11 +101,10 @@ class ResourceUpdateManager private constructor(private val ctx: Context) {
         supervisorScope {
             // Recitations
             launch {
-                if (force || local == null || remote.recitationsVersion > local.recitationsVersion ||
-                    remote.recitationTranslationsVersion > local.recitationTranslationsVersion
+                if (force || local == null || remote.recitationsVersion > local.recitationsVersion
                 ) {
                     try {
-                        RecitationModelManager.get(ctx).refreshManifests()
+                        RecitationModelManager.get(ctx).refreshManifest()
                         RecitationVersionManager.get(ctx).reconcileAfterManifestRefresh()
                     } catch (e: Exception) {
                         Log.saveError(e, "ResourceUpdateManager.updateRecitations")

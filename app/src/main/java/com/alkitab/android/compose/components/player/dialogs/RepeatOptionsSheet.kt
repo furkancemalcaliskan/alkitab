@@ -18,7 +18,6 @@ import com.alkitab.android.compose.components.dialogs.BottomSheet
 import com.alkitab.android.utils.mediaplayer.RecitationController
 import com.alkitab.android.compose.utils.formattedStringResource
 import com.alkitab.android.compose.utils.preferences.RecitationPreferences
-import com.alkitab.android.utils.reader.recitation.RecitationUtils
 import kotlinx.coroutines.launch
 
 @Composable
@@ -27,9 +26,6 @@ fun RepeatOptionsSheet(
     isOpen: Boolean,
     onClose: () -> Unit,
 ) {
-    val selectedAudioOption = RecitationPreferences.observeAudioOption()
-    val repeatSupported = selectedAudioOption == AudioOption.ONLY_QURAN
-
     val currentRepeatCount = RecitationPreferences.observeRepeatCount()
     val coroutineScope = rememberCoroutineScope()
     val repeatOptions = listOf(0, 1, 2, 4, 9)
@@ -71,10 +67,9 @@ fun RepeatOptionsSheet(
                         1 -> stringResource(R.string.twice)
                         else -> formattedStringResource(R.string.nTimes, repeatCount + 1)
                     },
-                    enabled = repeatSupported,
                     selected = repeatCount == currentRepeatCount,
                     onClick = {
-                        if (!repeatSupported || repeatCount == currentRepeatCount) return@RadioItem
+                        if (repeatCount == currentRepeatCount) return@RadioItem
 
                         coroutineScope.launch {
                             RecitationPreferences.setRepeatCount(repeatCount)

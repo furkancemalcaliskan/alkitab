@@ -7,7 +7,7 @@ An offline-first Quran reader for Android 7.0 and later.
 - Read the bundled Arabic Quran without an internet connection or an account.
 - Reading progress, bookmarks, and collections are stored on the device.
 - Download translations, tafsirs, recitations, and other optional resources for offline use. Confirm before deleting downloaded resources.
-- During first-run setup, choose your language and theme, preview the reader palette, and download optional translations and tafsirs.
+- During first-run setup, choose your language and theme and preview the reader palette. Continue from Theme to download and select a translation and tafsir in your app language when both are available. Automatic setup also selects a word-by-word meaning package when one is available for that language. You can also choose your resources manually.
 
 ## Translations
 
@@ -18,8 +18,8 @@ An offline-first Quran reader for Android 7.0 and later.
 
 ## Recitations
 
-- Choose from 22 Quran recitations and 11 audio translations in 11 languages.
-- Play Quran recitation, translation audio, or both. Adjust playback speed, repeat passages, and follow the current verse with auto-scroll.
+- Choose from 22 Quran recitations and download them for offline playback.
+- Adjust recitation playback speed, repeat passages, and follow the current verse with auto-scroll.
 - Use Spotlight mode, background playback, and the home-screen recitation player widget.
 
 ## Tafsir

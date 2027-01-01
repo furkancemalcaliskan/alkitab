@@ -6,13 +6,9 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.produceState
 import com.alkitab.android.api.JsonHelper
 import com.alkitab.android.api.RetrofitInstance
-import com.alkitab.android.api.models.recitation2.AvailableRecitationTranslationsModel
 import com.alkitab.android.api.models.recitation2.AvailableRecitationsModel
 import com.alkitab.android.api.models.recitation2.RecitationModelBase
 import com.alkitab.android.api.models.recitation2.RecitationQuranModel
-import com.alkitab.android.api.models.recitation2.RecitationTranslationModel
-import com.alkitab.android.compose.components.player.dialogs.AudioOption
-import com.alkitab.android.compose.utils.appFallbackLanguageCodes
 import com.alkitab.android.compose.utils.preferences.RecitationPreferences
 import com.alkitab.android.utils.Log
 import com.alkitab.android.utils.app.AppUtils
@@ -27,7 +23,6 @@ import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
 import kotlinx.serialization.ExperimentalSerializationApi
 import java.io.File
-import java.util.Locale
 
 class RecitationModelManager private constructor(
     context: Context
@@ -36,20 +31,14 @@ class RecitationModelManager private constructor(
 
 
     private val QURAN_MANIFEST_FILENAME = "available_recitations.json"
-    private val TRANSLATION_MANIFEST_FILENAME = "available_recitation_translations.json"
     private val RECITATION_AUDIO_FILENAME_FORMAT_LOCAL: String = "%03d.mp3"
 
     @Volatile
     private var cachedQuran: AvailableRecitationsModel? = null
 
-    @Volatile
-    private var cachedTranslation: AvailableRecitationTranslationsModel? = null
-
     var forceRefreshQuran = false
-    var forceRefreshTranslation = false
 
     private val quranLoadLock = Mutex()
-    private val translationLoadLock = Mutex()
 
     fun migrateLegacyData() {
         CoroutineScope(Dispatchers.IO).launch {
@@ -61,23 +50,6 @@ class RecitationModelManager private constructor(
                 legacyDir.deleteRecursively()
             }
         }
-    }
-
-    suspend fun resolveModels(settings: PlayerSettings): Pair<RecitationQuranModel?, RecitationTranslationModel?> {
-        val audioOption = settings.audioOption
-        val reciterId = settings.reciter
-        val translationReciterId = settings.translationReciter
-        val resolveQuran = audioOption != AudioOption.ONLY_TRANSLATION
-        val resolveTranslation = audioOption != AudioOption.ONLY_QURAN
-
-        return Pair(
-            if (resolveQuran) (if (reciterId.isNullOrBlank()) getSelectedQuranModel() else getQuranModel(
-                reciterId
-            )) else null,
-            if (resolveTranslation) (if (translationReciterId.isNullOrBlank()) getSelectedTranslationModel() else getTranslationModel(
-                translationReciterId
-            )) else null
-        )
     }
 
     suspend fun getSelectedQuranModel(): RecitationQuranModel? {
@@ -97,32 +69,10 @@ class RecitationModelManager private constructor(
         return getQuranModel(id)
     }
 
-    suspend fun getSelectedTranslationModel(): RecitationTranslationModel? {
-        val id = RecitationPreferences.getTranslationReciterId()
-
-        if (id.isNullOrBlank()) {
-            val reciters = getAllTranslationModel()?.reciters ?: return null
-
-            val chosen = reciters.selectTranslationByLocaleWithFallback() ?: return null
-
-            RecitationPreferences.setTranslationReciterId(chosen.id)
-
-            return chosen
-        }
-
-        return getTranslationModel(id)
-    }
-
     suspend fun getQuranModel(
         id: String?
     ): RecitationQuranModel? {
         return getAllQuranModel()?.reciters?.selectById(id)
-    }
-
-    suspend fun getTranslationModel(
-        id: String?
-    ): RecitationTranslationModel? {
-        return getAllTranslationModel()?.reciters?.selectById(id)
     }
 
     suspend fun getAllQuranModel(
@@ -157,87 +107,19 @@ class RecitationModelManager private constructor(
         }
     }
 
-    suspend fun getAllTranslationModel(
-        forceRefresh: Boolean = forceRefreshTranslation
-    ): AvailableRecitationTranslationsModel? {
-        val inMemory = cachedTranslation
-
-        if (!forceRefresh && inMemory != null) {
-            return inMemory
-        }
-
-        return translationLoadLock.withLock {
-            val recheck = cachedTranslation
-
-            if (!forceRefresh && recheck != null) {
-                return@withLock recheck
-            }
-
-            if (!forceRefresh) {
-                loadTranslationFromLocal()?.let { localModel ->
-                    cachedTranslation = localModel
-                    return@withLock localModel
-                }
-            }
-
-            val networkModel = loadTranslationFromNetwork() ?: return@withLock null
-
-            cachedTranslation = networkModel
-            forceRefreshTranslation = false
-
-            networkModel
-        }
-    }
-
-    suspend fun refreshManifests() {
+    suspend fun refreshManifest() {
         loadQuranFromNetwork()
-        loadTranslationFromNetwork()
     }
 
-    suspend fun getCurrentReciterNameForAudioOption(): String {
-        val audioAudio = RecitationPreferences.getAudioOption()
-
-        val isBoth = audioAudio == AudioOption.BOTH
-        val isOnlyTransl = audioAudio == AudioOption.ONLY_TRANSLATION
-
-        val quranReciterName =
-            if (!isOnlyTransl) getSelectedQuranModel()?.getReciterName() else null
-
-        val translationReciterName =
-            if (isBoth || isOnlyTransl) getSelectedTranslationModel()?.getReciterName() else null
-
-        val reciterName = if (
-            isBoth &&
-            !quranReciterName.isNullOrEmpty() &&
-            !translationReciterName.isNullOrEmpty()
-        ) {
-            "$quranReciterName & $translationReciterName"
-        } else {
-            quranReciterName ?: translationReciterName ?: ""
-        }
-
-        return reciterName
-    }
+    suspend fun getCurrentReciterName(): String =
+        getSelectedQuranModel()?.getReciterName().orEmpty()
 
     @Composable
-    fun rememberCurrentReciterNameForAudioOption(): String {
-        val audioOption = RecitationPreferences.observeAudioOption()
-
+    fun rememberCurrentReciterName(): String {
         val reciterId = RecitationPreferences.observeReciterId()
-        val translationReciterId = RecitationPreferences.observeTranslationReciterId()
-
-        val reciterName by produceState(
-            initialValue = "",
-            audioOption,
-            reciterId,
-            translationReciterId
-        ) {
-            value = getCurrentReciterNameForAudioOption()
-        }
-
-        return reciterName
+        val name by produceState("", reciterId) { value = getCurrentReciterName() }
+        return name
     }
-
 
     @OptIn(ExperimentalSerializationApi::class)
     private suspend fun loadQuranFromLocal(): AvailableRecitationsModel? =
@@ -262,28 +144,6 @@ class RecitationModelManager private constructor(
             }
         }
 
-    @OptIn(ExperimentalSerializationApi::class)
-    private suspend fun loadTranslationFromLocal(): AvailableRecitationTranslationsModel? =
-        withContext(Dispatchers.IO) {
-            val file = getTranslationManifestFile()
-            if (!file.exists() || file.length() == 0L) {
-                return@withContext null
-            }
-
-            try {
-                val model = JsonHelper.json.decodeFromString<AvailableRecitationTranslationsModel>(
-                    file.readText(Charsets.UTF_8)
-                )
-
-                AvailableRecitationTranslationsModel(
-                    reciters = model.reciters.sortedBy { it.reciter }
-                )
-            } catch (e: Exception) {
-                Log.saveError(e, "RecitationManager.loadTranslationFromLocal")
-                null
-            }
-        }
-
     private suspend fun loadQuranFromNetwork(): AvailableRecitationsModel? =
         withContext(Dispatchers.IO) {
             try {
@@ -298,42 +158,20 @@ class RecitationModelManager private constructor(
             }
         }
 
-    private suspend fun loadTranslationFromNetwork(): AvailableRecitationTranslationsModel? =
-        withContext(Dispatchers.IO) {
-            try {
-                downloadManifest(
-                    getTranslationManifestFile(),
-                    RetrofitInstance.github.getAvailableRecitationTranslations(),
-                )
-                loadTranslationFromLocal()
-            } catch (e: Exception) {
-                Log.saveError(e, "RecitationManager.loadTranslationFromNetwork")
-                null
-            }
-        }
-
-
-    /**
-     * Counts non-empty `.mp3` files under per-reciter dirs and how many reciter dirs have at least one
-     * (excludes `timing_metadata` and manifest JSON files).
-     */
     fun getDownloadedAudioStats(): Pair<Int, Int> {
-        val root = getRecitationsDir()
-        var mp3Count = 0
-        var recitersWithAudio = 0
-        root?.listFiles()?.filter { it.isDirectory && it.name != "timing_metadata" }
-            ?.forEach { dir ->
-                var hasMp3 = false
-                dir.walkTopDown().forEach { f ->
-                    if (f.isFile && f.length() > 0L && f.name.endsWith(".mp3", ignoreCase = true)) {
-                        mp3Count++
-                        hasMp3 = true
-                    }
-                }
-                if (hasMp3) recitersWithAudio++
-            }
-        return mp3Count to recitersWithAudio
+        val counts = getDownloadedAudioCounts()
+        return counts.values.sum() to counts.size
     }
+
+    fun getDownloadedAudioCounts(): Map<String, Int> =
+        getRecitationsDir()?.listFiles().orEmpty()
+            .filter { it.isDirectory && it.name != "timing_metadata" }
+            .associate { dir ->
+                dir.name to dir.walkTopDown().count {
+                    it.isFile && it.length() > 0L && it.extension.equals("mp3", ignoreCase = true)
+                }
+            }
+            .filterValues { it > 0 }
 
     internal suspend fun countFullyDownloadedQuranReciters(): Int = withContext(Dispatchers.IO) {
         val reciters = (cachedQuran ?: loadQuranFromLocal())?.reciters.orEmpty()
@@ -380,9 +218,6 @@ class RecitationModelManager private constructor(
 
     private fun getQuranManifestFile() = File(getRecitationsDir(), QURAN_MANIFEST_FILENAME)
 
-    private fun getTranslationManifestFile() =
-        File(getRecitationsDir(), TRANSLATION_MANIFEST_FILENAME)
-
     private fun downloadManifest(file: File, body: okhttp3.ResponseBody) {
         val fileUtils = FileUtils.newInstance(appContext)
 
@@ -411,23 +246,6 @@ class RecitationModelManager private constructor(
         if (isEmpty()) return null
         if (id.isNullOrBlank()) return firstOrNull()
         return firstOrNull { it.id == id } ?: firstOrNull()
-    }
-
-    private fun List<RecitationTranslationModel>.selectTranslationByLocaleWithFallback(): RecitationTranslationModel? {
-        if (isEmpty()) return null
-
-        val candidates = appFallbackLanguageCodes()
-            .map { it.lowercase(Locale.ROOT) }
-            .flatMap { sequenceOf(it, it.substringBefore('-')) }
-            .distinct()
-
-        return candidates
-            .mapNotNull { candidate ->
-                firstOrNull { it.langCode.equals(candidate, ignoreCase = true) }
-            }
-            .firstOrNull()
-            ?: firstOrNull { it.langCode.equals("en", ignoreCase = true) }
-            ?: firstOrNull()
     }
 
     companion object {

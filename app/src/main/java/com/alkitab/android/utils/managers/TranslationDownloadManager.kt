@@ -46,25 +46,24 @@ object TranslationDownloadManager {
     }
 
     fun startDownload(context: Context, bookInfo: TranslationBookInfoModel) {
-        val data = workDataOf("bookInfo" to Json.encodeToString(bookInfo))
-        val itemTag = "${ITEM_TAG_PREFIX}${bookInfo.slug}"
+        val itemTag = "$ITEM_TAG_PREFIX${bookInfo.slug}"
+        val request = downloadRequest(bookInfo, itemTag)
+        WorkManager.getInstance(context).enqueueUniqueWork(itemTag, ExistingWorkPolicy.KEEP, request)
+        observeWork(context, bookInfo.slug, request.id)
+    }
 
-        val request = OneTimeWorkRequestBuilder<TranslationDownloadWorker>()
-            .setInputData(data)
+    internal suspend fun awaitDownload(context: Context, bookInfo: TranslationBookInfoModel) {
+        val itemTag = "$ITEM_TAG_PREFIX${bookInfo.slug}"
+        WorkManager.getInstance(context)
+            .awaitResourceDownload(itemTag, downloadRequest(bookInfo, itemTag))
+    }
+
+    private fun downloadRequest(bookInfo: TranslationBookInfoModel, itemTag: String) =
+        OneTimeWorkRequestBuilder<TranslationDownloadWorker>()
+            .setInputData(workDataOf("bookInfo" to Json.encodeToString(bookInfo)))
             .addTag(TAG)
             .addTag(itemTag)
             .build()
-
-        val wm = WorkManager.getInstance(context)
-
-        wm.enqueueUniqueWork(
-            itemTag,
-            ExistingWorkPolicy.KEEP,
-            request
-        )
-
-        observeWork(context, bookInfo.slug, request.id)
-    }
 
     fun stopDownload(context: Context, slug: String) {
         val itemTag = "${ITEM_TAG_PREFIX}$slug"

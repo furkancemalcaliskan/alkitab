@@ -4,7 +4,6 @@ import android.app.Application
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
 import com.alkitab.android.api.models.recitation2.RecitationQuranModel
-import com.alkitab.android.api.models.recitation2.RecitationTranslationModel
 import com.alkitab.android.utils.mediaplayer.RecitationModelManager
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.MutableSharedFlow
@@ -34,20 +33,9 @@ class ReciterSelectorViewModel(application: Application) : AndroidViewModel(appl
             initialValue = null
         )
 
-    val translationReciters: StateFlow<List<RecitationTranslationModel>?> = refreshReciters
-        .onStart { emit(Unit) }
-        .mapLatest {
-            modelManager.getAllTranslationModel()?.reciters?.orEmpty()
-        }.stateIn(
-            scope = viewModelScope,
-            started = SharingStarted.WhileSubscribed(5000),
-            initialValue = null
-        )
-
     fun invalidateReciters() {
         viewModelScope.launch {
             modelManager.forceRefreshQuran = true
-            modelManager.forceRefreshTranslation = true
             refreshReciters.emit(Unit)
         }
     }

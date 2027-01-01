@@ -353,6 +353,15 @@ object ReaderPreferences {
         DataStoreManager.write(KEY_TRANSLATIONS, HashSet(translSlugsSet))
     }
 
+    internal suspend fun selectOnboardingResources(translationSlug: String, tafsirKey: String) {
+        DataStoreManager.edit {
+            this[KEY_TRANSLATIONS.key] =
+                (this[KEY_TRANSLATIONS.key] ?: KEY_TRANSLATIONS.default) + translationSlug
+            this[KEY_TAFSIR.key] = tafsirKey
+        }
+        TafsirManager.setSavedTafsirKey(tafsirKey)
+    }
+
     @Composable
     fun observeTranslations(): Set<String> {
         return DataStoreManager.observe(KEY_TRANSLATIONS)

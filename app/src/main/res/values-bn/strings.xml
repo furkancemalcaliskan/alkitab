@@ -154,13 +154,9 @@
     <string name="lastCrashLog">সর্বশেষ ক্র্যাশ লগ</string>
     <string name="msgDownloadingFonts">ফন্ট ডাউনলোড করা হচ্ছে</string>
     <string name="labelDownload">ডাউনলোড করুন</string>
-    <string name="audioOnlyTranslation">কেবল অনুবাদ শ্রবণ করুন</string>
     <string name="playbackSpeed">শ্রবণের গতি</string>
     <string name="titleOtherSettings">অন্যান্য সেটিংস</string>
     <string name="downloadRecitations">তিলাওয়াত ডাউনলোড করুন</string>
-    <string name="audioOption">অডিও অপশন</string>
-    <string name="audioOnlyArabic">কেবল কুরআন শ্রবণ করুন</string>
-    <string name="audioBothArabicTranslation">কুরআন ও অনুবাদ উভয়ই শ্রবণ করুন</string>
     <string name="titleDownloadScriptResources">আপনি কি এই ধরনের লেখার কনটেন্ট ডাউনলোড করতে ইচ্ছুক?</string>
     <string name="noItems">কোনো আইটেম নেই</string>
     <string name="createIssue">সমস্যা জানান</string>
@@ -285,8 +281,6 @@
     <string name="recitationDownloadConfirmMessage">এই ক্বারির জন্য সব সূরা ডাউনলোড করবেন? এতে যথেষ্ট পরিমাণ স্টোরেজ ও ডেটা ব্যবহার হতে পারে।</string>
     <string name="recitationDownloadWaitForOtherReciter">আরেকজন ক্বারির তিলাওয়াত ইতিমধ্যেই ডাউনলোড করছেন। এটি শেষ হওয়া পর্যন্ত অপেক্ষা করুন অথবা নতুন ডাউনলোড শুরুর আগে এটি বাতিল করুন।</string>
     <string name="playbackCount">পুনরাবৃত্তির সংখ্যা</string>
-    <string name="titleRecitationGroupSize">কুরআনের আয়াত গ্রুপের আকার</string>
-    <string name="msgRecitationGroupSize">অনুবাদ শুরু হওয়ার পূর্বে কতটি কুরআনের আয়াত শ্রবণ করা হবে তা নির্বাচন করুন। উদাহরণস্বরূপ, আপনি যদি ৩ নির্বাচন করেন, তবে এটি ৩টি কুরআনের আয়াত এবং তারপর সেগুলোর অনুবাদ শ্রবণ করায়।</string>
     <string name="modeVerseByVerse">এক আয়াত করে পড়ুন</string>
     <string name="modeMushaf">কুরআনের পৃষ্ঠার মতো</string>
     <string name="readingLayoutFlow">স্ক্রল</string>
@@ -504,4 +498,9 @@
     <string name="content_import_tafsir_added">তাফসির যোগ হয়েছে</string>
     <string name="content_import_replace_translation">এই অনুবাদটি ইতিমধ্যেই আছে এবং প্রতিস্থাপন করা হবে।</string>
     <string name="content_import_replace_tafsir">এই তাফসিরটি ইতিমধ্যেই আছে এবং প্রতিস্থাপন করা হবে।</string>
+    <string name="onboardAutoResourcesTitle">পাঠের উপকরণ স্বয়ংক্রিয়ভাবে সেট আপ করবেন?</string>
+    <string name="onboardAutoResourcesDescription">অফলাইনে পড়ার জন্য অ্যাপের ভাষায় কুরআনের একটি অনুবাদ ও তাফসির ডাউনলোড করে নির্বাচন করুন। ওই ভাষায় শব্দে শব্দে অর্থের প্যাকেজ থাকলে সেটিও ডাউনলোড করে নির্বাচন করা হবে।</string>
+    <string name="onboardAutoResourcesDownload">স্বয়ংক্রিয়ভাবে ডাউনলোড করুন</string>
+    <string name="onboardAutoResourcesManual">নিজে বেছে নিন</string>
+    <string name="onboardAutoResourcesUnavailable">স্বয়ংক্রিয় সেটআপ এখন করা যাচ্ছে না। আপনি নিজেই উপকরণ বেছে নিতে পারেন।</string>
 </resources>

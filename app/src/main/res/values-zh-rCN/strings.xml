@@ -79,11 +79,7 @@
     <string name="strTitleRecitations">朗诵</string>
     <string name="strTitleSelectReciter">选择朗诵者</string>
     <string name="downloadRecitations">下载朗诵</string>
-    <string name="audioOption">音频选项</string>
     <string name="playbackSpeed">播放速度</string>
-    <string name="audioOnlyArabic">仅播放阿拉伯语</string>
-    <string name="audioOnlyTranslation">仅播放翻译</string>
-    <string name="audioBothArabicTranslation">播放阿拉伯语与翻译</string>
     <string name="strTitleScripts">版本</string>
     <string name="strTitleBookmarkDeleteThis">删除此书签？</string>
     <string name="strTitleBookmarkDeleteAll">删除所有书签？</string>
@@ -287,8 +283,6 @@
     <string name="recitationDownloadConfirmMessage">下载此诵读者的所有章节？这可能会消耗大量的存储空间和数据。</string>
     <string name="recitationDownloadWaitForOtherReciter">另一个诵读者正在下载。请等待其完成或取消后再开始新的下载。</string>
     <string name="playbackCount">播放次数</string>
-    <string name="titleRecitationGroupSize">古兰经节分组大小</string>
-    <string name="msgRecitationGroupSize">选择在翻译开始前播放多少节古兰经经文。例如：如果您选择 3，它将播放 3 节古兰经经文，然后是它们的翻译。</string>
     <string name="modeVerseByVerse">逐节模式</string>
     <string name="modeMushaf">穆斯哈夫模式</string>
     <string name="readingLayoutFlow">滚动</string>
@@ -500,4 +494,9 @@
     <string name="content_import_tafsir_added">已添加经注</string>
     <string name="content_import_replace_translation">此译文已存在，将被替换。</string>
     <string name="content_import_replace_tafsir">此经注已存在，将被替换。</string>
+    <string name="onboardAutoResourcesTitle">自动设置阅读资源？</string>
+    <string name="onboardAutoResourcesDescription">下载并选用应用语言的《古兰经》译本和注释，以便离线阅读。 如果该语言有逐字释义包，也会下载并选用。</string>
+    <string name="onboardAutoResourcesDownload">自动下载</string>
+    <string name="onboardAutoResourcesManual">手动选择</string>
+    <string name="onboardAutoResourcesUnavailable">暂时无法自动设置。您可以手动选择资源。</string>
 </resources>

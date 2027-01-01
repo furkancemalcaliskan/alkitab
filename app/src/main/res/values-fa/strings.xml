@@ -197,15 +197,11 @@
     <string name="titleRemoveFromFavourites">حذف از علاقه مندی ها</string>
     <string name="textNoLogsFound">گزارشی یافت نشد</string>
     <string name="playbackSpeed">سرعت بازپخش</string>
-    <string name="audioOnlyTranslation">فقط پخش ترجمه</string>
     <string name="noItems">موردی نیست</string>
     <string name="downloadRecitations">دانلود تلاوت ها</string>
     <string name="titleOtherSettings">تنظیمات دیگر</string>
     <string name="appLogs">گزارش های برنامه</string>
     <string name="suppressedLogs">لاگ های سرکوب شده</string>
-    <string name="audioOption">گزینه صوتی</string>
-    <string name="audioOnlyArabic">فقط پخش عربی</string>
-    <string name="audioBothArabicTranslation">پخش هم عربی و هم ترجمه</string>
     <string name="crashLogs">گزارش های خرابی</string>
     <string name="logRemoved">گزارش حذف شد</string>
     <string name="labelArabic">عربی</string>
@@ -253,8 +249,6 @@
     <string name="recitationDownloadConfirmMessage">آیا می‌خواهید تمام سوره‌ها را برای این قاری دانلود کنید؟ این کار ممکن است فضای ذخیره‌سازی و داده قابل توجهی مصرف کند.</string>
     <string name="recitationDownloadWaitForOtherReciter">قاری دیگری در حال دانلود است. قبل از شروع دانلود جدید، منتظر بمانید تا تمام شود یا آن را لغو کنید.</string>
     <string name="playbackCount">تعداد پخش</string>
-    <string name="titleRecitationGroupSize">تعداد آیات در هر گروه</string>
-    <string name="msgRecitationGroupSize">انتخاب کنید که چه تعداد آیه قرآن قبل از شروع ترجمه پخش شود. مثال: اگر عدد ۳ را انتخاب کنید، ۳ آیه قرآن پخش شده و سپس ترجمه‌های آن‌ها پخش می‌شود.</string>
     <string name="modeVerseByVerse">حالت آیه به آیه</string>
     <string name="modeMushaf">حالت مصحف</string>
     <string name="readingLayoutFlow">پیمایش</string>
@@ -511,4 +505,9 @@
     <string name="content_import_tafsir_added">تفسیر اضافه شد</string>
     <string name="content_import_replace_translation">این ترجمه از قبل وجود دارد و جایگزین خواهد شد.</string>
     <string name="content_import_replace_tafsir">این تفسیر از قبل وجود دارد و جایگزین خواهد شد.</string>
+    <string name="onboardAutoResourcesTitle">منابع مطالعه به‌طور خودکار تنظیم شوند؟</string>
+    <string name="onboardAutoResourcesDescription">یک ترجمه و یک تفسیر قرآن به زبان برنامه برای مطالعهٔ آفلاین بارگیری و انتخاب کنید. اگر بستهٔ معنی کلمه‌به‌کلمه به این زبان موجود باشد، آن هم بارگیری و انتخاب می‌شود.</string>
+    <string name="onboardAutoResourcesDownload">بارگیری خودکار</string>
+    <string name="onboardAutoResourcesManual">انتخاب دستی</string>
+    <string name="onboardAutoResourcesUnavailable">راه‌اندازی خودکار در دسترس نیست. می‌توانید منابع را دستی انتخاب کنید.</string>
 </resources>
