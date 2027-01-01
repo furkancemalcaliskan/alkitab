@@ -140,6 +140,7 @@ dependencies {
     androidTestImplementation("androidx.test.ext:junit:1.3.0")
 
     implementation(project(":peacedesign"))
+    implementation(project(":shared"))
 
     implementation(platform(libs.compose.bom))
 

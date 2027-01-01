@@ -1,6 +1,7 @@
 package com.alkitab.android.utils.univ
 
 import android.os.Bundle
+import com.alkitab.core.reader.ReaderLanguage
 import java.io.IOException
 import java.io.InputStream
 import java.util.Locale
@@ -10,7 +11,6 @@ object StringUtils {
     const val HYPHEN = "—"
 
     private val htmlElementPattern = Regex("<.*?>(.*?)<.*?>")
-    private val rtlLanguages = listOf("ar", "fa", "ur", "ps", "sd", "ug", "dv", "he", "yi", "ku", "syr", "az-Arab", "ckb")
 
     @JvmStatic
     @Suppress("DEPRECATION")
@@ -55,8 +55,5 @@ object StringUtils {
             }
         }
 
-    fun isRtlLanguage(langCode: String?): Boolean {
-        val code = langCode?.split('_', '-', limit = 2)?.firstOrNull() ?: return false
-        return rtlLanguages.any { it.equals(code, ignoreCase = true) }
-    }
+    fun isRtlLanguage(langCode: String?): Boolean = ReaderLanguage.isRtlLanguage(langCode)
 }

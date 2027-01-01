@@ -1,7 +1,10 @@
 rootProject.name = "Al-Kitab"
 
-include(":app")
-include(":peacedesign")
+include(":shared")
+if (providers.gradleProperty("alkitabPlatform").orNull != "ios") {
+    include(":app")
+    include(":peacedesign")
+}
 
 pluginManagement {
     repositories {
