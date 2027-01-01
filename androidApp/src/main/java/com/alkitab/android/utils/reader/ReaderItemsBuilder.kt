@@ -38,7 +38,7 @@ import com.alkitab.android.db.entities.wbw.WbwWordEntity
 import com.alkitab.android.db.relations.SurahWithLocalizations
 import com.alkitab.android.db.relations.VerseWithDetails
 import com.alkitab.android.repository.QuranRepository
-import com.alkitab.android.utils.quran.QuranMeta
+import com.alkitab.core.quran.QuranMeta
 import com.alkitab.android.utils.reader.atlas.AtlasGlyphPlacement
 import com.alkitab.android.utils.reader.atlas.QuranAtlasBundle
 import com.alkitab.android.utils.reader.atlas.QuranAtlasLoader

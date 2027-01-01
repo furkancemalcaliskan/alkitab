@@ -1,5 +1,7 @@
 package com.alkitab.android.utils.mediaplayer
 
+import com.alkitab.core.quran.QuranMeta
+
 enum class PlaybackScopeType(val value: String) {
     CONTINUOUS("continuous"),
     RANGE("range");
@@ -24,7 +26,7 @@ sealed class RecitationPlaybackMode {
         val fromVerse: Int,
         val toVerse: Int,
     ) : RecitationPlaybackMode() {
-        val isValid: Boolean get() = chapterNo > 0 && fromVerse > 0 && toVerse >= fromVerse
+        val isValid: Boolean get() = chapterNo > 0 && QuranMeta.isOrderedVerseRange(fromVerse, toVerse)
     }
 }
 
@@ -35,10 +37,10 @@ internal object PlaybackQueueHelper {
         toVerse: Int,
         chapterVerseCount: suspend (Int) -> Int,
     ): IntRange {
-        if (chapterNo <= 0 || fromVerse <= 0 || toVerse < fromVerse) return IntRange.EMPTY
+        if (chapterNo <= 0 || !QuranMeta.isOrderedVerseRange(fromVerse, toVerse)) return IntRange.EMPTY
 
         val count = chapterVerseCount(chapterNo)
-        if (count <= 0 || fromVerse > count || toVerse > count) return IntRange.EMPTY
+        if (!QuranMeta.isVerseRangeValid(fromVerse, toVerse, count)) return IntRange.EMPTY
 
         return fromVerse..toVerse
     }

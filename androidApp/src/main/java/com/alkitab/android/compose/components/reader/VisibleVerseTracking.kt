@@ -8,7 +8,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.runtime.snapshotFlow
 import com.alkitab.android.components.reader.ChapterVersePair
 import com.alkitab.android.db.entities.quran.AyahWordEntity
-import com.alkitab.android.utils.quran.QuranMeta
+import com.alkitab.core.quran.QuranMeta
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.flow.distinctUntilChanged

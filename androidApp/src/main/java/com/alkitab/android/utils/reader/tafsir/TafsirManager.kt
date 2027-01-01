@@ -10,7 +10,7 @@ import com.alkitab.android.api.models.tafsir.TafsirResponseModel
 import com.alkitab.android.compose.utils.preferences.ReaderPreferences
 import com.alkitab.android.db.tafsir.QuranTafsirDBHelper
 import com.alkitab.android.utils.Log
-import com.alkitab.android.utils.quran.QuranMeta
+import com.alkitab.core.quran.QuranMeta
 import com.alkitab.android.utils.reader.translation.isCustomImportSlug
 import com.alkitab.android.utils.sharedPrefs.SPAppActions
 import com.alkitab.android.utils.univ.FileUtils

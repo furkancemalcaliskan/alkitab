@@ -4,7 +4,7 @@ import android.os.Bundle
 import com.alkitab.android.components.reader.ChapterVersePair
 import com.alkitab.android.compose.components.player.dialogs.AudioEndBehaviour
 import com.alkitab.android.repository.QuranRepository
-import com.alkitab.android.utils.quran.QuranMeta
+import com.alkitab.core.quran.QuranMeta
 
 enum class PlayerInterationSource {
     HEADSET,

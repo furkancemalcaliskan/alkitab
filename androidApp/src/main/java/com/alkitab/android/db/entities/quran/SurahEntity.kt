@@ -5,6 +5,7 @@ import androidx.room3.Entity
 import androidx.room3.Index
 import androidx.room3.PrimaryKey
 import com.alkitab.android.db.interfaces.SurahMethods
+import com.alkitab.core.quran.QuranMeta
 
 enum class RevelationType {
     meccan,
@@ -40,6 +41,6 @@ data class SurahEntity(
     }
 
     override fun isVerseRangeValid(fromVerse: Int, toVerse: Int): Boolean {
-        return fromVerse <= toVerse && fromVerse in 1..ayahCount && toVerse in 1..ayahCount
+        return QuranMeta.isVerseRangeValid(fromVerse, toVerse, ayahCount)
     }
 }

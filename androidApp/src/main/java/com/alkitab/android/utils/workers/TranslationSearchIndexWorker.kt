@@ -10,7 +10,7 @@ import com.alkitab.android.R
 import com.alkitab.android.db.DatabaseProvider
 import com.alkitab.android.db.searchindex.SEARCH_INDEX_CONTENT_VERSION
 import com.alkitab.android.db.searchindex.TranslationSearchContentEntity
-import com.alkitab.android.utils.quran.QuranMeta
+import com.alkitab.core.quran.QuranMeta
 import com.alkitab.android.search.SearchNormalizer
 import com.alkitab.android.search.SearchIndexScheduler
 import com.alkitab.android.utils.app.NotificationUtils

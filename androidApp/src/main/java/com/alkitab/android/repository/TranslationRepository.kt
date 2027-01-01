@@ -14,7 +14,7 @@ import com.alkitab.android.db.dao.TranslationVerseText
 import com.alkitab.android.db.entities.translation.TranslationBookEntity
 import com.alkitab.android.db.entities.translation.TranslationFootnoteEntity
 import com.alkitab.android.db.entities.translation.TranslationVerseEntity
-import com.alkitab.android.utils.quran.QuranMeta
+import com.alkitab.core.quran.QuranMeta
 import com.alkitab.android.db.translation.TranslationLegacyCopy
 import com.alkitab.android.utils.Log
 import com.alkitab.android.utils.quran.QuranConstants

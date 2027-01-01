@@ -1,7 +1,7 @@
 package com.alkitab.android.utils.reader.tafsir
 
 import com.alkitab.android.api.models.tafsir.TafsirModel
-import com.alkitab.android.utils.quran.QuranMeta
+import com.alkitab.core.quran.QuranMeta
 import com.alkitab.android.utils.reader.importing.ImportException
 import com.alkitab.android.utils.reader.importing.ImportFailure
 import kotlinx.serialization.json.Json

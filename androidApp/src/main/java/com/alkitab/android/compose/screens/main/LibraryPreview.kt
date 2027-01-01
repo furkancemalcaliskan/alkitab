@@ -11,7 +11,7 @@ import com.alkitab.android.db.DatabaseProvider
 import com.alkitab.android.db.entities.user.BookmarkEntity
 import com.alkitab.android.db.entities.user.CollectionWithCount
 import com.alkitab.android.db.entities.user.ReadHistoryEntity
-import com.alkitab.android.utils.quran.QuranMeta
+import com.alkitab.core.quran.QuranMeta
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.combine

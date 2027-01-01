@@ -16,7 +16,7 @@ import com.alkitab.android.utils.mediaplayer.RecitationAudioRepository
 import com.alkitab.android.utils.mediaplayer.RecitationDownloadProgressBus
 import com.alkitab.android.utils.mediaplayer.RecitationModelManager
 import com.alkitab.android.utils.mediaplayer.RecitationVersionManager
-import com.alkitab.android.utils.quran.QuranMeta
+import com.alkitab.core.quran.QuranMeta
 import com.alkitab.android.utils.receivers.NetworkStateReceiver
 import com.alkitab.android.utils.workers.RecitationAudioDownloadWorker
 import com.alkitab.android.utils.workers.RecitationBulkDownloadWorker

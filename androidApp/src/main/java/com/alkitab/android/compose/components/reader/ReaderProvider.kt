@@ -41,7 +41,7 @@ import com.alkitab.android.utils.mediaplayer.RecitationController
 import com.alkitab.android.utils.mediaplayer.WbwAudioPlayResult
 import com.alkitab.android.utils.mediaplayer.WbwAudioPlayer
 import com.alkitab.android.compose.utils.preferences.VersePinPreferences
-import com.alkitab.android.utils.quran.QuranMeta
+import com.alkitab.core.quran.QuranMeta
 import com.alkitab.android.utils.reader.LocalVerseActions
 import com.alkitab.android.utils.reader.VerseActions
 import com.alkitab.android.utils.reader.atlas.LocalQuranAtlasBundle

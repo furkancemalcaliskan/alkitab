@@ -64,7 +64,7 @@ import com.alkitab.android.compose.components.reader.ReaderMode
 import com.alkitab.android.compose.theme.alpha
 import com.alkitab.android.compose.utils.formattedStringResource
 import com.alkitab.android.db.entities.user.ReadHistoryEntity
-import com.alkitab.android.utils.reader.ReadType
+import com.alkitab.core.quran.ReadType
 import com.alkitab.android.utils.reader.factory.ReaderFactory
 import com.alkitab.android.utils.reader.getQuranScriptName
 import com.alkitab.android.viewModels.ReadHistoryViewModel

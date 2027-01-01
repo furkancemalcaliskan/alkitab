@@ -4,23 +4,7 @@ import android.content.Intent
 import com.alkitab.android.components.reader.ChapterVersePair
 import com.alkitab.android.compose.components.reader.ReaderMode
 import com.alkitab.android.utils.reader.ReaderLaunchParams.Companion.fromIntent
-
-enum class ReadType(val value: String) {
-    Chapter("chapter"),
-    Juz("juz"),
-    Hizb("hizb");
-
-    companion object {
-        fun fromValue(value: String?): ReadType {
-            return entries.find { it.value == value } ?: Chapter
-        }
-
-        fun fromLegacyInt(type: Int): ReadType = when (type) {
-            0x5 -> Juz
-            else -> Chapter
-        }
-    }
-}
+import com.alkitab.core.quran.ReadType
 
 sealed class ReaderIntentData {
     open val initialVerse: ChapterVersePair? get() = null

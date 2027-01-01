@@ -17,7 +17,7 @@ import com.alkitab.android.utils.app.NotificationUtils
 import com.alkitab.android.utils.mediaplayer.RecitationAudioFileDownloader
 import com.alkitab.android.utils.mediaplayer.WbwAudioDownloadProgressBus
 import com.alkitab.android.utils.mediaplayer.WbwAudioRepository
-import com.alkitab.android.utils.quran.QuranMeta
+import com.alkitab.core.quran.QuranMeta
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.async
 import kotlinx.coroutines.awaitAll

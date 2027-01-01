@@ -18,7 +18,7 @@ import com.alkitab.android.utils.Log
 import com.alkitab.android.utils.Logger
 import com.alkitab.android.utils.app.NotificationUtils
 import com.alkitab.android.utils.app.NotificationUtils.createForegroundInfoFallback
-import com.alkitab.android.utils.quran.QuranMeta
+import com.alkitab.core.quran.QuranMeta
 import com.alkitab.android.utils.reader.tafsir.TafsirManager
 import com.alkitab.android.utils.univ.Keys
 import kotlinx.coroutines.Dispatchers

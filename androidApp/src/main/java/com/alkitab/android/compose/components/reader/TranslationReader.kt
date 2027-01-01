@@ -88,7 +88,8 @@ import com.alkitab.android.compose.theme.alpha
 import com.alkitab.android.compose.utils.formattedStringResource
 import com.alkitab.android.compose.utils.preferences.ReaderPreferences
 import com.alkitab.android.db.relations.SurahWithLocalizations
-import com.alkitab.android.utils.quran.QuranMeta
+import com.alkitab.core.quran.QuranMeta
+import com.alkitab.core.quran.QuranNavigation
 import com.alkitab.android.utils.reader.LocalVerseActions
 import com.alkitab.android.utils.reader.TranslationPageBuilderParams
 import com.alkitab.android.utils.univ.StringUtils
@@ -202,7 +203,7 @@ fun ReaderLayoutTranslationPageMode(
 
         val p = mushafSession.currentPageNo ?: return@LaunchedEffect
 
-        val idx = p.coerceIn(1, pageCount) - 1
+        val idx = QuranNavigation.clampPage(p, pageCount) - 1
 
         if (listState.firstVisibleItemIndex != idx) {
             listState.scrollToItem(idx)
@@ -265,7 +266,7 @@ fun ReaderLayoutTranslationPageMode(
 
         if (pageCount <= 0) return@LaunchedEffect
 
-        val clamped = targetPage.coerceIn(1, pageCount)
+        val clamped = QuranNavigation.clampPage(targetPage, pageCount)
 
         try {
             listState.scrollToItem(clamped - 1)
@@ -290,7 +291,7 @@ fun ReaderLayoutTranslationPageMode(
 
         verseAnchor.beginTarget()
 
-        val clampedPage = targetPage.coerceIn(1, pageCount)
+        val clampedPage = QuranNavigation.clampPage(targetPage, pageCount)
         val targetIndex = clampedPage - 1
         val targetPageIsVisible =
             listState.layoutInfo.visibleItemsInfo.any { it.index == targetIndex }
@@ -339,7 +340,7 @@ fun ReaderLayoutTranslationPageMode(
                 val targetPage =
                     readerVm.resolvePageNo(playingVerseMushaf.chapterNo, playingVerseMushaf.verseNo)
                         ?: return@collectLatest
-                if (targetPage !in 1..pageCount) return@collectLatest
+                if (!QuranNavigation.isPageValid(targetPage, pageCount)) return@collectLatest
 
                 readerVm.requestVerseNavigation(
                     playingVerseMushaf.chapterNo,
@@ -366,7 +367,7 @@ fun ReaderLayoutTranslationPageMode(
                 val expectedPage =
                     readerVm.resolvePageNo(playingVerseMushaf.chapterNo, playingVerseMushaf.verseNo)
 
-                if (expectedPage == null || expectedPage !in 1..pageCount) {
+                if (expectedPage == null || !QuranNavigation.isPageValid(expectedPage, pageCount)) {
                     onSyncStateChanged(false)
                     return@collectLatest
                 }

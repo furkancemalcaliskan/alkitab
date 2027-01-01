@@ -12,7 +12,7 @@ import com.alkitab.android.api.models.recitation2.RecitationQuranModel
 import com.alkitab.android.compose.utils.preferences.RecitationPreferences
 import com.alkitab.android.utils.Log
 import com.alkitab.android.utils.app.AppUtils
-import com.alkitab.android.utils.quran.QuranMeta
+import com.alkitab.core.quran.QuranMeta
 import com.alkitab.android.utils.univ.FileUtils
 import com.alkitab.android.utils.univ.StringUtils
 import kotlinx.coroutines.CoroutineScope

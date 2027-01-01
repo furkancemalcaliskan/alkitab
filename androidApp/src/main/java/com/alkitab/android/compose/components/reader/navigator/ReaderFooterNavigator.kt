@@ -33,11 +33,12 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.alkitab.android.R
 import com.alkitab.android.compose.utils.formattedStringResource
-import com.alkitab.android.utils.quran.QuranMeta
 import com.alkitab.android.utils.reader.ReaderIntentData
 import com.alkitab.android.utils.reader.ReaderLaunchParams
 import com.alkitab.android.viewModels.ReaderViewModel
 import com.alkitab.android.viewModels.ReaderViewType
+import com.alkitab.core.quran.QuranMeta
+import com.alkitab.core.quran.ReadType
 import kotlinx.coroutines.launch
 
 
@@ -257,35 +258,16 @@ private fun RowScope.NavigationButton(
 internal fun adjacentDivisionLaunchParams(
     viewType: ReaderViewType,
     direction: Int,
-): ReaderLaunchParams? {
-    require(direction == -1 || direction == 1)
+): ReaderLaunchParams? = when (viewType) {
+    is ReaderViewType.Chapter -> ReadType.Chapter.adjacentNumber(viewType.chapterNo, direction)?.let {
+        ReaderLaunchParams(ReaderIntentData.FullChapter(it))
+    }
 
-    return when (viewType) {
-        is ReaderViewType.Chapter -> {
-            val n = viewType.chapterNo + direction
-            if (n in QuranMeta.chapterRange) {
-                ReaderLaunchParams(ReaderIntentData.FullChapter(n))
-            } else {
-                null
-            }
-        }
+    is ReaderViewType.Juz -> ReadType.Juz.adjacentNumber(viewType.juzNo, direction)?.let {
+        ReaderLaunchParams(ReaderIntentData.FullJuz(it))
+    }
 
-        is ReaderViewType.Juz -> {
-            val n = viewType.juzNo + direction
-            if (n in QuranMeta.juzRange) {
-                ReaderLaunchParams(ReaderIntentData.FullJuz(n))
-            } else {
-                null
-            }
-        }
-
-        is ReaderViewType.Hizb -> {
-            val n = viewType.hizbNo + direction
-            if (n in QuranMeta.hizbRange) {
-                ReaderLaunchParams(ReaderIntentData.FullHizb(n))
-            } else {
-                null
-            }
-        }
+    is ReaderViewType.Hizb -> ReadType.Hizb.adjacentNumber(viewType.hizbNo, direction)?.let {
+        ReaderLaunchParams(ReaderIntentData.FullHizb(it))
     }
 }
