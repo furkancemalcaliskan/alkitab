@@ -18,8 +18,8 @@ android {
         minSdk = 24
         targetSdk = 36
 
-        versionCode = 231_111_153
-        versionName = "1.2.2"
+        versionCode = 231_111_154
+        versionName = "1.2.5"
 
         resValue("string", "app_name", "Al-Kitab")
 
