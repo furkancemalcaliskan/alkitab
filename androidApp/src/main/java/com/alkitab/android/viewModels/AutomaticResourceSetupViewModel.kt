@@ -13,6 +13,7 @@ import com.alkitab.android.db.tafsir.QuranTafsirDBHelper
 import com.alkitab.android.utils.Log
 import com.alkitab.android.utils.managers.TafsirDownloadManager
 import com.alkitab.android.utils.managers.TranslationDownloadManager
+import com.alkitab.android.utils.reader.TranslUtils
 import com.alkitab.android.utils.reader.tafsir.TafsirManager
 import com.alkitab.android.utils.reader.translation.isCustomImportSlug
 import com.alkitab.android.utils.reader.wbw.WbwDownloadManager
@@ -90,7 +91,9 @@ internal class AutomaticResourceSetupViewModel(application: Application) : Andro
         val repository = DatabaseProvider.getTranslationRepository(context)
         val installedTranslation = repository.getDownloadedBooks().values
             .groupBy { it.langCode }
-            .firstSetupResource(languageCodes) { !isCustomImportSlug(it.slug) }
+            .firstSetupResource(languageCodes) {
+                !isCustomImportSlug(it.slug) && !TranslUtils.isTransliteration(it.slug)
+            }
         val installedTafsir = withContext(Dispatchers.IO) {
             QuranTafsirDBHelper(context).use { helper ->
                 helper.getStoredTafsirInfos().filter { it.isDownloaded }.groupBy { it.langCode }
@@ -101,7 +104,9 @@ internal class AutomaticResourceSetupViewModel(application: Application) : Andro
 
         val translation = installedTranslation ?: withContext(Dispatchers.IO) {
             RetrofitInstance.github.getAvailableTranslations().use { parseTranslationCatalog(it.string()) }
-        }.firstSetupResource(languageCodes) { it.downloadPath.isNotBlank() } ?: return false
+        }.firstSetupResource(languageCodes) {
+            it.downloadPath.isNotBlank() && !TranslUtils.isTransliteration(it.slug)
+        } ?: return false
 
         val tafsir = installedTafsir ?: suspendCancellableCoroutine { continuation ->
             TafsirManager.prepare(context, force = false) {

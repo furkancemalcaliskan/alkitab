@@ -296,8 +296,7 @@ struct QuranReaderView: View {
 
             if let wordByWord {
                 let meanings = ReadingResources.shared.meanings(book: wordByWord, reference: reference)
-                let words = canonicalWords[reference.id] ?? verse.words
-                if !meanings.isEmpty {
+                if let words = canonicalWords[reference.id], !meanings.isEmpty {
                     WordMeaningsView(words: words, meanings: meanings, labels: labels)
                 }
             }
@@ -422,7 +421,8 @@ struct QuranReaderView: View {
             pendingScrollID = verse.id
             scrollRequest = VerseScrollRequest(verseID: verse.id)
         }
-        canonicalWords = Dictionary(uniqueKeysWithValues: (sectionData.1?.verses ?? []).map { ($0.id, $0.words) })
+        let wordSource = script == "uthmani" ? result.verses : (sectionData.1?.verses ?? [])
+        canonicalWords = Dictionary(uniqueKeysWithValues: wordSource.map { ($0.id, $0.words) })
         content = result
         savedPosition = position.encode()
     }
