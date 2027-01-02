@@ -14,7 +14,7 @@ struct AppSettingsView: View {
         Form {
             languagePicker
             appearancePickers
-            ForEach([ResourceKind.translation, .tafsir, .wordByWord], id: \.key) { kind in
+            ForEach(ResourceCatalog.shared.kinds, id: \.key) { kind in
                 NavigationLink(labels.text(kind.titleKey)) {
                     ResourceDownloadsView(kind: kind, labels: labels, languageTag: languageTag)
                 }

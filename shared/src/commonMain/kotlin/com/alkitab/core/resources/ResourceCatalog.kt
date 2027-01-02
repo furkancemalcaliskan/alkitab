@@ -87,6 +87,8 @@ data class WordByWordCatalogEntry(
 internal val resourceJson = Json { ignoreUnknownKeys = true; coerceInputValues = true }
 
 object ResourceCatalog {
+    val kinds: List<ResourceKind> get() = ResourceKind.entries
+
     @Throws(IllegalArgumentException::class)
     fun parse(kind: ResourceKind, document: String): List<ContentResource> = when (kind) {
         ResourceKind.Translation -> translations(document).values.flatten().map(TranslationCatalogEntry::resource)
