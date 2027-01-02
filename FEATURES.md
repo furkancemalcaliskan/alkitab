@@ -4,7 +4,7 @@ An offline-first Quran reader for Android 7.0 and later.
 
 ## iOS development builds
 
-The native iOS reader uses the bundled Arabic Quran. Browse surahs, juz and hizb ranges, jump to an ayah, and resume from the last reading position. The reader follows the selected palette and supports larger Arabic text, verse copying, and sharing. The 604-page Uthmani Mushaf uses the bundled atlas and links page verses to the verse reader. The verse reader supports bundled Uthmani and IndoPak text and can use an imported TTF or OTF font offline. Settings can download and update translations, tafsirs, and word-by-word packages. The app keeps installed resources available if a replacement fails or is cancelled.
+The native iOS reader uses the bundled Arabic Quran. Browse surahs, juz and hizb ranges, jump to an ayah, and resume from the last reading position. The reader follows the selected palette and supports larger Arabic text, verse copying, and sharing. The 604-page Uthmani Mushaf uses the bundled atlas and links page verses to the verse reader. The verse reader supports bundled Uthmani and IndoPak text and can use an imported TTF or OTF font offline. Settings can download and update translations, tafsirs, and word-by-word packages. Choose installed translations, tafsir, and word meanings in Settings or during setup. Automatic setup reuses available packages for the app language. The reader shows offline translation footnotes and grouped tafsir verses. The app keeps installed resources available if a replacement fails or is cancelled.
 
 ## Privacy and offline use
 

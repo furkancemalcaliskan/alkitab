@@ -69,3 +69,13 @@
 "strTitleDownloadTranslations" = "Жүктөө";
 "strLabelUpdate" = "Жаңыртуу";
 "strLabelRetry" = "Кайталоо";
+"strTitleFootnotes" = "Шилтемелер";
+"onboardDescTranslations" = "Бир нече котормону тандасаңыз да болот.";
+"onboardDescTafsir" = "Аяттар менен кошо окуу үчүн тафсирди тандаңыз. Тафсирлерди жөндөөлөрдөн жүктөп алып, башкарсаңыз болот.";
+"textDownloading" = "Жүктөлүүдө…";
+"onboardAutoResourcesTitle" = "Окуу материалдары автоматтык түрдө жөндөлсүнбү?";
+"onboardAutoResourcesDescription" = "Интернетсиз окуу үчүн колдонмонун тилиндеги Курандын котормосун жана тафсирин жүктөп, тандаңыз. Ал тилде сөзмө-сөз котормо топтому бар болсо, ал да жүктөлүп, тандалат.";
+"onboardAutoResourcesDownload" = "Автоматтык түрдө жүктөө";
+"onboardAutoResourcesManual" = "Кол менен тандоо";
+"onboardAutoResourcesUnavailable" = "Автоматтык жөндөө жеткиликтүү эмес. Материалдарды кол менен тандай аласыз.";
+"noResults" = "Натыйжа жок";

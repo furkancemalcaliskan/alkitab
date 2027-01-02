@@ -69,3 +69,13 @@
 "strTitleDownloadTranslations" = "下载";
 "strLabelUpdate" = "更新";
 "strLabelRetry" = "重试";
+"strTitleFootnotes" = "脚注";
+"onboardDescTranslations" = "您可随时更改。您可从设置中下载更多翻译。";
+"onboardDescTafsir" = "选择一个注释与经文一起阅读。您可以在设置中下载和管理经注。";
+"textDownloading" = "下载中……";
+"onboardAutoResourcesTitle" = "自动设置阅读资源？";
+"onboardAutoResourcesDescription" = "下载并选用应用语言的《古兰经》译本和注释，以便离线阅读。 如果该语言有逐字释义包，也会下载并选用。";
+"onboardAutoResourcesDownload" = "自动下载";
+"onboardAutoResourcesManual" = "手动选择";
+"onboardAutoResourcesUnavailable" = "暂时无法自动设置。您可以手动选择资源。";
+"noResults" = "无结果";

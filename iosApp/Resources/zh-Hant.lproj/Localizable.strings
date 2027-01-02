@@ -69,3 +69,13 @@
 "strTitleDownloadTranslations" = "下載";
 "strLabelUpdate" = "更新";
 "strLabelRetry" = "重試";
+"strTitleFootnotes" = "腳註";
+"onboardDescTranslations" = "您可隨時更改。您可從設定中下載更多翻譯。";
+"onboardDescTafsir" = "選擇一個注釋與經文一起閱讀。您可以在設置中下載和管理經注。";
+"textDownloading" = "下載中……";
+"onboardAutoResourcesTitle" = "自動設定閱讀資源？";
+"onboardAutoResourcesDescription" = "下載並選用應用程式語言的《古蘭經》譯本和註釋，以便離線閱讀。 若該語言有逐字釋義套件，也會下載並選用。";
+"onboardAutoResourcesDownload" = "自動下載";
+"onboardAutoResourcesManual" = "手動選擇";
+"onboardAutoResourcesUnavailable" = "目前無法自動設定。您可以手動選擇資源。";
+"noResults" = "無結果";

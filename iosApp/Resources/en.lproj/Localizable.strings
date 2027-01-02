@@ -69,3 +69,13 @@
 "strTitleDownloadTranslations" = "Download";
 "strLabelUpdate" = "Update";
 "strLabelRetry" = "Retry";
+"strTitleFootnotes" = "Footnotes";
+"onboardDescTranslations" = "You can always change this later. You can download more translations from the settings.";
+"onboardDescTafsir" = "Select a commentary to read alongside verses. You can download and manage tafsirs in settings.";
+"textDownloading" = "Downloading…";
+"onboardAutoResourcesTitle" = "Set up reading resources automatically?";
+"onboardAutoResourcesDescription" = "Download and select a Quran translation and tafsir in your app language for offline reading. If a word-by-word meaning package is available in that language, it will also be downloaded and selected.";
+"onboardAutoResourcesDownload" = "Download automatically";
+"onboardAutoResourcesManual" = "Choose manually";
+"onboardAutoResourcesUnavailable" = "Automatic setup is unavailable. You can choose your resources manually.";
+"noResults" = "No results";

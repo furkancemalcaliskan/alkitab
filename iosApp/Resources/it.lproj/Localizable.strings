@@ -69,3 +69,13 @@
 "strTitleDownloadTranslations" = "Scaricamento";
 "strLabelUpdate" = "Aggiornamento";
 "strLabelRetry" = "Riprova";
+"strTitleFootnotes" = "Note a piè di pagina";
+"onboardDescTranslations" = "Puoi sempre cambiarlo dopo. Puoi scaricare più traduzioni dalle impostazioni.";
+"onboardDescTafsir" = "Seleziona un commento da leggere accanto ai versetti. Puoi scaricare e gestire i tafsir nelle impostazioni.";
+"textDownloading" = "Scaricamento…";
+"onboardAutoResourcesTitle" = "Configurare automaticamente le risorse di lettura?";
+"onboardAutoResourcesDescription" = "Scarica e seleziona una traduzione del Corano e un tafsir nella lingua dell’app per leggerli offline. Se in questa lingua è disponibile un pacchetto di significati parola per parola, verrà scaricato e selezionato anche quello.";
+"onboardAutoResourcesDownload" = "Scarica automaticamente";
+"onboardAutoResourcesManual" = "Scegli manualmente";
+"onboardAutoResourcesUnavailable" = "La configurazione automatica non è disponibile. Puoi scegliere le risorse manualmente.";
+"noResults" = "Nessun risultato";

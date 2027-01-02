@@ -69,3 +69,13 @@
 "strTitleDownloadTranslations" = "Загрузить";
 "strLabelUpdate" = "Обновить";
 "strLabelRetry" = "Повторить";
+"strTitleFootnotes" = "Примечания";
+"onboardDescTranslations" = "Вы всегда можете изменить это позже. Вы можете загрузить больше переводов в настройках.";
+"onboardDescTafsir" = "Выберите комментарий (тафсир) для чтения вместе с аятами. Вы можете скачивать и управлять тафсирами в настройках.";
+"textDownloading" = "Загрузка…";
+"onboardAutoResourcesTitle" = "Настроить материалы для чтения автоматически?";
+"onboardAutoResourcesDescription" = "Скачайте и выберите перевод Корана и тафсир на языке приложения для чтения без интернета. Если на этом языке доступен пословный перевод, он также будет скачан и выбран.";
+"onboardAutoResourcesDownload" = "Скачать автоматически";
+"onboardAutoResourcesManual" = "Выбрать вручную";
+"onboardAutoResourcesUnavailable" = "Автоматическая настройка недоступна. Вы можете выбрать материалы вручную.";
+"noResults" = "Результатов не найдено";

@@ -16,6 +16,7 @@ struct ResourceDownloadsView: View {
     let labels: AppLabels
     let languageTag: String
 
+    @EnvironmentObject private var preferences: ReaderResourcePreferences
     @State private var catalog: [ContentResource] = []
     @State private var installed: [InstalledResource] = []
     @State private var progress: [String: Int] = [:]
@@ -30,7 +31,7 @@ struct ResourceDownloadsView: View {
             if !offlineEntries.isEmpty {
                 Section(labels.text("strLabelDownloaded")) {
                     ForEach(offlineEntries, id: \.id) { item in
-                        description(title: item.title, author: item.author, language: item.languageName)
+                        selectionToggle(id: item.id, title: item.title, author: item.author, language: item.languageName)
                     }
                 }
             }
@@ -62,7 +63,11 @@ struct ResourceDownloadsView: View {
     private func resourceRow(_ entry: ContentResource) -> some View {
         let installedRevision = installed.first(where: { $0.id == entry.id })?.revision
         return VStack(alignment: .leading, spacing: 8) {
-            description(title: entry.title, author: entry.author, language: entry.languageName)
+            if installedRevision == nil {
+                description(title: entry.title, author: entry.author, language: entry.languageName)
+            } else {
+                selectionToggle(id: entry.id, title: entry.title, author: entry.author, language: entry.languageName)
+            }
 
             if let task = downloads[entry.id] {
                 HStack {
@@ -86,6 +91,15 @@ struct ResourceDownloadsView: View {
             }
         }
         .padding(.vertical, 4)
+    }
+
+    private func selectionToggle(id: String, title: String, author: String, language: String) -> some View {
+        Toggle(isOn: Binding(
+            get: { preferences.contains(kind: kind, id: id) },
+            set: { preferences.set(kind: kind, id: id, selected: $0) }
+        )) {
+            description(title: title, author: author, language: language)
+        }
     }
 
     private func description(title: String, author: String, language: String) -> some View {
@@ -124,6 +138,7 @@ struct ResourceDownloadsView: View {
                     }
                 }
                 installed = await store.installed(kind: kind)
+                preferences.markInstalled()
             } catch {
                 if !Task.isCancelled { downloadFailed = true }
             }

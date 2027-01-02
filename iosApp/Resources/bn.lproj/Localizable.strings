@@ -69,3 +69,13 @@
 "strTitleDownloadTranslations" = "ডাউনলোড";
 "strLabelUpdate" = "আপডেট করুন";
 "strLabelRetry" = "আবার চেষ্টা করুন";
+"strTitleFootnotes" = "পাদটীকাগুলো দেখুন";
+"onboardDescTranslations" = "আপনি চাইলে পরে এটি পরিবর্তন করতে পারবেন। আপনি সেটিংস থেকে আরও অনুবাদ ডাউনলোড করতে পারবেন।";
+"onboardDescTafsir" = "আয়াতের পাশাপাশি পড়ার জন্য একটি তাফসির নির্বাচন করুন। আপনি সেটিংসে গিয়ে তাফসির ডাউনলোড করে গুছিয়ে নিতে পারবেন।";
+"textDownloading" = "ডাউনলোড করা হচ্ছে…";
+"onboardAutoResourcesTitle" = "পাঠের উপকরণ স্বয়ংক্রিয়ভাবে সেট আপ করবেন?";
+"onboardAutoResourcesDescription" = "অফলাইনে পড়ার জন্য অ্যাপের ভাষায় কুরআনের একটি অনুবাদ ও তাফসির ডাউনলোড করে নির্বাচন করুন। ওই ভাষায় শব্দে শব্দে অর্থের প্যাকেজ থাকলে সেটিও ডাউনলোড করে নির্বাচন করা হবে।";
+"onboardAutoResourcesDownload" = "স্বয়ংক্রিয়ভাবে ডাউনলোড করুন";
+"onboardAutoResourcesManual" = "নিজে বেছে নিন";
+"onboardAutoResourcesUnavailable" = "স্বয়ংক্রিয় সেটআপ এখন করা যাচ্ছে না। আপনি নিজেই উপকরণ বেছে নিতে পারেন।";
+"noResults" = "কোনো ফলাফল পাওয়া যায়নি";

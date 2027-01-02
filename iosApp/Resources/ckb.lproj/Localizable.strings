@@ -69,3 +69,13 @@
 "strTitleDownloadTranslations" = "داگرتن";
 "strLabelUpdate" = "نوێکردنەوە";
 "strLabelRetry" = "هەوڵدانەوە";
+"strTitleFootnotes" = "زانیارییەکان";
+"onboardDescTranslations" = "ئەتوانی دواتر ئەمە بگۆڕیت، لەبەشی ڕێکخستن وەرگێڕانی زیاتر بەردەستە بۆ دابەزاندن.";
+"onboardDescTafsir" = "تەفسیرێک هەڵبژێرە بۆ ئەوەی لەگەڵ ئایەتەکاندا بیخوێنیتەوە. دەتوانیت لە ڕێکخستنەکان تەفسیرەکان دابەزێنیت و بەڕێوەیان ببەیت.";
+"textDownloading" = "داگرتن…";
+"onboardAutoResourcesTitle" = "سەرچاوەکانی خوێندنەوە خۆکارانە ئامادە بکرێن؟";
+"onboardAutoResourcesDescription" = "وەرگێڕان و تەفسیرێکی قورئان بە زمانی بەرنامەکە دابەزێنە و هەڵبژێرە بۆ خوێندنەوە بەبێ ئینتەرنێت. ئەگەر مانای وشە بە وشە بەو زمانە بەردەست بێت، ئەویش دادەگیرێت و هەڵدەبژێردرێت.";
+"onboardAutoResourcesDownload" = "داگرتنی خۆکار";
+"onboardAutoResourcesManual" = "هەڵبژاردنی دەستی";
+"onboardAutoResourcesUnavailable" = "ڕێکخستنی خۆکار بەردەست نییە. دەتوانیت سەرچاوەکان بەدەستی هەڵبژێریت.";
+"noResults" = "هیچ ئەنجامێک نییە";

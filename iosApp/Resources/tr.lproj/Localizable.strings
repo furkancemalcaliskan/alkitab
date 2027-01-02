@@ -69,3 +69,13 @@
 "strTitleDownloadTranslations" = "İndir";
 "strLabelUpdate" = "Güncelle";
 "strLabelRetry" = "Yeniden dene";
+"strTitleFootnotes" = "Dipnotlar";
+"onboardDescTranslations" = "Bunu daha sonra istediğiniz zaman değiştirebilirsiniz. Ayarlardan daha fazla meal indirebilirsiniz.";
+"onboardDescTafsir" = "Ayetlerin yanında okumak için bir tefsir seçin. Tefsirleri ayarlardan indirebilir ve yönetebilirsiniz.";
+"textDownloading" = "İndiriliyor…";
+"onboardAutoResourcesTitle" = "Okuma kaynakları otomatik kurulsun mu?";
+"onboardAutoResourcesDescription" = "Çevrimdışı okumak için uygulama dilinde bir meal ve bir tefsir indirilip seçilecek. Uygulama dilinde kelime kelime anlam paketi varsa o da indirilip seçilecek.";
+"onboardAutoResourcesDownload" = "Otomatik indir";
+"onboardAutoResourcesManual" = "Kendim seçeyim";
+"onboardAutoResourcesUnavailable" = "Otomatik kurulum yapılamadı. Kaynakları kendiniz seçebilirsiniz.";
+"noResults" = "Sonuç yok";

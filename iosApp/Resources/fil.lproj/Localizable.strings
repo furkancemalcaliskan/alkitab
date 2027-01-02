@@ -69,3 +69,13 @@
 "strTitleDownloadTranslations" = "I-Download";
 "strLabelUpdate" = "I-update";
 "strLabelRetry" = "Ulitin";
+"strTitleFootnotes" = "Mga Talababa";
+"onboardDescTranslations" = "Maaari mong baguhin ito palagi sa ibang pagkakataon. Maaari kang mag-download ng higit pang mga pagsasalin mula sa mga setting.";
+"onboardDescTafsir" = "Pumili ng komentaryo na babasahin kasabay ng mga bersikulo. Maaari kang mag-download at mag-ayos ng mga tafsir sa mga setting.";
+"textDownloading" = "Dina-download…";
+"onboardAutoResourcesTitle" = "Awtomatikong i-set up ang mga babasahin?";
+"onboardAutoResourcesDescription" = "Mag-download at pumili ng salin ng Quran at tafsir sa wika ng app para makapagbasa offline. Kung may pakete ng mga kahulugan na salita por salita sa wikang iyon, ida-download at pipiliin din ito.";
+"onboardAutoResourcesDownload" = "Awtomatikong i-download";
+"onboardAutoResourcesManual" = "Pumili nang manu-mano";
+"onboardAutoResourcesUnavailable" = "Hindi magagamit ang awtomatikong setup. Maaari kang pumili ng mga babasahin nang manu-mano.";
+"noResults" = "Walang resulta";

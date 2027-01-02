@@ -69,3 +69,13 @@
 "strTitleDownloadTranslations" = "ડાઉનલોડ કરો";
 "strLabelUpdate" = "અપડેટ કરો";
 "strLabelRetry" = "ફરી પ્રયાસ કરો";
+"strTitleFootnotes" = "પાદટીપ";
+"onboardDescTranslations" = "તમે આને પછીથી હંમેશા બદલી શકો છો. તમે સેટિંગ્સમાંથી વધુ અનુવાદો ડાઉનલોડ કરી શકો છો.";
+"onboardDescTafsir" = "આયતોની સાથે વાંચવા માટે મંતવ્ય પસંદ કરો. તમે સેટિંગ્સમાં તફસીર ડાઉનલોડ અને સંચાલિત કરી શકો છો.";
+"textDownloading" = "ડાઉનલોડ કરી રહ્યું છે…";
+"onboardAutoResourcesTitle" = "વાંચન માટેનાં સંસાધનો આપમેળે સેટ કરવા છે?";
+"onboardAutoResourcesDescription" = "ઑફલાઇન વાંચવા માટે એપની ભાષામાં કુરઆનનો એક અનુવાદ અને એક તફસીર ડાઉનલોડ કરીને પસંદ કરો. એ ભાષામાં શબ્દ-દર-શબ્દ અર્થનું પૅક ઉપલબ્ધ હશે તો તે પણ ડાઉનલોડ કરીને પસંદ થશે.";
+"onboardAutoResourcesDownload" = "આપમેળે ડાઉનલોડ કરો";
+"onboardAutoResourcesManual" = "જાતે પસંદ કરો";
+"onboardAutoResourcesUnavailable" = "આપમેળે સેટઅપ ઉપલબ્ધ નથી. તમે સંસાધનો જાતે પસંદ કરી શકો છો.";
+"noResults" = "કોઈ પરિણામ નથી";

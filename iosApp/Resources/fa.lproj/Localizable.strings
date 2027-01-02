@@ -69,3 +69,13 @@
 "strTitleDownloadTranslations" = "بارگیری";
 "strLabelUpdate" = "آپدیت";
 "strLabelRetry" = "دوباره";
+"strTitleFootnotes" = "پانویسها و منابع";
+"onboardDescTranslations" = "همیشه می توانید بعداً این را تغییر دهید. می توانید ترجمه های بیشتری را از تنظیمات دانلود کنید.";
+"onboardDescTafsir" = "یک تفسیر را برای مطالعه در کنار آیات انتخاب کنید. می‌توانید تفاسیر را در تنظیمات مدیریت و دانلود کنید.";
+"textDownloading" = "در حال بارگیری …";
+"onboardAutoResourcesTitle" = "منابع مطالعه به‌طور خودکار تنظیم شوند؟";
+"onboardAutoResourcesDescription" = "یک ترجمه و یک تفسیر قرآن به زبان برنامه برای مطالعهٔ آفلاین بارگیری و انتخاب کنید. اگر بستهٔ معنی کلمه‌به‌کلمه به این زبان موجود باشد، آن هم بارگیری و انتخاب می‌شود.";
+"onboardAutoResourcesDownload" = "بارگیری خودکار";
+"onboardAutoResourcesManual" = "انتخاب دستی";
+"onboardAutoResourcesUnavailable" = "راه‌اندازی خودکار در دسترس نیست. می‌توانید منابع را دستی انتخاب کنید.";
+"noResults" = "بدون نتیجه";
