@@ -5,7 +5,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.TextStyle
 import com.alkitab.android.db.entities.quran.AyahWordEntity
-import com.alkitab.android.utils.reader.atlas.AtlasGlyphPlacement
+import com.alkitab.core.mushaf.atlas.AtlasGlyphPlacement
 import com.alkitab.android.utils.reader.atlas.LocalQuranAtlasBundle
 
 @Composable

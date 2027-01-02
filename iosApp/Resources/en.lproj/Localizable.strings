@@ -54,3 +54,11 @@
 "previousJuz" = "Previous juz";
 "nextHizb" = "Next hizb";
 "previousHizb" = "Previous hizb";
+"modeMushaf" = "Mushaf mode";
+"readingLayoutPage" = "Mushaf page";
+"strLabelPageNo" = "Page %@";
+"strLabelCancel" = "Cancel";
+"strTitleScripts" = "Scripts";
+"backupCustomFonts" = "Custom fonts";
+"content_import_error_font" = "Choose a valid TTF or OTF font that supports all characters in the Quran text.";
+"labelImport" = "Import";

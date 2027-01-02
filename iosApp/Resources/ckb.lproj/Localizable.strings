@@ -54,3 +54,11 @@
 "previousJuz" = "جوزئی پێشوو";
 "nextHizb" = "حیزبی دواتر";
 "previousHizb" = "حیزبی پێشوو";
+"modeMushaf" = "شێوازی مۆسحەف";
+"readingLayoutPage" = "پەڕەی مۆسحەف";
+"strLabelPageNo" = "لاپەڕەی %@";
+"strLabelCancel" = "ڕەتکردنەوە";
+"strTitleScripts" = "فۆنت";
+"backupCustomFonts" = "فۆنتە تایبەتەکان";
+"content_import_error_font" = "فۆنتێکی دروستی TTF یان OTF هەڵبژێرە کە هەموو پیتەکانی دەقی قورئان پشتگیری بکات.";
+"labelImport" = "هێنان";

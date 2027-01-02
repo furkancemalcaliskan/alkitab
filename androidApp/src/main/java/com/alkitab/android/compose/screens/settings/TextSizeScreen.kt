@@ -46,7 +46,7 @@ import com.alkitab.android.utils.reader.QuranTextStyleParams
 import com.alkitab.android.utils.reader.ReaderTextSizeUtils
 import com.alkitab.android.utils.reader.ReaderTextSizeUtils.TEXT_SIZE_MAX_PROGRESS
 import com.alkitab.android.utils.reader.ReaderTextSizeUtils.TEXT_SIZE_MIN_PROGRESS
-import com.alkitab.android.utils.reader.atlas.AtlasGlyphPlacement
+import com.alkitab.core.mushaf.atlas.AtlasGlyphPlacement
 import com.alkitab.android.utils.reader.atlas.LocalQuranAtlasBundle
 import com.alkitab.android.utils.reader.atlas.getForWord
 import com.alkitab.android.utils.reader.atlas.rememberQuranAtlasBundle

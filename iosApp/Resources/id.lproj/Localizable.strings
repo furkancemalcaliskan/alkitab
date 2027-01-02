@@ -54,3 +54,11 @@
 "previousJuz" = "Juz sebelumnya";
 "nextHizb" = "Hizb berikutnya";
 "previousHizb" = "Hizb sebelumnya";
+"modeMushaf" = "Mode mushaf";
+"readingLayoutPage" = "Halaman mushaf";
+"strLabelPageNo" = "Halaman %@";
+"strLabelCancel" = "Batal";
+"strTitleScripts" = "Skrip";
+"backupCustomFonts" = "Fon khusus";
+"content_import_error_font" = "Pilih fon TTF atau OTF yang valid dan mendukung semua karakter dalam teks Al-Qur’an.";
+"labelImport" = "Impor";

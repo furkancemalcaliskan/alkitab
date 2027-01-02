@@ -54,7 +54,7 @@ import com.alkitab.android.db.entities.user.BookmarkKey
 import com.alkitab.android.db.entities.wbw.WbwWordEntity
 import com.alkitab.android.db.relations.VerseWithDetails
 import com.alkitab.android.utils.reader.MUSHAF_FONT_WIDTH_DP_MAX
-import com.alkitab.android.utils.reader.atlas.AtlasGlyphPlacement
+import com.alkitab.core.mushaf.atlas.AtlasGlyphPlacement
 import com.alkitab.android.viewModels.ReaderUiState
 import com.alkitab.android.viewModels.ReaderViewModel
 import kotlinx.coroutines.delay

@@ -54,3 +54,11 @@
 "previousJuz" = "جزء قبلی";
 "nextHizb" = "حزب بعدی";
 "previousHizb" = "حزب قبلی";
+"modeMushaf" = "حالت مصحف";
+"readingLayoutPage" = "صفحه مصحف";
+"strLabelPageNo" = "صفحه %@";
+"strLabelCancel" = "انصراف";
+"strTitleScripts" = "اسکریپت ها";
+"backupCustomFonts" = "قلم‌های سفارشی";
+"content_import_error_font" = "یک قلم معتبر TTF یا OTF انتخاب کنید که از همهٔ نویسه‌های متن قرآن پشتیبانی کند.";
+"labelImport" = "وارد کردن";

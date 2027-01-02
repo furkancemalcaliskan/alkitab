@@ -1,5 +1,10 @@
 package com.alkitab.android.utils.reader.atlas
 
+import com.alkitab.core.mushaf.atlas.AtlasGlyphPlacement
+import com.alkitab.core.mushaf.atlas.AtlasLayerJson
+import com.alkitab.core.mushaf.atlas.AtlasMetaRoot
+import com.alkitab.core.mushaf.atlas.atlasJson
+import com.alkitab.core.mushaf.atlas.atlasPlacementListSerializer
 import android.content.Context
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.mutableStateOf

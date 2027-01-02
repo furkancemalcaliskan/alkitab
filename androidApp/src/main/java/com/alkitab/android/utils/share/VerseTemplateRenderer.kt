@@ -28,8 +28,8 @@ import com.alkitab.android.utils.reader.FontResolver
 import com.alkitab.android.utils.reader.QuranScriptUtils
 import com.alkitab.android.utils.reader.RichTextPart
 import com.alkitab.android.utils.reader.TranslUtils
-import com.alkitab.android.utils.reader.atlas.AtlasGlyphJson
-import com.alkitab.android.utils.reader.atlas.AtlasGlyphPlacement
+import com.alkitab.core.mushaf.atlas.AtlasGlyphJson
+import com.alkitab.core.mushaf.atlas.AtlasGlyphPlacement
 import com.alkitab.android.utils.reader.atlas.QuranAtlasBundle
 import com.alkitab.android.utils.reader.atlas.getForWord
 import com.alkitab.android.utils.reader.isQuranAtlasScript

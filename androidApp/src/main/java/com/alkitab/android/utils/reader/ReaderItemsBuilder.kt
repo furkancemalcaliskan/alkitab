@@ -39,7 +39,7 @@ import com.alkitab.android.db.relations.SurahWithLocalizations
 import com.alkitab.android.db.relations.VerseWithDetails
 import com.alkitab.android.repository.QuranRepository
 import com.alkitab.core.quran.QuranMeta
-import com.alkitab.android.utils.reader.atlas.AtlasGlyphPlacement
+import com.alkitab.core.mushaf.atlas.AtlasGlyphPlacement
 import com.alkitab.android.utils.reader.atlas.QuranAtlasBundle
 import com.alkitab.android.utils.reader.atlas.QuranAtlasLoader
 import com.alkitab.android.repository.TranslationRepository

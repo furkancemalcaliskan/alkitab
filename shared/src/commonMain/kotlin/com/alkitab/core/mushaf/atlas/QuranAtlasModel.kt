@@ -1,4 +1,4 @@
-package com.alkitab.android.utils.reader.atlas
+package com.alkitab.core.mushaf.atlas
 
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable

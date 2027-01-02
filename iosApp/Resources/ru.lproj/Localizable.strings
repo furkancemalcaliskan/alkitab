@@ -54,3 +54,11 @@
 "previousJuz" = "Предыдущий джуз";
 "nextHizb" = "Следующий хизб";
 "previousHizb" = "Предыдущий хизб";
+"modeMushaf" = "Режим Мусхафа";
+"readingLayoutPage" = "Страница Мусхафа";
+"strLabelPageNo" = "Страница %@";
+"strLabelCancel" = "Отмена";
+"strTitleScripts" = "Шрифты";
+"backupCustomFonts" = "Пользовательские шрифты";
+"content_import_error_font" = "Выберите корректный шрифт TTF или OTF, поддерживающий все символы текста Корана.";
+"labelImport" = "Импорт";

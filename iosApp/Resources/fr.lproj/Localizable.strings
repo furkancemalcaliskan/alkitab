@@ -54,3 +54,11 @@
 "previousJuz" = "Juz précédent";
 "nextHizb" = "Hizb suivant";
 "previousHizb" = "Hizb précédent";
+"modeMushaf" = "Mode Mushaf";
+"readingLayoutPage" = "Page du Mushaf";
+"strLabelPageNo" = "Page %@";
+"strLabelCancel" = "Annuler";
+"strTitleScripts" = "Types d'écriture";
+"backupCustomFonts" = "Polices personnalisées";
+"content_import_error_font" = "Choisissez une police TTF ou OTF valide qui prend en charge tous les caractères du texte coranique.";
+"labelImport" = "Importer";

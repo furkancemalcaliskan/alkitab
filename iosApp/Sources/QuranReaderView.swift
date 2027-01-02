@@ -2,6 +2,7 @@ import AlKitab
 import Foundation
 import SwiftUI
 import UIKit
+import UniformTypeIdentifiers
 
 struct QuranReaderView: View {
     let labels: AppLabels
@@ -11,6 +12,13 @@ struct QuranReaderView: View {
 
     @AppStorage("reader.position") private var savedPosition = ""
     @AppStorage("reader.ios.arabic_scale") private var arabicScale = 1.0
+    @AppStorage("reader.ios.text_script") private var textScript = "uthmani"
+    @AppStorage("reader.ios.use_imported_font") private var useImportedFont = false
+    @StateObject private var fonts = ReaderFontStore()
+    @State private var showsFontImporter = false
+    @State private var showsMushaf = false
+    @State private var mushafStart: VerseReference?
+    @State private var mushafPosition: VerseReference?
     @ScaledMetric(relativeTo: .title2) private var arabicPointSize: CGFloat = 29
     @Environment(\.locale) private var locale
     @State private var chapters: [QuranChapterTitle] = []
@@ -66,15 +74,7 @@ struct QuranReaderView: View {
                 }
             }
             ToolbarItem(placement: .primaryAction) {
-                Menu {
-                    Picker(labels.text("strTitleReaderTextSizeArabic"), selection: $arabicScale) {
-                        ForEach([1.0, 1.25, 1.5, 2.0, 2.5, 3.0], id: \.self) { scale in
-                            Text(scale.formatted(.percent.locale(locale))).tag(scale)
-                        }
-                    }
-                } label: {
-                    Label(labels.text("strTitleReaderTextSizeArabic"), systemImage: "textformat.size")
-                }
+                readingMenu
             }
         }
         .sheet(isPresented: $showsIndex) {
@@ -86,6 +86,22 @@ struct QuranReaderView: View {
                 onVerse: scrollToVerse
             )
         }
+        .sheet(isPresented: $showsMushaf, onDismiss: restoreMushafPosition) {
+            MushafReaderView(
+                labels: labels, appColors: appColors, readerColors: readerColors,
+                initialVerse: mushafStart, onPosition: rememberMushafPosition
+            )
+        }
+        .fileImporter(isPresented: $showsFontImporter, allowedContentTypes: [.font]) { result in
+            switch result {
+            case .success(let url): if fonts.install(from: url) { useImportedFont = true }
+            case .failure: fonts.importFailed = true
+            }
+        }
+        .alert(labels.text("content_import_error_font"), isPresented: $fonts.importFailed) {
+            Button(labels.text("strLabelDone"), role: .cancel) {}
+        }
+        .onChange(of: textScript) { _ in reloadCurrentPosition() }
         .task(id: languageTag) {
             await loadChapterTitles()
         }
@@ -100,6 +116,78 @@ struct QuranReaderView: View {
             guard let request else { return }
             await loadSection(request)
         }
+    }
+
+    private var readingMenu: some View {
+        Menu {
+            Button {
+                mushafStart = ReaderNavigation.shared.restorePosition(encoded: savedPosition)?.verse
+                mushafPosition = nil
+                showsMushaf = true
+            } label: {
+                Label(labels.text("modeMushaf"), systemImage: "book")
+            }
+
+            Picker(labels.text("strTitleScripts"), selection: $textScript) {
+                ForEach(QuranScripts.shared.bundledTextScripts, id: \.self) { code in
+                    Text(QuranScripts.shared.localizedName(code: code, languageTag: languageTag)).tag(code)
+                }
+            }
+
+            Menu(labels.text("backupCustomFonts")) {
+                if let installed = fonts.installedFont {
+                    Picker(labels.text("backupCustomFonts"), selection: $useImportedFont) {
+                        Text(labels.text("theme_default")).tag(false)
+                        Text(installed.displayName).tag(true)
+                    }
+                }
+                Button(labels.text("labelImport")) { showsFontImporter = true }
+            }
+
+            Picker(labels.text("strTitleReaderTextSizeArabic"), selection: $arabicScale) {
+                ForEach([1.0, 1.25, 1.5, 2.0, 2.5, 3.0], id: \.self) { scale in
+                    Text(scale.formatted(.percent.locale(locale))).tag(scale)
+                }
+            }
+        } label: {
+            Label(labels.text("strTitleScripts"), systemImage: "ellipsis.circle")
+        }
+    }
+
+    private var arabicFont: Font {
+        let size = arabicPointSize * CGFloat(arabicScale)
+        if useImportedFont, let imported = fonts.installedFont {
+            return imported.swiftUIFont(size: size)
+        }
+        if textScript == QuranScripts.shared.bundledTextScripts.first {
+            return ReaderFontStore.bundled?.swiftUIFont(size: size) ?? .system(size: size)
+        }
+        return .system(size: size)
+    }
+
+    private func rememberMushafPosition(_ reference: VerseReference) {
+        mushafPosition = reference
+        let current = content?.section
+        let inCurrentSection = content?.verses.contains(where: { $0.reference == reference }) == true
+        let chapter = ReaderNavigation.shared.section(type: .chapter, number: reference.chapterNo)
+        if let section = inCurrentSection ? current : chapter {
+            savedPosition = ReaderPosition(section: section, verse: reference).encode()
+        }
+    }
+
+    private func restoreMushafPosition() {
+        if let reference = mushafPosition, reference != mushafStart {
+            reloadCurrentPosition()
+        }
+    }
+
+    private func reloadCurrentPosition() {
+        guard let saved = ReaderNavigation.shared.restorePosition(encoded: savedPosition) else { return }
+        content = nil
+        scrollRequest = nil
+        pendingScrollID = nil
+        loadFailed = false
+        request = ReadingRequest(section: saved.section, verse: saved.verse)
     }
 
     private var sectionTitle: String {
@@ -180,7 +268,7 @@ struct QuranReaderView: View {
             }
 
             Text(verbatim: verse.text)
-                .font(.system(size: arabicPointSize * CGFloat(arabicScale)))
+                .font(arabicFont)
                 .multilineTextAlignment(.leading)
                 .frame(maxWidth: .infinity, alignment: .leading)
                 .environment(\.layoutDirection, .rightToLeft)
@@ -266,8 +354,9 @@ struct QuranReaderView: View {
             return
         }
         let section = request.section
+        let script = QuranScripts.shared.bundledTextScript(preferredCode: textScript)
         let result = await Task.detached(priority: .userInitiated) {
-            try? BundledQuranCorpus(databasePath: path).readSection(section: section, scriptCode: "uthmani")
+            try? BundledQuranCorpus(databasePath: path).readSection(section: section, scriptCode: script)
         }.value
         guard !Task.isCancelled, self.request?.id == request.id else { return }
         guard let result, let position = result.resolvePosition(preferredVerse: request.verse),

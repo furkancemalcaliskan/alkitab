@@ -66,7 +66,7 @@ import com.alkitab.core.quran.QuranNavigation
 import com.alkitab.android.utils.reader.ComposeUiConfig
 import com.alkitab.android.utils.reader.MUSHAF_PAGE_HORIZONTAL_PADDING
 import com.alkitab.android.utils.reader.PageBuilderParams
-import com.alkitab.android.utils.reader.atlas.AtlasGlyphPlacement
+import com.alkitab.core.mushaf.atlas.AtlasGlyphPlacement
 import com.alkitab.android.utils.reader.atlas.getForWord
 import com.alkitab.android.utils.reader.mushafShowsRuledPageDecoration
 import com.alkitab.android.viewModels.ReaderViewModel

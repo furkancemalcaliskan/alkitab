@@ -54,3 +54,11 @@
 "previousJuz" = "અગાઉનો જુઝ";
 "nextHizb" = "આગલો હિઝબ";
 "previousHizb" = "અગાઉનો હિઝબ";
+"modeMushaf" = "મુસહફ મોડ";
+"readingLayoutPage" = "મુસહફ પાનું";
+"strLabelPageNo" = "પૃષ્ઠ %@";
+"strLabelCancel" = "રદ કરો";
+"strTitleScripts" = "સ્ક્રિપ્ટો";
+"backupCustomFonts" = "કસ્ટમ ફોન્ટ";
+"content_import_error_font" = "કુરાનના પાઠના બધા અક્ષરોને સમર્થન આપતો માન્ય TTF અથવા OTF ફોન્ટ પસંદ કરો.";
+"labelImport" = "આયાત કરો";

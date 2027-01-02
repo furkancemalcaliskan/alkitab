@@ -12,7 +12,7 @@ import com.alkitab.android.compose.components.reader.MushafLineLayout
 import com.alkitab.android.db.entities.quran.AyahWordEntity
 import com.alkitab.android.db.entities.quran.MushafLineType
 import com.alkitab.android.db.entities.quran.MushafMapEntity
-import com.alkitab.android.utils.reader.atlas.AtlasGlyphPlacement
+import com.alkitab.core.mushaf.atlas.AtlasGlyphPlacement
 import com.alkitab.android.utils.reader.atlas.QuranAtlasBundle
 import com.alkitab.android.utils.reader.atlas.getForWord
 

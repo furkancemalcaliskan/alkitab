@@ -54,3 +54,11 @@
 "previousJuz" = "Nakaraang juz";
 "nextHizb" = "Susunod na hizb";
 "previousHizb" = "Nakaraang hizb";
+"modeMushaf" = "Mode ng Mushaf";
+"readingLayoutPage" = "Pahina ng Mushaf";
+"strLabelPageNo" = "Pahina %@";
+"strLabelCancel" = "I-kansel";
+"strTitleScripts" = "Mga script";
+"backupCustomFonts" = "Mga pasadyang font";
+"content_import_error_font" = "Pumili ng wastong TTF o OTF na font na sumusuporta sa lahat ng karakter ng teksto ng Quran.";
+"labelImport" = "Mag-import";
