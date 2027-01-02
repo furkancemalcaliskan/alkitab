@@ -32,6 +32,10 @@ import com.alkitab.android.utils.reader.PageBuilderParams
 import com.alkitab.android.utils.reader.QuranScript
 import com.alkitab.android.utils.reader.QuranScriptUtils
 import com.alkitab.core.quran.ReadType
+import com.alkitab.core.quran.VerseReference
+import com.alkitab.core.reader.ReaderNavigation
+import com.alkitab.core.reader.ReaderPosition
+import com.alkitab.core.reader.ReaderSection
 import com.alkitab.android.utils.reader.ReaderChangeManager
 import com.alkitab.android.utils.reader.ReaderIntentData
 import com.alkitab.android.utils.reader.ReaderItemsBuilder
@@ -66,15 +70,9 @@ import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
 import kotlin.time.Duration.Companion.milliseconds
 
-sealed class ReaderViewType {
-    data class Chapter(val chapterNo: Int) : ReaderViewType()
-    data class Juz(val juzNo: Int) : ReaderViewType()
-    data class Hizb(val hizbNo: Int) : ReaderViewType()
-}
-
 data class ReaderUiState(
     var error: String? = null,
-    val viewType: ReaderViewType? = null,
+    val viewType: ReaderSection? = null,
 )
 
 data class MushafSession(
@@ -145,8 +143,13 @@ class ReaderViewModel(application: Application) : ReaderProviderViewModel(applic
     var playerVerseSync = mutableStateOf(false)
 
     /** Continuously updated by the active mode to track the user's reading position. */
-    var lastKnownVerse: ChapterVersePair? by mutableStateOf(null)
-        private set
+    private var currentVerse: VerseReference? by mutableStateOf(null)
+
+    var lastKnownVerse: ChapterVersePair?
+        get() = currentVerse?.let { ChapterVersePair(it.chapterNo, it.verseNo) }
+        private set(value) {
+            currentVerse = value?.let { VerseReference(it.chapterNo, it.verseNo) }
+        }
 
     var transientHighlightedVerse: ChapterVersePair? by mutableStateOf(null)
         private set
@@ -352,15 +355,15 @@ class ReaderViewModel(application: Application) : ReaderProviderViewModel(applic
 
         return when (val data = params.data) {
             is ReaderIntentData.FullChapter -> {
-                (currentViewType as? ReaderViewType.Chapter)?.chapterNo == data.chapterNo
+                (currentViewType as? ReaderSection.Chapter)?.chapterNo == data.chapterNo
             }
 
             is ReaderIntentData.FullJuz -> {
-                (currentViewType as? ReaderViewType.Juz)?.juzNo == data.juzNo
+                (currentViewType as? ReaderSection.Juz)?.juzNo == data.juzNo
             }
 
             is ReaderIntentData.FullHizb -> {
-                (currentViewType as? ReaderViewType.Hizb)?.hizbNo == data.hizbNo
+                (currentViewType as? ReaderSection.Hizb)?.hizbNo == data.hizbNo
             }
 
             is ReaderIntentData.MushafPage -> {
@@ -423,9 +426,9 @@ class ReaderViewModel(application: Application) : ReaderProviderViewModel(applic
         val state = ReaderUiState().resolveIntent(data)
         val requestedVerse = data.initialVerse?.takeIf { it.isValid }
         val initialVerse = requestedVerse ?: when (val viewType = state.viewType) {
-            is ReaderViewType.Chapter -> ChapterVersePair(viewType.chapterNo, 1)
-            is ReaderViewType.Juz -> repository.getFirstVerseOfDivision(NavigationType.juz, viewType.juzNo)
-            is ReaderViewType.Hizb -> repository.getFirstVerseOfDivision(NavigationType.hizb, viewType.hizbNo)
+            is ReaderSection.Chapter -> ChapterVersePair(viewType.chapterNo, 1)
+            is ReaderSection.Juz -> repository.getFirstVerseOfDivision(NavigationType.juz, viewType.juzNo)
+            is ReaderSection.Hizb -> repository.getFirstVerseOfDivision(NavigationType.hizb, viewType.hizbNo)
             null -> null
         }
         lastKnownVerse = initialVerse
@@ -532,7 +535,7 @@ class ReaderViewModel(application: Application) : ReaderProviderViewModel(applic
         }
 
         _uiState.update {
-            ReaderUiState(viewType = ReaderViewType.Chapter(anchorVerse?.chapterNo ?: 1))
+            ReaderUiState(viewType = ReaderSection.Chapter(anchorVerse?.chapterNo ?: 1))
         }
 
         if (anchorVerse != null) {
@@ -543,28 +546,17 @@ class ReaderViewModel(application: Application) : ReaderProviderViewModel(applic
     }
 
     private fun ReaderUiState.resolveIntent(data: ReaderIntentData): ReaderUiState = when (data) {
-        is ReaderIntentData.FullChapter -> {
-            if (QuranMeta.isChapterValid(data.chapterNo)) copy(
-                viewType = ReaderViewType.Chapter(data.chapterNo)
-            )
-            else copy(error = context.getString(R.string.strMsgInvalidChapterNo, data.chapterNo))
-        }
-
-        is ReaderIntentData.FullJuz -> {
-            if (QuranMeta.isJuzValid(data.juzNo)) copy(viewType = ReaderViewType.Juz(data.juzNo))
-            else copy(error = context.getString(R.string.strMsgInvalidJuzNo, data.juzNo))
-        }
-
-        is ReaderIntentData.FullHizb -> {
-            if (QuranMeta.isHizbValid(data.hizbNo)) copy(viewType = ReaderViewType.Hizb(data.hizbNo))
-            else copy(error = context.getString(R.string.strMsgInvalidJuzNo, data.hizbNo))
-        }
-
-        is ReaderIntentData.MushafPage -> {
-            this
-        }
+        is ReaderIntentData.FullChapter -> resolveSection(ReadType.Chapter, data.chapterNo, R.string.strMsgInvalidChapterNo)
+        is ReaderIntentData.FullJuz -> resolveSection(ReadType.Juz, data.juzNo, R.string.strMsgInvalidJuzNo)
+        is ReaderIntentData.FullHizb -> resolveSection(ReadType.Hizb, data.hizbNo, R.string.strMsgInvalidJuzNo)
+        is ReaderIntentData.MushafPage -> this
     }
 
+    private fun ReaderUiState.resolveSection(type: ReadType, number: Int, invalidMessage: Int): ReaderUiState {
+        val section = ReaderNavigation.section(type, number)
+            ?: return copy(error = context.getString(invalidMessage, number))
+        return copy(viewType = section)
+    }
 
     fun updateLastKnownVerse(verse: ChapterVersePair) {
         if (verse.isValid && lastKnownVerse != verse) lastKnownVerse = verse
@@ -573,8 +565,8 @@ class ReaderViewModel(application: Application) : ReaderProviderViewModel(applic
     fun saveReadHistory() {
         val state = _uiState.value
         val mushafSession = _mushafSession.value
-        val viewType = state.viewType ?: return
-        val verse = lastKnownVerse
+        val section = state.viewType ?: return
+        val position = ReaderPosition(section, currentVerse)
 
         readHistoryScope.launch {
             val mode = readerMode.value ?: ReaderPreferences.getReaderMode()
@@ -584,42 +576,18 @@ class ReaderViewModel(application: Application) : ReaderProviderViewModel(applic
                 if (isPageBasedMode) ReaderPreferences.getQuranScriptVariant()?.value else null
             val pageNo = if (isPageBasedMode) mushafSession.currentPageNo else null
 
-            val entity = when (viewType) {
-                is ReaderViewType.Chapter -> ReadHistoryEntity(
-                    readType = ReadType.Chapter.value,
-                    readerMode = mode.value,
-                    chapterNo = verse?.chapterNo ?: viewType.chapterNo,
-                    fromVerseNo = verse?.verseNo ?: 1,
-                    toVerseNo = verse?.verseNo ?: 1,
-                    mushafCode = mushafCode,
-                    mushafVariant = mushafVariant,
-                    pageNo = pageNo,
-                )
-
-                is ReaderViewType.Juz -> ReadHistoryEntity(
-                    readType = ReadType.Juz.value,
-                    readerMode = mode.value,
-                    divisionNo = viewType.juzNo,
-                    chapterNo = verse?.chapterNo ?: 0,
-                    fromVerseNo = verse?.verseNo ?: 0,
-                    toVerseNo = verse?.verseNo ?: 0,
-                    mushafCode = mushafCode,
-                    mushafVariant = mushafVariant,
-                    pageNo = pageNo,
-                )
-
-                is ReaderViewType.Hizb -> ReadHistoryEntity(
-                    readType = ReadType.Hizb.value,
-                    readerMode = mode.value,
-                    divisionNo = viewType.hizbNo,
-                    chapterNo = verse?.chapterNo ?: 0,
-                    fromVerseNo = verse?.verseNo ?: 0,
-                    toVerseNo = verse?.verseNo ?: 0,
-                    mushafCode = mushafCode,
-                    mushafVariant = mushafVariant,
-                    pageNo = pageNo,
-                )
-            }
+            val reference = position.historyReference
+            val entity = ReadHistoryEntity(
+                readType = section.type.value,
+                readerMode = mode.value,
+                divisionNo = if (section is ReaderSection.Chapter) 0 else section.number,
+                chapterNo = reference?.chapterNo ?: 0,
+                fromVerseNo = reference?.verseNo ?: 0,
+                toVerseNo = reference?.verseNo ?: 0,
+                mushafCode = mushafCode,
+                mushafVariant = mushafVariant,
+                pageNo = pageNo,
+            )
 
             val didSave = readHistorySessionMutex.withLock {
                 val mainId = activeMainHistoryId
@@ -695,12 +663,12 @@ class ReaderViewModel(application: Application) : ReaderProviderViewModel(applic
             ReaderMode.VerseByVerse -> {
                 val vt = _uiState.value.viewType
 
-                val needsNewChapter = vt !is ReaderViewType.Chapter ||
+                val needsNewChapter = vt !is ReaderSection.Chapter ||
                         vt.chapterNo != chapterNo
 
                 if (needsNewChapter) {
                     _uiState.update {
-                        it.copy(viewType = ReaderViewType.Chapter(chapterNo))
+                        it.copy(viewType = ReaderSection.Chapter(chapterNo))
                     }
 
                     selectedNavigationTabIndex.intValue = 0
@@ -812,7 +780,7 @@ class ReaderViewModel(application: Application) : ReaderProviderViewModel(applic
 
                 if (!isInView) {
                     val state = ReaderUiState(
-                        viewType = ReaderViewType.Chapter(chapterNo),
+                        viewType = ReaderSection.Chapter(chapterNo),
                     )
 
                     _uiState.update { state }
@@ -830,15 +798,15 @@ class ReaderViewModel(application: Application) : ReaderProviderViewModel(applic
     ) {
         _verseByVersePrepared.value = withContext(Dispatchers.IO) {
             when (val vt = state.viewType) {
-                is ReaderViewType.Juz -> ReaderItemsBuilder.buildJuzVersesForTranslationMode(
+                is ReaderSection.Juz -> ReaderItemsBuilder.buildJuzVersesForTranslationMode(
                     context, params, repository, vt.juzNo
                 )
 
-                is ReaderViewType.Hizb -> ReaderItemsBuilder.buildHizbVersesForTranslationMode(
+                is ReaderSection.Hizb -> ReaderItemsBuilder.buildHizbVersesForTranslationMode(
                     context, params, repository, vt.hizbNo
                 )
 
-                is ReaderViewType.Chapter -> ReaderItemsBuilder.buildChapterVersesForTranslationMode(
+                is ReaderSection.Chapter -> ReaderItemsBuilder.buildChapterVersesForTranslationMode(
                     context, params, vt.chapterNo,
                 )
 

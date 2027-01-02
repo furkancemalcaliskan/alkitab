@@ -43,13 +43,13 @@ struct AlKitabRoot: View {
             } else {
                 TabView {
                     NavigationStack {
-                        QuranOpeningView(
+                        QuranReaderView(
                             labels: labels,
+                            languageTag: languageTag,
                             appColors: colors,
                             readerColors: ThemePreferences.shared.readerPalettes
                                 .first { $0.id == readerPalette }?.colors
                         )
-                        .navigationTitle(labels.text("strTitleQuran"))
                     }
                     .tabItem {
                         Label(labels.text("strTitleQuran"), systemImage: "book")

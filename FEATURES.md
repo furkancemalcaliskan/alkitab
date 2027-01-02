@@ -2,6 +2,10 @@
 
 An offline-first Quran reader for Android 7.0 and later.
 
+## iOS development builds
+
+The native iOS reader uses the bundled Arabic Quran. Browse surahs, juz and hizb ranges, jump to an ayah, and resume from the last reading position. The reader follows the selected palette and supports larger Arabic text, verse copying, and sharing.
+
 ## Privacy and offline use
 
 - Read the bundled Arabic Quran without an internet connection or an account.

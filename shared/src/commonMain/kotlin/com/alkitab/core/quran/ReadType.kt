@@ -5,14 +5,18 @@ enum class ReadType(val value: String) {
     Juz("juz"),
     Hizb("hizb");
 
-    fun adjacentNumber(number: Int, direction: Int): Int? {
-        require(direction == -1 || direction == 1)
-        val range = when (this) {
+    val numberRange: IntRange
+        get() = when (this) {
             Chapter -> QuranMeta.chapterRange
             Juz -> QuranMeta.juzRange
             Hizb -> QuranMeta.hizbRange
         }
-        return (number + direction).takeIf { it in range }
+
+    val lastNumber: Int get() = numberRange.last
+
+    fun adjacentNumber(number: Int, direction: Int): Int? {
+        require(direction == -1 || direction == 1)
+        return (number + direction).takeIf { it in numberRange }
     }
 
     companion object {

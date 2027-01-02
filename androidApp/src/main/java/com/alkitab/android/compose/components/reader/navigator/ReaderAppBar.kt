@@ -85,7 +85,7 @@ import com.alkitab.android.utils.reader.toQuranMushafId
 import com.alkitab.android.utils.univ.Keys
 import com.alkitab.android.viewModels.ReaderUiState
 import com.alkitab.android.viewModels.ReaderViewModel
-import com.alkitab.android.viewModels.ReaderViewType
+import com.alkitab.core.reader.ReaderSection
 import kotlin.math.roundToInt
 import kotlinx.coroutines.launch
 
@@ -398,19 +398,19 @@ private fun StickyHeaderModeVbV(
             )
 
             when (val vt = uiState.viewType) {
-                is ReaderViewType.Juz -> JuzIcon(
+                is ReaderSection.Juz -> JuzIcon(
                     juzNo = vt.juzNo,
                     fontSize = 22.sp,
                     color = colorScheme.primary
                 )
 
-                is ReaderViewType.Hizb -> Text(
+                is ReaderSection.Hizb -> Text(
                     text = formattedStringResource(R.string.labelHizbNo, vt.hizbNo),
                     style = typography.labelLarge,
                     color = colorScheme.primary,
                 )
 
-                is ReaderViewType.Chapter -> ChapterIcon(
+                is ReaderSection.Chapter -> ChapterIcon(
                     modifier = Modifier.padding(top = 8.dp),
                     chapterNo = vt.chapterNo,
                     fontSize = 32.sp,

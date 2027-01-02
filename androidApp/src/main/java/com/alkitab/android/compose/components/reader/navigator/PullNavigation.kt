@@ -33,13 +33,13 @@ import com.alkitab.android.R
 import com.alkitab.android.compose.utils.formattedStringResource
 import com.alkitab.core.quran.QuranMeta
 import com.alkitab.android.viewModels.ReaderViewModel
-import com.alkitab.android.viewModels.ReaderViewType
+import com.alkitab.core.reader.ReaderSection
 import kotlinx.coroutines.launch
 
 @Composable
 fun PullNavigation(
     readerVm: ReaderViewModel,
-    viewType: ReaderViewType?,
+    viewType: ReaderSection?,
     content: @Composable () -> Unit
 ) {
     val pullRefreshState = rememberPullToRefreshState()
@@ -84,15 +84,15 @@ fun PullNavigation(
 @Composable
 private fun BoxScope.Indicator(
     state: PullToRefreshState,
-    viewType: ReaderViewType?,
+    viewType: ReaderSection?,
     readerVm: ReaderViewModel,
 ) {
     val vt = viewType ?: return
 
     val labelRes = when (vt) {
-        is ReaderViewType.Chapter -> R.string.previousChapter
-        is ReaderViewType.Juz -> R.string.previousJuz
-        is ReaderViewType.Hizb -> R.string.previousHizb
+        is ReaderSection.Chapter -> R.string.previousChapter
+        is ReaderSection.Juz -> R.string.previousJuz
+        is ReaderSection.Hizb -> R.string.previousHizb
     }
 
     val prevEnabled = remember(vt) {
@@ -105,7 +105,7 @@ private fun BoxScope.Indicator(
         prevEnabled,
         readerVm,
     ) {
-        if (!prevEnabled || vt !is ReaderViewType.Chapter) {
+        if (!prevEnabled || vt !is ReaderSection.Chapter) {
             value = null
             return@produceState
         }
@@ -119,9 +119,9 @@ private fun BoxScope.Indicator(
 
     val previousSubtitle: String? = when {
         !prevEnabled -> null
-        vt is ReaderViewType.Juz -> formattedStringResource(R.string.strLabelJuzNo, vt.juzNo - 1)
-        vt is ReaderViewType.Hizb -> formattedStringResource(R.string.labelHizbNo, vt.hizbNo - 1)
-        vt is ReaderViewType.Chapter -> previousChapterSubtitle
+        vt is ReaderSection.Juz -> formattedStringResource(R.string.strLabelJuzNo, vt.juzNo - 1)
+        vt is ReaderSection.Hizb -> formattedStringResource(R.string.labelHizbNo, vt.hizbNo - 1)
+        vt is ReaderSection.Chapter -> previousChapterSubtitle
         else -> null
     }
 

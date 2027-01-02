@@ -55,7 +55,7 @@ import com.alkitab.android.db.entities.quran.SurahEntity
 import com.alkitab.android.db.relations.SurahWithLocalizations
 import com.alkitab.core.quran.QuranMeta
 import com.alkitab.android.viewModels.ReaderViewModel
-import com.alkitab.android.viewModels.ReaderViewType
+import com.alkitab.core.reader.ReaderSection
 import verticalFadingEdge
 
 @Composable
@@ -67,7 +67,7 @@ fun ChapterNavigatorList(
     val surahs by readerVm.surahs.collectAsState()
     val readerMode by readerVm.readerMode.collectAsState()
     val chapterViewState =
-        readerVm.uiState.collectAsState().value.viewType as? ReaderViewType.Chapter
+        readerVm.uiState.collectAsState().value.viewType as? ReaderSection.Chapter
 
     val mushafSession by readerVm.mushafSession.collectAsState()
     val currentMushafId = mushafSession.layout.toMushafId()

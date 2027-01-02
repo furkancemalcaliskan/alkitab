@@ -1,6 +1,7 @@
 package com.alkitab.core.quran
 
 import androidx.sqlite.SQLiteException
+import com.alkitab.core.reader.ReaderSection
 import java.io.File
 import kotlin.io.path.createTempDirectory
 import kotlin.test.Test
@@ -55,5 +56,34 @@ class BundledQuranCorpusTest {
         } finally {
             directory.deleteRecursively()
         }
+    }
+
+    @Test
+    fun readsChapterAndDivisionBoundariesWithoutMissingOrDuplicatingVerses() {
+        val corpus = BundledQuranCorpus(database.path)
+        val chapter = corpus.readSection(ReaderSection.Chapter(2), "uthmani")
+        assertEquals(286, chapter.verses.size)
+        assertEquals(corpus.verse(2, 255, "uthmani"), chapter.verses[254])
+        assertEquals((1..286).toList(), chapter.verses.map { it.reference.verseNo })
+
+        val juz = corpus.readSection(ReaderSection.Juz(1), "uthmani")
+        assertEquals(148, juz.verses.size)
+        assertEquals(VerseReference(1, 1), juz.verses.first().reference)
+        assertEquals(VerseReference(2, 141), juz.verses.last().reference)
+        assertEquals(VerseReference(2, 10), juz.resolvePosition(VerseReference(2, 10))?.verse)
+        assertEquals(VerseReference(1, 1), juz.resolvePosition(VerseReference(2, 142))?.verse)
+
+        val hizb = corpus.readSection(ReaderSection.Hizb(60), "uthmani")
+        assertEquals(VerseReference(87, 1), hizb.verses.first().reference)
+        assertEquals(VerseReference(114, 6), hizb.verses.last().reference)
+        assertEquals(hizb.verses.size, hizb.verses.distinctBy { it.reference }.size)
+    }
+
+    @Test
+    fun readsBundledChapterTitlesUsingTheAppLanguageAndEnglishFallback() {
+        val corpus = BundledQuranCorpus(database.path)
+        assertEquals(QuranChapterTitle(1, 7, "Fâtiha", "الفاتحة"), corpus.chapterTitles("tr-TR").first())
+        assertEquals("Al-Fatihah", corpus.chapterTitles("pt").first().name)
+        assertEquals(114, corpus.chapterTitles("ar").size)
     }
 }

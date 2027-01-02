@@ -33,7 +33,7 @@ import com.alkitab.android.compose.components.common.Loader
 import com.alkitab.android.compose.components.reader.ReaderMode
 import com.alkitab.android.db.relations.NavigationUnit
 import com.alkitab.android.viewModels.ReaderViewModel
-import com.alkitab.android.viewModels.ReaderViewType
+import com.alkitab.core.reader.ReaderSection
 import verticalFadingEdge
 
 @Composable
@@ -44,7 +44,7 @@ fun HizbNavigationList(
 ) {
     val hizbs by readerVm.hizbs.collectAsState()
     val readerMode by readerVm.readerMode.collectAsState()
-    val hizbViewState = readerVm.uiState.collectAsState().value.viewType as? ReaderViewType.Hizb
+    val hizbViewState = readerVm.uiState.collectAsState().value.viewType as? ReaderSection.Hizb
 
     val mushafSession by readerVm.mushafSession.collectAsState()
     val currentPageNo = mushafSession.currentPageNo
