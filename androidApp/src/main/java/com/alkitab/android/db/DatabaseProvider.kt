@@ -8,6 +8,7 @@ import com.alkitab.android.db.searchindex.SearchIndexDatabase
 import com.alkitab.android.repository.QuranRepository
 import com.alkitab.android.repository.TranslationRepository
 import com.alkitab.android.repository.UserRepository
+import com.alkitab.core.quran.QuranCorpusQueries
 import kotlinx.coroutines.Dispatchers
 import java.io.File
 import java.io.FileInputStream
@@ -58,7 +59,7 @@ object DatabaseProvider {
             QuranDatabase::class.java,
             QURAN_DATABASE_NAME
         )
-            .createFromAsset("db/alkitab.db")
+            .createFromAsset(QuranCorpusQueries.ASSET_PATH)
             .setDriver(BundledSQLiteDriver())
             .setQueryCoroutineContext(Dispatchers.IO)
             .fallbackToDestructiveMigration(true)

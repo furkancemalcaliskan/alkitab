@@ -33,7 +33,17 @@ kotlin {
         }
     }
 
+    if (platform != "ios") {
+        jvm {
+            compilerOptions.jvmTarget.set(JvmTarget.JVM_17)
+        }
+    }
+
     sourceSets {
+        commonMain.dependencies {
+            implementation(libs.androidx.sqlite.bundled)
+        }
+        findByName("jvmTest")?.resources?.srcDir("assets")
         commonTest.dependencies {
             implementation(kotlin("test"))
         }

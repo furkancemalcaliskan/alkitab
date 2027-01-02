@@ -6,14 +6,15 @@ import androidx.room3.Transaction
 import com.alkitab.android.db.entities.quran.SurahEntity
 import com.alkitab.android.db.entities.quran.SurahLocalizationEntity
 import com.alkitab.android.db.relations.SurahWithLocalizations
+import com.alkitab.core.quran.QuranCorpusQueries
 import kotlinx.coroutines.flow.Flow
 
 @Dao
 interface SurahDao {
-    @Query("SELECT * FROM surahs ORDER BY surah_no")
+    @Query(QuranCorpusQueries.CHAPTERS)
     fun getAllSurahs(): Flow<List<SurahEntity>>
 
-    @Query("SELECT * FROM surahs ORDER BY surah_no")
+    @Query(QuranCorpusQueries.CHAPTERS)
     fun getAllSurahsWithLocalizations(): Flow<List<SurahWithLocalizations>>
 
     @Transaction
