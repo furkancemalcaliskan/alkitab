@@ -24,6 +24,7 @@ import com.alkitab.android.utils.app.NotificationUtils.createForegroundInfoFallb
 import com.alkitab.android.db.DatabaseProvider
 import com.alkitab.android.utils.sharedPrefs.SPAppActions.removeFromPendingAction
 import com.alkitab.android.utils.univ.Keys
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.withContext
@@ -52,6 +53,8 @@ class TranslationDownloadWorker(
         return try {
             downloadFile(bookInfo)
             Result.success()
+        } catch (e: CancellationException) {
+            throw e
         } catch (e: Exception) {
             e.printStackTrace()
             Result.failure()
@@ -76,53 +79,42 @@ class TranslationDownloadWorker(
     private suspend fun downloadFile(
         bookInfo: TranslationBookInfoModel
     ) = withContext(Dispatchers.IO) {
-        val tmpFile = File.createTempFile(
-            bookInfo.slug,
-            ".json",
-            ctx.cacheDir
-        )
-
-        val response = fetchInventoryStreamingResponse(bookInfo.downloadPath)
-
-        if (!response.isSuccessful) throw Exception("HTTP ${response.code()}")
-        val body = response.body() ?: throw Exception("Empty body")
-        val totalBytes = body.contentLength()
-        val byteStream = body.byteStream()
-
-        byteStream.use { inS ->
-            tmpFile.outputStream().buffered().use { outS ->
-
-
-                val buffer = ByteArray(DEFAULT_BUFFER_SIZE)
-                var downloaded = 0L
-
-                while (true) {
-                    ensureActive()
-
-                    if (isStopped) break
-
-                    val bytes = inS.read(buffer)
-
-                    if (bytes <= 0) break
-
-                    outS.write(buffer, 0, bytes)
-                    downloaded += bytes
-
-                    val progress =
-                        if (totalBytes > 0) ((downloaded * 100) / totalBytes).toInt() else null
-                    setProgressAsync(workDataOf("progress" to progress))
-                    setForeground(createForegroundInfo(bookInfo, progress))
-                }
-
-                outS.flush()
+        val tmpFile = File.createTempFile("translation-", ".json", ctx.cacheDir)
+        try {
+            val response = fetchInventoryStreamingResponse(bookInfo.downloadPath)
+            if (!response.isSuccessful) {
+                response.errorBody()?.close()
+                throw java.io.IOException("HTTP " + response.code())
             }
+            val body = response.body() ?: throw java.io.IOException("Empty translation body")
+            body.use {
+                val totalBytes = it.contentLength()
+                var downloaded = 0L
+                it.byteStream().use { input ->
+                    tmpFile.outputStream().buffered().use { output ->
+                        val buffer = ByteArray(DEFAULT_BUFFER_SIZE)
+                        while (true) {
+                            ensureActive()
+                            if (isStopped) throw CancellationException()
+                            val bytes = input.read(buffer)
+                            if (bytes < 0) break
+                            output.write(buffer, 0, bytes)
+                            downloaded += bytes
+                            val progress = if (totalBytes > 0) ((downloaded * 100) / totalBytes).toInt() else null
+                            setProgressAsync(workDataOf("progress" to progress))
+                            setForeground(createForegroundInfo(bookInfo, progress))
+                        }
+                    }
+                }
+                if (totalBytes >= 0 && downloaded != totalBytes) throw java.io.IOException("Incomplete translation")
+            }
+            ensureActive()
+            DatabaseProvider.getTranslationRepository(ctx).storeDownloaded(bookInfo, tmpFile.readText())
+            SearchIndexScheduler.enqueueSlug(ctx.applicationContext, bookInfo.slug)
+            removeFromPendingAction(ctx, AppActions.APP_ACTION_TRANSL_UPDATE, bookInfo.slug)
+        } finally {
+            tmpFile.delete()
         }
-
-        DatabaseProvider.getTranslationRepository(ctx).store(bookInfo, tmpFile.readText())
-
-        SearchIndexScheduler.enqueueSlug(ctx.applicationContext, bookInfo.slug)
-
-        removeFromPendingAction(ctx, AppActions.APP_ACTION_TRANSL_UPDATE, bookInfo.slug)
     }
 
     private fun createForegroundInfo(

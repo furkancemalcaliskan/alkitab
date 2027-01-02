@@ -62,3 +62,10 @@
 "backupCustomFonts" = "নিজস্ব ফন্ট";
 "content_import_error_font" = "কুরআনের পাঠের সব অক্ষর সমর্থন করে এমন একটি বৈধ TTF বা OTF ফন্ট বেছে নিন।";
 "labelImport" = "অ্যাপ ডেটা ভিতরে আনুন";
+"strTitleTranslations" = "অনুবাদসমূহ";
+"strTitleTafsir" = "তাফসির";
+"wordByWord" = "শব্দে শব্দে (অর্থসহ) পড়ার ব্যবস্থা";
+"strLabelDownloaded" = "ডাউনলোড করা হয়েছে";
+"strTitleDownloadTranslations" = "ডাউনলোড";
+"strLabelUpdate" = "আপডেট করুন";
+"strLabelRetry" = "আবার চেষ্টা করুন";

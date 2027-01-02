@@ -62,3 +62,10 @@
 "backupCustomFonts" = "自訂字型";
 "content_import_error_font" = "請選擇支援《古蘭經》文本所有字元的有效 TTF 或 OTF 字型。";
 "labelImport" = "匯入";
+"strTitleTranslations" = "翻譯";
+"strTitleTafsir" = "注";
+"wordByWord" = "逐字閱讀";
+"strLabelDownloaded" = "已下載";
+"strTitleDownloadTranslations" = "下載";
+"strLabelUpdate" = "更新";
+"strLabelRetry" = "重試";

@@ -2,7 +2,6 @@ package com.alkitab.android.utils.reader.tafsir
 
 import android.content.Context
 import android.util.AtomicFile
-import com.alkitab.android.api.JsonHelper
 import com.alkitab.android.api.RetrofitInstance
 import com.alkitab.android.api.models.tafsir.AvailableTafsirsModel
 import com.alkitab.android.api.models.tafsir.TafsirInfoModel
@@ -10,7 +9,8 @@ import com.alkitab.android.api.models.tafsir.TafsirResponseModel
 import com.alkitab.android.compose.utils.preferences.ReaderPreferences
 import com.alkitab.android.db.tafsir.QuranTafsirDBHelper
 import com.alkitab.android.utils.Log
-import com.alkitab.core.quran.QuranMeta
+import com.alkitab.core.resources.ContentSource
+import com.alkitab.core.resources.ResourcePayloads
 import com.alkitab.android.utils.reader.translation.isCustomImportSlug
 import com.alkitab.android.utils.sharedPrefs.SPAppActions
 import com.alkitab.android.utils.univ.FileUtils
@@ -20,29 +20,22 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
-import kotlinx.serialization.ExperimentalSerializationApi
-import kotlinx.serialization.json.decodeFromStream
 import java.io.IOException
 
 object TafsirManager {
-    const val CHAPTER_BATCH_SIZE = 10
+    const val CHAPTER_BATCH_SIZE = ContentSource.TAFSIR_BATCH_SIZE
 
-    @OptIn(ExperimentalSerializationApi::class)
-    suspend fun downloadChapterBatch(tafsirKey: String, chapterNo: Int): TafsirResponseModel {
-        val chapters = QuranMeta.chapterRange
-        require(chapterNo in chapters)
-        val start = chapters.first +
-            (chapterNo - chapters.first) / CHAPTER_BATCH_SIZE * CHAPTER_BATCH_SIZE
-        val end = (start + CHAPTER_BATCH_SIZE - 1).coerceAtMost(chapters.last)
+    suspend fun fetchChapterBatch(tafsirKey: String, chapterNo: Int): String =
+        RetrofitInstance.github.getTafsirsByChapter(tafsirKey, ContentSource.tafsirBatch(chapterNo).id)
+            .use { it.string() }
 
-        val response = RetrofitInstance.github.getTafsirsByChapter(tafsirKey, "$start-$end").use {
-            JsonHelper.json.decodeFromStream<TafsirResponseModel>(it.byteStream())
-        }
-        if (response.surahs != listOf(start, end) || response.tafsirs.any { it.key != tafsirKey }) {
-            throw IOException("Unexpected tafsir data for $tafsirKey, chapters $start-$end")
-        }
-        return response
+    fun decodeChapterBatch(document: String, tafsirKey: String, chapterNo: Int): TafsirResponseModel {
+        val batch = ResourcePayloads.tafsirBatch(document, tafsirKey, ContentSource.tafsirBatch(chapterNo))
+        return TafsirResponseModel(batch.version, batch.timestamp, batch.surahs, batch.tafsirs)
     }
+
+    suspend fun downloadChapterBatch(tafsirKey: String, chapterNo: Int): TafsirResponseModel =
+        decodeChapterBatch(fetchChapterBatch(tafsirKey, chapterNo), tafsirKey, chapterNo)
 
     private val catalogMutex = Mutex()
     private var availableTafsirsModel: AvailableTafsirsModel? = null
@@ -67,9 +60,7 @@ object TafsirManager {
                     val remote = if (force || !manifest.isFile) {
                         runCatching {
                             val bytes = RetrofitInstance.github.getAvailableTafsirs().use { it.bytes() }
-                            val model = JsonHelper.json.decodeFromString<AvailableTafsirsModel>(
-                                bytes.decodeToString(),
-                            )
+                            val model = AvailableTafsirsModel.fromCatalog(bytes.decodeToString())
                             val output = cache.startWrite()
                             try {
                                 output.write(bytes)
@@ -85,9 +76,7 @@ object TafsirManager {
                         null
                     }
                     val loaded = remote ?: runCatching {
-                        JsonHelper.json.decodeFromString<AvailableTafsirsModel>(
-                            cache.readFully().decodeToString(),
-                        )
+                        AvailableTafsirsModel.fromCatalog(cache.readFully().decodeToString())
                     }.onFailure { Log.saveError(it, "TafsirManager.readCatalog") }.getOrNull()
 
                     loaded?.let { model ->

@@ -26,6 +26,8 @@ import com.alkitab.android.utils.app.NotificationUtils.createForegroundInfoFallb
 import com.alkitab.android.utils.extensions.isGzip
 import com.alkitab.android.utils.reader.wbw.WbwManager
 import com.alkitab.android.utils.univ.Keys
+import com.alkitab.core.resources.ResourcePayloads
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.withContext
@@ -57,6 +59,8 @@ class WbwDownloadWorker(
         return try {
             downloadAndStore(info)
             Result.success()
+        } catch (e: CancellationException) {
+            throw e
         } catch (e: Exception) {
             Result.failure(workDataOf("error" to (e.message ?: "WBW download failed")))
         }
@@ -65,7 +69,7 @@ class WbwDownloadWorker(
     private suspend fun downloadAndStore(
         info: WbwLanguageInfo
     ) = withContext(Dispatchers.IO) {
-        val tmpFile = WbwManager.getTempDownloadFile(ctx, info.id)
+        val tmpFile = File.createTempFile("wbw-", ".download", ctx.cacheDir)
 
         try {
             downloadGithubRawContentToFile(
@@ -78,9 +82,10 @@ class WbwDownloadWorker(
                 }
             }
 
-            val payload = decodePayload(tmpFile)
+            val payload = ResourcePayloads.validateWordByWord(decodePayload(tmpFile), info.version)
             val entities = toEntities(payload, info.id)
 
+            ensureActive()
             val db = DatabaseProvider.getExternalQuranDatabase(ctx)
             db.wbwDao().replaceByWbwId(info.id, entities)
             ReaderPreferences.bumpWbwContentEpoch()
@@ -195,6 +200,7 @@ suspend fun downloadGithubRawContentToFile(
     val response = fetchInventoryStreamingResponse(url)
 
     if (!response.isSuccessful) {
+        response.errorBody()?.close()
         throw IOException("WBW download failed: HTTP ${response.code()}")
     }
 
@@ -235,4 +241,5 @@ suspend fun downloadGithubRawContentToFile(
             output.flush()
         }
     }
+    if (totalBytes >= 0 && downloaded != totalBytes) throw IOException("Incomplete inventory download")
 }

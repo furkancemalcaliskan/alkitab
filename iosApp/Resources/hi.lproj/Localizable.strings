@@ -62,3 +62,10 @@
 "backupCustomFonts" = "कस्टम फ़ॉन्ट";
 "content_import_error_font" = "ऐसा मान्य TTF या OTF फ़ॉन्ट चुनें जो क़ुरआन के पाठ के सभी अक्षरों का समर्थन करता हो।";
 "labelImport" = "आयात";
+"strTitleTranslations" = "अनुवाद";
+"strTitleTafsir" = "तफ़सीर";
+"wordByWord" = "शब्द-दर-शब्द";
+"strLabelDownloaded" = "डाउनलोड किया गया";
+"strTitleDownloadTranslations" = "डाउनलोड";
+"strLabelUpdate" = "अपडेट करें";
+"strLabelRetry" = "पुन: प्रयास करें";

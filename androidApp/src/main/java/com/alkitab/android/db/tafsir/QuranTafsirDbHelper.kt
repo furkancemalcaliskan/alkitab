@@ -7,6 +7,7 @@ import android.database.sqlite.SQLiteOpenHelper
 import androidx.core.database.sqlite.transaction
 import com.alkitab.android.api.models.tafsir.TafsirInfoModel
 import com.alkitab.android.api.models.tafsir.TafsirModel
+import com.alkitab.android.api.models.tafsir.TafsirResponseModel
 import com.alkitab.android.db.tafsir.QuranTafsirContract.QuranTafsirEntry
 import com.alkitab.android.db.tafsir.QuranTafsirInfoContract.QuranTafsirInfoEntry
 import java.util.Date
@@ -83,12 +84,9 @@ class QuranTafsirDBHelper(private val context: Context) : SQLiteOpenHelper(
             put(QuranTafsirInfoEntry.COL_LAST_UPDATED, lastUpdated)
         }
 
-        writableDatabase.insertWithOnConflict(
-            QuranTafsirInfoEntry.TABLE_NAME,
-            null,
-            values,
-            SQLiteDatabase.CONFLICT_REPLACE
-        )
+        check(writableDatabase.insertWithOnConflict(
+            QuranTafsirInfoEntry.TABLE_NAME, null, values, SQLiteDatabase.CONFLICT_REPLACE,
+        ) != -1L) { "Could not store tafsir metadata" }
     }
 
     fun storeTafsirs(tafsirs: List<TafsirModel>, version: String, timestamp: Long) {
@@ -115,14 +113,22 @@ class QuranTafsirDBHelper(private val context: Context) : SQLiteOpenHelper(
                     put(QuranTafsirEntry.COL_LAST_UPDATED, timestamp)
                 }
 
-                insertWithOnConflict(
-                    QuranTafsirEntry.TABLE_NAME,
-                    null,
-                    values,
-                    SQLiteDatabase.CONFLICT_REPLACE
-                )
+                check(insertWithOnConflict(
+                    QuranTafsirEntry.TABLE_NAME, null, values, SQLiteDatabase.CONFLICT_REPLACE,
+                ) != -1L) { "Could not store tafsir content" }
             }
         }
+    }
+
+    internal fun replaceDownloadedTafsir(
+        info: TafsirInfoModel,
+        batches: Sequence<TafsirResponseModel>,
+    ) = writableDatabase.transaction {
+        delete(QuranTafsirEntry.TABLE_NAME, "${QuranTafsirEntry.COL_TAFSIR_KEY} = ?", arrayOf(info.key))
+        for (batch in batches) {
+            storeTafsirs(batch.tafsirs, batch.version, batch.timestamp1)
+        }
+        storeTafsirInfo(info.copy().apply { isDownloaded = true })
     }
 
     internal fun insertBackupTafsir(info: TafsirInfoModel, tafsirs: List<TafsirModel>): Boolean =

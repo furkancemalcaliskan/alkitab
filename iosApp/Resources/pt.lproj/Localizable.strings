@@ -62,3 +62,10 @@
 "backupCustomFonts" = "Tipos de letra personalizados";
 "content_import_error_font" = "Escolha um tipo de letra TTF ou OTF válido que suporte todos os caracteres do texto do Alcorão.";
 "labelImport" = "Importar";
+"strTitleTranslations" = "Traduções";
+"strTitleTafsir" = "Tafsir";
+"wordByWord" = "Palavra por Palavra";
+"strLabelDownloaded" = "Descarregado";
+"strTitleDownloadTranslations" = "Baixar";
+"strLabelUpdate" = "Atualizar";
+"strLabelRetry" = "Tentar novamente";

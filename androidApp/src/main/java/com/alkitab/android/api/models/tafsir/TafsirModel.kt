@@ -6,14 +6,7 @@ import kotlinx.serialization.Transient
 import java.time.Instant
 
 
-@Serializable
-data class TafsirModel(
-    val key: String,
-    @SerialName("verse_key")
-    val verseKey: String,
-    val verses: List<String>,
-    val text: String,
-)
+typealias TafsirModel = com.alkitab.core.resources.TafsirBlock
 
 @Serializable
 data class TafsirResponseModel(

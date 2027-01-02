@@ -18,14 +18,16 @@ import com.alkitab.android.utils.Log
 import com.alkitab.android.utils.Logger
 import com.alkitab.android.utils.app.NotificationUtils
 import com.alkitab.android.utils.app.NotificationUtils.createForegroundInfoFallback
-import com.alkitab.core.quran.QuranMeta
+import com.alkitab.core.resources.ContentSource
 import com.alkitab.android.utils.reader.tafsir.TafsirManager
 import com.alkitab.android.utils.univ.Keys
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.withContext
 import kotlinx.serialization.json.Json
+import java.io.File
 
 class TafsirDownloadWorker(
     val ctx: Context,
@@ -49,6 +51,8 @@ class TafsirDownloadWorker(
         return try {
             download(tafsirInfo)
             Result.success()
+        } catch (e: CancellationException) {
+            throw e
         } catch (e: Exception) {
             e.printStackTrace()
             Log.saveError(e, "TafsirDownloadWorker")
@@ -75,28 +79,37 @@ class TafsirDownloadWorker(
     private suspend fun download(
         bookInfo: TafsirInfoModel
     ) = withContext(Dispatchers.IO) {
-        val chapterRange = QuranMeta.chapterRange
-        val dbHelper = QuranTafsirDBHelper(ctx)
-
+        val files = mutableListOf<Pair<Int, File>>()
+        val batches = ContentSource.tafsirBatches()
         try {
-            for (start in chapterRange step TafsirManager.CHAPTER_BATCH_SIZE) {
+            var downloadedVersion: String? = null
+            for ((index, batch) in batches.withIndex()) {
                 ensureActive()
-
-                val response = TafsirManager.downloadChapterBatch(bookInfo.key, start)
-                ensureActive()
-                dbHelper.storeTafsirs(response.tafsirs, response.version, response.timestamp1)
-
-                val progress = response.surahs.last() * 100 / chapterRange.last
+                val document = TafsirManager.fetchChapterBatch(bookInfo.key, batch.first)
+                val parsed = TafsirManager.decodeChapterBatch(document, bookInfo.key, batch.first)
+                require(downloadedVersion == null || downloadedVersion == parsed.version) {
+                    "Tafsir changed during download"
+                }
+                downloadedVersion = parsed.version
+                val file = File.createTempFile("tafsir-", ".json", ctx.cacheDir)
+                files.add(batch.first to file)
+                file.writeText(document)
+                val progress = (index + 1) * 100 / batches.size
                 setProgressAsync(workDataOf("progress" to progress))
                 setForeground(createForegroundInfo(bookInfo, progress))
             }
-
             ensureActive()
-            dbHelper.storeTafsirInfo(bookInfo.apply {
-                isDownloaded = true
-            })
+            QuranTafsirDBHelper(ctx).use { db ->
+                db.replaceDownloadedTafsir(bookInfo, sequence {
+                    for ((chapter, file) in files) {
+                        ensureActive()
+                        yield(TafsirManager.decodeChapterBatch(file.readText(), bookInfo.key, chapter))
+                    }
+                    ensureActive()
+                })
+            }
         } finally {
-            dbHelper.close()
+            files.forEach { (_, file) -> file.delete() }
         }
     }
 

@@ -62,3 +62,10 @@
 "backupCustomFonts" = "Polices personnalisées";
 "content_import_error_font" = "Choisissez une police TTF ou OTF valide qui prend en charge tous les caractères du texte coranique.";
 "labelImport" = "Importer";
+"strTitleTranslations" = "Traductions";
+"strTitleTafsir" = "Tafsîr";
+"wordByWord" = "Mot à mot";
+"strLabelDownloaded" = "Téléchargé";
+"strTitleDownloadTranslations" = "Télécharger";
+"strLabelUpdate" = "Mise à jour";
+"strLabelRetry" = "Réessayer";

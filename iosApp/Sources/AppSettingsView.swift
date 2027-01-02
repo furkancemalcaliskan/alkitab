@@ -4,6 +4,7 @@ import SwiftUI
 struct AppSettingsView: View {
     let labels: AppLabels
     let colors: AppPaletteColors
+    let languageTag: String
     @Binding var language: String
     @Binding var themeMode: String
     @Binding var appPalette: String
@@ -13,6 +14,12 @@ struct AppSettingsView: View {
         Form {
             languagePicker
             appearancePickers
+            ForEach([ResourceKind.translation, .tafsir, .wordByWord], id: \.key) { kind in
+                NavigationLink(labels.text(kind.titleKey)) {
+                    ResourceDownloadsView(kind: kind, labels: labels, languageTag: languageTag)
+                }
+                .listRowBackground(Color(argb: colors.surfaceArgb))
+            }
         }
         .scrollContentBackground(.hidden)
         .background(Color(argb: colors.backgroundArgb).ignoresSafeArea())

@@ -17,6 +17,8 @@ targets:
         buildPhase: resources
       - path: ../androidApp/src/main/res/font/uthmanic_hafs.ttf
         buildPhase: resources
+    dependencies:
+      - sdk: libz.tbd
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.alkitab.ios

@@ -62,3 +62,10 @@
 "backupCustomFonts" = "الخطوط المخصصة";
 "content_import_error_font" = "اختر خطًا صالحًا بصيغة TTF أو OTF يدعم جميع أحرف النص القرآني.";
 "labelImport" = "استيراد";
+"strTitleTranslations" = "الترجمات";
+"strTitleTafsir" = "التفسير";
+"wordByWord" = "كلمة بكلمة";
+"strLabelDownloaded" = "تحميل";
+"strTitleDownloadTranslations" = "تنزيل";
+"strLabelUpdate" = "تحديث";
+"strLabelRetry" = "إعادة المحاولة";

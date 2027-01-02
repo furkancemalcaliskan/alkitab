@@ -62,3 +62,10 @@
 "backupCustomFonts" = "സ്വന്തം ഫോണ്ടുകൾ";
 "content_import_error_font" = "ഖുർആൻ പാഠത്തിലെ എല്ലാ അക്ഷരങ്ങളെയും പിന്തുണയ്ക്കുന്ന സാധുവായ TTF അല്ലെങ്കിൽ OTF ഫോണ്ട് തിരഞ്ഞെടുക്കുക.";
 "labelImport" = "ഇമ്പോർട്ട്";
+"strTitleTranslations" = "വിവർത്തനങ്ങൾ";
+"strTitleTafsir" = "തഫ്സീർ";
+"wordByWord" = "ഓരോ വാക്കായി";
+"strLabelDownloaded" = "ഡൗൺലോഡ് ചെയ്‌തവ";
+"strTitleDownloadTranslations" = "ഡൗൺലോഡ്";
+"strLabelUpdate" = "അപ്ഡേറ്റ് ചെയ്യുക";
+"strLabelRetry" = "വീണ്ടും ശ്രമിക്കുക";

@@ -29,6 +29,7 @@ struct AlKitabRoot: View {
         let settings = AppSettingsView(
             labels: labels,
             colors: colors,
+            languageTag: languageTag,
             language: $language,
             themeMode: $themeMode,
             appPalette: $appPalette,

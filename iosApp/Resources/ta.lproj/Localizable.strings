@@ -62,3 +62,10 @@
 "backupCustomFonts" = "தனிப்பயன் எழுத்துருக்கள்";
 "content_import_error_font" = "குர்ஆன் உரையின் அனைத்து எழுத்துகளையும் ஆதரிக்கும் செல்லுபடியான TTF அல்லது OTF எழுத்துருவைத் தேர்ந்தெடுக்கவும்.";
 "labelImport" = "இறக்குமதி";
+"strTitleTranslations" = "மொழிபெயர்ப்புகள்";
+"strTitleTafsir" = "தஃப்சிர்";
+"wordByWord" = "வார்த்தை வாரியாக";
+"strLabelDownloaded" = "பதிவிறக்கம் செய்யப்பட்டது";
+"strTitleDownloadTranslations" = "பதிவிறக்கம்";
+"strLabelUpdate" = "புதுப்பிப்பு";
+"strLabelRetry" = "மீண்டும் முயற்சிக்கவும்";

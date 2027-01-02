@@ -62,3 +62,10 @@
 "backupCustomFonts" = "فۆنتە تایبەتەکان";
 "content_import_error_font" = "فۆنتێکی دروستی TTF یان OTF هەڵبژێرە کە هەموو پیتەکانی دەقی قورئان پشتگیری بکات.";
 "labelImport" = "هێنان";
+"strTitleTranslations" = "وەرگێڕانەکان";
+"strTitleTafsir" = "تەفسیر";
+"wordByWord" = "وشە بە وشە";
+"strLabelDownloaded" = "داگیرا";
+"strTitleDownloadTranslations" = "داگرتن";
+"strLabelUpdate" = "نوێکردنەوە";
+"strLabelRetry" = "هەوڵدانەوە";

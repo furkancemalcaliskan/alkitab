@@ -62,3 +62,10 @@
 "backupCustomFonts" = "قلم‌های سفارشی";
 "content_import_error_font" = "یک قلم معتبر TTF یا OTF انتخاب کنید که از همهٔ نویسه‌های متن قرآن پشتیبانی کند.";
 "labelImport" = "وارد کردن";
+"strTitleTranslations" = "ترجمه ها";
+"strTitleTafsir" = "تفسیر";
+"wordByWord" = "کلمه به کلمه";
+"strLabelDownloaded" = "دانلود شده";
+"strTitleDownloadTranslations" = "بارگیری";
+"strLabelUpdate" = "آپدیت";
+"strLabelRetry" = "دوباره";
