@@ -21,6 +21,11 @@ struct QuranReaderView: View {
     @State private var mushafPosition: VerseReference?
     @ScaledMetric(relativeTo: .title2) private var arabicPointSize: CGFloat = 29
     @Environment(\.locale) private var locale
+    @EnvironmentObject private var readingResources: ReaderResourcePreferences
+    @State private var translations: [OfflineTranslation] = []
+    @State private var wordByWord: WordByWordPayload?
+    @State private var canonicalWords: [Int32: [String]] = [:]
+    @State private var tafsirRequest: TafsirRequest?
     @State private var chapters: [QuranChapterTitle] = []
     @State private var request: ReadingRequest?
     @State private var content: ReaderSectionContent?
@@ -92,6 +97,12 @@ struct QuranReaderView: View {
                 initialVerse: mushafStart, onPosition: rememberMushafPosition
             )
         }
+        .sheet(item: $tafsirRequest) { request in
+            TafsirResourceView(
+                request: request, labels: labels, background: background, foreground: foreground,
+                accent: accent, arabicFont: arabicFont, textScript: textScript, translations: translations
+            )
+        }
         .fileImporter(isPresented: $showsFontImporter, allowedContentTypes: [.font]) { result in
             switch result {
             case .success(let url): if fonts.install(from: url) { useImportedFont = true }
@@ -102,6 +113,9 @@ struct QuranReaderView: View {
             Button(labels.text("strLabelDone"), role: .cancel) {}
         }
         .onChange(of: textScript) { _ in reloadCurrentPosition() }
+        .task(id: readingResources.revision) {
+            await loadReadingResources()
+        }
         .task(id: languageTag) {
             await loadChapterTitles()
         }
@@ -274,6 +288,30 @@ struct QuranReaderView: View {
                 .environment(\.layoutDirection, .rightToLeft)
                 .padding(.bottom, 12)
 
+            ForEach(translations, id: \.id) { edition in
+                if let translated = edition.book.verse(reference: reference) {
+                    VerseTranslationView(edition: edition, verse: translated, labels: labels)
+                }
+            }
+
+            if let wordByWord {
+                let meanings = ReadingResources.shared.meanings(book: wordByWord, reference: reference)
+                if let words = canonicalWords[reference.id], !meanings.isEmpty {
+                    WordMeaningsView(words: words, meanings: meanings, labels: labels)
+                }
+            }
+
+            if let tafsir = readingResources.choices["tafsir"]?.first {
+                Button {
+                    tafsirRequest = TafsirRequest(sourceID: tafsir, reference: reference)
+                } label: {
+                    Label(labels.text("strTitleTafsir"), systemImage: "book")
+                        .font(.subheadline)
+                        .padding(.vertical, 4)
+                }
+                .buttonStyle(.borderless)
+            }
+
             Divider()
         }
         .padding(.top, 12)
@@ -338,6 +376,17 @@ struct QuranReaderView: View {
         if encoded != savedPosition { savedPosition = encoded }
     }
 
+    private func loadReadingResources() async {
+        let choices = readingResources.choices
+        let revision = readingResources.revision
+        let store = ResourceStore.shared
+        let editions = await store.translationEditions(ids: choices["translation"] ?? [])
+        let words = await store.wordByWordEdition(id: choices["wbw"]?.first)
+        guard !Task.isCancelled, readingResources.revision == revision else { return }
+        translations = editions
+        wordByWord = words
+    }
+
     private func loadChapterTitles() async {
         guard let path = databasePath else { return }
         let tag = languageTag
@@ -355,11 +404,14 @@ struct QuranReaderView: View {
         }
         let section = request.section
         let script = QuranScripts.shared.bundledTextScript(preferredCode: textScript)
-        let result = await Task.detached(priority: .userInitiated) {
-            try? BundledQuranCorpus(databasePath: path).readSection(section: section, scriptCode: script)
+        let sectionData = await Task.detached(priority: .userInitiated) {
+            let corpus = BundledQuranCorpus(databasePath: path)
+            let visible = try? corpus.readSection(section: section, scriptCode: script)
+            let canonical = script == "uthmani" ? nil : (try? corpus.readSection(section: section, scriptCode: "uthmani"))
+            return (visible, canonical)
         }.value
         guard !Task.isCancelled, self.request?.id == request.id else { return }
-        guard let result, let position = result.resolvePosition(preferredVerse: request.verse),
+        guard let result = sectionData.0, let position = result.resolvePosition(preferredVerse: request.verse),
               let verse = position.verse else {
             loadFailed = true
             return
@@ -369,6 +421,8 @@ struct QuranReaderView: View {
             pendingScrollID = verse.id
             scrollRequest = VerseScrollRequest(verseID: verse.id)
         }
+        let wordSource = script == "uthmani" ? result.verses : (sectionData.1?.verses ?? [])
+        canonicalWords = Dictionary(uniqueKeysWithValues: wordSource.map { ($0.id, $0.words) })
         content = result
         savedPosition = position.encode()
     }

@@ -69,3 +69,13 @@
 "strTitleDownloadTranslations" = "تنزيل";
 "strLabelUpdate" = "تحديث";
 "strLabelRetry" = "إعادة المحاولة";
+"strTitleFootnotes" = "الهوامش";
+"onboardDescTranslations" = "يمكنك تغيرها فيما بعد. وأيضاً يمكنك تنزيل المزيد من الترجمات من الإعدادات.";
+"onboardDescTafsir" = "اختر تفسيراً للقراءة بجانب الآيات. يمكنك تنزيل وإدارة التفاسير في الإعدادات.";
+"textDownloading" = "جار التنزيل…";
+"onboardAutoResourcesTitle" = "هل تريد إعداد موارد القراءة تلقائيًا؟";
+"onboardAutoResourcesDescription" = "نزّل ترجمة لمعاني القرآن وتفسيرًا بلغة التطبيق واخترهما للقراءة دون اتصال. إذا توفرت معاني الكلمات بهذه اللغة، فسيتم تنزيلها واختيارها أيضًا.";
+"onboardAutoResourcesDownload" = "التنزيل تلقائيًا";
+"onboardAutoResourcesManual" = "الاختيار يدويًا";
+"onboardAutoResourcesUnavailable" = "الإعداد التلقائي غير متاح. يمكنك اختيار الموارد يدويًا.";
+"noResults" = "لا توجد نتائج";

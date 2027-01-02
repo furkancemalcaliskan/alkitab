@@ -69,3 +69,13 @@
 "strTitleDownloadTranslations" = "Unduh";
 "strLabelUpdate" = "Perbarui";
 "strLabelRetry" = "Ulangi";
+"strTitleFootnotes" = "Catatan Kaki";
+"onboardDescTranslations" = "Anda selalu dapat mengubahnya nanti. Anda dapat mengunduh banyak terjemahan lainnya dari pengaturan.";
+"onboardDescTafsir" = "Pilih komentar untuk dibaca bersamaan dengan ayat. Anda dapat mengunduh dan mengelola tafsir di dalam pengaturan.";
+"textDownloading" = "Mengunduh…";
+"onboardAutoResourcesTitle" = "Siapkan sumber bacaan secara otomatis?";
+"onboardAutoResourcesDescription" = "Unduh dan pilih terjemahan Al-Qur’an dan tafsir dalam bahasa aplikasi untuk dibaca secara luring. Jika paket makna kata per kata tersedia dalam bahasa tersebut, paket itu juga akan diunduh dan dipilih.";
+"onboardAutoResourcesDownload" = "Unduh otomatis";
+"onboardAutoResourcesManual" = "Pilih secara manual";
+"onboardAutoResourcesUnavailable" = "Penyiapan otomatis tidak tersedia. Anda dapat memilih sumber bacaan secara manual.";
+"noResults" = "Tidak ada hasil";

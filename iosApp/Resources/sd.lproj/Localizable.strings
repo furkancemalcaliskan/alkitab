@@ -69,3 +69,13 @@
 "strTitleDownloadTranslations" = "ڊائون لوڊ";
 "strLabelUpdate" = "اپڊيٽ";
 "strLabelRetry" = "ٻيهر ڪوشش ڪريو";
+"strTitleFootnotes" = "حاشيہ";
+"onboardDescTranslations" = "توهان ڪڏهن به هن کي بعد ۾ تبديل ڪري سگهو ٿا. توهان سيٽنگز مان وڌيڪ ترجما ڊائون لوڊ ڪري سگهو ٿا.";
+"onboardDescTafsir" = "آيتن سان گڏ پڙهڻ لاءِ تفسير چونڊيو. توهان سيٽنگن ۾ تفسير ڊائون لوڊ ۽ منظم ڪري سگهو ٿا.";
+"textDownloading" = "ڊائونلوڊنگ…";
+"onboardAutoResourcesTitle" = "پڙهڻ جا وسيلا پاڻمرادو ترتيب ڏجن؟";
+"onboardAutoResourcesDescription" = "انٽرنيٽ کان سواءِ پڙهڻ لاءِ ايپ جي ٻوليءَ ۾ قرآن جو ترجمو ۽ تفسير ڊائونلوڊ ڪري چونڊيو. جيڪڏهن ان ٻوليءَ ۾ لفظ به لفظ معنائن جو پيڪيج موجود هوندو ته اهو به ڊائونلوڊ ڪري چونڊيو ويندو.";
+"onboardAutoResourcesDownload" = "پاڻمرادو ڊائونلوڊ ڪريو";
+"onboardAutoResourcesManual" = "پاڻ چونڊيو";
+"onboardAutoResourcesUnavailable" = "پاڻمرادو ترتيب ڏيڻ ممڪن ناهي. توهان وسيلا پاڻ چونڊي سگهو ٿا.";
+"noResults" = "ڪي به نتيجا ناهن";

@@ -73,10 +73,15 @@ class TranslationRepository(
     }
 
     suspend fun storeDownloaded(bookInfo: TranslationBookInfoModel, text: String) {
-        ResourcePayloads.validateTranslation(text)
-        val parsed = parseTranslation(bookInfo.slug, text)
+        val book = ResourcePayloads.translationBook(text)
+        val verses = book.verses.map { TranslationVerseEntity(bookInfo.slug, it.ayahId, it.rawText) }
+        val notes = book.verses.flatMap { verse ->
+            verse.footnotes.map { note ->
+                TranslationFootnoteEntity(bookInfo.slug, verse.ayahId, note.number, note.rawText)
+            }
+        }
         kotlin.coroutines.coroutineContext.ensureActive()
-        dao().replaceSlug(bookInfo.toEntity(), parsed.verses, parsed.footnotes)
+        dao().replaceSlug(bookInfo.toEntity(), verses, notes)
     }
 
     internal suspend fun insertBackupTranslation(bookInfo: TranslationBookInfoModel, text: String): Boolean {

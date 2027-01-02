@@ -9,6 +9,7 @@ struct AlKitabRoot: View {
     @AppStorage("reader.palette") private var readerPalette = "default"
     @AppStorage("app.action.onboarding_required") private var setupRequired = true
     @Environment(\.colorScheme) private var colorScheme
+    @StateObject private var readingResources = ReaderResourcePreferences()
 
     private var preferredScheme: ColorScheme? {
         ThemePreferences.shared.darkOverride(mode: themeMode).map {
@@ -78,6 +79,7 @@ struct AlKitabRoot: View {
                 }
             }
         }
+        .environmentObject(readingResources)
         .environment(\.locale, Locale(identifier: languageTag))
         .environment(
             \.layoutDirection,

@@ -7,9 +7,24 @@ struct InstalledResource: Codable {
     let title: String
     let author: String
     let languageName: String
+    let languageTag: String?
+    let hasTranslation: Bool?
     let revision: String
     let generation: String
     let files: [String]
+}
+
+struct OfflineTranslation {
+    let id: String
+    let title: String
+    let languageTag: String
+    let book: ReadingTranslationBook
+}
+
+struct OfflineTafsir {
+    let title: String
+    let languageTag: String
+    let content: ReadingTafsir
 }
 
 actor ResourceStore {
@@ -18,6 +33,8 @@ actor ResourceStore {
     private let root = URL.applicationSupportDirectory.appendingPathComponent("ReadingResources", isDirectory: true)
     private let manager = FileManager.default
     private var activeDownloads: Set<String> = []
+    private var translations: [String: (generation: String, edition: OfflineTranslation)] = [:]
+    private var wordByWord: (generation: String, book: WordByWordPayload)?
 
     func catalog(kind: ResourceKind) async throws -> [ContentResource] {
         let cache = root.appendingPathComponent("\(kind.key)-catalog.json")
@@ -44,7 +61,7 @@ actor ResourceStore {
         let packages = (try? manager.contentsOfDirectory(
             at: directory, includingPropertiesForKeys: nil, options: [.skipsHiddenFiles]
         )) ?? []
-        return packages.compactMap(readReceipt)
+        return packages.compactMap(readReceipt).sorted { $0.id < $1.id }
     }
 
     func install(_ resource: ContentResource, report: @Sendable (Int) -> Void) async throws {
@@ -89,6 +106,7 @@ actor ResourceStore {
         guard plan.canPublish else { throw StoreError.invalidResource }
         let current = InstalledResource(
             id: resource.id, title: resource.title, author: resource.author, languageName: resource.languageName,
+            languageTag: resource.languageTag, hasTranslation: resource.hasTranslation,
             revision: resource.revision, generation: generation, files: files
         )
         try Task.checkCancellation()
@@ -98,6 +116,92 @@ actor ResourceStore {
         if let previous, previous.generation != generation {
             try? manager.removeItem(at: directory.appendingPathComponent(previous.generation))
         }
+    }
+
+    func preferredInstallation(kind: ResourceKind, languageTag: String) async throws -> String? {
+        let installed = installed(kind: kind).map { receipt in
+            ContentResource(
+                kind: kind, id: receipt.id, languageTag: language(of: receipt, kind: kind),
+                languageName: receipt.languageName, title: receipt.title, author: receipt.author,
+                revision: receipt.revision, location: "", hasTranslation: receipt.hasTranslation ?? true
+            )
+        }
+        if let current = ReadingResourceSelection.shared.forLanguage(
+            resources: installed, kind: kind, languageTag: languageTag
+        ) {
+            return current.id
+        }
+
+        let entries = try await catalog(kind: kind)
+        guard let match = ReadingResourceSelection.shared.forLanguage(
+            resources: entries, kind: kind, languageTag: languageTag
+        ) else { return nil }
+        try await install(match) { _ in }
+        return match.id
+    }
+
+    func translationEditions(ids: [String]) -> [OfflineTranslation] {
+        let activeIDs = Set(ids)
+        translations = translations.filter { activeIDs.contains($0.key) }
+        return ids.compactMap { id in
+            guard let (directory, receipt) = installedPackage(kind: .translation, id: id) else { return nil }
+            if let existing = translations[id], existing.generation == receipt.generation {
+                return existing.edition
+            }
+            guard let document = try? self.document(in: directory, receipt: receipt, name: "content.json"),
+                  let book = try? ReadingResources.shared.translation(document: document) else { return nil }
+            let edition = OfflineTranslation(
+                id: id, title: receipt.title, languageTag: language(of: receipt, kind: .translation), book: book
+            )
+            translations[id] = (receipt.generation, edition)
+            return edition
+        }
+    }
+
+    func wordByWordEdition(id: String?) -> WordByWordPayload? {
+        guard let id, let kind = ResourceCatalog.shared.kinds.first(where: { $0.key == "wbw" }),
+              let (directory, receipt) = installedPackage(kind: kind, id: id) else {
+            wordByWord = nil
+            return nil
+        }
+        if let current = wordByWord, current.generation == receipt.generation { return current.book }
+        guard let document = try? self.document(in: directory, receipt: receipt, name: "content.json"),
+              let book = try? ReadingResources.shared.wordByWord(document: document) else { return nil }
+        wordByWord = (receipt.generation, book)
+        return book
+    }
+
+    func tafsir(id: String, reference: VerseReference) throws -> OfflineTafsir? {
+        guard let (directory, receipt) = installedPackage(kind: .tafsir, id: id) else { return nil }
+        let range = ContentSource.shared.tafsirBatch(chapter: reference.chapterNo)
+        let document = try self.document(in: directory, receipt: receipt, name: "\(range.id).json")
+        guard let block = try ReadingResources.shared.tafsir(document: document, id: id, reference: reference) else {
+            return nil
+        }
+        return OfflineTafsir(title: receipt.title, languageTag: language(of: receipt, kind: .tafsir), content: block)
+    }
+
+    private func installedPackage(kind: ResourceKind, id: String) -> (URL, InstalledResource)? {
+        guard ContentSource.shared.safeId(id: id) else { return nil }
+        let directory = root.appendingPathComponent(kind.key, isDirectory: true)
+            .appendingPathComponent(id, isDirectory: true)
+        return readReceipt(directory).map { (directory, $0) }
+    }
+
+    private func language(of receipt: InstalledResource, kind: ResourceKind) -> String {
+        receipt.languageTag ?? ReadingResourceSelection.shared.legacyLanguageTag(kind: kind, id: receipt.id)
+    }
+
+    private func document(in directory: URL, receipt: InstalledResource, name: String) throws -> String {
+        guard let storedName = receipt.files.first(where: { $0 == name || $0 == "\(name).gz" }) else {
+            throw StoreError.invalidResource
+        }
+        let file = directory.appendingPathComponent(receipt.generation, isDirectory: true)
+            .appendingPathComponent(storedName)
+        let bytes = try Data(contentsOf: file, options: .mappedIfSafe)
+        let data = try storedName.hasSuffix(".gz") ? unzipGzip(bytes) : bytes
+        guard let text = String(data: data, encoding: .utf8) else { throw StoreError.invalidResource }
+        return text
     }
 
     private func decodeCatalog(kind: ResourceKind, data: Data) throws -> [ContentResource] {

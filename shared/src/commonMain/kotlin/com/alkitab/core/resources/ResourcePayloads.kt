@@ -7,6 +7,7 @@ import kotlinx.serialization.json.JsonArray
 import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.JsonPrimitive
 import kotlinx.serialization.json.intOrNull
+import kotlinx.serialization.json.contentOrNull
 
 @Serializable
 data class TafsirBlock(
@@ -34,12 +35,20 @@ object ResourcePayloads {
     private const val AYAH_COUNT = 6236
 
     fun validateTranslation(document: String) {
+        readTranslation(document, collect = false)
+    }
+
+    fun translationBook(document: String): ReadingTranslationBook =
+        ReadingTranslationBook(readTranslation(document, collect = true))
+
+    private fun readTranslation(document: String, collect: Boolean): List<ReadingTranslation> {
         val root = resourceJson.decodeFromString<JsonObject>(document)
         val chapters = root["suras"] as? JsonArray ?: throw IllegalArgumentException("Missing translation chapters")
         require(chapters.size == QuranMeta.chapterRange.count()) { "Incomplete translation chapters" }
 
         val chapterNumbers = mutableSetOf<Int>()
         var verseCount = 0
+        val entries = if (collect) ArrayList<ReadingTranslation>(AYAH_COUNT) else null
         for (element in chapters) {
             val chapter = element as? JsonObject ?: throw IllegalArgumentException("Invalid translation chapter")
             val chapterNo = (chapter["index"] as? JsonPrimitive)?.intOrNull
@@ -50,12 +59,24 @@ object ResourcePayloads {
                 val verse = item as? JsonObject ?: throw IllegalArgumentException("Invalid translation verse")
                 val number = (verse["index"] as? JsonPrimitive)?.intOrNull
                 require(number != null && number in 1..verses.size && verseNumbers.add(number))
-                require((verse["translation"] as? JsonPrimitive)?.isString == true)
+                val translated = verse["translation"] as? JsonPrimitive
+                require(translated?.isString == true)
+                if (entries != null) {
+                    val notes = (verse["footnotes"] as? JsonArray).orEmpty().mapNotNull { note ->
+                        val fields = note as? JsonObject ?: return@mapNotNull null
+                        val index = (fields["index"] as? JsonPrimitive)?.intOrNull
+                        if (index == null || index <= 0) return@mapNotNull null
+                        val text = (fields["text"] as? JsonPrimitive)?.contentOrNull.orEmpty()
+                        ReadingFootnote(index, text)
+                    }
+                    entries += ReadingTranslation(QuranMeta.getAyahId(chapterNo, number), translated.content, notes)
+                }
             }
             require(verses.isNotEmpty())
             verseCount += verses.size
         }
         require(verseCount == AYAH_COUNT) { "Incomplete translation verses" }
+        return entries.orEmpty()
     }
 
     fun wordByWord(document: String, minimumVersion: Int): WordByWordPayload =

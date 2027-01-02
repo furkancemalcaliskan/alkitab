@@ -69,3 +69,13 @@
 "strTitleDownloadTranslations" = "ڈاؤن لوڈ کریں";
 "strLabelUpdate" = "اپ ڈیٹ کریں";
 "strLabelRetry" = "دوبارہ کوشش کریں";
+"strTitleFootnotes" = "حاشیہ";
+"onboardDescTranslations" = "آپ اسے بعد میں کبھی بھی تبدیل کر سکتے ہیں۔ آپ ترتیبات سے مزید ترجمے ڈاؤن لوڈ کر سکتے ہیں۔";
+"onboardDescTafsir" = "آیات کے ساتھ پڑھنے کے لیے ایک تفسیر منتخب کریں۔ آپ ترتیبات میں تفسیروں کو ڈاؤن لوڈ اور ان کا نظم کر سکتے ہیں۔";
+"textDownloading" = "ڈاؤن لوڈ ہو رہا ہے…";
+"onboardAutoResourcesTitle" = "مطالعے کے وسائل خودکار طور پر ترتیب دیں؟";
+"onboardAutoResourcesDescription" = "آف لائن پڑھنے کے لیے ایپ کی زبان میں قرآن کا ایک ترجمہ اور ایک تفسیر ڈاؤن لوڈ کر کے منتخب کریں۔ اگر اس زبان میں لفظ بہ لفظ معانی کا پیکج دستیاب ہو تو اسے بھی ڈاؤن لوڈ کر کے منتخب کیا جائے گا۔";
+"onboardAutoResourcesDownload" = "خودکار ڈاؤن لوڈ";
+"onboardAutoResourcesManual" = "خود منتخب کریں";
+"onboardAutoResourcesUnavailable" = "خودکار سیٹ اپ دستیاب نہیں۔ آپ وسائل خود منتخب کر سکتے ہیں۔";
+"noResults" = "کوئی نتیجہ نہیں";

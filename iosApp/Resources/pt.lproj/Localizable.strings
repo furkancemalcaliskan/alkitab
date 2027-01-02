@@ -69,3 +69,13 @@
 "strTitleDownloadTranslations" = "Baixar";
 "strLabelUpdate" = "Atualizar";
 "strLabelRetry" = "Tentar novamente";
+"strTitleFootnotes" = "Notas de rodapé";
+"onboardDescTranslations" = "Pode sempre alterar esta opção mais tarde. Pode descarregar mais traduções a partir das definições.";
+"onboardDescTafsir" = "Selecione um comentário para ler ao lado dos versículos. Pode descarregar e gerir tafsirs nas definições.";
+"textDownloading" = "Transferindo…";
+"onboardAutoResourcesTitle" = "Configurar automaticamente os recursos de leitura?";
+"onboardAutoResourcesDescription" = "Baixe e selecione uma tradução do Alcorão e um tafsir no idioma do aplicativo para ler offline. Se houver um pacote de significados palavra por palavra nesse idioma, ele também será baixado e selecionado.";
+"onboardAutoResourcesDownload" = "Baixar automaticamente";
+"onboardAutoResourcesManual" = "Escolher manualmente";
+"onboardAutoResourcesUnavailable" = "A configuração automática está indisponível. Você pode escolher os recursos manualmente.";
+"noResults" = "Sem resultados";
