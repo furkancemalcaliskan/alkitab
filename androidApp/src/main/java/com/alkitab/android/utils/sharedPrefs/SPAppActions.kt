@@ -6,6 +6,7 @@
  */
 package com.alkitab.android.utils.sharedPrefs
 
+import com.alkitab.core.preferences.OnboardingFlow
 import android.content.Context
 import androidx.core.content.edit
 
@@ -18,7 +19,7 @@ object SPAppActions {
     private const val KEY_TAFSIRS_FETCH_FORCE = "app.action.tafsirs.fetch_force"
     private const val KEY_URLS_FETCH_FORCE = "app.action.urls.fetch_force"
     private const val KEY_APP_ACTION_SP_PENDING = "app.action.pending"
-    private const val KEY_APP_ACTION_ONBOARDING_REQUIRED = "app.action.onboarding_required"
+    private const val KEY_APP_ACTION_ONBOARDING_REQUIRED = OnboardingFlow.REQUIRED_KEY
 
     private fun sp(ctx: Context) = ctx.getSharedPreferences(SP_APP_ACTION, Context.MODE_PRIVATE)
 

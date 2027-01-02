@@ -3,7 +3,6 @@ package com.alkitab.android.viewModels
 import android.app.Application
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
-import com.alkitab.android.R
 import com.alkitab.android.api.RetrofitInstance
 import com.alkitab.android.api.models.translation.parseTranslationCatalog
 import com.alkitab.android.api.models.wbw.WbwLanguageInfo
@@ -19,6 +18,7 @@ import com.alkitab.android.utils.reader.translation.isCustomImportSlug
 import com.alkitab.android.utils.reader.wbw.WbwDownloadManager
 import com.alkitab.android.utils.reader.wbw.WbwManager
 import com.alkitab.android.utils.receivers.NetworkStateReceiver
+import com.alkitab.core.preferences.AppLanguages
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
@@ -74,7 +74,7 @@ internal class AutomaticResourceSetupViewModel(application: Application) : Andro
         if (!NetworkStateReceiver.isNetworkConnected(context)) return false
 
         val language = readAppLocale(context).platformLocale.stripExtensions()
-        val supported = context.resources.getStringArray(R.array.availableLocalesValues)
+        val supported = AppLanguages.supported.map { it.tag }.toTypedArray()
         val languageCodes = setupLanguageCodes(language, supported)
         var requiredResourcesInstalled = false
 
@@ -138,13 +138,10 @@ internal class AutomaticResourceSetupViewModel(application: Application) : Andro
 }
 
 internal fun setupLanguageCodes(locale: Locale, supported: Array<String>): List<String> {
-    val tag = locale.stripExtensions().toLanguageTag()
-    val language = tag.substringBefore('-')
-    return if (supported.any { catalogLanguageTag(it).substringBefore('-') == language }) {
-        listOf(tag, language).distinct()
-    } else {
-        listOf("en")
-    }
+    return AppLanguages.resourceLanguageCodes(
+        locale.stripExtensions().toLanguageTag(),
+        supported.map(::catalogLanguageTag),
+    )
 }
 
 internal fun <T> Map<String, List<T>>.firstSetupResource(

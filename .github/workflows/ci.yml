@@ -82,3 +82,12 @@ jobs:
             -destination 'generic/platform=iOS' CODE_SIGNING_ALLOWED=NO build
       - name: Verify the bundled Quran in the iOS app
         run: cmp ../shared/assets/db/alkitab.db "$RUNNER_TEMP/alkitab-ios/Build/Products/Debug-iphoneos/AlKitab.app/alkitab.db"
+
+      - name: Verify the bundled iOS localizations
+        run: |
+          app="$RUNNER_TEMP/alkitab-ios/Build/Products/Debug-iphoneos/AlKitab.app"
+          for source in Resources/*.lproj/Localizable.strings; do
+            bundle="$app/${source#Resources/}"
+            test -s "$bundle"
+            plutil -lint "$bundle"
+          done
