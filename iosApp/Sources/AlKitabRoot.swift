@@ -43,13 +43,13 @@ struct AlKitabRoot: View {
             } else {
                 TabView {
                     NavigationStack {
-                        QuranOpeningView(
+                        QuranReaderView(
                             labels: labels,
+                            languageTag: languageTag,
                             appColors: colors,
                             readerColors: ThemePreferences.shared.readerPalettes
                                 .first { $0.id == readerPalette }?.colors
                         )
-                        .navigationTitle(labels.text("strTitleQuran"))
                     }
                     .tabItem {
                         Label(labels.text("strTitleQuran"), systemImage: "book")
@@ -117,3 +117,6 @@ extension Color {
         )
     }
 }
+
+
+[System Notification] Background shell session 'shell-83' (`JAVA_HOME=/home/furkancemalcaliskan/.local/share/JetBrains/Toolbox/apps/android-studio/jbr bash ./gradlew --offline -Pal...`) finished with exit status 0. Full output was saved to `/home/furkancemalcaliskan/.android/studio/agent/conversations/furkancemalcaliskan-cf52a3a1caa57039a8ffbfc9d5cc38/8b9095e3-c3b6-4275-9672-5d68bd4ec60a/session/agent/shell-logs/shell-83.log`. Call `interact_shell` with `sessionId="shell-83"` and `action="status"` if you need to inspect its final output.

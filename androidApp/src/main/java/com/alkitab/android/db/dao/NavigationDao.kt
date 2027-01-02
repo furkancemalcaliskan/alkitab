@@ -4,6 +4,7 @@ import androidx.room3.Dao
 import androidx.room3.Query
 import com.alkitab.android.db.entities.quran.NavigationRangeEntity
 import com.alkitab.android.db.entities.quran.NavigationType
+import com.alkitab.core.quran.QuranCorpusQueries
 import kotlinx.coroutines.flow.Flow
 
 @Dao
@@ -19,13 +20,7 @@ interface NavigationDao {
         type: NavigationType,
     ): Flow<List<NavigationRangeEntity>>
 
-    @Query(
-        """
-        SELECT * FROM navigation_ranges
-        WHERE type = :type AND unit_no = :unitNo
-        ORDER BY surah_no
-    """
-    )
+    @Query(QuranCorpusQueries.DIVISION_RANGES)
     suspend fun getRangesByUnitNo(
         type: NavigationType,
         unitNo: Int

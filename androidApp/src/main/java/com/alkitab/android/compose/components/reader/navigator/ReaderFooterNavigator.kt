@@ -36,16 +36,15 @@ import com.alkitab.android.compose.utils.formattedStringResource
 import com.alkitab.android.utils.reader.ReaderIntentData
 import com.alkitab.android.utils.reader.ReaderLaunchParams
 import com.alkitab.android.viewModels.ReaderViewModel
-import com.alkitab.android.viewModels.ReaderViewType
+import com.alkitab.core.reader.ReaderSection
 import com.alkitab.core.quran.QuranMeta
-import com.alkitab.core.quran.ReadType
 import kotlinx.coroutines.launch
 
 
 @Composable
 fun ReaderFooterNavigator(
     readerVm: ReaderViewModel,
-    viewType: ReaderViewType,
+    viewType: ReaderSection,
     listState: LazyListState,
 ) {
     val scope = rememberCoroutineScope()
@@ -62,7 +61,7 @@ fun ReaderFooterNavigator(
         prevEnabled,
         readerVm,
     ) {
-        if (!prevEnabled || viewType !is ReaderViewType.Chapter) {
+        if (!prevEnabled || viewType !is ReaderSection.Chapter) {
             value = null
             return@produceState
         }
@@ -82,7 +81,7 @@ fun ReaderFooterNavigator(
         nextEnabled,
         readerVm,
     ) {
-        if (!nextEnabled || viewType !is ReaderViewType.Chapter) {
+        if (!nextEnabled || viewType !is ReaderSection.Chapter) {
             value = null
             return@produceState
         }
@@ -96,21 +95,21 @@ fun ReaderFooterNavigator(
 
     val previousSubtitle: String? = when {
         !prevEnabled -> null
-        viewType is ReaderViewType.Juz -> formattedStringResource(R.string.strLabelJuzNo, viewType.juzNo - 1)
+        viewType is ReaderSection.Juz -> formattedStringResource(R.string.strLabelJuzNo, viewType.juzNo - 1)
 
-        viewType is ReaderViewType.Hizb -> formattedStringResource(R.string.labelHizbNo, viewType.hizbNo - 1)
+        viewType is ReaderSection.Hizb -> formattedStringResource(R.string.labelHizbNo, viewType.hizbNo - 1)
 
-        viewType is ReaderViewType.Chapter -> previousChapterSubtitle
+        viewType is ReaderSection.Chapter -> previousChapterSubtitle
         else -> null
     }
 
     val nextSubtitle: String? = when {
         !nextEnabled -> null
-        viewType is ReaderViewType.Juz -> formattedStringResource(R.string.strLabelJuzNo, viewType.juzNo + 1)
+        viewType is ReaderSection.Juz -> formattedStringResource(R.string.strLabelJuzNo, viewType.juzNo + 1)
 
-        viewType is ReaderViewType.Hizb -> formattedStringResource(R.string.labelHizbNo, viewType.hizbNo + 1)
+        viewType is ReaderSection.Hizb -> formattedStringResource(R.string.labelHizbNo, viewType.hizbNo + 1)
 
-        viewType is ReaderViewType.Chapter -> nextChapterSubtitle
+        viewType is ReaderSection.Chapter -> nextChapterSubtitle
         else -> null
     }
 
@@ -124,9 +123,9 @@ fun ReaderFooterNavigator(
         NavigationButton(
             enabled = prevEnabled,
             label = when (viewType) {
-                is ReaderViewType.Chapter -> R.string.previousChapter
-                is ReaderViewType.Juz -> R.string.previousJuz
-                is ReaderViewType.Hizb -> R.string.previousHizb
+                is ReaderSection.Chapter -> R.string.previousChapter
+                is ReaderSection.Juz -> R.string.previousJuz
+                is ReaderSection.Hizb -> R.string.previousHizb
             },
             subtitle = previousSubtitle,
             isNext = false,
@@ -160,9 +159,9 @@ fun ReaderFooterNavigator(
         NavigationButton(
             enabled = nextEnabled,
             label = when (viewType) {
-                is ReaderViewType.Chapter -> R.string.nextChapter
-                is ReaderViewType.Juz -> R.string.nextJuz
-                is ReaderViewType.Hizb -> R.string.nextHizb
+                is ReaderSection.Chapter -> R.string.nextChapter
+                is ReaderSection.Juz -> R.string.nextJuz
+                is ReaderSection.Hizb -> R.string.nextHizb
             },
             subtitle = nextSubtitle,
             isNext = true,
@@ -256,18 +255,11 @@ private fun RowScope.NavigationButton(
 }
 
 internal fun adjacentDivisionLaunchParams(
-    viewType: ReaderViewType,
+    viewType: ReaderSection,
     direction: Int,
-): ReaderLaunchParams? = when (viewType) {
-    is ReaderViewType.Chapter -> ReadType.Chapter.adjacentNumber(viewType.chapterNo, direction)?.let {
-        ReaderLaunchParams(ReaderIntentData.FullChapter(it))
-    }
-
-    is ReaderViewType.Juz -> ReadType.Juz.adjacentNumber(viewType.juzNo, direction)?.let {
-        ReaderLaunchParams(ReaderIntentData.FullJuz(it))
-    }
-
-    is ReaderViewType.Hizb -> ReadType.Hizb.adjacentNumber(viewType.hizbNo, direction)?.let {
-        ReaderLaunchParams(ReaderIntentData.FullHizb(it))
-    }
+): ReaderLaunchParams? = when (val adjacent = viewType.adjacent(direction)) {
+    is ReaderSection.Chapter -> ReaderLaunchParams(ReaderIntentData.FullChapter(adjacent.chapterNo))
+    is ReaderSection.Juz -> ReaderLaunchParams(ReaderIntentData.FullJuz(adjacent.juzNo))
+    is ReaderSection.Hizb -> ReaderLaunchParams(ReaderIntentData.FullHizb(adjacent.hizbNo))
+    null -> null
 }
