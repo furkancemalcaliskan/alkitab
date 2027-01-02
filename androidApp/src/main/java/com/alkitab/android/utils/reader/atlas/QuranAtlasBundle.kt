@@ -1,5 +1,10 @@
 package com.alkitab.android.utils.reader.atlas
 
+import com.alkitab.core.mushaf.atlas.AtlasGlyphJson
+import com.alkitab.core.mushaf.atlas.AtlasGlyphPlacement
+import com.alkitab.core.mushaf.atlas.AtlasLayerJson
+import com.alkitab.core.mushaf.atlas.AtlasMetaRoot
+import com.alkitab.core.mushaf.atlas.isPageScopedGlyphAtlas
 import android.graphics.Bitmap
 import androidx.compose.ui.graphics.ImageBitmap
 import com.alkitab.android.db.ExternalQuranDatabase

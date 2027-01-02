@@ -54,3 +54,11 @@
 "previousJuz" = "الجزء السابق";
 "nextHizb" = "الحزب التالي";
 "previousHizb" = "الحزب السابق";
+"modeMushaf" = "وضع المصحف";
+"readingLayoutPage" = "صفحة المصحف";
+"strLabelPageNo" = "صفحة %@";
+"strLabelCancel" = "إلغاء";
+"strTitleScripts" = "الخطوط";
+"backupCustomFonts" = "الخطوط المخصصة";
+"content_import_error_font" = "اختر خطًا صالحًا بصيغة TTF أو OTF يدعم جميع أحرف النص القرآني.";
+"labelImport" = "استيراد";

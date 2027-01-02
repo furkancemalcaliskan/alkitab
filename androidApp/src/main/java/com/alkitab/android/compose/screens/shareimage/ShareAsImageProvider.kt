@@ -32,7 +32,7 @@ import com.alkitab.android.repository.TranslationRepository
 import com.alkitab.android.utils.reader.FontResolver
 import com.alkitab.android.utils.reader.CustomQuranFonts
 import com.alkitab.android.utils.reader.QuranScriptUtils
-import com.alkitab.android.utils.reader.atlas.AtlasGlyphPlacement
+import com.alkitab.core.mushaf.atlas.AtlasGlyphPlacement
 import com.alkitab.android.utils.reader.atlas.QuranAtlasBundle
 import com.alkitab.android.utils.reader.atlas.QuranAtlasLoader
 import com.alkitab.android.utils.reader.isKFQPCScript

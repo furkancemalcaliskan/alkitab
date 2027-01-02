@@ -20,7 +20,7 @@ import com.alkitab.android.compose.utils.formattedStringResource
 import com.alkitab.android.compose.utils.preferences.VersePin
 import com.alkitab.android.db.entities.quran.AyahWordEntity
 import com.alkitab.core.quran.QuranMeta
-import com.alkitab.android.utils.reader.atlas.AtlasGlyphPlacement
+import com.alkitab.core.mushaf.atlas.AtlasGlyphPlacement
 
 @Composable
 internal fun MushafVerseMarker(

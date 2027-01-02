@@ -62,7 +62,7 @@ import com.alkitab.android.db.entities.quran.AyahWordEntity
 import com.alkitab.android.db.relations.VerseWithDetails
 import com.alkitab.android.utils.reader.QuranTextStyleParams
 import com.alkitab.android.utils.reader.TranslationTextStyleParams
-import com.alkitab.android.utils.reader.atlas.AtlasGlyphPlacement
+import com.alkitab.core.mushaf.atlas.AtlasGlyphPlacement
 import com.alkitab.android.utils.reader.atlas.LocalQuranAtlasBundle
 import com.alkitab.android.utils.reader.atlas.getForWord
 import com.alkitab.android.utils.reader.buildTranslationAnnotatedString

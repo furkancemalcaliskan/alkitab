@@ -54,3 +54,11 @@
 "previousJuz" = "پچھلا پارہ";
 "nextHizb" = "اگلی حزب";
 "previousHizb" = "پچھلی حزب";
+"modeMushaf" = "صفحہ موڈ";
+"readingLayoutPage" = "مصحف کا صفحہ";
+"strLabelPageNo" = "صفحہ %@";
+"strLabelCancel" = "منسوخ کریں";
+"strTitleScripts" = "فونٹ";
+"backupCustomFonts" = "حسبِ ضرورت فونٹس";
+"content_import_error_font" = "ایک درست TTF یا OTF فونٹ منتخب کریں جو قرآنی متن کے تمام حروف کو سپورٹ کرتا ہو۔";
+"labelImport" = "درآمد کریں";

@@ -54,3 +54,11 @@
 "previousJuz" = "পূর্ববর্তী পারায় যান";
 "nextHizb" = "পরবর্তী হিযবে যান";
 "previousHizb" = "পূর্ববর্তী হিযবে যান";
+"modeMushaf" = "কুরআনের পৃষ্ঠার মতো";
+"readingLayoutPage" = "কুরআনের পৃষ্ঠা";
+"strLabelPageNo" = "%@ নং পৃষ্ঠায় যান";
+"strLabelCancel" = "বাতিল করুন";
+"strTitleScripts" = "লেখার ধরণ";
+"backupCustomFonts" = "নিজস্ব ফন্ট";
+"content_import_error_font" = "কুরআনের পাঠের সব অক্ষর সমর্থন করে এমন একটি বৈধ TTF বা OTF ফন্ট বেছে নিন।";
+"labelImport" = "অ্যাপ ডেটা ভিতরে আনুন";

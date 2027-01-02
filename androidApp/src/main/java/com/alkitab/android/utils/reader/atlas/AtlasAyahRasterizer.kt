@@ -1,5 +1,8 @@
 package com.alkitab.android.utils.reader.atlas
 
+import com.alkitab.core.mushaf.atlas.AtlasGeometry
+import com.alkitab.core.mushaf.atlas.AtlasGlyphJson
+import com.alkitab.core.mushaf.atlas.AtlasGlyphPlacement
 import android.graphics.Bitmap
 import android.graphics.Canvas
 import android.graphics.Paint
@@ -258,26 +261,15 @@ object AtlasAyahRasterizer {
         fallbackHeightPx: Float,
         fontSizePx: Float,
     ): WordGlyphLayout {
-        val prepared = ArrayList<AtlasPreparedGlyph>(placements.size)
-        var currentX = 0f
-
-        for (p in placements) {
-            val glyph = bundle.layer.glyphs[p.gid.toString()]
-
-            if (glyph != null) {
-                val x = currentX + p.xOffsetFu * fontScale + glyph.bearingX * glyphScale
-                val y = baselineY - p.yOffsetFu * fontScale - glyph.bearingY * glyphScale
-
-                prepared.add(AtlasPreparedGlyph(x.toFloat(), y.toFloat(), glyph))
-            }
-
-            currentX += p.xAdvanceFu.toFloat() * fontScale
-        }
+        val layout = AtlasGeometry.layoutWord(
+            bundle.layer, placements, fontScale.toDouble(), glyphScale.toDouble(), baselineY.toDouble(),
+        )
+        val prepared = layout.glyphs.map { AtlasPreparedGlyph(it.x.toFloat(), it.y.toFloat(), it.source) }
 
         val widthPx = if (prepared.isEmpty()) {
             max(fontSizePx * 0.35f * word.text.length.coerceAtLeast(1), fontSizePx * 0.4f)
         } else {
-            currentX
+            layout.advance.toFloat()
         }
 
         val (tightMinY, tightHeightPx) = if (prepared.isEmpty()) {

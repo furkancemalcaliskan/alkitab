@@ -54,3 +54,11 @@
 "previousJuz" = "മുമ്പത്തെ ജുസ്അ്";
 "nextHizb" = "അടുത്ത ഹിസ്ബ്";
 "previousHizb" = "മുമ്പത്തെ ഹിസ്ബ്";
+"modeMushaf" = "മുസ്ഹഫ് രീതി";
+"readingLayoutPage" = "മുസ്ഹഫ് പേജ്";
+"strLabelPageNo" = "പേജ് %@";
+"strLabelCancel" = "റദ്ദാക്കുക";
+"strTitleScripts" = "സ്ക്രിപ്റ്റുകൾ";
+"backupCustomFonts" = "സ്വന്തം ഫോണ്ടുകൾ";
+"content_import_error_font" = "ഖുർആൻ പാഠത്തിലെ എല്ലാ അക്ഷരങ്ങളെയും പിന്തുണയ്ക്കുന്ന സാധുവായ TTF അല്ലെങ്കിൽ OTF ഫോണ്ട് തിരഞ്ഞെടുക്കുക.";
+"labelImport" = "ഇമ്പോർട്ട്";

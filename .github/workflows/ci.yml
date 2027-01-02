@@ -50,6 +50,12 @@ jobs:
       - name: Verify the bundled Quran in the APK
         run: unzip -p "$APK_PATH" assets/db/alkitab.db | cmp shared/assets/db/alkitab.db -
 
+      - name: Verify the bundled Mushaf atlas in the APK
+        run: |
+          for source in shared/assets/atlas/uthmani/6x/*; do
+            unzip -p "$APK_PATH" "assets/${source#shared/assets/}" | cmp "$source" -
+          done
+
       - name: Upload APK artifact
         uses: actions/upload-artifact@v4
         with:
@@ -82,6 +88,14 @@ jobs:
             -destination 'generic/platform=iOS' CODE_SIGNING_ALLOWED=NO build
       - name: Verify the bundled Quran in the iOS app
         run: cmp ../shared/assets/db/alkitab.db "$RUNNER_TEMP/alkitab-ios/Build/Products/Debug-iphoneos/AlKitab.app/alkitab.db"
+
+      - name: Verify the bundled Mushaf atlas and reading font in the iOS app
+        run: |
+          app="$RUNNER_TEMP/alkitab-ios/Build/Products/Debug-iphoneos/AlKitab.app"
+          for source in ../shared/assets/atlas/uthmani/6x/*; do
+            cmp "$source" "$app/${source#../shared/assets/}"
+          done
+          cmp ../androidApp/src/main/res/font/uthmanic_hafs.ttf "$app/uthmanic_hafs.ttf"
 
       - name: Verify the bundled iOS localizations
         run: |

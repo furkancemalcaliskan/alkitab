@@ -54,3 +54,11 @@
 "previousJuz" = "Vorheriger Teil";
 "nextHizb" = "Nächster Abschnitt";
 "previousHizb" = "Vorheriger Abschnitt";
+"modeMushaf" = "Kodex Stil";
+"readingLayoutPage" = "Kodex-Seite";
+"strLabelPageNo" = "Seite %@";
+"strLabelCancel" = "Abbrechen";
+"strTitleScripts" = "Schriftsysteme";
+"backupCustomFonts" = "Eigene Schriftarten";
+"content_import_error_font" = "Wähle eine gültige TTF- oder OTF-Schrift, die alle Zeichen des Korantexts unterstützt.";
+"labelImport" = "Import";

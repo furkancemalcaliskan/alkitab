@@ -4,6 +4,7 @@ import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 
 plugins {
     kotlin("multiplatform")
+    id("kotlinx-serialization")
 }
 
 val platform = providers.gradleProperty("alkitabPlatform").orNull
@@ -42,6 +43,7 @@ kotlin {
     sourceSets {
         commonMain.dependencies {
             implementation(libs.androidx.sqlite.bundled)
+            implementation(libs.kotlinxSerialization)
         }
         findByName("jvmTest")?.resources?.srcDir("assets")
         commonTest.dependencies {

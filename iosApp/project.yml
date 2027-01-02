@@ -12,6 +12,11 @@ targets:
       - Resources
       - path: ../shared/assets/db/alkitab.db
         buildPhase: resources
+      - path: ../shared/assets/atlas
+        type: folder
+        buildPhase: resources
+      - path: ../androidApp/src/main/res/font/uthmanic_hafs.ttf
+        buildPhase: resources
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.alkitab.ios

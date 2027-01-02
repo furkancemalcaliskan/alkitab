@@ -1,5 +1,10 @@
 package com.alkitab.android.utils.reader.atlas
 
+import com.alkitab.core.quran.QuranScripts
+import com.alkitab.core.mushaf.atlas.AtlasLayerJson
+import com.alkitab.core.mushaf.atlas.AtlasMetaRoot
+import com.alkitab.core.mushaf.atlas.atlasJson
+import com.alkitab.core.mushaf.atlas.isPageScopedGlyphAtlas
 import android.content.Context
 import android.util.JsonReader
 import android.util.JsonToken
@@ -88,7 +93,7 @@ object AtlasManager {
         db: ExternalQuranDatabase,
     ): AtlasBundleEntity = withContext(Dispatchers.IO) {
         lock.withLock {
-            val assetDirectory = "atlas/$bundleKey/6x"
+            val assetDirectory = QuranScripts.BUNDLED_ATLAS_PATH
             importAtlas(context, bundleKey, db) { path ->
                 context.assets.open("$assetDirectory/${normalizeZipPath(path)}")
             }

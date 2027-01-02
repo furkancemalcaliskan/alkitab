@@ -80,7 +80,7 @@ import com.alkitab.android.utils.reader.LocalVerseActions
 import com.alkitab.android.utils.reader.QuranScriptUtils
 import com.alkitab.android.utils.reader.ReaderItemsBuilder
 import com.alkitab.android.utils.reader.TextBuilderParams
-import com.alkitab.android.utils.reader.atlas.AtlasGlyphPlacement
+import com.alkitab.core.mushaf.atlas.AtlasGlyphPlacement
 import com.alkitab.android.utils.reader.atlas.LocalQuranAtlasBundle
 import com.alkitab.android.utils.univ.Keys
 import com.alkitab.android.utils.univ.MessageUtils

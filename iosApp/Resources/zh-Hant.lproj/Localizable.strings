@@ -54,3 +54,11 @@
 "previousJuz" = "上一個 Juz";
 "nextHizb" = "下一個 Hizb";
 "previousHizb" = "上一個 Hizb";
+"modeMushaf" = "穆斯哈夫模式";
+"readingLayoutPage" = "穆斯哈夫頁面";
+"strLabelPageNo" = "第 %@ 頁";
+"strLabelCancel" = "取消";
+"strTitleScripts" = "版本";
+"backupCustomFonts" = "自訂字型";
+"content_import_error_font" = "請選擇支援《古蘭經》文本所有字元的有效 TTF 或 OTF 字型。";
+"labelImport" = "匯入";

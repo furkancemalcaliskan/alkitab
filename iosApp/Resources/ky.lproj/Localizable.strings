@@ -54,3 +54,11 @@
 "previousJuz" = "Мурунку жүз";
 "nextHizb" = "Кийинки хизб";
 "previousHizb" = "Мурунку хизб";
+"modeMushaf" = "Мусхаф режими";
+"readingLayoutPage" = "Мусхаф барагы";
+"strLabelPageNo" = "%@ - бет";
+"strLabelCancel" = "Баш тартуу";
+"strTitleScripts" = "Шрифттер";
+"backupCustomFonts" = "Өз ариптериңиз";
+"content_import_error_font" = "Курандын текстиндеги бардык белгилерди колдогон жарактуу TTF же OTF арибин тандаңыз.";
+"labelImport" = "Импорт";

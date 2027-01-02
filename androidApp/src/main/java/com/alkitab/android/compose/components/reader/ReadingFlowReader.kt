@@ -59,7 +59,7 @@ import com.alkitab.android.db.relations.SurahWithLocalizations
 import com.alkitab.core.quran.QuranMeta
 import com.alkitab.core.quran.QuranNavigation
 import com.alkitab.android.utils.reader.QuranTextStyleParams
-import com.alkitab.android.utils.reader.atlas.AtlasGlyphPlacement
+import com.alkitab.core.mushaf.atlas.AtlasGlyphPlacement
 import com.alkitab.android.utils.reader.atlas.getForWord
 import com.alkitab.android.utils.reader.getQuranTextStyle
 import com.alkitab.android.viewModels.ReaderViewModel

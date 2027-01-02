@@ -54,3 +54,11 @@
 "previousJuz" = "پوئون جُز";
 "nextHizb" = "اڳيون حزب";
 "previousHizb" = "پوئون حزب";
+"modeMushaf" = "مصحف موڊ";
+"readingLayoutPage" = "مصحف جو صفحو";
+"strLabelPageNo" = "صفحو %@";
+"strLabelCancel" = "رد ڪريو";
+"strTitleScripts" = "رسم الخط";
+"backupCustomFonts" = "ڪسٽم فونٽ";
+"content_import_error_font" = "اهڙو صحيح TTF يا OTF فونٽ چونڊيو جيڪو قرآن جي متن جي سڀني اکرن کي سپورٽ ڪري.";
+"labelImport" = "درآمد ڪريو";

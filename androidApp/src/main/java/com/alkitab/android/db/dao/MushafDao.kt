@@ -7,19 +7,14 @@ import com.alkitab.android.db.entities.quran.MushafMapEntity
 import com.alkitab.android.db.projections.AyahPageProjection
 import com.alkitab.android.db.projections.PageHizbProjection
 import com.alkitab.android.db.projections.PageJuzProjection
+import com.alkitab.core.mushaf.MushafQueries
 
 @Dao
 interface MushafDao {
     @Query("SELECT * FROM mushafs WHERE mushaf_id = :mushafId LIMIT 1")
     suspend fun getMushaf(mushafId: Int): MushafEntity?
 
-    @Query(
-        """
-        SELECT * FROM mushaf_map
-        WHERE mushaf_id = :mushafId AND page_number = :pageNumber
-        ORDER BY line_number ASC
-        """
-    )
+    @Query(MushafQueries.PAGE_LINES)
     suspend fun getPageLines(mushafId: Int, pageNumber: Int): List<MushafMapEntity>
 
     @Query(
@@ -30,14 +25,7 @@ interface MushafDao {
     )
     suspend fun getFirstPageOfChapter(mushafId: Int, chapterNo: Int): Int?
 
-    @Query(
-        """
-        SELECT m.page_number FROM mushaf_map AS m
-        WHERE m.mushaf_id = :mushafId
-          AND :ayahId BETWEEN m.start_ayah_id AND m.end_ayah_id
-        LIMIT 1
-        """
-    )
+    @Query(MushafQueries.FIRST_PAGE_FOR_VERSE)
     suspend fun getPageForVerse(mushafId: Int, ayahId: Int): Int?
 
     @Query(

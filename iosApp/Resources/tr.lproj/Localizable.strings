@@ -54,3 +54,11 @@
 "previousJuz" = "Önceki Cüz";
 "nextHizb" = "Sonraki hizip";
 "previousHizb" = "Önceki hizip";
+"modeMushaf" = "Mushaf modu";
+"readingLayoutPage" = "Mushaf sayfası";
+"strLabelPageNo" = "%@. sayfa";
+"strLabelCancel" = "İptal";
+"strTitleScripts" = "Hatlar";
+"backupCustomFonts" = "Özel hatlar";
+"content_import_error_font" = "Kur’an metnindeki tüm karakterleri destekleyen geçerli bir TTF veya OTF yazı tipi seçin.";
+"labelImport" = "İçe Aktar";
