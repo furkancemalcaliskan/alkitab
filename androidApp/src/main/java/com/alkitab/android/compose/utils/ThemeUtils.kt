@@ -27,28 +27,29 @@ import com.alkitab.android.compose.theme.colors.ThemeVioletColors
 import com.alkitab.android.compose.theme.colors.ThemeYellowColors
 import com.alkitab.android.compose.utils.ThemeUtils.observeDarkTheme
 import com.alkitab.android.compose.utils.preferences.DataStoreManager
+import com.alkitab.core.preferences.ThemePreferences
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.distinctUntilChanged
 
 object ThemeUtils {
-    const val THEME_MODE_DEFAULT = "app.theme.default"
-    const val THEME_MODE_LIGHT = "app.theme.light"
-    const val THEME_MODE_DARK = "app.theme.dark"
+    const val THEME_MODE_DEFAULT = ThemePreferences.SYSTEM_MODE
+    const val THEME_MODE_LIGHT = ThemePreferences.LIGHT_MODE
+    const val THEME_MODE_DARK = ThemePreferences.DARK_MODE
 
-    private val KEY_THEME_MODE = stringPreferencesKey("v2.theme_mode")
-    private val KEY_THEME_COLOR = stringPreferencesKey("v2.theme_color")
+    private val KEY_THEME_MODE = stringPreferencesKey(ThemePreferences.MODE_KEY)
+    private val KEY_THEME_COLOR = stringPreferencesKey(ThemePreferences.APP_PALETTE_KEY)
     private val KEY_THEME_DYNAMIC_COLOR = booleanPreferencesKey("v2.theme_dynamic_color")
 
-    const val THEME_COLOR_DEFAULT = "default"
-    const val THEME_COLOR_GREEN = "green"
-    const val THEME_COLOR_BLUE = "blue"
-    const val THEME_COLOR_RED = "red"
-    const val THEME_COLOR_PURPLE = "purple"
-    const val THEME_COLOR_MONO = "mono"
-    const val THEME_COLOR_AMOLED = "amoled"
-    const val THEME_COLOR_VIOLET = "violet"
-    const val THEME_COLOR_YELLOW = "yellow"
+    const val THEME_COLOR_DEFAULT = ThemePreferences.DEFAULT_PALETTE
+    const val THEME_COLOR_GREEN = ThemePreferences.GREEN_PALETTE
+    const val THEME_COLOR_BLUE = ThemePreferences.BLUE_PALETTE
+    const val THEME_COLOR_RED = ThemePreferences.RED_PALETTE
+    const val THEME_COLOR_PURPLE = ThemePreferences.PURPLE_PALETTE
+    const val THEME_COLOR_MONO = ThemePreferences.MONO_PALETTE
+    const val THEME_COLOR_AMOLED = ThemePreferences.AMOLED_PALETTE
+    const val THEME_COLOR_VIOLET = ThemePreferences.VIOLET_PALETTE
+    const val THEME_COLOR_YELLOW = ThemePreferences.YELLOW_PALETTE
 
     const val DEFAULT_DYNAMIC_COLOR = false
 
@@ -121,11 +122,7 @@ object ThemeUtils {
 
     @Composable
     fun observeDarkTheme(themeMode: String = observeThemeMode()): Boolean {
-        return LocalReaderPalette.current.isDark ?: when (themeMode) {
-            THEME_MODE_LIGHT -> false
-            THEME_MODE_DARK -> true
-            else -> isSystemInDarkTheme()
-        }
+        return LocalReaderPalette.current.isDark ?: ThemePreferences.isDark(themeMode, isSystemInDarkTheme())
     }
 
     @Composable
@@ -238,15 +235,8 @@ object ThemeUtils {
      * Dark/light resolution aligned with [observeDarkTheme] (theme mode + system night).
      */
     fun isDarkTheme(context: Context): Boolean {
-        return when (getThemeMode()) {
-            THEME_MODE_LIGHT -> false
-            THEME_MODE_DARK -> true
-            else -> {
-                val uiMode =
-                    context.resources.configuration.uiMode and Configuration.UI_MODE_NIGHT_MASK
-                uiMode == Configuration.UI_MODE_NIGHT_YES
-            }
-        }
+        val uiMode = context.resources.configuration.uiMode and Configuration.UI_MODE_NIGHT_MASK
+        return ThemePreferences.isDark(getThemeMode(), uiMode == Configuration.UI_MODE_NIGHT_YES)
     }
 
     fun resolveThemeModeForDelegate(themeMode: String? = null): Int {

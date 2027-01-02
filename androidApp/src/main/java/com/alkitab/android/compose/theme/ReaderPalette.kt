@@ -9,58 +9,36 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.graphics.luminance
 import com.alkitab.android.R
+import com.alkitab.core.preferences.ReaderPaletteSpec
 
 enum class ReaderPalette(
-    val id: String,
+    private val spec: ReaderPaletteSpec,
     @param:StringRes val label: Int,
-    val colors: ColorScheme? = null,
-    val isDark: Boolean? = colors?.background?.let { it.luminance() < 0.179f },
 ) {
-    AppDefault("default", R.string.reader_palette_default),
-    SoftLight(
-        "softLight", R.string.reader_palette_soft_light,
-        readerColors(0xFFF0F0F0, 0xFF3B3B3B, 0xFF7F3449, 0xFF2B725C),
-    ),
-    PureLight(
-        "pureLight", R.string.reader_palette_pure_light,
-        readerColors(0xFFFFFFFF, 0xFF282828, 0xFF843652, 0xFF19584B),
-    ),
-    Sepia(
-        "sepia", R.string.reader_palette_sepia,
-        readerColors(0xFFFEF5E4, 0xFF19120A, 0xFF96483E, 0xFF164F3D),
-    ),
-    SageGreen(
-        "sageGreen", R.string.reader_palette_sage_green,
-        readerColors(0xFFDDE8D5, 0xFF29352B, 0xFF873C3E, 0xFF275B4B),
-    ),
-    Dark(
-        "dark", R.string.reader_palette_dark,
-        readerColors(0xFF161C23, 0xFFC1C8CF, 0xFFA792A5, 0xFFB69675),
-    ),
-    Galaxy(
-        "galaxy", R.string.reader_palette_galaxy,
-        readerColors(0xFF242636, 0xFFEDEFFB, 0xFFC77FA9, 0xFFA190D1),
-    ),
-    Sunset(
-        "sunset", R.string.reader_palette_sunset,
-        readerColors(0xFF11141C, 0xFFBBBEC0, 0xFFCB808B, 0xFFD7A088),
-    ),
-    AmberNight(
-        "amberNight", R.string.reader_palette_amber_night,
-        readerColors(0xFF242935, 0xFFC7CCCD, 0xFFE1B793, 0xFFD39390),
-    ),
-    ReverseSepia(
-        "reverseSepia", R.string.reader_palette_reverse_sepia,
-        readerColors(0xFF261D16, 0xFFEBDDCA, 0xFFC98E63, 0xFFB85C4B),
-    ),
-    AmoledBlack(
-        "amoledBlack", R.string.reader_palette_amoled_black,
-        readerColors(0xFF000000, 0xFFC9C5BB, 0xFFD99AA1, 0xFFA5C6AC),
-    ),
+    AppDefault(ReaderPaletteSpec.AppDefault, R.string.reader_palette_default),
+    SoftLight(ReaderPaletteSpec.SoftLight, R.string.reader_palette_soft_light),
+    PureLight(ReaderPaletteSpec.PureLight, R.string.reader_palette_pure_light),
+    Sepia(ReaderPaletteSpec.Sepia, R.string.reader_palette_sepia),
+    SageGreen(ReaderPaletteSpec.SageGreen, R.string.reader_palette_sage_green),
+    Dark(ReaderPaletteSpec.Dark, R.string.reader_palette_dark),
+    Galaxy(ReaderPaletteSpec.Galaxy, R.string.reader_palette_galaxy),
+    Sunset(ReaderPaletteSpec.Sunset, R.string.reader_palette_sunset),
+    AmberNight(ReaderPaletteSpec.AmberNight, R.string.reader_palette_amber_night),
+    ReverseSepia(ReaderPaletteSpec.ReverseSepia, R.string.reader_palette_reverse_sepia),
+    AmoledBlack(ReaderPaletteSpec.AmoledBlack, R.string.reader_palette_amoled_black),
     ;
 
+    val id: String get() = spec.id
+    val colors: ColorScheme? = spec.colors?.let {
+        readerColors(it.backgroundArgb, it.foregroundArgb, it.primaryArgb, it.secondaryArgb)
+    }
+    val isDark: Boolean? = colors?.background?.let { it.luminance() < 0.179f }
+
     companion object {
-        fun fromId(id: String): ReaderPalette = entries.firstOrNull { it.id == id } ?: AppDefault
+        fun fromId(id: String): ReaderPalette {
+            val spec = ReaderPaletteSpec.fromId(id)
+            return entries.first { it.spec == spec }
+        }
     }
 }
 

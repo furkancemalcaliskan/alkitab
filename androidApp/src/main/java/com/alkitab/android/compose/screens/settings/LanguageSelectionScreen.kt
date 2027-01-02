@@ -45,8 +45,8 @@ import com.alkitab.android.compose.utils.normalizedLanguageTag
 import com.alkitab.android.compose.utils.numeralSystemsForLanguage
 import com.alkitab.android.compose.utils.readAppLocale
 import com.alkitab.android.compose.utils.setAppLocale
-import com.alkitab.android.utils.extensions.getStringArray
 import com.alkitab.android.utils.sharedPrefs.SPAppConfigs
+import com.alkitab.core.preferences.AppLanguages
 import java.util.Locale
 
 data class LanguageModel(
@@ -60,27 +60,16 @@ data class LanguageModel(
 fun LanguageSelectionScreen(embedded: Boolean = false) {
     val context = LocalContext.current
     val platformLocale = LocalAppLocale.current.platformLocale
-    val availableLocalesValues = context.getStringArray(R.array.availableLocalesValues)
-    val availableLocalesNames = context.getStringArray(R.array.availableLocalesNames)
-
-    val languages = remember(platformLocale) {
-        availableLocalesValues.mapIndexed { index, rawLanguageTag ->
-            val nativeName = availableLocalesNames[index]!!
-            val locale = if (rawLanguageTag == "default") {
-                null
-            } else {
-                Locale.forLanguageTag(rawLanguageTag!!.normalizedLanguageTag())
-            }
-
-            val localizedName =
-                locale?.getDisplayName(platformLocale)?.replaceFirstChar { it.uppercase() }
-                    ?: nativeName
-
+    val systemDefaultLabel = stringResource(R.string.strLabelSystemDefault)
+    val languages = remember(platformLocale, systemDefaultLabel) {
+        val systemDefault = LanguageModel(AppLanguages.SYSTEM, "", systemDefaultLabel, systemDefaultLabel)
+        listOf(systemDefault) + AppLanguages.supported.map { language ->
+            val locale = Locale.forLanguageTag(language.tag.normalizedLanguageTag())
             LanguageModel(
-                rawLanguageTag,
-                locale?.language ?: "",
-                localizedName,
-                nativeName
+                rawLanguageTag = language.tag,
+                language = locale.language,
+                localizedName = locale.getDisplayName(platformLocale).replaceFirstChar { it.uppercase() },
+                nativeName = language.nativeName,
             )
         }
     }

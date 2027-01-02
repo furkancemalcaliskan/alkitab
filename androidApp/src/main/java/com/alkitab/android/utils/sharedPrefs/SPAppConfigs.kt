@@ -3,6 +3,7 @@ package com.alkitab.android.utils.sharedPrefs
 import com.alkitab.android.compose.utils.ThemeUtils
 import android.content.Context
 import androidx.core.content.edit
+import com.alkitab.core.preferences.AppLanguages
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
@@ -10,11 +11,11 @@ import kotlinx.coroutines.launch
 object SPAppConfigs {
     const val SP_APP_CONFIGS = "sp_app_configs"
     const val KEY_APP_THEME = "key.app.theme"
-    private const val KEY_APP_LANGUAGE = "key.app.language"
+    private const val KEY_APP_LANGUAGE = AppLanguages.STORAGE_KEY
     private const val KEY_NUMERAL_SYSTEM = "key.app.numeral_system"
     private const val KEY_URLS_VERSION = "key.versions.urls"
 
-    const val LOCALE_DEFAULT = "default"
+    const val LOCALE_DEFAULT = AppLanguages.SYSTEM
     const val NUMERAL_SYSTEM_DEFAULT = "latn"
 
     private fun sp(context: Context) = context.getSharedPreferences(

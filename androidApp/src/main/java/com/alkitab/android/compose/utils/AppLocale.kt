@@ -7,6 +7,7 @@ import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.core.app.LocaleManagerCompat
 import androidx.core.os.LocaleListCompat
 import com.alkitab.android.utils.sharedPrefs.SPAppConfigs
+import com.alkitab.core.preferences.AppLanguages
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import java.util.Locale
@@ -46,7 +47,7 @@ data class AppLocale(
         sequenceOf(baseLocale.toLanguageTag(), baseLocale.language, default)
 }
 
-fun String.normalizedLanguageTag(): String = replace("-r", "-")
+fun String.normalizedLanguageTag(): String = AppLanguages.normalizeTag(this)
 
 private fun systemDisplayLocale(context: Context? = null): Locale {
     if (context != null) {

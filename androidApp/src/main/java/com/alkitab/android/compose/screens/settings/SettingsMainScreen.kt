@@ -35,11 +35,11 @@ import com.alkitab.android.compose.utils.ThemeUtils
 import com.alkitab.android.compose.utils.formatString
 import com.alkitab.android.compose.utils.formattedStringResource
 import com.alkitab.android.compose.utils.preferences.ReaderPreferences
-import com.alkitab.android.utils.extensions.getStringArray
 import com.alkitab.android.utils.reader.ReaderTextSizeUtils
 import com.alkitab.android.utils.reader.getQuranScriptName
 import com.alkitab.android.utils.reader.getQuranScriptVariantName
 import com.alkitab.android.utils.sharedPrefs.SPAppConfigs
+import com.alkitab.core.preferences.AppLanguages
 import kotlinx.coroutines.launch
 
 @Composable
@@ -53,18 +53,11 @@ internal fun SettingsMainScreen(
     val coroutineScope = rememberCoroutineScope()
     val appLocale = LocalAppLocale.current
 
-    val selectedLanguage = remember(context, appLocale) {
-        val availableLocalesValues = context.getStringArray(R.array.availableLocalesValues)
-        val availableLocaleNames = context.getStringArray(R.array.availableLocalesNames)
-        val selectedLocaleIndex = SPAppConfigs.getLocale(context).let { languageCode ->
-            availableLocalesValues.indexOfFirst { it == languageCode }
-        }
-
-        if (selectedLocaleIndex > -1) {
-            availableLocaleNames[selectedLocaleIndex] ?: ""
-        } else {
-            ""
-        }
+    val systemDefaultLabel = stringResource(R.string.strLabelSystemDefault)
+    val selectedLanguage = remember(context, appLocale, systemDefaultLabel) {
+        val tag = SPAppConfigs.getLocale(context)
+        if (tag == AppLanguages.SYSTEM) systemDefaultLabel
+        else AppLanguages.supported.firstOrNull { it.tag == tag }?.nativeName.orEmpty()
     }
 
     val slugs = ReaderPreferences.observeTranslations()

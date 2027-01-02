@@ -23,6 +23,7 @@ import com.alkitab.android.utils.reader.isQuranAtlasScript
 import com.alkitab.android.utils.reader.tafsir.TafsirManager
 import com.alkitab.android.utils.tafsir.TafsirUtils
 import com.alkitab.android.utils.univ.Keys
+import com.alkitab.core.preferences.ThemePreferences
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.Flow
@@ -74,7 +75,7 @@ object ReaderPreferences {
 
     val KEY_SCRIPT_VARIANT = PrefKey(stringPreferencesKey("script_variant"), "")
 
-    private val readerPaletteKey = PrefKey(stringPreferencesKey("reader.palette"), ReaderPalette.AppDefault.id)
+    private val readerPaletteKey = PrefKey(stringPreferencesKey(ThemePreferences.READER_PALETTE_KEY), ReaderPalette.AppDefault.id)
 
     val KEY_READER_MODE =
         PrefKey(stringPreferencesKey(Keys.READER_KEY_READER_MODE), ReaderMode.VerseByVerse.value)

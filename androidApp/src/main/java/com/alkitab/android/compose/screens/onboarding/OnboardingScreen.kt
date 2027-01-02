@@ -86,25 +86,25 @@ import com.alkitab.android.compose.utils.formattedStringResource
 import com.alkitab.android.utils.reader.ReaderTextSizeUtils
 import com.alkitab.android.viewModels.AutomaticResourceSetupState
 import com.alkitab.android.viewModels.AutomaticResourceSetupViewModel
+import com.alkitab.core.preferences.OnboardingFlow
+import com.alkitab.core.preferences.OnboardingStep
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.launch
 
-private const val THEME_PAGE = 1
-private const val TRANSLATIONS_PAGE = 2
+private val onboardingSteps = OnboardingFlow.steps(includeResources = true)
+private val themePage = onboardingSteps.indexOf(OnboardingStep.Theme)
+private val translationsPage = onboardingSteps.indexOf(OnboardingStep.Translations)
 
-private val onboardingIcons = listOf(
-    R.drawable.dr_icon_language,
-    R.drawable.dr_icon_theme,
-    R.drawable.dr_icon_translations,
-    R.drawable.ic_book_open_text,
-)
+private data class OnboardingItem(val icon: Int, val title: Int, val description: Int)
 
-private val onboardingItems = listOf(
-    R.string.strTitleAppLanguage to R.string.onboardDescLanguage,
-    R.string.strTitleTheme to R.string.onboardDescTheme,
-    R.string.strLabelSelectTranslations to R.string.onboardDescTranslations,
-    R.string.strTitleSelectTafsir to R.string.onboardDescTafsir,
-)
+private val onboardingItems = onboardingSteps.map { step ->
+    when (step) {
+        OnboardingStep.Language -> OnboardingItem(R.drawable.dr_icon_language, R.string.strTitleAppLanguage, R.string.onboardDescLanguage)
+        OnboardingStep.Theme -> OnboardingItem(R.drawable.dr_icon_theme, R.string.strTitleTheme, R.string.onboardDescTheme)
+        OnboardingStep.Translations -> OnboardingItem(R.drawable.dr_icon_translations, R.string.strLabelSelectTranslations, R.string.onboardDescTranslations)
+        OnboardingStep.Tafsir -> OnboardingItem(R.drawable.ic_book_open_text, R.string.strTitleSelectTafsir, R.string.onboardDescTafsir)
+    }
+}
 
 @OptIn(ExperimentalFoundationApi::class)
 @Composable
@@ -143,11 +143,11 @@ fun OnboardingScreen(onComplete: () -> Unit) {
         showAutomaticSetupOffer = false
         resourceSetup.cancel()
         scope.launch {
-            pagerState.animateScrollToPage(TRANSLATIONS_PAGE, animationSpec = screenNavigationSpec())
+            pagerState.animateScrollToPage(translationsPage, animationSpec = screenNavigationSpec())
         }
     }
     val onNext: () -> Unit = {
-        if (pagerState.currentPage == THEME_PAGE) {
+        if (pagerState.currentPage == themePage) {
             showAutomaticSetupOffer = true
         } else {
             scope.launch { pagerState.animateScrollToPage(pagerState.currentPage + 1, animationSpec = screenNavigationSpec()) }
@@ -442,7 +442,7 @@ private fun OnboardingHero(
                 contentAlignment = Alignment.Center,
             ) {
                 Icon(
-                    painter = painterResource(onboardingIcons[p]),
+                    painter = painterResource(item.icon),
                     contentDescription = null,
                     modifier = Modifier.size(iconSize),
                     tint = colorScheme.primary,
@@ -452,7 +452,7 @@ private fun OnboardingHero(
             Spacer(Modifier.height(spacerAfterIcon))
 
             Text(
-                text = stringResource(item.first),
+                text = stringResource(item.title),
                 style = titleStyle,
                 fontWeight = FontWeight.Bold,
                 color = colorScheme.onSurface,
@@ -460,7 +460,7 @@ private fun OnboardingHero(
             )
             Spacer(Modifier.height(spacerAfterTitle))
             Text(
-                text = stringResource(item.second),
+                text = stringResource(item.description),
                 style = descStyle,
                 color = colorScheme.onSurfaceVariant,
                 textAlign = textAlign,
@@ -471,11 +471,11 @@ private fun OnboardingHero(
 
 @Composable
 private fun OnboardingPage(pageIndex: Int) {
-    when (pageIndex) {
-        0 -> LanguageSelectionScreen(embedded = true)
-        THEME_PAGE -> SettingsThemeScreen(embedded = true)
-        TRANSLATIONS_PAGE -> TranslationSelectionScreen(embedded = true)
-        3 -> TafsirSelectionScreen(embedded = true)
+    when (onboardingSteps[pageIndex]) {
+        OnboardingStep.Language -> LanguageSelectionScreen(embedded = true)
+        OnboardingStep.Theme -> SettingsThemeScreen(embedded = true)
+        OnboardingStep.Translations -> TranslationSelectionScreen(embedded = true)
+        OnboardingStep.Tafsir -> TafsirSelectionScreen(embedded = true)
     }
 }
 
