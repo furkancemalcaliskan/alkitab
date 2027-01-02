@@ -62,3 +62,10 @@
 "backupCustomFonts" = "Özel hatlar";
 "content_import_error_font" = "Kur’an metnindeki tüm karakterleri destekleyen geçerli bir TTF veya OTF yazı tipi seçin.";
 "labelImport" = "İçe Aktar";
+"strTitleTranslations" = "Mealler";
+"strTitleTafsir" = "Tefsir";
+"wordByWord" = "Kelime kelime";
+"strLabelDownloaded" = "İndirildi";
+"strTitleDownloadTranslations" = "İndir";
+"strLabelUpdate" = "Güncelle";
+"strLabelRetry" = "Yeniden dene";

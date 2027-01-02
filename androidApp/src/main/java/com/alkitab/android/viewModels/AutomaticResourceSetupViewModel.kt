@@ -19,6 +19,7 @@ import com.alkitab.android.utils.reader.wbw.WbwDownloadManager
 import com.alkitab.android.utils.reader.wbw.WbwManager
 import com.alkitab.android.utils.receivers.NetworkStateReceiver
 import com.alkitab.core.preferences.AppLanguages
+import com.alkitab.core.resources.ResourceCatalog
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
@@ -147,15 +148,7 @@ internal fun setupLanguageCodes(locale: Locale, supported: Array<String>): List<
 internal fun <T> Map<String, List<T>>.firstSetupResource(
     languageCodes: List<String>,
     isDownloadable: (T) -> Boolean,
-): T? = languageCodes.firstNotNullOfOrNull { language ->
-    entries.firstNotNullOfOrNull { (tag, resources) ->
-        if (catalogLanguageTag(tag).equals(language, ignoreCase = true)) {
-            resources.firstOrNull(isDownloadable)
-        } else {
-            null
-        }
-    }
-}
+): T? = ResourceCatalog.firstForLanguages(this, languageCodes, isDownloadable)
 
 internal fun List<WbwLanguageInfo>.findSetupWbw(languageCodes: List<String>): WbwLanguageInfo? =
     groupBy(WbwLanguageInfo::langCode)

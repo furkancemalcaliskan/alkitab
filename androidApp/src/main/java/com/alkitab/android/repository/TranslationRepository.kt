@@ -15,12 +15,14 @@ import com.alkitab.android.db.entities.translation.TranslationBookEntity
 import com.alkitab.android.db.entities.translation.TranslationFootnoteEntity
 import com.alkitab.android.db.entities.translation.TranslationVerseEntity
 import com.alkitab.core.quran.QuranMeta
+import com.alkitab.core.resources.ResourcePayloads
 import com.alkitab.android.db.translation.TranslationLegacyCopy
 import com.alkitab.android.utils.Log
 import com.alkitab.android.utils.quran.QuranConstants
 import com.alkitab.android.utils.reader.TranslUtils
 import com.alkitab.android.utils.univ.FileUtils
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
@@ -68,6 +70,13 @@ class TranslationRepository(
 
     suspend fun store(bookInfo: TranslationBookInfoModel, translData: String) {
         storeParsed(dao(), bookInfo, translData)
+    }
+
+    suspend fun storeDownloaded(bookInfo: TranslationBookInfoModel, text: String) {
+        ResourcePayloads.validateTranslation(text)
+        val parsed = parseTranslation(bookInfo.slug, text)
+        kotlin.coroutines.coroutineContext.ensureActive()
+        dao().replaceSlug(bookInfo.toEntity(), parsed.verses, parsed.footnotes)
     }
 
     internal suspend fun insertBackupTranslation(bookInfo: TranslationBookInfoModel, text: String): Boolean {

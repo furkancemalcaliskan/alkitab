@@ -62,3 +62,10 @@
 "backupCustomFonts" = "Custom fonts";
 "content_import_error_font" = "Choose a valid TTF or OTF font that supports all characters in the Quran text.";
 "labelImport" = "Import";
+"strTitleTranslations" = "Translations";
+"strTitleTafsir" = "Tafsir";
+"wordByWord" = "Word by Word";
+"strLabelDownloaded" = "Downloaded";
+"strTitleDownloadTranslations" = "Download";
+"strLabelUpdate" = "Update";
+"strLabelRetry" = "Retry";

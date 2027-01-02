@@ -62,3 +62,10 @@
 "backupCustomFonts" = "Пользовательские шрифты";
 "content_import_error_font" = "Выберите корректный шрифт TTF или OTF, поддерживающий все символы текста Корана.";
 "labelImport" = "Импорт";
+"strTitleTranslations" = "Переводы";
+"strTitleTafsir" = "Тафсир";
+"wordByWord" = "Пословно";
+"strLabelDownloaded" = "Скачано";
+"strTitleDownloadTranslations" = "Загрузить";
+"strLabelUpdate" = "Обновить";
+"strLabelRetry" = "Повторить";

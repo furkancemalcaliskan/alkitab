@@ -62,3 +62,10 @@
 "backupCustomFonts" = "કસ્ટમ ફોન્ટ";
 "content_import_error_font" = "કુરાનના પાઠના બધા અક્ષરોને સમર્થન આપતો માન્ય TTF અથવા OTF ફોન્ટ પસંદ કરો.";
 "labelImport" = "આયાત કરો";
+"strTitleTranslations" = "અનુવાદો";
+"strTitleTafsir" = "તફસીર";
+"wordByWord" = "શબ્દ-દર-શબ્દ";
+"strLabelDownloaded" = "ડાઉનલોડ કરેલ";
+"strTitleDownloadTranslations" = "ડાઉનલોડ કરો";
+"strLabelUpdate" = "અપડેટ કરો";
+"strLabelRetry" = "ફરી પ્રયાસ કરો";

@@ -62,3 +62,10 @@
 "backupCustomFonts" = "Fon khusus";
 "content_import_error_font" = "Pilih fon TTF atau OTF yang valid dan mendukung semua karakter dalam teks Al-Qur’an.";
 "labelImport" = "Impor";
+"strTitleTranslations" = "Terjemahan";
+"strTitleTafsir" = "Tafsir";
+"wordByWord" = "Kata per Kata";
+"strLabelDownloaded" = "Terunduh";
+"strTitleDownloadTranslations" = "Unduh";
+"strLabelUpdate" = "Perbarui";
+"strLabelRetry" = "Ulangi";

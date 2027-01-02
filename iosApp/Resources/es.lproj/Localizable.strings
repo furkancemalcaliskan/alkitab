@@ -62,3 +62,10 @@
 "backupCustomFonts" = "Fuentes personalizadas";
 "content_import_error_font" = "Elige una fuente TTF u OTF válida que admita todos los caracteres del texto coránico.";
 "labelImport" = "Importar";
+"strTitleTranslations" = "Traducciones";
+"strTitleTafsir" = "Tafsir";
+"wordByWord" = "Palabra por palabra";
+"strLabelDownloaded" = "Descargado";
+"strTitleDownloadTranslations" = "Descargar";
+"strLabelUpdate" = "Actualizar";
+"strLabelRetry" = "Volver a procesar";

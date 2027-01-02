@@ -1,12 +1,14 @@
 package com.alkitab.android.utils.reader.wbw
 
 import android.content.Context
+import android.util.AtomicFile
 import com.alkitab.android.api.JsonHelper
 import com.alkitab.android.api.RetrofitInstance
 import com.alkitab.android.api.models.wbw.AvailableWbwInfoModel
 import com.alkitab.android.utils.Log
 import com.alkitab.android.utils.app.AppUtils
 import com.alkitab.android.utils.univ.FileUtils
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
@@ -40,10 +42,6 @@ object WbwManager {
         return File(getRootDir(context), MANIFEST_FILENAME)
     }
 
-    fun getTempDownloadFile(context: Context, id: String): File {
-        return File(getRootDir(context), "${id}.tmp")
-    }
-
     internal suspend fun getCachedAvailable(context: Context): AvailableWbwInfoModel? =
         cachedManifest ?: loadLocal(context)
 
@@ -69,7 +67,7 @@ object WbwManager {
                 }
             }
 
-            val network = loadNetwork(context) ?: return@withLock null
+            val network = loadNetwork(context) ?: recheck ?: loadLocal(context) ?: return@withLock null
             cachedManifest = network
             network
         }
@@ -97,7 +95,7 @@ object WbwManager {
         if (!file.exists() || file.length() <= 0) return@withContext null
 
         return@withContext try {
-            JsonHelper.json.decodeFromString<AvailableWbwInfoModel>(file.readText())
+            JsonHelper.json.decodeFromString<AvailableWbwInfoModel>(AtomicFile(file).readFully().decodeToString())
         } catch (e: Exception) {
             Log.saveError(e, "WbwManager.loadLocal")
             null
@@ -108,7 +106,9 @@ object WbwManager {
         context: Context
     ): AvailableWbwInfoModel? = withContext(Dispatchers.IO) {
         val manifest = try {
-            RetrofitInstance.github.getAvailableWbwInfo()
+            RetrofitInstance.github.getAvailableWbwInfo().also { require(it.wbw.isNotEmpty()) }
+        } catch (e: CancellationException) {
+            throw e
         } catch (e: Exception) {
             Log.saveError(e, "WbwManager.loadNetwork")
             return@withContext null
@@ -116,7 +116,19 @@ object WbwManager {
 
         val file = getManifestFile(context)
         file.parentFile?.mkdirs()
-        file.writeText(JsonHelper.json.encodeToString(manifest))
+        val cache = AtomicFile(file)
+        try {
+            val writer = cache.startWrite()
+            try {
+                writer.write(JsonHelper.json.encodeToString(manifest).encodeToByteArray())
+                cache.finishWrite(writer)
+            } catch (error: Exception) {
+                cache.failWrite(writer)
+                throw error
+            }
+        } catch (error: Exception) {
+            Log.saveError(error, "WbwManager.writeCatalog")
+        }
 
         manifest
     }

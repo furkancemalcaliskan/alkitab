@@ -62,3 +62,10 @@
 "backupCustomFonts" = "Өз ариптериңиз";
 "content_import_error_font" = "Курандын текстиндеги бардык белгилерди колдогон жарактуу TTF же OTF арибин тандаңыз.";
 "labelImport" = "Импорт";
+"strTitleTranslations" = "Котормолор";
+"strTitleTafsir" = "Тафсир";
+"wordByWord" = "Сөзмө-сөз котормо";
+"strLabelDownloaded" = "Жүктөлдү";
+"strTitleDownloadTranslations" = "Жүктөө";
+"strLabelUpdate" = "Жаңыртуу";
+"strLabelRetry" = "Кайталоо";

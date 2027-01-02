@@ -62,3 +62,10 @@
 "backupCustomFonts" = "Mga pasadyang font";
 "content_import_error_font" = "Pumili ng wastong TTF o OTF na font na sumusuporta sa lahat ng karakter ng teksto ng Quran.";
 "labelImport" = "Mag-import";
+"strTitleTranslations" = "Mga Translation";
+"strTitleTafsir" = "Tafsir";
+"wordByWord" = "Salita por Salita";
+"strLabelDownloaded" = "Na-download na";
+"strTitleDownloadTranslations" = "I-Download";
+"strLabelUpdate" = "I-update";
+"strLabelRetry" = "Ulitin";

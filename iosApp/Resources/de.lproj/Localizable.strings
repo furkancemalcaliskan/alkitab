@@ -62,3 +62,10 @@
 "backupCustomFonts" = "Eigene Schriftarten";
 "content_import_error_font" = "Wähle eine gültige TTF- oder OTF-Schrift, die alle Zeichen des Korantexts unterstützt.";
 "labelImport" = "Import";
+"strTitleTranslations" = "Übersetzungen";
+"strTitleTafsir" = "Erläuterung";
+"wordByWord" = "Wort für Wort";
+"strLabelDownloaded" = "Heruntergeladen";
+"strTitleDownloadTranslations" = "Download";
+"strLabelUpdate" = "Aktualisierung";
+"strLabelRetry" = "Wiederholen";

@@ -62,3 +62,10 @@
 "backupCustomFonts" = "حسبِ ضرورت فونٹس";
 "content_import_error_font" = "ایک درست TTF یا OTF فونٹ منتخب کریں جو قرآنی متن کے تمام حروف کو سپورٹ کرتا ہو۔";
 "labelImport" = "درآمد کریں";
+"strTitleTranslations" = "ترجمے";
+"strTitleTafsir" = "تفسیر";
+"wordByWord" = "لفظ بہ لفظ";
+"strLabelDownloaded" = "ڈاؤن لوڈ کیا گیا";
+"strTitleDownloadTranslations" = "ڈاؤن لوڈ کریں";
+"strLabelUpdate" = "اپ ڈیٹ کریں";
+"strLabelRetry" = "دوبارہ کوشش کریں";
