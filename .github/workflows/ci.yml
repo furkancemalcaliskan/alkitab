@@ -38,7 +38,7 @@ jobs:
           cache: gradle
 
       - name: Build Android and run host tests
-        run: bash ./gradlew -PalkitabPlatform=android :androidApp:assembleDebug :androidApp:testDebugUnitTest :shared:testAndroidHostTest
+        run: bash ./gradlew -PalkitabPlatform=android :androidApp:assembleDebug :androidApp:testDebugUnitTest :shared:testAndroidHostTest :shared:jvmTest
 
       - name: Find generated APK
         id: find_apk
@@ -46,6 +46,9 @@ jobs:
           APK_PATH=$(find androidApp/build/outputs/apk/debug -name "*.apk" | head -n 1)
           echo "APK_PATH=$APK_PATH" >> $GITHUB_ENV
           echo "apk-path=$APK_PATH" >> $GITHUB_OUTPUT
+
+      - name: Verify the bundled Quran in the APK
+        run: unzip -p "$APK_PATH" assets/db/alkitab.db | cmp shared/assets/db/alkitab.db -
 
       - name: Upload APK artifact
         uses: actions/upload-artifact@v4
@@ -77,3 +80,5 @@ jobs:
           xcodebuild -project AlKitab.xcodeproj -scheme AlKitab -configuration Debug \
             -derivedDataPath "$RUNNER_TEMP/alkitab-ios" \
             -destination 'generic/platform=iOS' CODE_SIGNING_ALLOWED=NO build
+      - name: Verify the bundled Quran in the iOS app
+        run: cmp ../shared/assets/db/alkitab.db "$RUNNER_TEMP/alkitab-ios/Build/Products/Debug-iphoneos/AlKitab.app/alkitab.db"

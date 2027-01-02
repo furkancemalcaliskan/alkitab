@@ -3,6 +3,7 @@ package com.alkitab.android.db.dao
 import androidx.room3.Dao
 import androidx.room3.Query
 import com.alkitab.android.db.entities.quran.AyahWordEntity
+import com.alkitab.core.quran.QuranCorpusQueries
 
 @Dao
 interface AyahWordDao {
@@ -16,21 +17,7 @@ interface AyahWordDao {
     )
     suspend fun getDistinctWordTexts(scriptCode: String): List<String>
 
-    @Query(
-        """
-        SELECT aw.*
-        FROM ayah_words aw
-        INNER JOIN ayahs a ON a.surah_no = :chapterNo AND a.ayah_no = :verseNo
-        WHERE aw.ayah_id = a.ayah_id
-          AND aw.script_id = (
-              SELECT COALESCE(s.parent, s.script_id)
-              FROM scripts s
-              WHERE s.code = :scriptCode
-              LIMIT 1
-          )
-        ORDER BY aw.word_index
-    """
-    )
+    @Query(QuranCorpusQueries.WORDS_FOR_VERSE)
     suspend fun getWordsForAyah(
         chapterNo: Int,
         verseNo: Int,

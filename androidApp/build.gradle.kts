@@ -105,6 +105,7 @@ android {
     }
 
     sourceSets.named("main") {
+        assets.directories.add(rootProject.file("shared/assets").absolutePath)
         assets.directories.add(rootProject.file("backup").absolutePath)
     }
 

@@ -8,6 +8,8 @@ targets:
     platform: iOS
     sources:
       - AlKitabApp.swift
+      - path: ../shared/assets/db/alkitab.db
+        buildPhase: resources
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.alkitab.ios
